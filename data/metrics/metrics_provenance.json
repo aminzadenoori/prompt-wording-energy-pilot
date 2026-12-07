@@ -7,12 +7,12 @@
   },
   "runtime_protocol": "1 untimed warm-up + 10 timed repetitions; median ms; one-time loading excluded",
   "one_time_loading_s": {
-    "spacy": 0.411,
-    "mis": 0.346,
-    "tokenizer_qwen": 1.005,
-    "tokenizer_llama": 14.016,
-    "tokenizer_ministral": 1.8,
-    "tokenizer_granite": 0.607
+    "spacy": 0.417,
+    "mis": 0.31,
+    "tokenizer_qwen": 0.913,
+    "tokenizer_llama": 12.495,
+    "tokenizer_ministral": 1.431,
+    "tokenizer_granite": 0.573
   },
   "fre_implementation": "pilot/textmetrics.py (rules in module docstring); cmudict 1.1.3; rule-based fallback for OOV parts",
   "dependency_distance": "spacy 3.8.18, en_core_web_sm 3.8.0",
@@ -20,9 +20,9 @@
   "tokenizers": {
     "qwen": "HF Qwen/Qwen3.5-9B@c202236235762e1c871ad0ccb60c8ee5ba337b9a; transformers 5.27.0; add_special_tokens=False",
     "llama": "GGUF in Ollama blob sha256-09cd6813dc2e73d9db9345123ee1b3385bb7cee88a46f13dc37bc3d5e96ba3a4 (llama3.1:8b-instruct-fp16); transformers 5.27.0; add_special_tokens=False",
-    "ministral": "HF mistralai/Ministral-3-8B-Instruct-2512@d2ff65a33fc5f72d77a65a2bc366feefd44ca320; transformers 5.27.0; add_special_tokens=False",
+    "ministral": "HF mistralai/Ministral-3-8B-Instruct-2512@d2ff65a33fc5f72d77a65a2bc366feefd44ca320 (fix_mistral_regex=True); transformers 5.27.0; add_special_tokens=False",
     "granite": "HF ibm-granite/granite-4.2-8b@a7042144125ce5ae64f89610e8289647fc000b9a; transformers 5.27.0; add_special_tokens=False"
   },
   "mis": "s-nlp/Mutual_Implication_Score@532ad7079bdbf7352948cc463f525cf57f026cc8; mutual_implication_score 0.0.0 (git b47c88e); torch 2.15.0; cpu",
-  "created": "2026-12-07T19:10:23.041627+00:00"
+  "created": "2026-12-07T19:39:51.861391+00:00"
 }

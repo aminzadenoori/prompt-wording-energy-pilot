@@ -3,3 +3,4 @@ external/
 __pycache__/
 *.sif
 .pytest_cache/
+logs/

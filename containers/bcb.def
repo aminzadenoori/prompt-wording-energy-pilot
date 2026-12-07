@@ -1,0 +1,9 @@
+Bootstrap: docker
+From: bigcodebench/bigcodebench-evaluate@sha256:a3cd34ec3840a49d6b7afb240f4bdd47c350bc5991043fd0a91773830f7cd405
+# Official BigCodeBench evaluation image, tag v0.2.4 (== latest on 2026-12-07). Unmodified; this
+# definition only pins the digest so the harness version is fixed. bigcodebench package inside
+# targets dataset version v0.1.4 (BIGCODEBENCH_VERSION), matching the pinned split.
+
+%labels
+    org.saner.rr437.component bigcodebench-eval-env
+    org.saner.rr437.bcb_image_tag v0.2.4

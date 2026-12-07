@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import json
 import random
 import re
 import sys
@@ -404,12 +405,203 @@ def cmd_lock_validation(args) -> None:
         print(r["pair"], r["decision"], r["E1"], r["E2"])
 
 
+def cmd_bcb_eligibility(args) -> None:
+    """Combine the in-container ground-truth check (containers/bcb_gt_check.py, run on a compute node,
+    network disabled) with the input-length check; sample n_items with seed 42 from the eligible pool."""
+    from collections import Counter, defaultdict
+
+    import pandas as pd
+
+    from pilot import eligibility as E
+    cfg = load_config()["datasets"]["bigcodebench"]
+    gt_file = DATA / "eligibility" / "bcb_gt.jsonl"
+    lines = [json.loads(l) for l in open(gt_file)]
+    meta, recs = lines[0]["_meta"], lines[1:]
+    gt = defaultdict(dict)
+    for r in recs:
+        gt[r["task_id"]][r["pass"]] = r
+    df = pd.read_parquet(DATA / "raw" / "bigcodebench_v0.1.4.parquet")
+    rows = []
+    for t in df.to_dict("records"):
+        g = gt.get(t["task_id"], {})
+        passes = [g[p]["gt_time"] is not None for p in sorted(g)]
+        L = E.length_check("bigcodebench", {"instruct_prompt": t["instruct_prompt"]})
+        if len(passes) != meta["passes"]:
+            ok, reason = False, "ground-truth check incomplete"
+        elif not any(passes):
+            ok, reason = False, "canonical solution fails its tests (both runs; network disabled)"
+        elif not all(passes):
+            ok, reason = False, "flaky: canonical solution passed in only one of two runs"
+        elif not L["length_ok"]:
+            ok, reason = False, "input length: " + L["length_reason"]
+        else:
+            ok, reason = True, "eligible"
+        rows.append({"item_id": f"BCB-{t['task_id'].split('/')[-1]}", "task_id": t["task_id"],
+                     "gt_pass_run1": passes[0] if passes else "", "gt_pass_run2": passes[1] if len(passes) > 1 else "",
+                     "prompt_tokens_max": L["prompt_tokens_max"], "eligible": ok, "reason": reason, "selected": False})
+    pool = [r["item_id"] for r in rows if r["eligible"]]
+    order = E.seeded_order(pool)
+    chosen = set(order[:cfg["n_items"]])
+    for r in rows:
+        r["selected"] = r["item_id"] in chosen
+    with open(DATA / "items_bigcodebench.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    sel = df[df.task_id.isin([r["task_id"] for r in rows if r["selected"]])]
+    with open(DATA / "items_bigcodebench_inputs.jsonl", "w") as f:
+        for t in sel.sort_values("task_id").to_dict("records"):  # model-visible fields ONLY
+            f.write(json.dumps({"item_id": f"BCB-{t['task_id'].split('/')[-1]}", "task_id": t["task_id"],
+                                "instruct_prompt": t["instruct_prompt"]}) + "\n")
+    prov = json.loads((DATA / "provenance" / "bigcodebench.json").read_text())
+    prov["eligibility"] = {
+        "ground_truth": "official bigcodebench.gen.util.trusted_check (as --check_gt_only) in bcb.sif "
+                        f"(bigcodebench-evaluate v0.2.4), network disabled, compute node; {meta}",
+        "gt_file_sha256": sha256(gt_file),
+        "note": "first attempt on the login node failed for every task (hard RLIMIT_STACK 8 MB < harness "
+                "10 MB); kept as external/bcb_gt_work/bcb_gt_attempt1_*; rerun on a compute node",
+        "verdicts": dict(Counter(r["reason"].split(":")[0] for r in rows)),
+        "eligible": len(pool), "sampling": "seed-42 random.Random shuffle of sorted eligible IDs; first 30",
+        "selected": sorted(chosen), "updated": dt.datetime.now(dt.timezone.utc).isoformat()}
+    write_json(DATA / "provenance" / "bigcodebench.json", prov)
+    print(prov["eligibility"]["verdicts"], "eligible", len(pool), "selected", len(chosen))
+
+
+def bugsinpy_function_source(row: dict) -> str:
+    from pilot.bugsinpy import fetch_buggy_file, read_kv
+    info = read_kv(BUGSINPY / "projects" / row["project"] / "project.info")
+    src = fetch_buggy_file(info["github_url"], row["buggy_commit"], row["file"], BUGSINPY_CACHE).splitlines()
+    return "\n".join(src[int(row["start"]) - 1:int(row["end"])])
+
+
+def cmd_bugsinpy_eligibility(args) -> None:
+    import threading
+    from collections import Counter
+    from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+
+    from pilot import eligibility as E
+    cfg = load_config()["datasets"]["bugsinpy"]
+    target, repeats = cfg["n_items"], cfg["test_repeats"]
+    outdir = DATA / "eligibility" / "bugsinpy"
+    outdir.mkdir(parents=True, exist_ok=True)
+    rows = list(csv.DictReader(open(DATA / "bugsinpy_candidates.csv")))
+    cands = {r["item_id"]: r for r in rows if r["candidate"] == "True"}
+
+    # 1) cheap input-length check on every candidate
+    for iid, r in cands.items():
+        r["function_source"] = bugsinpy_function_source(r)
+        r.update(E.length_check("bugsinpy", r))
+    order = E.seeded_order([i for i, r in cands.items() if r["length_ok"]])
+    print(f"length-ok {len(order)}/{len(cands)}")
+
+    # 2) harness along the seed-42 order until the first `target` eligible (prefix rule)
+    def done(iid):
+        f = outdir / f"{iid}.json"
+        return json.loads(f.read_text()) if f.exists() else None
+
+    lock = threading.Lock()
+
+    def check(iid):
+        r = cands[iid]
+        buggy = E.run_bug_version(r["project"], r["bug"], 0, f"{iid}-v0", repeats)
+        fixed = E.run_bug_version(r["project"], r["bug"], 1, f"{iid}-v1", repeats)
+        ok, reason = E.bugsinpy_verdict(buggy, fixed, repeats)
+        rec = {"item_id": iid, "eligible": ok, "reason": reason, "buggy": buggy, "fixed": fixed,
+               "checked_at": dt.datetime.now(dt.timezone.utc).isoformat()}
+        import shutil
+        for v in ("v0", "v1"):  # keep result.json + logs; drop checkout/venv (eval uses fresh checkouts)
+            shutil.rmtree(E.WS / "runs" / f"{iid}-{v}" / "co", ignore_errors=True)
+        with lock:
+            write_json(outdir / f"{iid}.json", rec)
+            print(f"{iid}: {reason}", flush=True)
+        return rec
+
+    def prefix_count():
+        n = 0
+        for iid in order:
+            rec = done(iid)
+            if rec is None:
+                return n, False
+            n += rec["eligible"]
+            if n >= target:
+                return n, True
+        return n, True
+
+    pending = iter([i for i in order if done(i) is None])
+    with ThreadPoolExecutor(args.workers) as ex:
+        running = set()
+        while True:
+            enough = prefix_count()[1]
+            while not enough and len(running) < args.workers:
+                nxt = next(pending, None)
+                if nxt is None:
+                    break
+                running.add(ex.submit(check, nxt))
+            if not running:
+                break
+            fin, running = wait(running, return_when=FIRST_COMPLETED)
+            for f in fin:
+                f.result()
+
+    # 3) selection = first `target` eligible in seed order; write items file
+    selected, n = set(), 0
+    for iid in order:
+        rec = done(iid)
+        if rec and rec["eligible"] and n < target:
+            selected.add(iid)
+            n += 1
+    out_rows = []
+    for r in rows:
+        iid = r["item_id"]
+        c = cands.get(iid)
+        rec = done(iid)
+        if c is None:
+            verdict, reason = "ineligible", "not a single-function candidate: " + r["candidate_reason"]
+        elif not c["length_ok"]:
+            verdict, reason = "ineligible", "input length: " + c["length_reason"]
+        elif rec is None:
+            verdict, reason = "not evaluated", "after the seed-42 stopping point (30 eligible reached)"
+        else:
+            verdict, reason = ("eligible" if rec["eligible"] else "ineligible"), rec["reason"]
+        out_rows.append({
+            "item_id": iid, "project": r["project"], "bug": r["bug"], "file": r["file"], "qualname": r["qualname"],
+            "start": r["start"], "end": r["end"], "python_requested": r["python_version"],
+            "python_used": (rec or {}).get("buggy", {}).get("python_used", ""),
+            "seed_order": order.index(iid) + 1 if iid in order else "",
+            "prompt_tokens_max": (c or {}).get("prompt_tokens_max", ""),
+            "function_tokens_max": (c or {}).get("function_tokens_max", ""),
+            "verdict": verdict, "reason": reason, "selected": iid in selected})
+    with open(DATA / "items_bugsinpy.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(out_rows[0]))
+        w.writeheader()
+        w.writerows(out_rows)
+    with open(DATA / "items_bugsinpy_inputs.jsonl", "w") as f:
+        for iid in sorted(selected):
+            c = cands[iid]
+            f.write(json.dumps({k: c[k] for k in ("item_id", "project", "bug", "file", "qualname", "start", "end",
+                                                  "buggy_commit", "function_source")}) + "\n")
+    prov = json.loads((DATA / "provenance" / "bugsinpy.json").read_text())
+    prov.update({"eligibility": {
+        "rule": "buggy (-v 0): every run_test.sh repeat has >=1 failing command, same set in both repeats; "
+                "fixed (-v 1): all commands exit 0 in both repeats; judged by exit code",
+        "sampling": E.__doc__.strip(), "length_ok": len(order), "evaluated": sum(done(i) is not None for i in order),
+        "eligible_found": sum(bool(done(i) and done(i)["eligible"]) for i in order),
+        "verdicts": dict(Counter(r["verdict"] for r in out_rows)),
+        "selected": sorted(selected),
+        "project_distribution": dict(Counter(cands[i]["project"] for i in selected)),
+        "updated": dt.datetime.now(dt.timezone.utc).isoformat()}})
+    write_json(DATA / "provenance" / "bugsinpy.json", prov)
+    print("selected", len(selected), dict(Counter(cands[i]["project"] for i in selected)))
+
+
 # ----------------------------------------------------------------------------- main
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in COMMANDS:
-        sub.add_parser(name)
+        sp = sub.add_parser(name)
+        if name.endswith("eligibility"):
+            sp.add_argument("--workers", type=int, default=6)
     args = ap.parse_args(argv)
     (DATA / "provenance").mkdir(parents=True, exist_ok=True)
     COMMANDS[args.cmd](args)
@@ -419,6 +611,8 @@ COMMANDS = {
     "promise": cmd_promise,
     "bcb": cmd_bcb,
     "bugsinpy-candidates": cmd_bugsinpy_candidates,
+    "bugsinpy-eligibility": cmd_bugsinpy_eligibility,
+    "bcb-eligibility": cmd_bcb_eligibility,
     "metrics": cmd_metrics,
     "eval-sheet": cmd_eval_sheet,
     "lock-validation": cmd_lock_validation,

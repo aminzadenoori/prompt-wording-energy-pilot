@@ -6,5 +6,50 @@
   "sha256": "d9a4965821c9507ebdfb551c288656b2d5fe553234f5183044333ca8a4018267",
   "n_tasks": 1140,
   "task_input": "instruct_prompt verbatim (contains BigCodeBench's own short instruction text)",
-  "created": "2026-12-07T18:43:57.778908+00:00"
+  "created": "2026-12-07T18:43:57.778908+00:00",
+  "eligibility": {
+    "ground_truth": "official bigcodebench.gen.util.trusted_check (as --check_gt_only) in bcb.sif (bigcodebench-evaluate v0.2.4), network disabled, compute node; {'limits': {'max_as_limit': 30720, 'max_data_limit': 30720, 'max_stack_limit': 10, 'min_time_limit': 1}, 'passes': 2, 'workers': 16, 'n_tasks': 1140}",
+    "gt_file_sha256": "5ce674efac546d5748abc2f4e2a888ccbbe91c5a101cef2f078379fdde6c78da",
+    "note": "first attempt on the login node failed for every task (hard RLIMIT_STACK 8 MB < harness 10 MB); kept as external/bcb_gt_work/bcb_gt_attempt1_*; rerun on a compute node",
+    "verdicts": {
+      "eligible": 1115,
+      "canonical solution fails its tests (both runs; network disabled)": 24,
+      "flaky": 1
+    },
+    "eligible": 1115,
+    "sampling": "seed-42 random.Random shuffle of sorted eligible IDs; first 30",
+    "selected": [
+      "BCB-1009",
+      "BCB-1024",
+      "BCB-103",
+      "BCB-1033",
+      "BCB-1071",
+      "BCB-1080",
+      "BCB-1082",
+      "BCB-1135",
+      "BCB-1139",
+      "BCB-166",
+      "BCB-303",
+      "BCB-395",
+      "BCB-434",
+      "BCB-49",
+      "BCB-536",
+      "BCB-548",
+      "BCB-55",
+      "BCB-59",
+      "BCB-714",
+      "BCB-733",
+      "BCB-815",
+      "BCB-819",
+      "BCB-880",
+      "BCB-896",
+      "BCB-92",
+      "BCB-922",
+      "BCB-928",
+      "BCB-948",
+      "BCB-966",
+      "BCB-983"
+    ],
+    "updated": "2026-12-07T19:40:24.344980+00:00"
+  }
 }

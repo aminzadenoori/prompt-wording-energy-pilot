@@ -79,8 +79,10 @@ def load_tokenizers() -> dict:
             tok = AutoTokenizer.from_pretrained(str(blob.parent), gguf_file=blob.name)
             src = f"GGUF in Ollama blob {blob.name} ({m['ollama_tag']})"
         else:
-            tok = AutoTokenizer.from_pretrained(m["hf_tokenizer"], revision=m["hf_revision"])
-            src = f"HF {m['hf_tokenizer']}@{m['hf_revision']}"
+            kw = {"fix_mistral_regex": True} if m["key"] == "ministral" else {}  # transformers warns the
+            # shipped Ministral pre-tokenizer regex is wrong; this flag applies the upstream fix
+            tok = AutoTokenizer.from_pretrained(m["hf_tokenizer"], revision=m["hf_revision"], **kw)
+            src = f"HF {m['hf_tokenizer']}@{m['hf_revision']}" + (" (fix_mistral_regex=True)" if kw else "")
         toks[m["key"]] = {"tok": tok, "source": src, "load_s": time.perf_counter() - t0}
     return toks
 

@@ -26,7 +26,9 @@ datasets:
     repo: https://github.com/soarsmu/BugsInPy
     commit: 11c5f1eea954a42132cfd06bf257766a7963e0fd
     n_items: 30
-    workspace: TODO                   # bind-mounted writable workspace for checkouts
+    workspace: external/bugsinpy_workspace   # bind-mounted writable workspace (checkouts, interpreters, mirrors)
+    test_repeats: 2                   # each run_test.sh command run twice per version
+    test_timeout_s: 900
 
 instructions:
   candidates: data/instructions/candidates.csv
@@ -66,8 +68,13 @@ models:                               # 16-bit tags (decision: user, 2026-12-07)
 generation:
   temperature: 0
   seed: 42
-  num_ctx: TODO                       # fixed per checkpoint after the input-length check
-  num_predict: TODO                   # fixed per checkpoint; must fit longest eligible prompt
+  num_ctx: 16384                      # same for every checkpoint (all support >= 128k); fixed 2026-12-07, before inference
+  num_predict: 4096                   # same for every checkpoint; truncations logged (done_reason == length)
+
+input_limits:                         # eligibility rule, decided before inference (no outcome data)
+  chat_template_margin_tokens: 128    # verified against prompt_eval_count in smoke tests
+  rule: "max over models of tokens(rendered user message with the dataset's longest instruction) + margin + num_predict <= num_ctx"
+  bugsinpy_max_function_tokens: 3584  # num_predict - 512: the complete repaired function must fit in the output limit
   stream: false
   tools: none
   history: none
