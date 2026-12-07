@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -9,7 +10,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-RESULTS = ROOT / "results"
+# RR437_RESULTS redirects all outputs (used only for the pre-submission dry run)
+RESULTS = Path(os.environ["RR437_RESULTS"]) if os.environ.get("RR437_RESULTS") else ROOT / "results"
 
 
 def load_config() -> dict:

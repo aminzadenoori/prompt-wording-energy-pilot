@@ -58,7 +58,7 @@ python prepare_experiment.py bugsinpy-candidates && python prepare_experiment.py
 python prepare_experiment.py bcb-eligibility          # after the BCB ground-truth run on a compute node
 sbatch slurm/bugsinpy_eligibility.sbatch              # resumable
 python prepare_experiment.py manifest                 # freezes prompts + 2,880-call manifest
-sbatch slurm/main_run.sbatch                          # 20 h; resubmits itself while calls remain, then evaluation
+sbatch slurm/main_run.sbatch                          # 30 h; resubmits itself while calls remain, then evaluation
 python run_experiment.py status
 sbatch slurm/evaluate.sbatch                          # after all inference (CPU; resumable)
 python analyze_results.py                             # tables + figures

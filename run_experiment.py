@@ -439,9 +439,16 @@ def smoke(runner: Runner, meter: Meter, overhead_store: dict) -> dict:
                               "detail": [energy_valid(c)[1] for c in calls]}
     checks["no_request_errors"] = {"passed": not any(c.get("error") for c in calls),
                                    "detail": [c.get("error") for c in calls]}
+    g = runner.cfg["generation"]
+    longest = max(v[m["key"]] for v in exp.values())
+    fits = longest + max(overheads) + g["num_predict"] <= g["num_ctx"]
     checks["tokenizer_crosscheck"] = {
-        "overheads": overheads, "passed": max(overheads) - min(overheads) <= 2 and 0 <= min(overheads) and max(overheads) <= margin,
-        "note": "prompt_eval_count - tokenizer(user message) = chat-template overhead; must be ~constant (range <= 2) and <= margin"}
+        "overheads": overheads, "assumed_margin": margin, "overhead_within_assumed_margin": max(overheads) <= margin,
+        "longest_user_message_tokens": longest, "all_prompts_fit_context": fits,
+        "passed": max(overheads) - min(overheads) <= 2 and 0 <= min(overheads) and fits,
+        "note": "prompt_eval_count - tokenizer(user message) = chat-template overhead; must be ~constant (range <= 2), and "
+                "longest prompt + measured overhead + num_predict <= num_ctx (the eligibility rule with the measured "
+                "overhead instead of the assumed 128-token margin; e.g. Ministral's template adds ~545 tokens)"}
     checks["load_outside_window"] = {"passed": all((c.get("ollama_load_duration_ns") or 0) < 2e9 for c in calls),
                                      "load_ns": [c.get("ollama_load_duration_ns") for c in calls]}
     # 3) cache: same prompt twice WITHOUT reload, then once WITH reload
@@ -450,10 +457,13 @@ def smoke(runner: Runner, meter: Meter, overhead_store: dict) -> dict:
     b = runner.measured_call(p, "smoke-cache-2-noreload", reload=False)
     c3 = runner.measured_call(p, "smoke-cache-3-reload", reload=True)
     calls += [{"prompt_id": pids[0], "cache_probe": n, **r} for n, r in (("first", a), ("no_reload", b), ("reload", c3))]
-    checks["cache"] = {"prompt_eval_first": a.get("input_tokens"), "prompt_eval_no_reload": b.get("input_tokens"),
-                       "prompt_eval_after_reload": c3.get("input_tokens"),
-                       "cache_reuse_without_reload": (b.get("input_tokens") or 0) < (a.get("input_tokens") or 0),
-                       "passed": c3.get("input_tokens") == a.get("input_tokens") and a.get("input_tokens") is not None}
+    # Ollama reports the full prompt_eval_count even on a cache hit; the cache shows in prompt_eval_duration
+    pe = lambda r: r.get("ollama_prompt_eval_duration_ns") or 0  # noqa: E731
+    checks["cache"] = {"prompt_eval_ns_first": pe(a), "prompt_eval_ns_no_reload": pe(b), "prompt_eval_ns_after_reload": pe(c3),
+                       "input_tokens": [a.get("input_tokens"), b.get("input_tokens"), c3.get("input_tokens")],
+                       "cache_reuse_without_reload": pe(b) < 0.5 * pe(a),
+                       "passed": pe(b) > 0 and pe(c3) > 2 * pe(b) and c3.get("input_tokens") == a.get("input_tokens"),
+                       "note": "after reload the prompt must be evaluated in full: prompt_eval time > 2x the cached repeat"}
     # 4) one GPU visible to NVML and CodeCarbon (shared node: other users' GPUs must not be counted)
     gpu_hw = [h for h in meter.describe()["codecarbon_hardware"] if h["type"] == "GPU"]
     checks["single_gpu"] = {"nvml_device_count": len(meter.handles), "codecarbon_gpu": gpu_hw,
@@ -464,7 +474,8 @@ def smoke(runner: Runner, meter: Meter, overhead_store: dict) -> dict:
             "calls": calls, "timestamp": now(), "session_id": runner.session_id}
 
 
-def reference_boundary(runner: Runner, boundary: str, session_id: str, expected: dict, overhead: int | None) -> None:
+def reference_boundary(runner: Runner, boundary: str, session_id: str, expected: dict, overhead: int | None,
+                       n_individual: int | None = None) -> None:
     plan = json.loads((DATA / "manifest" / "reference_plan.json").read_text())
     key = runner.m["key"]
     order = plan["segment_order"][f"{key}:{boundary}"]
@@ -473,7 +484,7 @@ def reference_boundary(runner: Runner, boundary: str, session_id: str, expected:
             ds = "promise" if seg == "promise_individual" else "bigcodebench"
             pid = plan["prompt_ids"][ds]
             exp = expected[pid][key] + overhead if overhead is not None else None
-            for i in range(1, plan["individual_calls_per_item"] + 1):
+            for i in range(1, (n_individual or plan["individual_calls_per_item"]) + 1):
                 for attempt in range(1, 4):
                     rec = runner.measured_call(prompt_text(pid), f"ref-{boundary}-{ds}-{i}")
                     cls = classify(rec, ds, exp)
@@ -548,6 +559,9 @@ def attempts_so_far(call_id: str) -> int:
 # ============================================================================ commands
 def cmd_run(args, smoke_only=False) -> None:
     cfg = load_config()
+    dry = getattr(args, "dry_run", 0) or 0
+    if dry and RESULTS.resolve() == (ROOT / "results").resolve():
+        sys.exit("--dry-run must write elsewhere: set RR437_RESULTS to a scratch directory")
     gates = check_gates(cfg)
     rows = gates["rows"]
     models = [m for m in cfg["models"] if not args.models or m["key"] in args.models.split(",")]
@@ -558,6 +572,8 @@ def cmd_run(args, smoke_only=False) -> None:
 
     for m in models:
         todo = [r for r in rows if r["model_key"] == m["key"] and r["call_id"] not in done_calls()]
+        if dry:
+            todo = [r for ds in ("promise", "bigcodebench", "bugsinpy") for r in [x for x in todo if x["dataset"] == ds][:dry]]
         if not smoke_only and not todo:
             print(f"[{m['key']}] all main calls done")
             continue
@@ -591,7 +607,7 @@ def cmd_run(args, smoke_only=False) -> None:
             if smoke_only:
                 continue
 
-            reference_boundary(runner, "start", session_id, expected, overheads.get(m["key"]))
+            reference_boundary(runner, "start", session_id, expected, overheads.get(m["key"]), 1 if dry else None)
             n = 0
             for r in todo:
                 if STOP_REQUESTED:
@@ -615,7 +631,7 @@ def cmd_run(args, smoke_only=False) -> None:
                 n += 1
                 if n % 50 == 0:
                     print(f"[{m['key']}] {n}/{len(todo)} calls this session ({now()})", flush=True)
-            reference_boundary(runner, "end", session_id, expected, overheads.get(m["key"]))
+            reference_boundary(runner, "end", session_id, expected, overheads.get(m["key"]), 1 if dry else None)
             write_json(sdir / "session_end.json", {"ended": now(), "main_calls_this_session": n,
                                                    "stopped_early": STOP_REQUESTED})
         finally:
@@ -642,6 +658,8 @@ def main() -> None:
     for name in ("run", "smoke", "status", "evaluate"):
         sp = sub.add_parser(name)
         sp.add_argument("--models", default="")
+        sp.add_argument("--dry-run", type=int, default=0, metavar="N",
+                        help="test only: N main calls per dataset per model, 1 reference call per item (needs RR437_RESULTS)")
     args = ap.parse_args()
     if args.cmd == "run":
         cmd_run(args)

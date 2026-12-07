@@ -34,7 +34,8 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
-DATA, RESULTS = ROOT / "data", ROOT / "results"
+DATA = ROOT / "data"
+RESULTS = Path(os.environ["RR437_RESULTS"]) if os.environ.get("RR437_RESULTS") else ROOT / "results"
 RAW, EVAL, OUT = RESULTS / "raw", RESULTS / "evaluation", RESULTS / "analysis"
 ENERGY = "total_energy_j"          # primary energy: CodeCarbon total (CPU + GPU + RAM), J
 KWH_TO_J = 3_600_000.0
