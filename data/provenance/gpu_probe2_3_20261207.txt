@@ -1,0 +1,97 @@
+Probe 2 (external/probe/gpu_probe2.py, 2026-12-07): reload+warm-up vs cache vs reload-only; short (~76 tok) and long (~3.5-4.4k tok) PROMISE-style prompts.
+qwen      short reload+warm     in=76 out=2 lat=1.468 pe_ms=1412.1 ev_ms=26.5 reload_s=10.51 E=237.5 nvml=[146.754] resp='F'
+qwen      short reload+warm     in=76 out=2 lat=1.650 pe_ms=1594.2 ev_ms=25.0 reload_s=10.54 E=255.5 nvml=[153.311] resp='F'
+qwen      short noreload(cache) in=76 out=2 lat=0.057 pe_ms=41.7 ev_ms=9.8 reload_s=None E=18.9 nvml=[14.934] resp='F'
+qwen      short reload-only     in=76 out=2 lat=1.835 pe_ms=1806.3 ev_ms=23.9 reload_s=10.63 E=295.5 nvml=[181.94] resp='F'
+qwen      long  reload+warm     in=3894 out=2 lat=6.666 pe_ms=6602.3 ev_ms=26.6 reload_s=10.18 E=1098.0 nvml=[686.89] resp='F'
+qwen      long  reload+warm     in=3894 out=2 lat=5.987 pe_ms=5925.9 ev_ms=25.4 reload_s=10.49 E=1009.4 nvml=[640.002] resp='F'
+qwen      long  noreload(cache) in=3894 out=2 lat=0.062 pe_ms=40.4 ev_ms=9.5 reload_s=None E=22.0 nvml=[17.875] resp='F'
+qwen      long  reload-only     in=3894 out=2 lat=6.988 pe_ms=6951.9 ev_ms=23.7 reload_s=10.32 E=1162.6 nvml=[731.638] resp='F'
+llama     short reload+warm     in=70 out=42 lat=1.249 pe_ms=987.8 ev_ms=253.3 reload_s=9.09 E=291.1 nvml=[213.291] resp='NF\n\nThe requ'
+llama     short reload+warm     in=70 out=42 lat=1.160 pe_ms=897.3 ev_ms=255.4 reload_s=9.15 E=255.3 nvml=[183.121] resp='NF\n\nThe requ'
+llama     short noreload(cache) in=70 out=42 lat=0.244 pe_ms=6.0 ev_ms=232.5 reload_s=None E=141.4 nvml=[126.139] resp='NF\n\nThe requ'
+llama     short reload-only     in=70 out=42 lat=2.518 pe_ms=2263.0 ev_ms=250.5 reload_s=8.9 E=457.0 nvml=[301.628] resp='NF\n\nThe requ'
+llama     long  reload+warm     in=3509 out=45 lat=6.444 pe_ms=6150.2 ev_ms=282.0 reload_s=9.34 E=1144.0 nvml=[746.77] resp='NF\n\nThe requ'
+llama     long  reload+warm     in=3509 out=45 lat=7.127 pe_ms=6831.9 ev_ms=283.9 reload_s=9.19 E=1241.4 nvml=[801.549] resp='NF\n\nThe requ'
+llama     long  noreload(cache) in=3509 out=27 lat=0.169 pe_ms=6.6 ev_ms=153.2 reload_s=None E=52.8 nvml=[85.324] resp='The software'
+llama     long  reload-only     in=3509 out=55 lat=7.643 pe_ms=7293.1 ev_ms=341.3 reload_s=9.0 E=1365.7 nvml=[894.488] resp='NF\n\nThe requ'
+ministral short reload+warm     in=614 out=2 lat=0.091 pe_ms=57.6 ev_ms=23.4 reload_s=11.39 E=26.8 nvml=[20.898] resp='F'
+ministral short reload+warm     in=614 out=2 lat=0.094 pe_ms=60.6 ev_ms=24.2 reload_s=12.93 E=20.6 nvml=[14.484] resp='F'
+ministral short noreload(cache) in=614 out=2 lat=0.025 pe_ms=9.0 ev_ms=7.2 reload_s=None E=1.9 nvml=[0.0] resp='F'
+ministral short reload-only     in=614 out=2 lat=3.051 pe_ms=3018.1 ev_ms=20.9 reload_s=9.8 E=490.2 nvml=[301.8] resp='F'
+ministral long  reload+warm     in=4432 out=2 lat=7.049 pe_ms=7001.1 ev_ms=23.8 reload_s=11.72 E=1184.2 nvml=[749.378] resp='F'
+ministral long  reload+warm     in=4432 out=2 lat=7.549 pe_ms=7501.7 ev_ms=23.7 reload_s=12.23 E=1263.2 nvml=[797.475] resp='F'
+ministral long  noreload(cache) in=4432 out=2 lat=0.041 pe_ms=10.4 ev_ms=7.9 reload_s=None E=2.8 nvml=[0.0] resp='F'
+ministral long  reload-only     in=4432 out=2 lat=8.474 pe_ms=8429.6 ev_ms=23.3 reload_s=10.15 E=1408.4 nvml=[885.507] resp='F'
+granite   short reload+warm     in=82 out=2 lat=0.897 pe_ms=868.6 ev_ms=21.7 reload_s=9.37 E=143.1 nvml=[87.472] resp='NF'
+granite   short reload+warm     in=82 out=2 lat=0.737 pe_ms=708.8 ev_ms=21.4 reload_s=9.09 E=128.1 nvml=[82.243] resp='NF'
+granite   short noreload(cache) in=82 out=2 lat=0.021 pe_ms=9.1 ev_ms=6.8 reload_s=None E=1.6 nvml=[0.0] resp='NF'
+granite   short reload-only     in=82 out=2 lat=1.592 pe_ms=1566.1 ev_ms=20.5 reload_s=9.03 E=249.8 nvml=[151.257] resp='NF'
+granite   long  reload+warm     in=3521 out=2 lat=5.676 pe_ms=5641.9 ev_ms=24.0 reload_s=9.28 E=958.4 nvml=[608.078] resp='NF'
+granite   long  reload+warm     in=3521 out=2 lat=5.835 pe_ms=5800.8 ev_ms=24.5 reload_s=9.28 E=971.8 nvml=[611.729] resp='NF'
+granite   long  noreload(cache) in=3521 out=2 lat=0.026 pe_ms=10.0 ev_ms=7.1 reload_s=None E=24.0 nvml=[22.02] resp='NF'
+granite   long  reload-only     in=3521 out=2 lat=6.679 pe_ms=6648.4 ev_ms=21.5 reload_s=9.19 E=1118.7 nvml=[706.378] resp='NF'
+
+[exited with code 0]
+
+Probe 3 (external/probe/gpu_probe3.py, 2026-12-07): flush-request strategy vs reload; /api/ps residency.
+qwen ps after reload: [{'name': 'qwen3.5:9b-bf16', 'size': 16976906812, 'size_vram': 16976906812, 'context_length': 16384}]
+qwen ps +3s: [{'name': 'qwen3.5:9b-bf16', 'size': 16976906812, 'size_vram': 16976906812, 'context_length': 16384}]
+qwen ps +6s: [{'name': 'qwen3.5:9b-bf16', 'size': 16976906812, 'size_vram': 16976906812, 'context_length': 16384}]
+qwen ps +9s: [{'name': 'qwen3.5:9b-bf16', 'size': 16976906812, 'size_vram': 16976906812, 'context_length': 16384}]
+qwen      flush->longA (no reload)     in=3894 lat=5.869 pe_ms=5822.8 ev_ms=10.2 E=990.6 nvml=[628.675]
+qwen      flush->short (no reload)     in=76 lat=0.087 pe_ms=39.9 ev_ms=9.5 E=17.0 nvml=[11.396]
+qwen      flush->longB (no reload)     in=3420 lat=4.071 pe_ms=4024.8 ev_ms=10.8 E=705.5 nvml=[453.523]
+qwen      flush->longA (no reload)     in=3894 lat=0.116 pe_ms=41.4 ev_ms=9.9 E=18.6 nvml=[11.124]
+qwen      longB right after longA(cache?) in=3420 lat=0.159 pe_ms=42.5 ev_ms=10.0 E=36.6 nvml=[26.397]
+qwen      longB repeat (full cache)    in=3420 lat=0.062 pe_ms=39.7 ev_ms=10.0 E=4.3 nvml=[0.0]
+qwen      reload+warm->longA           in=3894 lat=7.819 pe_ms=7755.7 ev_ms=26.2 E=1285.6 nvml=[803.457]
+qwen ps: [{'name': 'qwen3.5:9b-bf16', 'size': 16976906812, 'size_vram': 16976906812, 'context_length': 16384}]
+llama ps after reload: [{'name': 'llama3.1:8b-instruct-fp16', 'size': 17434725580, 'size_vram': 17434725580, 'context_length': 16384}]
+llama ps +3s: [{'name': 'llama3.1:8b-instruct-fp16', 'size': 17434725580, 'size_vram': 17434725580, 'context_length': 16384}]
+llama ps +6s: [{'name': 'llama3.1:8b-instruct-fp16', 'size': 17434725580, 'size_vram': 17434725580, 'context_length': 16384}]
+llama ps +9s: [{'name': 'llama3.1:8b-instruct-fp16', 'size': 17434725580, 'size_vram': 17434725580, 'context_length': 16384}]
+llama     flush->longA (no reload)     in=3509 lat=5.596 pe_ms=5314.3 ev_ms=271.5 E=1029.5 nvml=[684.428]
+llama     flush->short (no reload)     in=70 lat=0.249 pe_ms=6.8 ev_ms=232.8 E=122.4 nvml=[106.715]
+llama     flush->longB (no reload)     in=2949 lat=4.258 pe_ms=3894.8 ev_ms=353.9 E=863.7 nvml=[601.188]
+llama     flush->longA (no reload)     in=3509 lat=0.260 pe_ms=8.0 ev_ms=155.0 E=59.9 nvml=[56.984]
+llama     longB right after longA(cache?) in=2949 lat=0.603 pe_ms=7.8 ev_ms=345.3 E=271.5 nvml=[233.807]
+llama     longB repeat (full cache)    in=2949 lat=0.360 pe_ms=6.4 ev_ms=345.3 E=154.2 nvml=[131.737]
+llama     reload+warm->longA           in=3509 lat=6.679 pe_ms=6382.5 ev_ms=285.2 E=1182.6 nvml=[770.61]
+llama ps: [{'name': 'llama3.1:8b-instruct-fp16', 'size': 17434725580, 'size_vram': 17434725580, 'context_length': 16384}]
+ministral ps after reload: [{'name': 'ministral-3:8b-instruct-2512-fp16', 'size': 18532175707, 'size_vram': 18532175707, 'context_length': 16384}]
+ministral ps +3s: [{'name': 'ministral-3:8b-instruct-2512-fp16', 'size': 18532175707, 'size_vram': 18532175707, 'context_length': 16384}]
+ministral ps +6s: [{'name': 'ministral-3:8b-instruct-2512-fp16', 'size': 18532175707, 'size_vram': 18532175707, 'context_length': 16384}]
+ministral ps +9s: [{'name': 'ministral-3:8b-instruct-2512-fp16', 'size': 18532175707, 'size_vram': 18532175707, 'context_length': 16384}]
+ministral flush->longA (no reload)     in=4432 lat=6.817 pe_ms=6787.0 ev_ms=7.9 E=1124.3 nvml=[727.539]
+ministral flush->short (no reload)     in=614 lat=0.030 pe_ms=12.6 ev_ms=7.6 E=2.4 nvml=[0.0]
+ministral flush->longB (no reload)     in=3958 lat=3.701 pe_ms=3670.9 ev_ms=7.8 E=644.7 nvml=[415.995]
+ministral flush->longA (no reload)     in=4432 lat=0.238 pe_ms=8.7 ev_ms=9.2 E=34.7 nvml=[30.979]
+ministral longB right after longA(cache?) in=3958 lat=0.427 pe_ms=8.5 ev_ms=8.4 E=69.6 nvml=[42.964]
+ministral longB repeat (full cache)    in=3958 lat=0.037 pe_ms=8.0 ev_ms=7.3 E=17.8 nvml=[15.192]
+ministral reload+warm->longA           in=4432 lat=7.496 pe_ms=7448.5 ev_ms=24.5 E=1244.9 nvml=[782.514]
+ministral ps: [{'name': 'ministral-3:8b-instruct-2512-fp16', 'size': 18532175707, 'size_vram': 18532175707, 'context_length': 16384}]
+granite ps after reload: [{'name': 'granite4.2:8b-bf16', 'size': 19704106188, 'size_vram': 19704106188, 'context_length': 16384}]
+granite ps +3s: [{'name': 'granite4.2:8b-bf16', 'size': 19704106188, 'size_vram': 19704106188, 'context_length': 16384}]
+granite ps +6s: [{'name': 'granite4.2:8b-bf16', 'size': 19704106188, 'size_vram': 19704106188, 'context_length': 16384}]
+granite ps +9s: [{'name': 'granite4.2:8b-bf16', 'size': 19704106188, 'size_vram': 19704106188, 'context_length': 16384}]
+granite   flush->longA (no reload)     in=3521 lat=5.332 pe_ms=5312.9 ev_ms=9.0 E=897.3 nvml=[568.047]
+granite   flush->short (no reload)     in=82 lat=0.023 pe_ms=7.7 ev_ms=6.6 E=1.8 nvml=[0.0]
+granite   flush->longB (no reload)     in=2961 lat=3.235 pe_ms=3217.4 ev_ms=8.7 E=554.2 nvml=[354.209]
+granite   flush->longA (no reload)     in=3521 lat=0.125 pe_ms=9.2 ev_ms=8.2 E=19.6 nvml=[11.537]
+granite   longB right after longA(cache?) in=2961 lat=0.315 pe_ms=9.0 ev_ms=8.0 E=53.8 nvml=[34.304]
+granite   longB repeat (full cache)    in=2961 lat=0.022 pe_ms=7.3 ev_ms=6.8 E=16.1 nvml=[14.436]
+granite   reload+warm->longA           in=3521 lat=6.375 pe_ms=6342.2 ev_ms=23.4 E=1051.8 nvml=[679.897]
+granite ps: [{'name': 'granite4.2:8b-bf16', 'size': 19704106188, 'size_vram': 19704106188, 'context_length': 16384}]
+
+
+Conclusions (recorded before any main-run data):
+1. All weights resident on GPU after reload (size_vram == size) - no CPU offload.
+2. Ollama 0.40 keeps a multi-entry prompt cache: a prompt seen before is served from cache even after unrelated
+   requests (flush->longA 2nd time: 8-41 ms prefill). A "flush" request cannot replace reload; unload/reload
+   before each measured call (D5) is required.
+3. Uncached prefill is genuinely ~5-7 s for ~3.5-4.4k tokens on this stack even with the model warm (flush->longA
+   first time), so the long prefill after reload is not a reload artefact.
+4. The unmeasured warm-up after reload (D9) removes most of the post-load overhead (reload-only > reload+warm in
+   all 8 model x prompt cells of probe 2); a residual of ~0.5-2 s on long prompts relative to warm steady state
+   remains (limitation L-reload, constant per call, same for both instruction variants).

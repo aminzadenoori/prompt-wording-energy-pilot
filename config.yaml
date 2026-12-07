@@ -70,6 +70,10 @@ generation:
   seed: 42
   num_ctx: 16384                      # same for every checkpoint (all support >= 128k); fixed 2026-12-07, before inference
   num_predict: 4096                   # same for every checkpoint; truncations logged (done_reason == length)
+  warmup_after_reload:                # unmeasured request after every reload (deviation D9; probe 2026-12-07)
+    enabled: true
+    prompt: "Reply with the single word: ready"
+    num_predict: 1
 
 input_limits:                         # eligibility rule, decided before inference (no outcome data)
   chat_template_margin_tokens: 128    # verified against prompt_eval_count in smoke tests

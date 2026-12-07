@@ -467,6 +467,141 @@ def cmd_bcb_eligibility(args) -> None:
     print(prov["eligibility"]["verdicts"], "eligible", len(pool), "selected", len(chosen))
 
 
+def cmd_accept_by_authors(args) -> None:
+    """Record acceptance of the active pairs by the authors' decision WITHOUT blinded evaluation.
+    DEVIATION from protocol §2/§5 (two blinded independent evaluators). E1/E2 are recorded as
+    'not performed'; no evaluator judgement is invented."""
+    val = DATA / "validation"
+    auto = [r for r in csv.DictReader(open(DATA / "metrics" / "pairs_auto.csv"))
+            if not r["B_status"].startswith("rejected")]
+    out = []
+    for a in auto:
+        ok = a["auto_pass"] == "True"
+        out.append({"pair": f"{a['dataset']} {a['pair']}", "A_id": a["A_id"], "B_id": a["B_id"],
+                    "words_A_B": f"{a['words_A']} / {a['words_B']}", "delta_words_pct": a["delta_words_pct"],
+                    "delta_fre": a["delta_fre"], "mis": a["mis"],
+                    "E1": "not performed", "E2": "not performed", "auto_pass": ok,
+                    "decision": "accepted" if ok else "revise",
+                    "decision_basis": f"authors' decision ({args.date}); blinded two-evaluator validation not "
+                                      "performed (deviation from protocol §2/§5)",
+                    "E1_comments": "", "E2_comments": ""})
+    with open(val / "validation_log.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(out[0]))
+        w.writeheader()
+        w.writerows(out)
+    write_json(val / "lock.json", {"mode": "accepted by authors without blinded evaluation",
+                                   "date": args.date, "eval_sheets_returned": False,
+                                   "locked_at": dt.datetime.now(dt.timezone.utc).isoformat()})
+    for r in out:
+        print(r["pair"], r["decision"])
+
+
+def load_items() -> dict[str, list[dict]]:
+    items = {"promise": [], "bigcodebench": [], "bugsinpy": []}
+    for r in csv.DictReader(open(DATA / "items_promise.csv", encoding="utf-8")):
+        if r["selected"] == "True":
+            items["promise"].append({"item_id": r["item_id"], "label": r["label"], "text": r["text"]})
+    for name, ds in (("items_bigcodebench_inputs.jsonl", "bigcodebench"), ("items_bugsinpy_inputs.jsonl", "bugsinpy")):
+        items[ds] = [json.loads(l) for l in open(DATA / name)]
+    for ds in items:
+        items[ds].sort(key=lambda x: x["item_id"])
+    return items
+
+
+def cmd_manifest(args) -> None:
+    """Freeze prompts, main manifest (2,880 calls) and reference workload (protocol §6 Step 4, §7)."""
+    import hashlib
+
+    from pilot.prompts import render
+    cfg = load_config()
+    out = DATA / "manifest"
+    if (out / "manifest_main.csv").exists() and not args.force:
+        sys.exit("manifest already frozen; it is never regenerated (use --force only before any inference)")
+    items = load_items()
+    assert {k: len(v) for k, v in items.items()} == {"promise": 30, "bigcodebench": 30, "bugsinpy": 30}, \
+        {k: len(v) for k, v in items.items()}
+    log = {(r["pair"]): r for r in csv.DictReader(open(DATA / "validation" / "validation_log.csv"))}
+    pairs = active_pairs()
+    for (ds, p) in pairs:
+        assert log[f"{ds} {p}"]["decision"] == "accepted", f"{ds} {p} not accepted"
+
+    # prompts: one file per (item, pair, version); diff check on every A/B pair
+    pdir = out / "prompts"
+    prompt_rows = {}
+    for ds, its in items.items():
+        for it in its:
+            for p in ("P1", "P2"):
+                rendered = {}
+                for v in ("A", "B"):
+                    msg, span = render(ds, it, pairs[(ds, p)][v]["text"])
+                    pid = f"{it['item_id']}__{p}-{v}"
+                    f = pdir / ds / f"{pid}.txt"
+                    f.parent.mkdir(parents=True, exist_ok=True)
+                    f.write_text(msg, encoding="utf-8")
+                    rendered[v] = (msg, span)
+                    prompt_rows[pid] = {"prompt_id": pid, "dataset": ds, "item_id": it["item_id"], "pair": p,
+                                        "formulation": v, "candidate_id": pairs[(ds, p)][v]["candidate_id"],
+                                        "instr_start": span[0], "instr_end": span[1],
+                                        "sha256": hashlib.sha256(msg.encode()).hexdigest(),
+                                        "path": str(f.relative_to(ROOT))}
+                (ma, sa), (mb, sb) = rendered["A"], rendered["B"]
+                assert ma[:sa[0]] == mb[:sb[0]] and ma[sa[1]:] == mb[sb[1]:], f"prompt diff check {it['item_id']} {p}"
+    with open(out / "prompts.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(next(iter(prompt_rows.values()))))
+        w.writeheader()
+        w.writerows(prompt_rows.values())
+
+    # main manifest: sessions model by model (config order); dataset blocks in fixed order; within each
+    # dataset-model block, item/pair order shuffled separately per repetition round, A/B order shuffled
+    # within each matched pair. One seed-42 RNG drives everything, in this loop order.
+    rng = random.Random(cfg["study"]["seed"])
+    rows, seq = [], 0
+    for m in cfg["models"]:
+        for ds in ("promise", "bigcodebench", "bugsinpy"):
+            for rep in (1, 2):
+                units = [(it["item_id"], p) for it in items[ds] for p in ("P1", "P2")]
+                rng.shuffle(units)
+                for iid, p in units:
+                    ab = ["A", "B"]
+                    rng.shuffle(ab)
+                    for v in ab:
+                        seq += 1
+                        pid = f"{iid}__{p}-{v}"
+                        rows.append({"seq": seq, "call_id": f"{m['key']}__{pid}__r{rep}", "dataset": ds,
+                                     "item_id": iid, "checkpoint": m["ollama_tag"], "model_key": m["key"],
+                                     "pair": p, "formulation": v, "workflow": "D1", "repetition": rep,
+                                     "prompt_id": pid, "prompt_sha256": prompt_rows[pid]["sha256"]})
+    assert len(rows) == cfg["study"]["planned_main_calls"] == 2880, len(rows)
+    assert len({r["call_id"] for r in rows}) == 2880
+    with open(out / "manifest_main.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+
+    # reference workload: fixed items (seed 42, chosen now, before any measurement), P1-A
+    rrng = random.Random(cfg["study"]["seed"])
+    ref_items = {"promise": rrng.choice([i["item_id"] for i in items["promise"]]),
+                 "bigcodebench": rrng.choice([i["item_id"] for i in items["bigcodebench"]])}
+    segments = {}
+    for m in cfg["models"]:
+        for boundary in ("start", "end"):
+            seg = ["promise_individual", "bcb_individual", "promise_block"]
+            rrng.shuffle(seg)  # randomised individual vs block order per boundary
+            segments[f"{m['key']}:{boundary}"] = seg
+    write_json(out / "reference_plan.json", {
+        "items": ref_items, "pair": "P1", "formulation": "A",
+        "prompt_ids": {k: f"{v}__P1-A" for k, v in ref_items.items()},
+        "individual_calls_per_item": 5, "block_size": 5, "segment_order": segments,
+        "note": "segment order is used for the first session of each model; extra sessions (resume) reuse "
+                "the same order for their start/end boundaries"})
+    write_json(out / "manifest_meta.json", {
+        "planned_main_calls": len(rows), "sha256_manifest_main": sha256(out / "manifest_main.csv"),
+        "sha256_prompts": sha256(out / "prompts.csv"), "seed": cfg["study"]["seed"],
+        "model_order": [m["key"] for m in cfg["models"]], "dataset_block_order": ["promise", "bigcodebench", "bugsinpy"],
+        "created": dt.datetime.now(dt.timezone.utc).isoformat()})
+    print("manifest", len(rows), "calls; reference items", ref_items)
+
+
 def bugsinpy_function_source(row: dict) -> str:
     from pilot.bugsinpy import fetch_buggy_file, read_kv
     info = read_kv(BUGSINPY / "projects" / row["project"] / "project.info")
@@ -607,6 +742,10 @@ def main(argv=None) -> None:
         sp = sub.add_parser(name)
         if name.endswith("eligibility"):
             sp.add_argument("--workers", type=int, default=6)
+        if name in ("manifest", "eval-sheet"):
+            sp.add_argument("--force", action="store_true")
+        if name == "accept-by-authors":
+            sp.add_argument("--date", required=True)
     args = ap.parse_args(argv)
     (DATA / "provenance").mkdir(parents=True, exist_ok=True)
     COMMANDS[args.cmd](args)
@@ -621,6 +760,8 @@ COMMANDS = {
     "metrics": cmd_metrics,
     "eval-sheet": cmd_eval_sheet,
     "lock-validation": cmd_lock_validation,
+    "accept-by-authors": cmd_accept_by_authors,
+    "manifest": cmd_manifest,
 }
 
 

@@ -1,0 +1,26 @@
+GPU probe (srun gpuq, 1x NVIDIA H200 NVL), 2026-12-07, script external/probe/gpu_probe.py (git-ignored scratch).
+PROMISE prompt, P1-A. "first" = first call after server start + reload; "noreload" = repeat with model kept resident
+(prompt cache active); "reload" = repeat after unload/reload (the configuration used for all measured calls).
+server env verified: OLLAMA_NUM_PARALLEL=1 OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_KEEP_ALIVE=-1
+idle (5 ticks, 1.00 s each): cpu 206.091 J gpu 355.01 J ram 100.294 J (CodeCarbon CPU: TDP/load fallback, RAPL not readable)
+model     call      think  in   out  lat_s   reload_s  load_ns   E_total_J  E_gpu_J  nvml_J   ticks
+qwen      first     no     76   2    34.93   113.95    2564505   5400.4     3263.8   3263.769 34
+qwen      noreload  no     76   2    0.06    -         1485506   16.3       12.2     12.2     0
+qwen      reload    no     76   2    1.82    10.64     704022    283.5      171.2    171.228  1
+llama     first     no     70   42   1.06    58.52     2004496   214.7      149.3    149.273  1
+llama     noreload  no     70   42   0.24    -         886948    150.1      134.8    134.841  0
+llama     reload    no     70   42   2.78    9.21      795004    523.4      351.1    351.149  2
+ministral first     no     614  2    2.05    45.72     1714635   321.3      194.5    194.469  2
+ministral noreload  no     614  2    0.03    -         1726057   18.1       16.0     16.026   0
+ministral reload    no     614  2    2.25    9.74      760860    352.8      213.3    213.258  2
+granite   first     no     82   2    1.93    43.50     1018072   299.2      179.7    189.07   1
+granite   noreload  no     82   2    0.02    -         847221    1.6        0.0      0.0      0
+granite   reload    no     82   2    2.36    8.70      760276    362.1      216.6    216.629  2
+Observations:
+- think:false honoured; no reasoning trace from any model. load_ns < 3 ms => model load happens outside the measured window.
+- Prompt cache is active without reload (noreload latency 10-100x lower); per-call reload removes it.
+- First inference after a (re)load carries a warm-up cost inside the window (~2 s); this is identical for every
+  measured call by design. The very first call after server start (qwen 34.9 s) is a one-off; in run_experiment.py it
+  is absorbed by the smoke test, which precedes the measured calls of each model session.
+- Llama answers "NF" followed by an explanation -> counted as a format failure (exact F/NF required); prompt not changed.
+- NVML counter resolution: calls < ~0.1 s may read 0 J (granite noreload).
