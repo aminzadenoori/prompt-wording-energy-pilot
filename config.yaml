@@ -29,6 +29,7 @@ datasets:
     workspace: external/bugsinpy_workspace   # bind-mounted writable workspace (checkouts, interpreters, mirrors)
     test_repeats: 2                   # each run_test.sh command run twice per version
     test_timeout_s: 900
+    eval_test_repeats: 1              # evaluation of model patches: one run of every run_test.sh command
 
 instructions:
   candidates: data/instructions/candidates.csv

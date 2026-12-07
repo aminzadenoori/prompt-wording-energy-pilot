@@ -1,0 +1,18 @@
+End-to-end check of pilot/evaluate.py on known answers (external/probe/eval_e2e.py; compute node, CPU), 2026-12-07.
+Not part of the study data.
+
+BigCodeBench (bcb.sif v0.2.4, network none; sanitize + untrusted_check, official limits):
+  canonical solutions  BigCodeBench/49, /55, /59 -> pass, pass, pass
+  "pass" stubs         BigCodeBench/49, /55, /59 -> fail, fail, PASS
+  BigCodeBench/59's tests contain no assertions (they only call task_func under mocks): a property of the
+  benchmark, reported as a limitation; the fixed sample is not re-selected on outcomes.
+
+BugsInPy (bugsinpy.sif harness, buggy checkout + replacement of the repair-location function):
+  black-10, function from the FIXED commit inserted into the buggy file -> plausible (exit 0)
+  black-10, original buggy function re-inserted                         -> not plausible (exit 1)
+  First attempt ran both patches of black-10 concurrently: upstream bugsinpy-checkout stages the fixed test
+  file in the shared projects/<p>/bugs/<id>/ folder and mv's it into the checkout, so one checkout lost the
+  test file ("mv: cannot stat"), giving a false failure. Fix: patches of the same bug run sequentially;
+  a checkout log with that message is a harness error (unavailable), never a failed patch. All eligibility
+  records were scanned: none contains the race signature (each eligibility worker ran one bug's versions
+  sequentially).

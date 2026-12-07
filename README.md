@@ -186,10 +186,17 @@ Authors' `Promise_NFR_dataset.csv` (sha256 in provenance). 625 rows: 253 F / 368
 ## 8. Evaluation and analysis (protocol §8)
 
 * PROMISE: response must be exactly `F` or `NF`; macro-F1 per formulation × repetition, averaged.
-* BigCodeBench: exactly one fenced code block; pass@1 with the official harness in `bcb.sif`.
+* BigCodeBench: exactly one fenced code block; pass@1 with the official harness in `bcb.sif`, network
+  disabled, exactly as `bigcodebench.evaluate` does for one sample: `sanitize(block, entry_point)` then
+  `untrusted_check` with the default limits and the task's ground-truth time (pass 1 of
+  `data/eligibility/bcb_gt.jsonl`; 20 s if none) (`containers/bcb_eval_check.py`).
 * BugsInPy: exactly one fenced code block; the function at the repair location is replaced (AST span,
   re-indented) in a fresh buggy checkout; **plausible** = all of the bug's `run_test.sh` commands pass
-  (manuscript: "applies and passes predefined tests").
+  (manuscript: "applies and passes predefined tests"). The model's function of that name (outermost
+  definition, with its decorators) replaces the original span; a block without that function, or a file
+  that no longer parses, is a failure. One test run per patched file (`eval_test_repeats`); byte-identical
+  patched files (e.g. the two repetitions at temperature 0) are evaluated once.
+* Run with `sbatch slurm/evaluate.sbatch` (CPU only; resumable) → `results/evaluation/outcomes.csv`.
 * Invalid responses count as failures; technical failures are reported separately; unavailable harness
   results are reported as unavailable.
 * `analyze_results.py`: paired log-energy contrasts d_i, workload-adjusted contrasts (exploratory),
@@ -220,6 +227,9 @@ Authors' `Promise_NFR_dataset.csv` (sha256 in provenance). 625 rows: 253 F / 368
   prompts than in a warm steady state (`data/provenance/gpu_probe2_3_20261207.txt`). The overhead is roughly
   constant per call and identical across A/B variants; it inflates absolute J/call and compresses ratios
   towards 1, but does not create differences between variants.
+* **Weak benchmark tests.** Some BigCodeBench tests contain no assertions (e.g. BigCodeBench/59 only calls
+  the function under mocks; a `pass` stub passes). The sample is fixed in advance and is not re-selected on
+  outcomes; pass@1 is reported as the official harness defines it.
 * **RAPL is not readable** on the compute nodes: CodeCarbon's CPU energy is a model-based estimate (see
   `session.json` → `meter.codecarbon_hardware`), not a measurement.
 * PROMISE is classified without the original commas; BigCodeBench inputs include BCB's native instruction.
