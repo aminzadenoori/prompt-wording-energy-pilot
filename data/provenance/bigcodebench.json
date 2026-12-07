@@ -1,0 +1,10 @@
+{
+  "hf_repo": "bigcode/bigcodebench",
+  "split": "v0.1.4",
+  "revision": "b74c0d0bf70d2c0bc459be537895cca163007f1a",
+  "file": "data/v0.1.4-00000-of-00001.parquet",
+  "sha256": "d9a4965821c9507ebdfb551c288656b2d5fe553234f5183044333ca8a4018267",
+  "n_tasks": 1140,
+  "task_input": "instruct_prompt verbatim (contains BigCodeBench's own short instruction text)",
+  "created": "2026-12-07T18:43:57.778908+00:00"
+}

@@ -183,6 +183,30 @@ def cmd_bugsinpy_candidates(args) -> None:
     print(Counter(re.sub(r":.*|\d+ files.*", "", r["candidate_reason"]) for r in rows if not r["candidate"]))
 
 
+# ----------------------------------------------------------------------------- BigCodeBench
+BCB_REVISION = "b74c0d0bf70d2c0bc459be537895cca163007f1a"
+
+
+def cmd_bcb(args) -> None:
+    """Download the pinned v0.1.4 parquet and list all tasks. Eligibility (canonical solution passes its
+    tests twice in bcb.sif; prompt fits every context) is filled in by `run_experiment.py eligibility`."""
+    import pandas as pd
+    from huggingface_hub import hf_hub_download
+    path = hf_hub_download("bigcode/bigcodebench", "data/v0.1.4-00000-of-00001.parquet", repo_type="dataset",
+                           revision=BCB_REVISION)
+    df = pd.read_parquet(path)
+    raw = DATA / "raw" / "bigcodebench_v0.1.4.parquet"
+    raw.write_bytes(open(path, "rb").read())
+    df[["task_id", "instruct_prompt"]].assign(instruct_chars=df.instruct_prompt.str.len()).drop(
+        columns="instruct_prompt").to_csv(DATA / "bcb_tasks.csv", index=False)
+    write_json(DATA / "provenance" / "bigcodebench.json", {
+        "hf_repo": "bigcode/bigcodebench", "split": "v0.1.4", "revision": BCB_REVISION,
+        "file": "data/v0.1.4-00000-of-00001.parquet", "sha256": sha256(raw), "n_tasks": len(df),
+        "task_input": "instruct_prompt verbatim (contains BigCodeBench's own short instruction text)",
+        "created": dt.datetime.now(dt.timezone.utc).isoformat()})
+    print(len(df), "tasks; columns", list(df.columns))
+
+
 # ----------------------------------------------------------------------------- instructions
 CRITERIA = {
     "C1_same_meaning": "Both texts have the same meaning, objective, constraints, class definitions and output "
@@ -393,6 +417,7 @@ def main(argv=None) -> None:
 
 COMMANDS = {
     "promise": cmd_promise,
+    "bcb": cmd_bcb,
     "bugsinpy-candidates": cmd_bugsinpy_candidates,
     "metrics": cmd_metrics,
     "eval-sheet": cmd_eval_sheet,

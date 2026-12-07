@@ -99,4 +99,12 @@ class MISScorer:
                         f"{md.version('mutual_implication_score')} (git b47c88e); torch {md.version('torch')}; cpu")
 
     def score(self, a: str, b: str) -> float:
-        return self.mis.compute([a], [b], verbose=False)[0]
+        """Same computation as MIS.compute (git b47c88e) for one pair: sigmoid of TwoFoldRoberta on the
+        (a,b) and (b,a) encodings. Re-implemented only because the package's final float(e) fails on
+        1-element arrays under numpy>=2.5; the model call and tokenisation are identical."""
+        import torch
+        m = self.mis
+        with torch.no_grad():
+            t1 = m.tokenizer([a], [b], padding=True, truncation="longest_first", return_tensors="pt").to(m.device)
+            t2 = m.tokenizer([b], [a], padding=True, truncation="longest_first", return_tensors="pt").to(m.device)
+            return float(torch.sigmoid(m.model(t1, t2)).reshape(-1)[0])

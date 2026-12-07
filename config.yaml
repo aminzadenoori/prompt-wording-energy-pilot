@@ -19,12 +19,12 @@ datasets:
   bigcodebench:
     hf_repo: bigcode/bigcodebench
     split: v0.1.4
-    revision: TODO                    # filled by `prepare_experiment.py bcb`
+    revision: b74c0d0bf70d2c0bc459be537895cca163007f1a
     n_items: 30
     eligibility_test_runs: 2
   bugsinpy:
     repo: https://github.com/soarsmu/BugsInPy
-    commit: TODO                      # filled by `prepare_experiment.py bugsinpy-candidates`
+    commit: 11c5f1eea954a42132cfd06bf257766a7963e0fd
     n_items: 30
     workspace: TODO                   # bind-mounted writable workspace for checkouts
 
