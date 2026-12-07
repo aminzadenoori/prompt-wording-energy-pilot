@@ -1,0 +1,18 @@
+Create a list of business days between two dates, excluding weekends and specified country's public holidays.
+Note that: The function depends on the 'holidays' package for fetching public holidays. Ensure 'pandas' and 'holidays' packages are installed.
+The function should raise the exception for: ValueError: If start_date is not a datetime object or is after end_date. ValueError: If end_date is not a datetime object or is before start_date.
+The function should output with:
+    list[datetime]: A list of business days (as datetime objects). The start date and end date is included to process.
+You should write self-contained code starting with:
+```
+import pandas as pd
+from datetime import datetime
+import holidays
+def task_func(start_date=datetime(2023, 1, 1), end_date=datetime(2023, 12, 31), country='US'):
+```
+
+Write a Python function that follows the provided spec. Meet all its requirements and handle the parameters, return values, and exceptions as stated.
+
+Solve the task.
+
+Return only the complete Python implementation in a single Python code block, including any required imports.

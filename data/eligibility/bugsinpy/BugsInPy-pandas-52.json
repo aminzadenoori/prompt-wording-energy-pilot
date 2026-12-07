@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-pandas-52",
+  "eligible": false,
+  "reason": "fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0])",
+  "buggy": {
+    "project": "pandas",
+    "bug": "52",
+    "version": 0,
+    "run_id": "BugsInPy-pandas-52-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 1539,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest pandas/tests/groupby/test_function.py::test_series_groupby_nunique ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-52-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:144: in <module>\n    from pandas.io.api import (\npandas/io/api.py:8: in <module>\n    from pandas.io.excel import ExcelFile, ExcelWriter, read_excel\npandas/io/excel/__init__.py:4: in <module>\n    from pandas.io.excel._xlsxwriter import _XlsxWriter\npandas/io/excel/_xlsxwriter.py:1: in <module>\n    import pandas._libs.json as json\nE   ModuleNotFoundError: No module named 'pandas._libs.json'\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest pandas/tests/groupby/test_function.py::test_series_groupby_nunique ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-52-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:144: in <module>\n    from pandas.io.api import (\npandas/io/api.py:8: in <module>\n    from pandas.io.excel import ExcelFile, ExcelWriter, read_excel\npandas/io/excel/__init__.py:4: in <module>\n    from pandas.io.excel._xlsxwriter import _XlsxWriter\npandas/io/excel/_xlsxwriter.py:1: in <module>\n    import pandas._libs.json as json\nE   ModuleNotFoundError: No module named 'pandas._libs.json'\n"
+      }
+    ],
+    "checkout_log_tail": "2610)\rUpdating files:  70% (1827/2610)\rUpdating files:  71% (1854/2610)\rUpdating files:  72% (1880/2610)\rUpdating files:  73% (1906/2610)\rUpdating files:  73% (1928/2610)\rUpdating files:  74% (1932/2610)\rUpdating files:  75% (1958/2610)\rUpdating files:  76% (1984/2610)\rUpdating files:  77% (2010/2610)\rUpdating files:  78% (2036/2610)\rUpdating files:  79% (2062/2610)\rUpdating files:  80% (2088/2610)\rUpdating files:  81% (2115/2610)\rUpdating files:  82% (2141/2610)\rUpdating files:  83% (2167/2610)\rUpdating files:  83% (2181/2610)\rUpdating files:  84% (2193/2610)\rUpdating files:  85% (2219/2610)\rUpdating files:  86% (2245/2610)\rUpdating files:  87% (2271/2610)\rUpdating files:  88% (2297/2610)\rUpdating files:  89% (2323/2610)\rUpdating files:  90% (2349/2610)\rUpdating files:  91% (2376/2610)\rUpdating files:  91% (2390/2610)\rUpdating files:  92% (2402/2610)\rUpdating files:  93% (2428/2610)\rUpdating files:  94% (2454/2610)\rUpdating files:  95% (2480/2610)\rUpdating files:  96% (2506/2610)\rUpdating files:  97% (2532/2610)\rUpdating files:  98% (2558/2610)\rUpdating files:  99% (2584/2610)\rUpdating files: 100% (2610/2610)\rUpdating files: 100% (2610/2610), done.\nHEAD is now at 7017599821 BUG: groupby nunique changing values (#32175)\n'/workspace/runs/BugsInPy-pandas-52-v0/co/pandas/pandas/tests/groupby/test_function.py' -> '/home/bugsinpy/projects/pandas/bugs/52/pandas/tests/groupby/test_function.py'\nHEAD is now at 20a84a5d8f BUG: Avoid ambiguous condition in GroupBy.first / last (#32124)\n",
+    "compile_log_tail": "z_lapack.c:24783:14: note: include ‘<math.h>’ or provide a declaration of ‘sqrt’\n      error: Command \"gcc -pthread -B /workspace/pythons/3.8.3/compiler_compat -Wl,--sysroot=/ -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes -fPIC -Inumpy/core/include -Ibuild/src.linux-x86_64-3.8/numpy/core/include/numpy -Inumpy/core/src/private -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -I/workspace/runs/BugsInPy-pandas-52-v0/co/pandas/env/include -I/workspace/pythons/3.8.3/include/python3.8 -Ibuild/src.linux-x86_64-3.8/numpy/core/src/private -Ibuild/src.linux-x86_64-3.8/numpy/core/src/npymath -Ibuild/src.linux-x86_64-3.8/numpy/core/src/private -Ibuild/src.linux-x86_64-3.8/numpy/core/src/npymath -Ibuild/src.linux-x86_64-3.8/numpy/core/src/private -Ibuild/src.linux-x86_64-3.8/numpy/core/src/npymath -c numpy/linalg/lapack_lite/f2c_z_lapack.c -o build/temp.linux-x86_64-3.8/numpy/linalg/lapack_lite/f2c_z_lapack.o -MMD -MF build/temp.linux-x86_64-3.8/numpy/linalg/lapack_lite/f2c_z_lapack.o.d\" failed with exit status 1\n      ----------------------------------------\n  ERROR: Command errored out with exit status 1: /workspace/runs/BugsInPy-pandas-52-v0/co/pandas/env/bin/python3 -u -c 'import sys, setuptools, tokenize; sys.argv[0] = '\"'\"'/tmp/pip-install-5dxf1m8v/numpy/setup.py'\"'\"'; __file__='\"'\"'/tmp/pip-install-5dxf1m8v/numpy/setup.py'\"'\"';f=getattr(tokenize, '\"'\"'open'\"'\"', open)(__file__);code=f.read().replace('\"'\"'\\r\\n'\"'\"', '\"'\"'\\n'\"'\"');f.close();exec(compile(code, __file__, '\"'\"'exec'\"'\"'))' install --record /tmp/pip-record-5_gtdbhs/install-record.txt --single-version-externally-managed --prefix /tmp/pip-build-env-wme9hend/overlay --compile --install-headers /workspace/runs/BugsInPy-pandas-52-v0/co/pandas/env/include/site/python3.8/numpy Check the logs for full command output.\n  WARNING: You are using pip version 19.2.3, however version 25.0.1 is available.\n  You should consider upgrading via the 'pip install --upgrade pip' command.\n  ----------------------------------------\nERROR: Command errored out with exit status 1: /workspace/runs/BugsInPy-pandas-52-v0/co/pandas/env/bin/python3 /workspace/runs/BugsInPy-pandas-52-v0/co/pandas/env/lib/python3.8/site-packages/pip install --ignore-installed --no-user --prefix /tmp/pip-build-env-wme9hend/overlay --no-warn-script-location --no-binary :none: --only-binary :none: -i https://pypi.org/simple -- setuptools wheel 'Cython>=0.29.13' 'numpy==1.13.3; python_version=='\"'\"'3.6'\"'\"' and platform_system!='\"'\"'AIX'\"'\"'' 'numpy==1.14.5; python_version>='\"'\"'3.7'\"'\"' and platform_system!='\"'\"'AIX'\"'\"'' 'numpy==1.16.0; python_version=='\"'\"'3.6'\"'\"' and platform_system=='\"'\"'AIX'\"'\"'' 'numpy==1.16.0; python_version>='\"'\"'3.7'\"'\"' and platform_system=='\"'\"'AIX'\"'\"'' Check the logs for full command output.\nPIP_FAIL -e git+https://github.com/pandas-dev/pandas@20a84a5d8f554ecd52490e3111fd016d7b71a0e7#egg=pandas\nPython 3.8.3\n"
+  },
+  "fixed": {
+    "project": "pandas",
+    "bug": "52",
+    "version": 1,
+    "run_id": "BugsInPy-pandas-52-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 1508,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest pandas/tests/groupby/test_function.py::test_series_groupby_nunique ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-52-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:144: in <module>\n    from pandas.io.api import (\npandas/io/api.py:8: in <module>\n    from pandas.io.excel import ExcelFile, ExcelWriter, read_excel\npandas/io/excel/__init__.py:4: in <module>\n    from pandas.io.excel._xlsxwriter import _XlsxWriter\npandas/io/excel/_xlsxwriter.py:1: in <module>\n    import pandas._libs.json as json\nE   ModuleNotFoundError: No module named 'pandas._libs.json'\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest pandas/tests/groupby/test_function.py::test_series_groupby_nunique ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-52-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:144: in <module>\n    from pandas.io.api import (\npandas/io/api.py:8: in <module>\n    from pandas.io.excel import ExcelFile, ExcelWriter, read_excel\npandas/io/excel/__init__.py:4: in <module>\n    from pandas.io.excel._xlsxwriter import _XlsxWriter\npandas/io/excel/_xlsxwriter.py:1: in <module>\n    import pandas._libs.json as json\nE   ModuleNotFoundError: No module named 'pandas._libs.json'\n"
+      }
+    ],
+    "checkout_log_tail": ":  83% (2167/2610)\rUpdating files:  84% (2193/2610)\rUpdating files:  84% (2206/2610)\rUpdating files:  85% (2219/2610)\rUpdating files:  86% (2245/2610)\rUpdating files:  87% (2271/2610)\rUpdating files:  88% (2297/2610)\rUpdating files:  89% (2323/2610)\rUpdating files:  90% (2349/2610)\rUpdating files:  91% (2376/2610)\rUpdating files:  92% (2402/2610)\rUpdating files:  93% (2428/2610)\rUpdating files:  94% (2454/2610)\rUpdating files:  94% (2459/2610)\rUpdating files:  95% (2480/2610)\rUpdating files:  96% (2506/2610)\rUpdating files:  97% (2532/2610)\rUpdating files:  98% (2558/2610)\rUpdating files:  99% (2584/2610)\rUpdating files: 100% (2610/2610)\rUpdating files: 100% (2610/2610), done.\nHEAD is now at 7017599821 BUG: groupby nunique changing values (#32175)\n'/workspace/runs/BugsInPy-pandas-52-v1/co/pandas/doc/source/whatsnew/v1.0.2.rst' -> '/home/bugsinpy/projects/pandas/bugs/52/doc/source/whatsnew/v1.0.2.rst'\n'/workspace/runs/BugsInPy-pandas-52-v1/co/pandas/pandas/core/groupby/generic.py' -> '/home/bugsinpy/projects/pandas/bugs/52/pandas/core/groupby/generic.py'\n'/workspace/runs/BugsInPy-pandas-52-v1/co/pandas/pandas/tests/groupby/test_function.py' -> '/home/bugsinpy/projects/pandas/bugs/52/pandas/tests/groupby/test_function.py'\n'/workspace/runs/BugsInPy-pandas-52-v1/co/pandas/pandas/tests/groupby/test_function.py' -> '/home/bugsinpy/projects/pandas/bugs/52/pandas/tests/groupby/test_function.py'\nHEAD is now at 20a84a5d8f BUG: Avoid ambiguous condition in GroupBy.first / last (#32124)\n",
+    "compile_log_tail": "z_lapack.c:24783:14: note: include ‘<math.h>’ or provide a declaration of ‘sqrt’\n      error: Command \"gcc -pthread -B /workspace/pythons/3.8.3/compiler_compat -Wl,--sysroot=/ -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes -fPIC -Inumpy/core/include -Ibuild/src.linux-x86_64-3.8/numpy/core/include/numpy -Inumpy/core/src/private -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -I/workspace/runs/BugsInPy-pandas-52-v1/co/pandas/env/include -I/workspace/pythons/3.8.3/include/python3.8 -Ibuild/src.linux-x86_64-3.8/numpy/core/src/private -Ibuild/src.linux-x86_64-3.8/numpy/core/src/npymath -Ibuild/src.linux-x86_64-3.8/numpy/core/src/private -Ibuild/src.linux-x86_64-3.8/numpy/core/src/npymath -Ibuild/src.linux-x86_64-3.8/numpy/core/src/private -Ibuild/src.linux-x86_64-3.8/numpy/core/src/npymath -c numpy/linalg/lapack_lite/f2c_z_lapack.c -o build/temp.linux-x86_64-3.8/numpy/linalg/lapack_lite/f2c_z_lapack.o -MMD -MF build/temp.linux-x86_64-3.8/numpy/linalg/lapack_lite/f2c_z_lapack.o.d\" failed with exit status 1\n      ----------------------------------------\n  ERROR: Command errored out with exit status 1: /workspace/runs/BugsInPy-pandas-52-v1/co/pandas/env/bin/python3 -u -c 'import sys, setuptools, tokenize; sys.argv[0] = '\"'\"'/tmp/pip-install-vvhyurlj/numpy/setup.py'\"'\"'; __file__='\"'\"'/tmp/pip-install-vvhyurlj/numpy/setup.py'\"'\"';f=getattr(tokenize, '\"'\"'open'\"'\"', open)(__file__);code=f.read().replace('\"'\"'\\r\\n'\"'\"', '\"'\"'\\n'\"'\"');f.close();exec(compile(code, __file__, '\"'\"'exec'\"'\"'))' install --record /tmp/pip-record-9s8n05bs/install-record.txt --single-version-externally-managed --prefix /tmp/pip-build-env-7aig4_u8/overlay --compile --install-headers /workspace/runs/BugsInPy-pandas-52-v1/co/pandas/env/include/site/python3.8/numpy Check the logs for full command output.\n  WARNING: You are using pip version 19.2.3, however version 25.0.1 is available.\n  You should consider upgrading via the 'pip install --upgrade pip' command.\n  ----------------------------------------\nERROR: Command errored out with exit status 1: /workspace/runs/BugsInPy-pandas-52-v1/co/pandas/env/bin/python3 /workspace/runs/BugsInPy-pandas-52-v1/co/pandas/env/lib/python3.8/site-packages/pip install --ignore-installed --no-user --prefix /tmp/pip-build-env-7aig4_u8/overlay --no-warn-script-location --no-binary :none: --only-binary :none: -i https://pypi.org/simple -- setuptools wheel 'Cython>=0.29.13' 'numpy==1.13.3; python_version=='\"'\"'3.6'\"'\"' and platform_system!='\"'\"'AIX'\"'\"'' 'numpy==1.14.5; python_version>='\"'\"'3.7'\"'\"' and platform_system!='\"'\"'AIX'\"'\"'' 'numpy==1.16.0; python_version=='\"'\"'3.6'\"'\"' and platform_system=='\"'\"'AIX'\"'\"'' 'numpy==1.16.0; python_version>='\"'\"'3.7'\"'\"' and platform_system=='\"'\"'AIX'\"'\"'' Check the logs for full command output.\nPIP_FAIL -e git+https://github.com/pandas-dev/pandas@20a84a5d8f554ecd52490e3111fd016d7b71a0e7#egg=pandas\nPython 3.8.3\n"
+  },
+  "checked_at": "2026-12-07T21:09:13.594171+00:00"
+}

@@ -1,0 +1,7 @@
+Requirement: The website should appeal to all Africans not only Nigerians.
+
+Classify the provided requirement as functional if it describes a system function, or as non-functional if it describes a quality characteristic or constraint.
+
+Solve the task.
+
+Return only one label: F or NF.

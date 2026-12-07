@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-youtube-dl-13",
+  "eligible": true,
+  "reason": "eligible (tests fail on buggy, pass on fixed, both repeats)",
+  "buggy": {
+    "project": "youtube-dl",
+    "bug": "13",
+    "version": 0,
+    "run_id": "BugsInPy-youtube-dl-13-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.4",
+    "python_used": "3.7.3",
+    "replacement": "",
+    "seconds": 20,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q test.test_utils.TestUtil.test_urljoin",
+        "exit_code": 1,
+        "output_tail": "======================================================================\nFAIL: test_urljoin (test.test_utils.TestUtil)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-youtube-dl-13-v0/co/youtube-dl/test/test_utils.py\", line 511, in test_urljoin\n    self.assertEqual(urljoin(None, 'rtmp://foo.de'), 'rtmp://foo.de')\nAssertionError: None != 'rtmp://foo.de'\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q test.test_utils.TestUtil.test_urljoin",
+        "exit_code": 1,
+        "output_tail": "======================================================================\nFAIL: test_urljoin (test.test_utils.TestUtil)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-youtube-dl-13-v0/co/youtube-dl/test/test_utils.py\", line 511, in test_urljoin\n    self.assertEqual(urljoin(None, 'rtmp://foo.de'), 'rtmp://foo.de')\nAssertionError: None != 'rtmp://foo.de'\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+      }
+    ],
+    "checkout_log_tail": "g files:  65% (407/625)\rUpdating files:  66% (413/625)\rUpdating files:  67% (419/625)\rUpdating files:  68% (425/625)\rUpdating files:  69% (432/625)\rUpdating files:  70% (438/625)\rUpdating files:  71% (444/625)\rUpdating files:  72% (450/625)\rUpdating files:  73% (457/625)\rUpdating files:  74% (463/625)\rUpdating files:  75% (469/625)\rUpdating files:  76% (475/625)\rUpdating files:  77% (482/625)\rUpdating files:  78% (488/625)\rUpdating files:  79% (494/625)\rUpdating files:  80% (500/625)\rUpdating files:  81% (507/625)\rUpdating files:  82% (513/625)\rUpdating files:  83% (519/625)\rUpdating files:  84% (525/625)\rUpdating files:  85% (532/625)\rUpdating files:  86% (538/625)\rUpdating files:  87% (544/625)\rUpdating files:  88% (550/625)\rUpdating files:  89% (557/625)\rUpdating files:  90% (563/625)\rUpdating files:  91% (569/625)\rUpdating files:  91% (573/625)\rUpdating files:  92% (575/625)\rUpdating files:  93% (582/625)\rUpdating files:  94% (588/625)\rUpdating files:  95% (594/625)\rUpdating files:  96% (600/625)\rUpdating files:  97% (607/625)\rUpdating files:  98% (613/625)\rUpdating files:  99% (619/625)\rUpdating files: 100% (625/625)\rUpdating files: 100% (625/625), done.\nHEAD is now at fad4ceb53 [utils] Fix urljoin for paths with non-http(s) schemes\n'/workspace/runs/BugsInPy-youtube-dl-13-v0/co/youtube-dl/test/test_utils.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/13/test/test_utils.py'\nHEAD is now at 6945b9e78 [extractor/common] improve jwplayer relative url handling(closes #18892)\n",
+    "compile_log_tail": "Python 3.7.3\n"
+  },
+  "fixed": {
+    "project": "youtube-dl",
+    "bug": "13",
+    "version": 1,
+    "run_id": "BugsInPy-youtube-dl-13-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.4",
+    "python_used": "3.7.3",
+    "replacement": "",
+    "seconds": 29,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q test.test_utils.TestUtil.test_urljoin",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q test.test_utils.TestUtil.test_urljoin",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+      }
+    ],
+    "checkout_log_tail": "4% (463/625)\rUpdating files:  75% (469/625)\rUpdating files:  76% (475/625)\rUpdating files:  77% (482/625)\rUpdating files:  78% (488/625)\rUpdating files:  79% (494/625)\rUpdating files:  80% (500/625)\rUpdating files:  81% (507/625)\rUpdating files:  82% (513/625)\rUpdating files:  83% (519/625)\rUpdating files:  84% (525/625)\rUpdating files:  85% (532/625)\rUpdating files:  86% (538/625)\rUpdating files:  87% (544/625)\rUpdating files:  88% (550/625)\rUpdating files:  89% (557/625)\rUpdating files:  90% (563/625)\rUpdating files:  90% (568/625)\rUpdating files:  91% (569/625)\rUpdating files:  92% (575/625)\rUpdating files:  93% (582/625)\rUpdating files:  94% (588/625)\rUpdating files:  95% (594/625)\rUpdating files:  96% (600/625)\rUpdating files:  97% (607/625)\rUpdating files:  98% (613/625)\rUpdating files:  99% (619/625)\rUpdating files: 100% (625/625)\rUpdating files: 100% (625/625), done.\nHEAD is now at fad4ceb53 [utils] Fix urljoin for paths with non-http(s) schemes\n'/workspace/runs/BugsInPy-youtube-dl-13-v1/co/youtube-dl/test/test_utils.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/13/test/test_utils.py'\n'/workspace/runs/BugsInPy-youtube-dl-13-v1/co/youtube-dl/youtube_dl/utils.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/13/youtube_dl/utils.py'\n'/workspace/runs/BugsInPy-youtube-dl-13-v1/co/youtube-dl/test/test_utils.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/13/test/test_utils.py'\nHEAD is now at 6945b9e78 [extractor/common] improve jwplayer relative url handling(closes #18892)\n",
+    "compile_log_tail": "Python 3.7.3\n"
+  },
+  "checked_at": "2026-12-07T21:27:35.816913+00:00"
+}

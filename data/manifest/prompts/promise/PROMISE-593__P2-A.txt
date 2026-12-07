@@ -1,0 +1,7 @@
+Requirement: The WCS system shall be run in a Windows environment. The WCS shall be accessed by users through the Internet on an IBM computer running a Windows 2000 or above operating system.
+
+Classify the provided requirement as functional if it describes a system function, or as non-functional if it describes a quality characteristic or constraint.
+
+Solve the task.
+
+Return only one label: F or NF.

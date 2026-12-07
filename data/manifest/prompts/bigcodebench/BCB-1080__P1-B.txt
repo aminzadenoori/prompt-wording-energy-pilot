@@ -1,0 +1,19 @@
+Predicts the price based on a given area after training a linear regression model.
+The function should output with:
+    float: The predicted price for the given area.
+You should write self-contained code starting with:
+```
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+DATA = {
+    "Area_String": ["1,000", "2,000", "3,000", "4,000", "5,000"],
+    "Price": [100, 200, 300, 400, 500],
+}
+def task_func(area_string, data=DATA):
+```
+
+Write a Python function that follows the provided spec. Meet all its requirements and handle the parameters, return values, and exceptions as stated.
+
+Solve the task.
+
+Return only the complete Python implementation in a single Python code block, including any required imports.

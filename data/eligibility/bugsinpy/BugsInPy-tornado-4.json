@@ -1,0 +1,94 @@
+{
+  "item_id": "BugsInPy-tornado-4",
+  "eligible": true,
+  "reason": "eligible (tests fail on buggy, pass on fixed, both repeats)",
+  "buggy": {
+    "project": "tornado",
+    "bug": "4",
+    "version": 0,
+    "run_id": "BugsInPy-tornado-4-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.0",
+    "python_used": "3.7.0",
+    "replacement": "",
+    "seconds": 15,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q tornado.test.web_test.StaticFileTest.test_static_with_range_neg_past_start",
+        "exit_code": 1,
+        "output_tail": "rnado-4-v0/co/tornado/tornado/web.py\", line 2801, in get_content\n    file.seek(start)\nOSError: [Errno 22] Invalid argument\nERROR:tornado.access:500 GET /static/robots.txt (127.0.0.1) 1.83ms\n======================================================================\nFAIL: test_static_with_range_neg_past_start (tornado.test.web_test.StaticFileTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-tornado-4-v0/co/tornado/tornado/testing.py\", line 93, in __call__\n    result = self.orig_method(*args, **kwargs)\n  File \"/workspace/runs/BugsInPy-tornado-4-v0/co/tornado/tornado/test/web_test.py\", line 1285, in test_static_with_range_neg_past_start\n    \"/static/robots.txt\", headers={\"Range\": \"bytes=-1000000\"}\n  File \"/workspace/runs/BugsInPy-tornado-4-v0/co/tornado/tornado/test/web_test.py\", line 1154, in get_and_head\n    % (h, head_response.headers.get(h), get_response.headers.get(h)),\nAssertionError: '1000000' != '93'\n- 1000000\n+ 93\n : Content-Length differs between GET (1000000) and HEAD (93)\n\n----------------------------------------------------------------------\nRan 1 test in 0.011s\n\nFAILED (failures=1)\n"
+      },
+      {
+        "repeat": 1,
+        "index": 1,
+        "command": "python -m unittest -q tornado.test.web_test.StaticFileTest.test_static_unsatisfiable_range_end_less_than_start",
+        "exit_code": 1,
+        "output_tail": "\", line 2810, in get_content\n    chunk = file.read(chunk_size)\nValueError: read length must be non-negative or -1\nERROR:tornado.access:500 GET /static/robots.txt (127.0.0.1) 1.91ms\n======================================================================\nFAIL: test_static_unsatisfiable_range_end_less_than_start (tornado.test.web_test.StaticFileTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-tornado-4-v0/co/tornado/tornado/testing.py\", line 93, in __call__\n    result = self.orig_method(*args, **kwargs)\n  File \"/workspace/runs/BugsInPy-tornado-4-v0/co/tornado/tornado/test/web_test.py\", line 1314, in test_static_unsatisfiable_range_end_less_than_start\n    \"/static/robots.txt\", headers={\"Range\": \"bytes=10-3\"}\n  File \"/workspace/runs/BugsInPy-tornado-4-v0/co/tornado/tornado/test/web_test.py\", line 1154, in get_and_head\n    % (h, head_response.headers.get(h), get_response.headers.get(h)),\nAssertionError: '-6' != '93'\n- -6\n+ 93\n : Content-Length differs between GET (-6) and HEAD (93)\n\n----------------------------------------------------------------------\nRan 1 test in 0.012s\n\nFAILED (failures=1)\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q tornado.test.web_test.StaticFileTest.test_static_with_range_neg_past_start",
+        "exit_code": 1,
+        "output_tail": "rnado-4-v0/co/tornado/tornado/web.py\", line 2801, in get_content\n    file.seek(start)\nOSError: [Errno 22] Invalid argument\nERROR:tornado.access:500 GET /static/robots.txt (127.0.0.1) 1.99ms\n======================================================================\nFAIL: test_static_with_range_neg_past_start (tornado.test.web_test.StaticFileTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-tornado-4-v0/co/tornado/tornado/testing.py\", line 93, in __call__\n    result = self.orig_method(*args, **kwargs)\n  File \"/workspace/runs/BugsInPy-tornado-4-v0/co/tornado/tornado/test/web_test.py\", line 1285, in test_static_with_range_neg_past_start\n    \"/static/robots.txt\", headers={\"Range\": \"bytes=-1000000\"}\n  File \"/workspace/runs/BugsInPy-tornado-4-v0/co/tornado/tornado/test/web_test.py\", line 1154, in get_and_head\n    % (h, head_response.headers.get(h), get_response.headers.get(h)),\nAssertionError: '1000000' != '93'\n- 1000000\n+ 93\n : Content-Length differs between GET (1000000) and HEAD (93)\n\n----------------------------------------------------------------------\nRan 1 test in 0.011s\n\nFAILED (failures=1)\n"
+      },
+      {
+        "repeat": 2,
+        "index": 1,
+        "command": "python -m unittest -q tornado.test.web_test.StaticFileTest.test_static_unsatisfiable_range_end_less_than_start",
+        "exit_code": 1,
+        "output_tail": ", in get_content\n    chunk = file.read(chunk_size)\nValueError: read length must be non-negative or -1\nERROR:tornado.access:500 GET /static/robots.txt (127.0.0.1) 1.86ms\n======================================================================\nFAIL: test_static_unsatisfiable_range_end_less_than_start (tornado.test.web_test.StaticFileTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-tornado-4-v0/co/tornado/tornado/testing.py\", line 93, in __call__\n    result = self.orig_method(*args, **kwargs)\n  File \"/workspace/runs/BugsInPy-tornado-4-v0/co/tornado/tornado/test/web_test.py\", line 1314, in test_static_unsatisfiable_range_end_less_than_start\n    \"/static/robots.txt\", headers={\"Range\": \"bytes=10-3\"}\n  File \"/workspace/runs/BugsInPy-tornado-4-v0/co/tornado/tornado/test/web_test.py\", line 1154, in get_and_head\n    % (h, head_response.headers.get(h), get_response.headers.get(h)),\nAssertionError: 'bytes 10-3/26' != None : Content-Range differs between GET (bytes 10-3/26) and HEAD (None)\n\n----------------------------------------------------------------------\nRan 1 test in 0.011s\n\nFAILED (failures=1)\n"
+      }
+    ],
+    "checkout_log_tail": "PROJECT_NAME: tornado\nBUG_ID: 4\nVERSION_ID: 0\nWORK_DIR: /workspace/runs/BugsInPy-tornado-4-v0/co\nhttps://github.com/tornadoweb/tornado\ngithub_url=\"https://github.com/tornadoweb/tornado\"\nstatus=\"OK\"\nCloning into '/workspace/runs/BugsInPy-tornado-4-v0/co/tornado'...\nHEAD is now at db529031 Fix #2521: Serve full file when range start is negative and exceeds the total length (#2522)\n'/workspace/runs/BugsInPy-tornado-4-v0/co/tornado/tornado/test/web_test.py' -> '/home/bugsinpy/projects/tornado/bugs/4/tornado/test/web_test.py'\nHEAD is now at a8420fc6 Merge pull request #2530 from bdarnell/requirements\n",
+    "compile_log_tail": "SETUP: pip install unittest\nCollecting unittest\n  Could not find a version that satisfies the requirement unittest (from versions: )\nNo matching distribution found for unittest\nYou are using pip version 10.0.1, however version 24.0 is available.\nYou should consider upgrading via the 'pip install --upgrade pip' command.\nSETUP_FAIL pip install unittest\nSETUP: pip install python-gettext\nCollecting python-gettext\n  Downloading https://files.pythonhosted.org/packages/0d/e7/70b80ec3480b9c453366a396e31eaa2f00b5a6824e1600d23f796e848b6b/python_gettext-5.0-py3-none-any.whl\nInstalling collected packages: python-gettext\nSuccessfully installed python-gettext-5.0\nYou are using pip version 10.0.1, however version 24.0 is available.\nYou should consider upgrading via the 'pip install --upgrade pip' command.\nPython 3.7.0\n"
+  },
+  "fixed": {
+    "project": "tornado",
+    "bug": "4",
+    "version": 1,
+    "run_id": "BugsInPy-tornado-4-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.0",
+    "python_used": "3.7.0",
+    "replacement": "",
+    "seconds": 16,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q tornado.test.web_test.StaticFileTest.test_static_with_range_neg_past_start",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.009s\n\nOK\n"
+      },
+      {
+        "repeat": 1,
+        "index": 1,
+        "command": "python -m unittest -q tornado.test.web_test.StaticFileTest.test_static_unsatisfiable_range_end_less_than_start",
+        "exit_code": 0,
+        "output_tail": "WARNING:tornado.access:416 HEAD /static/robots.txt (127.0.0.1) 1.29ms\nWARNING:tornado.access:416 GET /static/robots.txt (127.0.0.1) 0.40ms\n----------------------------------------------------------------------\nRan 1 test in 0.009s\n\nOK\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q tornado.test.web_test.StaticFileTest.test_static_with_range_neg_past_start",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.008s\n\nOK\n"
+      },
+      {
+        "repeat": 2,
+        "index": 1,
+        "command": "python -m unittest -q tornado.test.web_test.StaticFileTest.test_static_unsatisfiable_range_end_less_than_start",
+        "exit_code": 0,
+        "output_tail": "WARNING:tornado.access:416 HEAD /static/robots.txt (127.0.0.1) 1.18ms\nWARNING:tornado.access:416 GET /static/robots.txt (127.0.0.1) 0.35ms\n----------------------------------------------------------------------\nRan 1 test in 0.008s\n\nOK\n"
+      }
+    ],
+    "checkout_log_tail": "PROJECT_NAME: tornado\nBUG_ID: 4\nVERSION_ID: 1\nWORK_DIR: /workspace/runs/BugsInPy-tornado-4-v1/co\nhttps://github.com/tornadoweb/tornado\ngithub_url=\"https://github.com/tornadoweb/tornado\"\nstatus=\"OK\"\nCloning into '/workspace/runs/BugsInPy-tornado-4-v1/co/tornado'...\nUpdating files:  99% (349/352)\rUpdating files: 100% (352/352)\rUpdating files: 100% (352/352), done.\nHEAD is now at db529031 Fix #2521: Serve full file when range start is negative and exceeds the total length (#2522)\n'/workspace/runs/BugsInPy-tornado-4-v1/co/tornado/tornado/test/web_test.py' -> '/home/bugsinpy/projects/tornado/bugs/4/tornado/test/web_test.py'\n'/workspace/runs/BugsInPy-tornado-4-v1/co/tornado/tornado/web.py' -> '/home/bugsinpy/projects/tornado/bugs/4/tornado/web.py'\n'/workspace/runs/BugsInPy-tornado-4-v1/co/tornado/tornado/test/web_test.py' -> '/home/bugsinpy/projects/tornado/bugs/4/tornado/test/web_test.py'\nHEAD is now at a8420fc6 Merge pull request #2530 from bdarnell/requirements\n",
+    "compile_log_tail": "SETUP: pip install unittest\nCollecting unittest\n  Could not find a version that satisfies the requirement unittest (from versions: )\nNo matching distribution found for unittest\nYou are using pip version 10.0.1, however version 24.0 is available.\nYou should consider upgrading via the 'pip install --upgrade pip' command.\nSETUP_FAIL pip install unittest\nSETUP: pip install python-gettext\nCollecting python-gettext\n  Downloading https://files.pythonhosted.org/packages/0d/e7/70b80ec3480b9c453366a396e31eaa2f00b5a6824e1600d23f796e848b6b/python_gettext-5.0-py3-none-any.whl\nInstalling collected packages: python-gettext\nSuccessfully installed python-gettext-5.0\nYou are using pip version 10.0.1, however version 24.0 is available.\nYou should consider upgrading via the 'pip install --upgrade pip' command.\nPython 3.7.0\n"
+  },
+  "checked_at": "2026-12-07T20:28:22.163002+00:00"
+}

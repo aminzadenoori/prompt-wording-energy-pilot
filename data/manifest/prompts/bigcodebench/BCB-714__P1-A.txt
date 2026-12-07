@@ -1,0 +1,18 @@
+Add a specific path to sys.path and create a directory in that path if it does not exist. >>> task_func() "/path/to/whatever"
+Note that: The function uses a constant PATH_TO_APPEND which defaults to '/path/to/whatever'.
+The function should output with:
+    path_to_append (str): The path that was appended and where the directory was created.
+You should write self-contained code starting with:
+```
+import sys
+from pathlib import Path
+# Constants
+PATH_TO_APPEND = '/path/to/whatever'
+def task_func(path_to_append=PATH_TO_APPEND):
+```
+
+Implement a Python function that satisfies the provided specification, ensuring that all stated requirements, parameters, return values, and exceptions are correctly addressed.
+
+Solve the task.
+
+Return only the complete Python implementation in a single Python code block, including any required imports.

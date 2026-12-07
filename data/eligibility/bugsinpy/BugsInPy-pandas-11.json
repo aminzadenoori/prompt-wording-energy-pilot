@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-pandas-11",
+  "eligible": false,
+  "reason": "fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0])",
+  "buggy": {
+    "project": "pandas",
+    "bug": "11",
+    "version": 0,
+    "run_id": "BugsInPy-pandas-11-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 1067,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest pandas/tests/reshape/test_concat.py::test_duplicate_keys",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-11-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:36: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.missing' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest pandas/tests/reshape/test_concat.py::test_duplicate_keys",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-11-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:36: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.missing' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      }
+    ],
+    "checkout_log_tail": "es:  69% (1790/2594)\rUpdating files:  69% (1812/2594)\rUpdating files:  70% (1816/2594)\rUpdating files:  71% (1842/2594)\rUpdating files:  72% (1868/2594)\rUpdating files:  73% (1894/2594)\rUpdating files:  74% (1920/2594)\rUpdating files:  75% (1946/2594)\rUpdating files:  76% (1972/2594)\rUpdating files:  77% (1998/2594)\rUpdating files:  78% (2024/2594)\rUpdating files:  79% (2050/2594)\rUpdating files:  80% (2076/2594)\rUpdating files:  81% (2102/2594)\rUpdating files:  81% (2104/2594)\rUpdating files:  82% (2128/2594)\rUpdating files:  83% (2154/2594)\rUpdating files:  84% (2179/2594)\rUpdating files:  85% (2205/2594)\rUpdating files:  86% (2231/2594)\rUpdating files:  87% (2257/2594)\rUpdating files:  88% (2283/2594)\rUpdating files:  89% (2309/2594)\rUpdating files:  90% (2335/2594)\rUpdating files:  91% (2361/2594)\rUpdating files:  92% (2387/2594)\rUpdating files:  92% (2390/2594)\rUpdating files:  93% (2413/2594)\rUpdating files:  94% (2439/2594)\rUpdating files:  95% (2465/2594)\rUpdating files:  96% (2491/2594)\rUpdating files:  97% (2517/2594)\rUpdating files:  98% (2543/2594)\rUpdating files:  99% (2569/2594)\rUpdating files: 100% (2594/2594)\rUpdating files: 100% (2594/2594), done.\nHEAD is now at b7f061c3d2 BUG: can't concatenate DataFrame with Series with duplicate keys (#33805)\n'/workspace/runs/BugsInPy-pandas-11-v0/co/pandas/pandas/tests/reshape/test_concat.py' -> '/home/bugsinpy/projects/pandas/bugs/11/pandas/tests/reshape/test_concat.py'\nHEAD is now at 1c88e6aff9 DEPR: get_value (#33907)\n",
+    "compile_log_tail": "z_lapack.c:24783:14: note: include ‘<math.h>’ or provide a declaration of ‘sqrt’\n      error: Command \"gcc -pthread -B /workspace/pythons/3.8.3/compiler_compat -Wl,--sysroot=/ -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes -fPIC -Inumpy/core/include -Ibuild/src.linux-x86_64-3.8/numpy/core/include/numpy -Inumpy/core/src/private -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -I/workspace/runs/BugsInPy-pandas-11-v0/co/pandas/env/include -I/workspace/pythons/3.8.3/include/python3.8 -Ibuild/src.linux-x86_64-3.8/numpy/core/src/private -Ibuild/src.linux-x86_64-3.8/numpy/core/src/npymath -Ibuild/src.linux-x86_64-3.8/numpy/core/src/private -Ibuild/src.linux-x86_64-3.8/numpy/core/src/npymath -Ibuild/src.linux-x86_64-3.8/numpy/core/src/private -Ibuild/src.linux-x86_64-3.8/numpy/core/src/npymath -c numpy/linalg/lapack_lite/f2c_z_lapack.c -o build/temp.linux-x86_64-3.8/numpy/linalg/lapack_lite/f2c_z_lapack.o -MMD -MF build/temp.linux-x86_64-3.8/numpy/linalg/lapack_lite/f2c_z_lapack.o.d\" failed with exit status 1\n      ----------------------------------------\n  ERROR: Command errored out with exit status 1: /workspace/runs/BugsInPy-pandas-11-v0/co/pandas/env/bin/python3 -u -c 'import sys, setuptools, tokenize; sys.argv[0] = '\"'\"'/tmp/pip-install-d_aigfmz/numpy/setup.py'\"'\"'; __file__='\"'\"'/tmp/pip-install-d_aigfmz/numpy/setup.py'\"'\"';f=getattr(tokenize, '\"'\"'open'\"'\"', open)(__file__);code=f.read().replace('\"'\"'\\r\\n'\"'\"', '\"'\"'\\n'\"'\"');f.close();exec(compile(code, __file__, '\"'\"'exec'\"'\"'))' install --record /tmp/pip-record-fdmiommf/install-record.txt --single-version-externally-managed --prefix /tmp/pip-build-env-93hqhluy/overlay --compile --install-headers /workspace/runs/BugsInPy-pandas-11-v0/co/pandas/env/include/site/python3.8/numpy Check the logs for full command output.\n  WARNING: You are using pip version 19.2.3, however version 25.0.1 is available.\n  You should consider upgrading via the 'pip install --upgrade pip' command.\n  ----------------------------------------\nERROR: Command errored out with exit status 1: /workspace/runs/BugsInPy-pandas-11-v0/co/pandas/env/bin/python3 /workspace/runs/BugsInPy-pandas-11-v0/co/pandas/env/lib/python3.8/site-packages/pip install --ignore-installed --no-user --prefix /tmp/pip-build-env-93hqhluy/overlay --no-warn-script-location --no-binary :none: --only-binary :none: -i https://pypi.org/simple -- setuptools wheel 'Cython>=0.29.16' 'numpy==1.13.3; python_version=='\"'\"'3.6'\"'\"' and platform_system!='\"'\"'AIX'\"'\"'' 'numpy==1.14.5; python_version>='\"'\"'3.7'\"'\"' and platform_system!='\"'\"'AIX'\"'\"'' 'numpy==1.16.0; python_version=='\"'\"'3.6'\"'\"' and platform_system=='\"'\"'AIX'\"'\"'' 'numpy==1.16.0; python_version>='\"'\"'3.7'\"'\"' and platform_system=='\"'\"'AIX'\"'\"'' Check the logs for full command output.\nPIP_FAIL -e git+https://github.com/pandas-dev/pandas@1c88e6aff94cc9183909b7c110f554df42509073#egg=pandas\nPython 3.8.3\n"
+  },
+  "fixed": {
+    "project": "pandas",
+    "bug": "11",
+    "version": 1,
+    "run_id": "BugsInPy-pandas-11-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 1158,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest pandas/tests/reshape/test_concat.py::test_duplicate_keys",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-11-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:36: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.missing' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest pandas/tests/reshape/test_concat.py::test_duplicate_keys",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-11-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:36: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.missing' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      }
+    ],
+    "checkout_log_tail": "/2594)\rUpdating files:  83% (2154/2594)\rUpdating files:  84% (2179/2594)\rUpdating files:  85% (2205/2594)\rUpdating files:  86% (2231/2594)\rUpdating files:  87% (2257/2594)\rUpdating files:  88% (2283/2594)\rUpdating files:  89% (2309/2594)\rUpdating files:  90% (2335/2594)\rUpdating files:  90% (2341/2594)\rUpdating files:  91% (2361/2594)\rUpdating files:  92% (2387/2594)\rUpdating files:  93% (2413/2594)\rUpdating files:  94% (2439/2594)\rUpdating files:  95% (2465/2594)\rUpdating files:  96% (2491/2594)\rUpdating files:  97% (2517/2594)\rUpdating files:  98% (2543/2594)\rUpdating files:  99% (2569/2594)\rUpdating files:  99% (2592/2594)\rUpdating files: 100% (2594/2594)\rUpdating files: 100% (2594/2594), done.\nHEAD is now at b7f061c3d2 BUG: can't concatenate DataFrame with Series with duplicate keys (#33805)\n'/workspace/runs/BugsInPy-pandas-11-v1/co/pandas/doc/source/whatsnew/v1.1.0.rst' -> '/home/bugsinpy/projects/pandas/bugs/11/doc/source/whatsnew/v1.1.0.rst'\n'/workspace/runs/BugsInPy-pandas-11-v1/co/pandas/pandas/core/reshape/concat.py' -> '/home/bugsinpy/projects/pandas/bugs/11/pandas/core/reshape/concat.py'\n'/workspace/runs/BugsInPy-pandas-11-v1/co/pandas/pandas/tests/reshape/test_concat.py' -> '/home/bugsinpy/projects/pandas/bugs/11/pandas/tests/reshape/test_concat.py'\n'/workspace/runs/BugsInPy-pandas-11-v1/co/pandas/pandas/tests/reshape/test_concat.py' -> '/home/bugsinpy/projects/pandas/bugs/11/pandas/tests/reshape/test_concat.py'\nHEAD is now at 1c88e6aff9 DEPR: get_value (#33907)\n",
+    "compile_log_tail": "z_lapack.c:24783:14: note: include ‘<math.h>’ or provide a declaration of ‘sqrt’\n      error: Command \"gcc -pthread -B /workspace/pythons/3.8.3/compiler_compat -Wl,--sysroot=/ -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes -fPIC -Inumpy/core/include -Ibuild/src.linux-x86_64-3.8/numpy/core/include/numpy -Inumpy/core/src/private -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -I/workspace/runs/BugsInPy-pandas-11-v1/co/pandas/env/include -I/workspace/pythons/3.8.3/include/python3.8 -Ibuild/src.linux-x86_64-3.8/numpy/core/src/private -Ibuild/src.linux-x86_64-3.8/numpy/core/src/npymath -Ibuild/src.linux-x86_64-3.8/numpy/core/src/private -Ibuild/src.linux-x86_64-3.8/numpy/core/src/npymath -Ibuild/src.linux-x86_64-3.8/numpy/core/src/private -Ibuild/src.linux-x86_64-3.8/numpy/core/src/npymath -c numpy/linalg/lapack_lite/f2c_z_lapack.c -o build/temp.linux-x86_64-3.8/numpy/linalg/lapack_lite/f2c_z_lapack.o -MMD -MF build/temp.linux-x86_64-3.8/numpy/linalg/lapack_lite/f2c_z_lapack.o.d\" failed with exit status 1\n      ----------------------------------------\n  ERROR: Command errored out with exit status 1: /workspace/runs/BugsInPy-pandas-11-v1/co/pandas/env/bin/python3 -u -c 'import sys, setuptools, tokenize; sys.argv[0] = '\"'\"'/tmp/pip-install-vv70z_rf/numpy/setup.py'\"'\"'; __file__='\"'\"'/tmp/pip-install-vv70z_rf/numpy/setup.py'\"'\"';f=getattr(tokenize, '\"'\"'open'\"'\"', open)(__file__);code=f.read().replace('\"'\"'\\r\\n'\"'\"', '\"'\"'\\n'\"'\"');f.close();exec(compile(code, __file__, '\"'\"'exec'\"'\"'))' install --record /tmp/pip-record-llt9alwp/install-record.txt --single-version-externally-managed --prefix /tmp/pip-build-env-41t6tz7g/overlay --compile --install-headers /workspace/runs/BugsInPy-pandas-11-v1/co/pandas/env/include/site/python3.8/numpy Check the logs for full command output.\n  WARNING: You are using pip version 19.2.3, however version 25.0.1 is available.\n  You should consider upgrading via the 'pip install --upgrade pip' command.\n  ----------------------------------------\nERROR: Command errored out with exit status 1: /workspace/runs/BugsInPy-pandas-11-v1/co/pandas/env/bin/python3 /workspace/runs/BugsInPy-pandas-11-v1/co/pandas/env/lib/python3.8/site-packages/pip install --ignore-installed --no-user --prefix /tmp/pip-build-env-41t6tz7g/overlay --no-warn-script-location --no-binary :none: --only-binary :none: -i https://pypi.org/simple -- setuptools wheel 'Cython>=0.29.16' 'numpy==1.13.3; python_version=='\"'\"'3.6'\"'\"' and platform_system!='\"'\"'AIX'\"'\"'' 'numpy==1.14.5; python_version>='\"'\"'3.7'\"'\"' and platform_system!='\"'\"'AIX'\"'\"'' 'numpy==1.16.0; python_version=='\"'\"'3.6'\"'\"' and platform_system=='\"'\"'AIX'\"'\"'' 'numpy==1.16.0; python_version>='\"'\"'3.7'\"'\"' and platform_system=='\"'\"'AIX'\"'\"'' Check the logs for full command output.\nPIP_FAIL -e git+https://github.com/pandas-dev/pandas@1c88e6aff94cc9183909b7c110f554df42509073#egg=pandas\nPython 3.8.3\n"
+  },
+  "checked_at": "2026-12-07T20:25:43.280721+00:00"
+}

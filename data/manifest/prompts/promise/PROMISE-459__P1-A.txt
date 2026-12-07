@@ -1,0 +1,7 @@
+Requirement: System shall allow users to update their billing and contact information via the “My Account” section of the website.
+
+Determine whether the software requirement specifies a system function, constituting a functional requirement, or a quality attribute or constraint, constituting a non-functional requirement.
+
+Solve the task.
+
+Return only one label: F or NF.

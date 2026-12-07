@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-pandas-64",
+  "eligible": false,
+  "reason": "fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0])",
+  "buggy": {
+    "project": "pandas",
+    "bug": "64",
+    "version": 0,
+    "run_id": "BugsInPy-pandas-64-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 735,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_write_subset_columns ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-64-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:143: in <module>\n    from pandas.io.api import (\npandas/io/api.py:8: in <module>\n    from pandas.io.excel import ExcelFile, ExcelWriter, read_excel\npandas/io/excel/__init__.py:4: in <module>\n    from pandas.io.excel._xlsxwriter import _XlsxWriter\npandas/io/excel/_xlsxwriter.py:1: in <module>\n    import pandas._libs.json as json\nE   ModuleNotFoundError: No module named 'pandas._libs.json'\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_write_subset_columns ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-64-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:143: in <module>\n    from pandas.io.api import (\npandas/io/api.py:8: in <module>\n    from pandas.io.excel import ExcelFile, ExcelWriter, read_excel\npandas/io/excel/__init__.py:4: in <module>\n    from pandas.io.excel._xlsxwriter import _XlsxWriter\npandas/io/excel/_xlsxwriter.py:1: in <module>\n    import pandas._libs.json as json\nE   ModuleNotFoundError: No module named 'pandas._libs.json'\n"
+      }
+    ],
+    "checkout_log_tail": "/2636)\rUpdating files:  69% (1819/2636)\rUpdating files:  70% (1846/2636)\rUpdating files:  71% (1872/2636)\rUpdating files:  72% (1898/2636)\rUpdating files:  72% (1924/2636)\rUpdating files:  73% (1925/2636)\rUpdating files:  74% (1951/2636)\rUpdating files:  75% (1977/2636)\rUpdating files:  76% (2004/2636)\rUpdating files:  77% (2030/2636)\rUpdating files:  78% (2057/2636)\rUpdating files:  79% (2083/2636)\rUpdating files:  80% (2109/2636)\rUpdating files:  81% (2136/2636)\rUpdating files:  82% (2162/2636)\rUpdating files:  83% (2188/2636)\rUpdating files:  83% (2192/2636)\rUpdating files:  84% (2215/2636)\rUpdating files:  85% (2241/2636)\rUpdating files:  86% (2267/2636)\rUpdating files:  87% (2294/2636)\rUpdating files:  88% (2320/2636)\rUpdating files:  89% (2347/2636)\rUpdating files:  90% (2373/2636)\rUpdating files:  91% (2399/2636)\rUpdating files:  92% (2426/2636)\rUpdating files:  93% (2452/2636)\rUpdating files:  93% (2465/2636)\rUpdating files:  94% (2478/2636)\rUpdating files:  95% (2505/2636)\rUpdating files:  96% (2531/2636)\rUpdating files:  97% (2557/2636)\rUpdating files:  98% (2584/2636)\rUpdating files:  99% (2610/2636)\rUpdating files: 100% (2636/2636)\rUpdating files: 100% (2636/2636), done.\nHEAD is now at d0c84ce57d BUG: Fix to_excel writers handling of cols (#31729)\n'/workspace/runs/BugsInPy-pandas-64-v0/co/pandas/pandas/tests/io/excel/test_writers.py' -> '/home/bugsinpy/projects/pandas/bugs/64/pandas/tests/io/excel/test_writers.py'\nHEAD is now at 31c1856da8 F string fixes (#31751)\n",
+    "compile_log_tail": "86_64-3.8/pandas/io/sas/sas.o -o /workspace/runs/BugsInPy-pandas-64-v0/co/pandas/pandas/io/sas/_sas.cpython-38-x86_64-linux-gnu.so\nbuilding 'pandas._libs.json' extension\ncreating build/temp.linux-x86_64-3.8/pandas/_libs/src/ujson\ncreating build/temp.linux-x86_64-3.8/pandas/_libs/src/ujson/python\ncreating build/temp.linux-x86_64-3.8/pandas/_libs/src/ujson/lib\ngcc -pthread -B /workspace/pythons/3.8.3/compiler_compat -Wl,--sysroot=/ -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes -fPIC -DNPY_NO_DEPRECATED_API=0 -Ipandas/_libs/src/ujson/python -Ipandas/_libs/src/ujson/lib -Ipandas/_libs/src/datetime -I/workspace/runs/BugsInPy-pandas-64-v0/co/pandas/env/lib/python3.8/site-packages/numpy/core/include -I/workspace/runs/BugsInPy-pandas-64-v0/co/pandas/env/include -I/workspace/pythons/3.8.3/include/python3.8 -c pandas/_libs/src/ujson/python/ujson.c -o build/temp.linux-x86_64-3.8/pandas/_libs/src/ujson/python/ujson.o -D_GNU_SOURCE\ngcc -pthread -B /workspace/pythons/3.8.3/compiler_compat -Wl,--sysroot=/ -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes -fPIC -DNPY_NO_DEPRECATED_API=0 -Ipandas/_libs/src/ujson/python -Ipandas/_libs/src/ujson/lib -Ipandas/_libs/src/datetime -I/workspace/runs/BugsInPy-pandas-64-v0/co/pandas/env/lib/python3.8/site-packages/numpy/core/include -I/workspace/runs/BugsInPy-pandas-64-v0/co/pandas/env/include -I/workspace/pythons/3.8.3/include/python3.8 -c pandas/_libs/src/ujson/python/objToJSON.c -o build/temp.linux-x86_64-3.8/pandas/_libs/src/ujson/python/objToJSON.o -D_GNU_SOURCE\npandas/_libs/src/ujson/python/objToJSON.c: In function ‘NpyArr_encodeLabels’:\npandas/_libs/src/ujson/python/objToJSON.c:1449:52: error: passing argument 1 of ‘PyDateTimeToEpoch’ from incompatible pointer type [-Wincompatible-pointer-types]\n 1449 |                     nanosecVal = PyDateTimeToEpoch(item, NPY_FR_ns);\n      |                                                    ^~~~\n      |                                                    |\n      |                                                    PyObject * {aka struct _object *}\nIn file included from pandas/_libs/src/ujson/python/objToJSON.c:48:\npandas/_libs/src/ujson/python/date_conversions.h:29:49: note: expected ‘PyDateTime_Date *’ but argument is of type ‘PyObject *’ {aka ‘struct _object *’}\n   29 | npy_datetime PyDateTimeToEpoch(PyDateTime_Date *dt, NPY_DATETIMEUNIT base);\n      |                                ~~~~~~~~~~~~~~~~~^~\nwarning: pandas/_libs/groupby.pyx:1087:26: Unreachable code\nwarning: pandas/_libs/window/aggregations.pyx:60:4: Buffer unpacking not optimized away.\nwarning: pandas/_libs/window/aggregations.pyx:60:4: Buffer unpacking not optimized away.\nwarning: pandas/_libs/window/aggregations.pyx:60:36: Buffer unpacking not optimized away.\nwarning: pandas/_libs/window/aggregations.pyx:60:36: Buffer unpacking not optimized away.\nerror: command 'gcc' failed with exit status 1\nSETUP_FAIL python setup.py build_ext --inplace -j 0\nPython 3.8.3\n"
+  },
+  "fixed": {
+    "project": "pandas",
+    "bug": "64",
+    "version": 1,
+    "run_id": "BugsInPy-pandas-64-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 798,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_write_subset_columns ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-64-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:143: in <module>\n    from pandas.io.api import (\npandas/io/api.py:8: in <module>\n    from pandas.io.excel import ExcelFile, ExcelWriter, read_excel\npandas/io/excel/__init__.py:4: in <module>\n    from pandas.io.excel._xlsxwriter import _XlsxWriter\npandas/io/excel/_xlsxwriter.py:1: in <module>\n    import pandas._libs.json as json\nE   ModuleNotFoundError: No module named 'pandas._libs.json'\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest pandas/tests/io/excel/test_writers.py::TestExcelWriter::test_write_subset_columns ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-64-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:143: in <module>\n    from pandas.io.api import (\npandas/io/api.py:8: in <module>\n    from pandas.io.excel import ExcelFile, ExcelWriter, read_excel\npandas/io/excel/__init__.py:4: in <module>\n    from pandas.io.excel._xlsxwriter import _XlsxWriter\npandas/io/excel/_xlsxwriter.py:1: in <module>\n    import pandas._libs.json as json\nE   ModuleNotFoundError: No module named 'pandas._libs.json'\n"
+      }
+    ],
+    "checkout_log_tail": "ing files:  81% (2150/2636)\rUpdating files:  82% (2162/2636)\rUpdating files:  83% (2188/2636)\rUpdating files:  84% (2215/2636)\rUpdating files:  85% (2241/2636)\rUpdating files:  86% (2267/2636)\rUpdating files:  87% (2294/2636)\rUpdating files:  88% (2320/2636)\rUpdating files:  89% (2347/2636)\rUpdating files:  90% (2373/2636)\rUpdating files:  91% (2399/2636)\rUpdating files:  91% (2417/2636)\rUpdating files:  92% (2426/2636)\rUpdating files:  93% (2452/2636)\rUpdating files:  94% (2478/2636)\rUpdating files:  95% (2505/2636)\rUpdating files:  96% (2531/2636)\rUpdating files:  97% (2557/2636)\rUpdating files:  98% (2584/2636)\rUpdating files:  99% (2610/2636)\rUpdating files: 100% (2636/2636)\rUpdating files: 100% (2636/2636), done.\nHEAD is now at d0c84ce57d BUG: Fix to_excel writers handling of cols (#31729)\n'/workspace/runs/BugsInPy-pandas-64-v1/co/pandas/doc/source/whatsnew/v1.0.2.rst' -> '/home/bugsinpy/projects/pandas/bugs/64/doc/source/whatsnew/v1.0.2.rst'\n'/workspace/runs/BugsInPy-pandas-64-v1/co/pandas/pandas/io/formats/excel.py' -> '/home/bugsinpy/projects/pandas/bugs/64/pandas/io/formats/excel.py'\n'/workspace/runs/BugsInPy-pandas-64-v1/co/pandas/pandas/tests/io/excel/test_writers.py' -> '/home/bugsinpy/projects/pandas/bugs/64/pandas/tests/io/excel/test_writers.py'\n'/workspace/runs/BugsInPy-pandas-64-v1/co/pandas/pandas/tests/io/excel/test_writers.py' -> '/home/bugsinpy/projects/pandas/bugs/64/pandas/tests/io/excel/test_writers.py'\nHEAD is now at 31c1856da8 F string fixes (#31751)\n",
+    "compile_log_tail": "86_64-3.8/pandas/io/sas/sas.o -o /workspace/runs/BugsInPy-pandas-64-v1/co/pandas/pandas/io/sas/_sas.cpython-38-x86_64-linux-gnu.so\nbuilding 'pandas._libs.json' extension\ncreating build/temp.linux-x86_64-3.8/pandas/_libs/src/ujson\ncreating build/temp.linux-x86_64-3.8/pandas/_libs/src/ujson/python\ncreating build/temp.linux-x86_64-3.8/pandas/_libs/src/ujson/lib\ngcc -pthread -B /workspace/pythons/3.8.3/compiler_compat -Wl,--sysroot=/ -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes -fPIC -DNPY_NO_DEPRECATED_API=0 -Ipandas/_libs/src/ujson/python -Ipandas/_libs/src/ujson/lib -Ipandas/_libs/src/datetime -I/workspace/runs/BugsInPy-pandas-64-v1/co/pandas/env/lib/python3.8/site-packages/numpy/core/include -I/workspace/runs/BugsInPy-pandas-64-v1/co/pandas/env/include -I/workspace/pythons/3.8.3/include/python3.8 -c pandas/_libs/src/ujson/python/ujson.c -o build/temp.linux-x86_64-3.8/pandas/_libs/src/ujson/python/ujson.o -D_GNU_SOURCE\ngcc -pthread -B /workspace/pythons/3.8.3/compiler_compat -Wl,--sysroot=/ -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes -fPIC -DNPY_NO_DEPRECATED_API=0 -Ipandas/_libs/src/ujson/python -Ipandas/_libs/src/ujson/lib -Ipandas/_libs/src/datetime -I/workspace/runs/BugsInPy-pandas-64-v1/co/pandas/env/lib/python3.8/site-packages/numpy/core/include -I/workspace/runs/BugsInPy-pandas-64-v1/co/pandas/env/include -I/workspace/pythons/3.8.3/include/python3.8 -c pandas/_libs/src/ujson/python/objToJSON.c -o build/temp.linux-x86_64-3.8/pandas/_libs/src/ujson/python/objToJSON.o -D_GNU_SOURCE\npandas/_libs/src/ujson/python/objToJSON.c: In function ‘NpyArr_encodeLabels’:\npandas/_libs/src/ujson/python/objToJSON.c:1449:52: error: passing argument 1 of ‘PyDateTimeToEpoch’ from incompatible pointer type [-Wincompatible-pointer-types]\n 1449 |                     nanosecVal = PyDateTimeToEpoch(item, NPY_FR_ns);\n      |                                                    ^~~~\n      |                                                    |\n      |                                                    PyObject * {aka struct _object *}\nIn file included from pandas/_libs/src/ujson/python/objToJSON.c:48:\npandas/_libs/src/ujson/python/date_conversions.h:29:49: note: expected ‘PyDateTime_Date *’ but argument is of type ‘PyObject *’ {aka ‘struct _object *’}\n   29 | npy_datetime PyDateTimeToEpoch(PyDateTime_Date *dt, NPY_DATETIMEUNIT base);\n      |                                ~~~~~~~~~~~~~~~~~^~\nwarning: pandas/_libs/groupby.pyx:1087:26: Unreachable code\nwarning: pandas/_libs/window/aggregations.pyx:60:4: Buffer unpacking not optimized away.\nwarning: pandas/_libs/window/aggregations.pyx:60:4: Buffer unpacking not optimized away.\nwarning: pandas/_libs/window/aggregations.pyx:60:36: Buffer unpacking not optimized away.\nwarning: pandas/_libs/window/aggregations.pyx:60:36: Buffer unpacking not optimized away.\nerror: command 'gcc' failed with exit status 1\nSETUP_FAIL python setup.py build_ext --inplace -j 0\nPython 3.8.3\n"
+  },
+  "checked_at": "2026-12-07T20:16:59.209184+00:00"
+}

@@ -1,0 +1,18 @@
+Calculate the moon phase by the date and time taking into account the lunar phase cycle of 7 years. The function uses a constant array `MOON_PHASES_YEARS` to determine the reference years for the moon phases.
+The function should output with:
+    float: The moon phase between 0 and 1. A value of 0 indicates a new moon and a value of 1 indicates a full moon.
+You should write self-contained code starting with:
+```
+import pytz
+import numpy as np
+from dateutil.parser import parse
+import math
+MOON_PHASES_YEARS = np.array([1987, 1994, 2001, 2008, 2015, 2022])
+def task_func(date_str, from_tz, to_tz):
+```
+
+Implement a Python function that satisfies the provided specification, ensuring that all stated requirements, parameters, return values, and exceptions are correctly addressed.
+
+Solve the task.
+
+Return only the complete Python implementation in a single Python code block, including any required imports.

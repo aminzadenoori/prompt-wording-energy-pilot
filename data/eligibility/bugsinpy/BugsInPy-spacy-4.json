@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-spacy-4",
+  "eligible": false,
+  "reason": "fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0])",
+  "buggy": {
+    "project": "spacy",
+    "bug": "4",
+    "version": 0,
+    "run_id": "BugsInPy-spacy-4-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 374,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "py.test spacy/tests/regression/test_issue4665.py::test_issue4665",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-spacy-4-v0/co/spacy/spacy/tests/conftest.py'.\nspacy/__init__.py:12: in <module>\n    from . import pipeline\nspacy/pipeline/__init__.py:4: in <module>\n    from .pipes import Tagger, DependencyParser, EntityRecognizer, EntityLinker\nE   ModuleNotFoundError: No module named 'spacy.pipeline.pipes'\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "py.test spacy/tests/regression/test_issue4665.py::test_issue4665",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-spacy-4-v0/co/spacy/spacy/tests/conftest.py'.\nspacy/__init__.py:12: in <module>\n    from . import pipeline\nspacy/pipeline/__init__.py:4: in <module>\n    from .pipes import Tagger, DependencyParser, EntityRecognizer, EntityLinker\nE   ModuleNotFoundError: No module named 'spacy.pipeline.pipes'\n"
+      }
+    ],
+    "checkout_log_tail": "7% (1216/1814)\rUpdating files:  68% (1234/1814)\rUpdating files:  69% (1252/1814)\rUpdating files:  69% (1259/1814)\rUpdating files:  70% (1270/1814)\rUpdating files:  71% (1288/1814)\rUpdating files:  72% (1307/1814)\rUpdating files:  73% (1325/1814)\rUpdating files:  74% (1343/1814)\rUpdating files:  75% (1361/1814)\rUpdating files:  76% (1379/1814)\rUpdating files:  77% (1397/1814)\rUpdating files:  78% (1415/1814)\rUpdating files:  79% (1434/1814)\rUpdating files:  80% (1452/1814)\rUpdating files:  81% (1470/1814)\rUpdating files:  81% (1479/1814)\rUpdating files:  82% (1488/1814)\rUpdating files:  83% (1506/1814)\rUpdating files:  84% (1524/1814)\rUpdating files:  85% (1542/1814)\rUpdating files:  86% (1561/1814)\rUpdating files:  87% (1579/1814)\rUpdating files:  88% (1597/1814)\rUpdating files:  89% (1615/1814)\rUpdating files:  90% (1633/1814)\rUpdating files:  91% (1651/1814)\rUpdating files:  92% (1669/1814)\rUpdating files:  93% (1688/1814)\rUpdating files:  94% (1706/1814)\rUpdating files:  95% (1724/1814)\rUpdating files:  96% (1742/1814)\rUpdating files:  97% (1760/1814)\rUpdating files:  98% (1778/1814)\rUpdating files:  99% (1796/1814)\rUpdating files: 100% (1814/1814)\rUpdating files: 100% (1814/1814), done.\nHEAD is now at 9fa9d7f2c Fix for Issue 4665 - conllu2json (#4953)\n'/workspace/runs/BugsInPy-spacy-4-v0/co/spacy/spacy/tests/regression/test_issue4665.py' -> '/home/bugsinpy/projects/spacy/bugs/4/spacy/tests/regression/test_issue4665.py'\nHEAD is now at abd5c0637 Adjust formatting [ci skip]\n",
+    "compile_log_tail": "rements.txt (line 20)) (1.5.0)\nRequirement already satisfied: pbr>=0.11 in ./env/lib/python3.8/site-packages (from mock<3.0.0,>=2.0.0->-r requirements.txt (line 22)) (7.1.3)\nRequirement already satisfied: mccabe<0.7.0,>=0.6.0 in ./env/lib/python3.8/site-packages (from flake8<3.6.0,>=3.5.0->-r requirements.txt (line 23)) (0.6.1)\nRequirement already satisfied: pycodestyle<2.4.0,>=2.0.0 in ./env/lib/python3.8/site-packages (from flake8<3.6.0,>=3.5.0->-r requirements.txt (line 23)) (2.3.1)\nRequirement already satisfied: pyflakes<1.7.0,>=1.5.0 in ./env/lib/python3.8/site-packages (from flake8<3.6.0,>=3.5.0->-r requirements.txt (line 23)) (1.6.0)\nRequirement already satisfied: typing-extensions>=4.6.0; python_version < \"3.13\" in ./env/lib/python3.8/site-packages (from exceptiongroup>=1.0.0rc8; python_version < \"3.11\"->pytest>=4.6.5->-r requirements.txt (line 20)) (4.13.2)\nWARNING: You are using pip version 19.2.3, however version 25.0.1 is available.\nYou should consider upgrading via the 'pip install --upgrade pip' command.\nSETUP: python setup.py build_ext --inplace\nperformance hint: _align.pyx:201:0: Exception check on 'fill_matrix' will always require the GIL to be acquired.\nPossible solutions:\n\t1. Declare 'fill_matrix' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.\n\t2. Use an 'int' return type on 'fill_matrix' to allow an error code to be returned.\n\nError compiling Cython file:\n------------------------------------------------------------\n...\n    int length\n\n\ncdef class Vocab:\n    cdef Pool mem\n    cpdef readonly StringStore strings\n    ^\n------------------------------------------------------------\nvocab.pxd:29:4: Variables cannot be declared with 'cpdef'. Use 'cdef' instead.\nProcessing _align.pyx\nProcessing attrs.pyx\nProcessing gold.pyx\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-spacy-4-v0/co/spacy/bin/cythonize.py\", line 169, in <module>\n    run(args.root)\n  File \"/workspace/runs/BugsInPy-spacy-4-v0/co/spacy/bin/cythonize.py\", line 158, in run\n    process(base, filename, db)\n  File \"/workspace/runs/BugsInPy-spacy-4-v0/co/spacy/bin/cythonize.py\", line 124, in process\n    preserve_cwd(base, process_pyx, root + \".pyx\", root + \".cpp\")\n  File \"/workspace/runs/BugsInPy-spacy-4-v0/co/spacy/bin/cythonize.py\", line 87, in preserve_cwd\n    func(*args)\n  File \"/workspace/runs/BugsInPy-spacy-4-v0/co/spacy/bin/cythonize.py\", line 63, in process_pyx\n    raise Exception(\"Cython failed\")\nException: Cython failed\nCythonizing sources\nTraceback (most recent call last):\n  File \"setup.py\", line 200, in <module>\n    setup_package()\n  File \"setup.py\", line 188, in setup_package\n    generate_cython(root, \"spacy\")\n  File \"setup.py\", line 115, in generate_cython\n    raise RuntimeError(\"Running cythonize failed\")\nRuntimeError: Running cythonize failed\nSETUP_FAIL python setup.py build_ext --inplace\nERROR: Invalid requirement: '<'\nPIP_FAIL pathlib==1.0.1; python_version < \"3.4\"\nPython 3.8.3\n"
+  },
+  "fixed": {
+    "project": "spacy",
+    "bug": "4",
+    "version": 1,
+    "run_id": "BugsInPy-spacy-4-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 377,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "py.test spacy/tests/regression/test_issue4665.py::test_issue4665",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-spacy-4-v1/co/spacy/spacy/tests/conftest.py'.\nspacy/__init__.py:12: in <module>\n    from . import pipeline\nspacy/pipeline/__init__.py:4: in <module>\n    from .pipes import Tagger, DependencyParser, EntityRecognizer, EntityLinker\nE   ModuleNotFoundError: No module named 'spacy.pipeline.pipes'\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "py.test spacy/tests/regression/test_issue4665.py::test_issue4665",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-spacy-4-v1/co/spacy/spacy/tests/conftest.py'.\nspacy/__init__.py:12: in <module>\n    from . import pipeline\nspacy/pipeline/__init__.py:4: in <module>\n    from .pipes import Tagger, DependencyParser, EntityRecognizer, EntityLinker\nE   ModuleNotFoundError: No module named 'spacy.pipeline.pipes'\n"
+      }
+    ],
+    "checkout_log_tail": "es:  82% (1488/1814)\rUpdating files:  83% (1506/1814)\rUpdating files:  83% (1513/1814)\rUpdating files:  84% (1524/1814)\rUpdating files:  85% (1542/1814)\rUpdating files:  86% (1561/1814)\rUpdating files:  87% (1579/1814)\rUpdating files:  88% (1597/1814)\rUpdating files:  89% (1615/1814)\rUpdating files:  90% (1633/1814)\rUpdating files:  91% (1651/1814)\rUpdating files:  92% (1669/1814)\rUpdating files:  93% (1688/1814)\rUpdating files:  94% (1706/1814)\rUpdating files:  95% (1724/1814)\rUpdating files:  95% (1731/1814)\rUpdating files:  96% (1742/1814)\rUpdating files:  97% (1760/1814)\rUpdating files:  98% (1778/1814)\rUpdating files:  99% (1796/1814)\rUpdating files: 100% (1814/1814)\rUpdating files: 100% (1814/1814), done.\nHEAD is now at 9fa9d7f2c Fix for Issue 4665 - conllu2json (#4953)\n'/workspace/runs/BugsInPy-spacy-4-v1/co/spacy/.github/contributors/onlyanegg.md' -> '/home/bugsinpy/projects/spacy/bugs/4/.github/contributors/onlyanegg.md'\n'/workspace/runs/BugsInPy-spacy-4-v1/co/spacy/spacy/cli/converters/conllu2json.py' -> '/home/bugsinpy/projects/spacy/bugs/4/spacy/cli/converters/conllu2json.py'\n'/workspace/runs/BugsInPy-spacy-4-v1/co/spacy/spacy/tests/regression/test_issue4665.py' -> '/home/bugsinpy/projects/spacy/bugs/4/spacy/tests/regression/test_issue4665.py'\n'/workspace/runs/BugsInPy-spacy-4-v1/co/spacy/spacy/tests/regression/test_issue4665.py' -> '/home/bugsinpy/projects/spacy/bugs/4/spacy/tests/regression/test_issue4665.py'\nHEAD is now at abd5c0637 Adjust formatting [ci skip]\n",
+    "compile_log_tail": "rements.txt (line 20)) (2.5.0)\nRequirement already satisfied: pbr>=0.11 in ./env/lib/python3.8/site-packages (from mock<3.0.0,>=2.0.0->-r requirements.txt (line 22)) (7.1.3)\nRequirement already satisfied: pyflakes<1.7.0,>=1.5.0 in ./env/lib/python3.8/site-packages (from flake8<3.6.0,>=3.5.0->-r requirements.txt (line 23)) (1.6.0)\nRequirement already satisfied: pycodestyle<2.4.0,>=2.0.0 in ./env/lib/python3.8/site-packages (from flake8<3.6.0,>=3.5.0->-r requirements.txt (line 23)) (2.3.1)\nRequirement already satisfied: mccabe<0.7.0,>=0.6.0 in ./env/lib/python3.8/site-packages (from flake8<3.6.0,>=3.5.0->-r requirements.txt (line 23)) (0.6.1)\nRequirement already satisfied: typing-extensions>=4.6.0; python_version < \"3.13\" in ./env/lib/python3.8/site-packages (from exceptiongroup>=1.0.0rc8; python_version < \"3.11\"->pytest>=4.6.5->-r requirements.txt (line 20)) (4.13.2)\nWARNING: You are using pip version 19.2.3, however version 25.0.1 is available.\nYou should consider upgrading via the 'pip install --upgrade pip' command.\nSETUP: python setup.py build_ext --inplace\nperformance hint: _align.pyx:201:0: Exception check on 'fill_matrix' will always require the GIL to be acquired.\nPossible solutions:\n\t1. Declare 'fill_matrix' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.\n\t2. Use an 'int' return type on 'fill_matrix' to allow an error code to be returned.\n\nError compiling Cython file:\n------------------------------------------------------------\n...\n    int length\n\n\ncdef class Vocab:\n    cdef Pool mem\n    cpdef readonly StringStore strings\n    ^\n------------------------------------------------------------\nvocab.pxd:29:4: Variables cannot be declared with 'cpdef'. Use 'cdef' instead.\nProcessing _align.pyx\nProcessing attrs.pyx\nProcessing gold.pyx\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-spacy-4-v1/co/spacy/bin/cythonize.py\", line 169, in <module>\n    run(args.root)\n  File \"/workspace/runs/BugsInPy-spacy-4-v1/co/spacy/bin/cythonize.py\", line 158, in run\n    process(base, filename, db)\n  File \"/workspace/runs/BugsInPy-spacy-4-v1/co/spacy/bin/cythonize.py\", line 124, in process\n    preserve_cwd(base, process_pyx, root + \".pyx\", root + \".cpp\")\n  File \"/workspace/runs/BugsInPy-spacy-4-v1/co/spacy/bin/cythonize.py\", line 87, in preserve_cwd\n    func(*args)\n  File \"/workspace/runs/BugsInPy-spacy-4-v1/co/spacy/bin/cythonize.py\", line 63, in process_pyx\n    raise Exception(\"Cython failed\")\nException: Cython failed\nCythonizing sources\nTraceback (most recent call last):\n  File \"setup.py\", line 200, in <module>\n    setup_package()\n  File \"setup.py\", line 188, in setup_package\n    generate_cython(root, \"spacy\")\n  File \"setup.py\", line 115, in generate_cython\n    raise RuntimeError(\"Running cythonize failed\")\nRuntimeError: Running cythonize failed\nSETUP_FAIL python setup.py build_ext --inplace\nERROR: Invalid requirement: '<'\nPIP_FAIL pathlib==1.0.1; python_version < \"3.4\"\nPython 3.8.3\n"
+  },
+  "checked_at": "2026-12-07T20:18:08.881700+00:00"
+}

@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-pandas-144",
+  "eligible": false,
+  "reason": "fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0])",
+  "buggy": {
+    "project": "pandas",
+    "bug": "144",
+    "version": 0,
+    "run_id": "BugsInPy-pandas-144-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 1018,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest pandas/tests/plotting/test_series.py::TestSeriesPlots::test_xtick_barPlot ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-144-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:34: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest pandas/tests/plotting/test_series.py::TestSeriesPlots::test_xtick_barPlot ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-144-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:34: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      }
+    ],
+    "checkout_log_tail": "s:  70% (2110/3014)\rUpdating files:  71% (2140/3014)\rUpdating files:  72% (2171/3014)\rUpdating files:  73% (2201/3014)\rUpdating files:  74% (2231/3014)\rUpdating files:  75% (2261/3014)\rUpdating files:  76% (2291/3014)\rUpdating files:  77% (2321/3014)\rUpdating files:  77% (2345/3014)\rUpdating files:  78% (2351/3014)\rUpdating files:  79% (2382/3014)\rUpdating files:  80% (2412/3014)\rUpdating files:  81% (2442/3014)\rUpdating files:  82% (2472/3014)\rUpdating files:  83% (2502/3014)\rUpdating files:  84% (2532/3014)\rUpdating files:  85% (2562/3014)\rUpdating files:  86% (2593/3014)\rUpdating files:  87% (2623/3014)\rUpdating files:  87% (2645/3014)\rUpdating files:  88% (2653/3014)\rUpdating files:  89% (2683/3014)\rUpdating files:  90% (2713/3014)\rUpdating files:  91% (2743/3014)\rUpdating files:  92% (2773/3014)\rUpdating files:  93% (2804/3014)\rUpdating files:  94% (2834/3014)\rUpdating files:  95% (2864/3014)\rUpdating files:  96% (2894/3014)\rUpdating files:  96% (2921/3014)\rUpdating files:  97% (2924/3014)\rUpdating files:  98% (2954/3014)\rUpdating files:  99% (2984/3014)\rUpdating files: 100% (3014/3014)\rUpdating files: 100% (3014/3014), done.\nHEAD is now at ffe6cfdbf8 BUG: fix custom xticks in bar() plotting function (#28172)\n'/workspace/runs/BugsInPy-pandas-144-v0/co/pandas/pandas/tests/plotting/test_series.py' -> '/home/bugsinpy/projects/pandas/bugs/144/pandas/tests/plotting/test_series.py'\nHEAD is now at b10610871a REF: implement arithmetic, comparison, logical ops on arrays (#28431)\n",
+    "compile_log_tail": "sers.c:12177:44: warning: comparison of integer expressions of different signedness: ‘__pyx_t_5numpy_int64_t’ {aka ‘long int’} and ‘uint64_t’ {aka ‘long unsigned int’} [-Wsign-compare]\n12177 |   __pyx_t_3 = ((__pyx_v_self->parser_start >= __pyx_v_self->parser->lines) != 0);\n      |                                            ^~\npandas/_libs/parsers.c: In function ‘__pyx_pf_6pandas_5_libs_7parsers_10TextReader_18_convert_column_data’:\npandas/_libs/parsers.c:13069:33: warning: comparison of integer expressions of different signedness: ‘__pyx_t_5numpy_int64_t’ {aka ‘long int’} and ‘__pyx_t_5numpy_uint64_t’ {aka ‘long unsigned int’} [-Wsign-compare]\n13069 |   for (__pyx_t_1 = 0; __pyx_t_1 < __pyx_t_9; __pyx_t_1+=1) {\n      |                                 ^\npandas/_libs/parsers.c: In function ‘__pyx_f_6pandas_5_libs_7parsers__try_double’:\npandas/_libs/parsers.c:23888:107: error: passing argument 2 of ‘__pyx_f_6pandas_5_libs_7parsers__try_double_nogil’ from incompatible pointer type [-Wincompatible-pointer-types]\n23888 |           __pyx_v_error = __pyx_f_6pandas_5_libs_7parsers__try_double_nogil(__pyx_v_parser, __pyx_v_parser->double_converter_nogil, __pyx_v_col, __pyx_v_line_start, __pyx_v_line_end, __pyx_v_na_filter, __pyx_v_na_hashset, __pyx_v_use_na_flist, __pyx_v_na_fset, __pyx_v_NA, __pyx_v_data, (&__pyx_v_na_count));\n      |                                                                                             ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                                                                           |\n      |                                                                                                           double (*)(const char *, char **, char,  char,  char,  int)\npandas/_libs/parsers.c:2699:88: note: expected ‘__pyx_t_5numpy_float64_t (*)(const char *, char **, char,  char,  char,  int,  int *, int *)’ {aka ‘double (*)(const char *, char **, char,  char,  char,  int,  int *, int *)’} but argument is of type ‘double (*)(const char *, char **, char,  char,  char,  int)’\n 2699 | static CYTHON_INLINE int __pyx_f_6pandas_5_libs_7parsers__try_double_nogil(parser_t *, __pyx_t_5numpy_float64_t (*)(char const *, char **, char, char, char, int, int *, int *), int, int, int, int, kh_str_starts_t *, int, kh_float64_t const *, __pyx_t_5numpy_float64_t, __pyx_t_5numpy_float64_t *, int *); /*proto*/\n      |                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nwarning: pandas/_libs/parsers.pyx:1727:34: Casting a GIL-requiring function into a nogil function circumvents GIL validation\nerror: command 'gcc' failed with exit status 1\nSETUP_FAIL python setup.py build_ext --inplace -j 0\nERROR: python-discovery 1.6.1 has requirement filelock>=3.15.4, but you'll have filelock 3.0.12 which is incompatible.\nPython 3.8.3\n"
+  },
+  "fixed": {
+    "project": "pandas",
+    "bug": "144",
+    "version": 1,
+    "run_id": "BugsInPy-pandas-144-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 1064,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest pandas/tests/plotting/test_series.py::TestSeriesPlots::test_xtick_barPlot ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-144-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:34: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest pandas/tests/plotting/test_series.py::TestSeriesPlots::test_xtick_barPlot ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-144-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:34: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      }
+    ],
+    "checkout_log_tail": ":  83% (2528/3014)\rUpdating files:  84% (2532/3014)\rUpdating files:  85% (2562/3014)\rUpdating files:  86% (2593/3014)\rUpdating files:  87% (2623/3014)\rUpdating files:  88% (2653/3014)\rUpdating files:  89% (2683/3014)\rUpdating files:  90% (2713/3014)\rUpdating files:  91% (2743/3014)\rUpdating files:  92% (2773/3014)\rUpdating files:  92% (2788/3014)\rUpdating files:  93% (2804/3014)\rUpdating files:  94% (2834/3014)\rUpdating files:  95% (2864/3014)\rUpdating files:  96% (2894/3014)\rUpdating files:  97% (2924/3014)\rUpdating files:  98% (2954/3014)\rUpdating files:  99% (2984/3014)\rUpdating files: 100% (3014/3014)\rUpdating files: 100% (3014/3014), done.\nHEAD is now at ffe6cfdbf8 BUG: fix custom xticks in bar() plotting function (#28172)\n'/workspace/runs/BugsInPy-pandas-144-v1/co/pandas/doc/source/whatsnew/v1.0.0.rst' -> '/home/bugsinpy/projects/pandas/bugs/144/doc/source/whatsnew/v1.0.0.rst'\n'/workspace/runs/BugsInPy-pandas-144-v1/co/pandas/pandas/plotting/_matplotlib/core.py' -> '/home/bugsinpy/projects/pandas/bugs/144/pandas/plotting/_matplotlib/core.py'\n'/workspace/runs/BugsInPy-pandas-144-v1/co/pandas/pandas/tests/plotting/test_series.py' -> '/home/bugsinpy/projects/pandas/bugs/144/pandas/tests/plotting/test_series.py'\n'/workspace/runs/BugsInPy-pandas-144-v1/co/pandas/pandas/tests/plotting/test_series.py' -> '/home/bugsinpy/projects/pandas/bugs/144/pandas/tests/plotting/test_series.py'\nHEAD is now at b10610871a REF: implement arithmetic, comparison, logical ops on arrays (#28431)\n",
+    "compile_log_tail": "sers.c:12177:44: warning: comparison of integer expressions of different signedness: ‘__pyx_t_5numpy_int64_t’ {aka ‘long int’} and ‘uint64_t’ {aka ‘long unsigned int’} [-Wsign-compare]\n12177 |   __pyx_t_3 = ((__pyx_v_self->parser_start >= __pyx_v_self->parser->lines) != 0);\n      |                                            ^~\npandas/_libs/parsers.c: In function ‘__pyx_pf_6pandas_5_libs_7parsers_10TextReader_18_convert_column_data’:\npandas/_libs/parsers.c:13069:33: warning: comparison of integer expressions of different signedness: ‘__pyx_t_5numpy_int64_t’ {aka ‘long int’} and ‘__pyx_t_5numpy_uint64_t’ {aka ‘long unsigned int’} [-Wsign-compare]\n13069 |   for (__pyx_t_1 = 0; __pyx_t_1 < __pyx_t_9; __pyx_t_1+=1) {\n      |                                 ^\npandas/_libs/parsers.c: In function ‘__pyx_f_6pandas_5_libs_7parsers__try_double’:\npandas/_libs/parsers.c:23888:107: error: passing argument 2 of ‘__pyx_f_6pandas_5_libs_7parsers__try_double_nogil’ from incompatible pointer type [-Wincompatible-pointer-types]\n23888 |           __pyx_v_error = __pyx_f_6pandas_5_libs_7parsers__try_double_nogil(__pyx_v_parser, __pyx_v_parser->double_converter_nogil, __pyx_v_col, __pyx_v_line_start, __pyx_v_line_end, __pyx_v_na_filter, __pyx_v_na_hashset, __pyx_v_use_na_flist, __pyx_v_na_fset, __pyx_v_NA, __pyx_v_data, (&__pyx_v_na_count));\n      |                                                                                             ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                                                                           |\n      |                                                                                                           double (*)(const char *, char **, char,  char,  char,  int)\npandas/_libs/parsers.c:2699:88: note: expected ‘__pyx_t_5numpy_float64_t (*)(const char *, char **, char,  char,  char,  int,  int *, int *)’ {aka ‘double (*)(const char *, char **, char,  char,  char,  int,  int *, int *)’} but argument is of type ‘double (*)(const char *, char **, char,  char,  char,  int)’\n 2699 | static CYTHON_INLINE int __pyx_f_6pandas_5_libs_7parsers__try_double_nogil(parser_t *, __pyx_t_5numpy_float64_t (*)(char const *, char **, char, char, char, int, int *, int *), int, int, int, int, kh_str_starts_t *, int, kh_float64_t const *, __pyx_t_5numpy_float64_t, __pyx_t_5numpy_float64_t *, int *); /*proto*/\n      |                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nwarning: pandas/_libs/parsers.pyx:1727:34: Casting a GIL-requiring function into a nogil function circumvents GIL validation\nerror: command 'gcc' failed with exit status 1\nSETUP_FAIL python setup.py build_ext --inplace -j 0\nERROR: python-discovery 1.6.1 has requirement filelock>=3.15.4, but you'll have filelock 3.0.12 which is incompatible.\nPython 3.8.3\n"
+  },
+  "checked_at": "2026-12-07T22:43:01.056757+00:00"
+}

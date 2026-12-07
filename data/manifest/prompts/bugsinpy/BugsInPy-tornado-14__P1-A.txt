@@ -1,0 +1,18 @@
+File: tornado/ioloop.py
+Repair location: IOLoop.initialize
+```python
+    def initialize(self, make_current=None):
+        if make_current is None:
+            if IOLoop.current(instance=False) is None:
+                self.make_current()
+        elif make_current:
+            if IOLoop.current(instance=False) is None:
+                raise RuntimeError("current IOLoop already exists")
+            self.make_current()
+```
+
+Repair the defective implementation located at the indicated position in the provided code, preserving the original functionality and interfaces of all unaffected components.
+
+Solve the task.
+
+Return only the corrected version of the code at the specified repair location in a single Python code block.

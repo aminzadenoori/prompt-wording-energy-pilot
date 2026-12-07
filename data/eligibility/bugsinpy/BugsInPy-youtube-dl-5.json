@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-youtube-dl-5",
+  "eligible": true,
+  "reason": "eligible (tests fail on buggy, pass on fixed, both repeats)",
+  "buggy": {
+    "project": "youtube-dl",
+    "bug": "5",
+    "version": 0,
+    "run_id": "BugsInPy-youtube-dl-5-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.0",
+    "python_used": "3.7.0",
+    "replacement": "",
+    "seconds": 18,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q test.test_utils.TestUtil.test_unified_timestamps",
+        "exit_code": 1,
+        "output_tail": "======================================================================\nERROR: test_unified_timestamps (test.test_utils.TestUtil)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-youtube-dl-5-v0/co/youtube-dl/test/test_utils.py\", line 311, in test_unified_timestamps\n    self.assertEqual(unified_timestamp('May 16, 2016 11:15 PM'), 1463440500)\n  File \"/workspace/runs/BugsInPy-youtube-dl-5-v0/co/youtube-dl/youtube_dl/utils.py\", line 1118, in unified_timestamp\n    return calendar.timegm(timetuple.timetuple())\nAttributeError: 'tuple' object has no attribute 'timetuple'\n\n----------------------------------------------------------------------\nRan 1 test in 0.016s\n\nFAILED (errors=1)\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q test.test_utils.TestUtil.test_unified_timestamps",
+        "exit_code": 1,
+        "output_tail": "======================================================================\nERROR: test_unified_timestamps (test.test_utils.TestUtil)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-youtube-dl-5-v0/co/youtube-dl/test/test_utils.py\", line 311, in test_unified_timestamps\n    self.assertEqual(unified_timestamp('May 16, 2016 11:15 PM'), 1463440500)\n  File \"/workspace/runs/BugsInPy-youtube-dl-5-v0/co/youtube-dl/youtube_dl/utils.py\", line 1118, in unified_timestamp\n    return calendar.timegm(timetuple.timetuple())\nAttributeError: 'tuple' object has no attribute 'timetuple'\n\n----------------------------------------------------------------------\nRan 1 test in 0.016s\n\nFAILED (errors=1)\n"
+      }
+    ],
+    "checkout_log_tail": " 64% (632/987)\rUpdating files:  65% (642/987)\rUpdating files:  66% (652/987)\rUpdating files:  67% (662/987)\rUpdating files:  68% (672/987)\rUpdating files:  69% (682/987)\rUpdating files:  70% (691/987)\rUpdating files:  71% (701/987)\rUpdating files:  72% (711/987)\rUpdating files:  73% (721/987)\rUpdating files:  74% (731/987)\rUpdating files:  75% (741/987)\rUpdating files:  76% (751/987)\rUpdating files:  77% (760/987)\rUpdating files:  78% (770/987)\rUpdating files:  79% (780/987)\rUpdating files:  79% (784/987)\rUpdating files:  80% (790/987)\rUpdating files:  81% (800/987)\rUpdating files:  82% (810/987)\rUpdating files:  83% (820/987)\rUpdating files:  84% (830/987)\rUpdating files:  85% (839/987)\rUpdating files:  86% (849/987)\rUpdating files:  87% (859/987)\rUpdating files:  88% (869/987)\rUpdating files:  89% (879/987)\rUpdating files:  90% (889/987)\rUpdating files:  91% (899/987)\rUpdating files:  92% (909/987)\rUpdating files:  93% (918/987)\rUpdating files:  94% (928/987)\rUpdating files:  95% (938/987)\rUpdating files:  96% (948/987)\rUpdating files:  97% (958/987)\rUpdating files:  98% (968/987)\rUpdating files:  99% (978/987)\rUpdating files: 100% (987/987)\rUpdating files: 100% (987/987), done.\nHEAD is now at 7dc2a74e0 [utils] Fix unified_timestamp for formats parsed by parsedate_tz()\n'/workspace/runs/BugsInPy-youtube-dl-5-v0/co/youtube-dl/test/test_utils.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/5/test/test_utils.py'\nHEAD is now at b02b960c6 [naver] improve extraction(closes #8096)\n",
+    "compile_log_tail": "Python 3.7.0\n"
+  },
+  "fixed": {
+    "project": "youtube-dl",
+    "bug": "5",
+    "version": 1,
+    "run_id": "BugsInPy-youtube-dl-5-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.0",
+    "python_used": "3.7.0",
+    "replacement": "",
+    "seconds": 18,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q test.test_utils.TestUtil.test_unified_timestamps",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.015s\n\nOK\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q test.test_utils.TestUtil.test_unified_timestamps",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.014s\n\nOK\n"
+      }
+    ],
+    "checkout_log_tail": "21/987)\rUpdating files:  74% (731/987)\rUpdating files:  75% (741/987)\rUpdating files:  76% (751/987)\rUpdating files:  77% (760/987)\rUpdating files:  78% (770/987)\rUpdating files:  79% (780/987)\rUpdating files:  79% (789/987)\rUpdating files:  80% (790/987)\rUpdating files:  81% (800/987)\rUpdating files:  82% (810/987)\rUpdating files:  83% (820/987)\rUpdating files:  84% (830/987)\rUpdating files:  85% (839/987)\rUpdating files:  86% (849/987)\rUpdating files:  87% (859/987)\rUpdating files:  88% (869/987)\rUpdating files:  89% (879/987)\rUpdating files:  90% (889/987)\rUpdating files:  91% (899/987)\rUpdating files:  92% (909/987)\rUpdating files:  93% (918/987)\rUpdating files:  94% (928/987)\rUpdating files:  95% (938/987)\rUpdating files:  96% (948/987)\rUpdating files:  97% (958/987)\rUpdating files:  98% (968/987)\rUpdating files:  99% (978/987)\rUpdating files: 100% (987/987)\rUpdating files: 100% (987/987), done.\nHEAD is now at 7dc2a74e0 [utils] Fix unified_timestamp for formats parsed by parsedate_tz()\n'/workspace/runs/BugsInPy-youtube-dl-5-v1/co/youtube-dl/test/test_utils.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/5/test/test_utils.py'\n'/workspace/runs/BugsInPy-youtube-dl-5-v1/co/youtube-dl/youtube_dl/utils.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/5/youtube_dl/utils.py'\n'/workspace/runs/BugsInPy-youtube-dl-5-v1/co/youtube-dl/test/test_utils.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/5/test/test_utils.py'\nHEAD is now at b02b960c6 [naver] improve extraction(closes #8096)\n",
+    "compile_log_tail": "Python 3.7.0\n"
+  },
+  "checked_at": "2026-12-07T19:47:24.970488+00:00"
+}

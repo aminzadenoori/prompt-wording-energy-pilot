@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-tornado-5",
+  "eligible": true,
+  "reason": "eligible (tests fail on buggy, pass on fixed, both repeats)",
+  "buggy": {
+    "project": "tornado",
+    "bug": "5",
+    "version": 0,
+    "run_id": "BugsInPy-tornado-5-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.0",
+    "python_used": "3.7.0",
+    "replacement": "",
+    "seconds": 13,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q tornado.test.ioloop_test.TestPeriodicCallbackMath.test_clock_backwards",
+        "exit_code": 1,
+        "output_tail": "======================================================================\nFAIL: test_clock_backwards (tornado.test.ioloop_test.TestPeriodicCallbackMath)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-tornado-5-v0/co/tornado/tornado/test/ioloop_test.py\", line 838, in test_clock_backwards\n    [1010, 1020, 1030, 1040, 1050])\nAssertionError: Lists differ: [1010.0, 1010.0, 1010.0, 1010.0, 1010.0] != [1010, 1020, 1030, 1040, 1050]\n\nFirst differing element 1:\n1010.0\n1020\n\n- [1010.0, 1010.0, 1010.0, 1010.0, 1010.0]\n+ [1010, 1020, 1030, 1040, 1050]\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q tornado.test.ioloop_test.TestPeriodicCallbackMath.test_clock_backwards",
+        "exit_code": 1,
+        "output_tail": "======================================================================\nFAIL: test_clock_backwards (tornado.test.ioloop_test.TestPeriodicCallbackMath)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-tornado-5-v0/co/tornado/tornado/test/ioloop_test.py\", line 838, in test_clock_backwards\n    [1010, 1020, 1030, 1040, 1050])\nAssertionError: Lists differ: [1010.0, 1010.0, 1010.0, 1010.0, 1010.0] != [1010, 1020, 1030, 1040, 1050]\n\nFirst differing element 1:\n1010.0\n1020\n\n- [1010.0, 1010.0, 1010.0, 1010.0, 1010.0]\n+ [1010, 1020, 1030, 1040, 1050]\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+      }
+    ],
+    "checkout_log_tail": "PROJECT_NAME: tornado\nBUG_ID: 5\nVERSION_ID: 0\nWORK_DIR: /workspace/runs/BugsInPy-tornado-5-v0/co\nhttps://github.com/tornadoweb/tornado\ngithub_url=\"https://github.com/tornadoweb/tornado\"\nstatus=\"OK\"\nCloning into '/workspace/runs/BugsInPy-tornado-5-v0/co/tornado'...\nHEAD is now at 88664396 ioloop: Fix PeriodicCallback when system clock moves backwards\n'/workspace/runs/BugsInPy-tornado-5-v0/co/tornado/tornado/test/ioloop_test.py' -> '/home/bugsinpy/projects/tornado/bugs/5/tornado/test/ioloop_test.py'\nHEAD is now at 2d4053da ioloop: Factor out the math of PeriodicCallback for easier testing\n",
+    "compile_log_tail": "SETUP: pip install unittest\nCollecting unittest\n  Could not find a version that satisfies the requirement unittest (from versions: )\nNo matching distribution found for unittest\nYou are using pip version 10.0.1, however version 24.0 is available.\nYou should consider upgrading via the 'pip install --upgrade pip' command.\nSETUP_FAIL pip install unittest\nSETUP: pip install python-gettext\nCollecting python-gettext\n  Downloading https://files.pythonhosted.org/packages/0d/e7/70b80ec3480b9c453366a396e31eaa2f00b5a6824e1600d23f796e848b6b/python_gettext-5.0-py3-none-any.whl\nInstalling collected packages: python-gettext\nSuccessfully installed python-gettext-5.0\nYou are using pip version 10.0.1, however version 24.0 is available.\nYou should consider upgrading via the 'pip install --upgrade pip' command.\nPython 3.7.0\n"
+  },
+  "fixed": {
+    "project": "tornado",
+    "bug": "5",
+    "version": 1,
+    "run_id": "BugsInPy-tornado-5-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.0",
+    "python_used": "3.7.0",
+    "replacement": "",
+    "seconds": 16,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q tornado.test.ioloop_test.TestPeriodicCallbackMath.test_clock_backwards",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q tornado.test.ioloop_test.TestPeriodicCallbackMath.test_clock_backwards",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+      }
+    ],
+    "checkout_log_tail": "RSION_ID: 1\nWORK_DIR: /workspace/runs/BugsInPy-tornado-5-v1/co\nhttps://github.com/tornadoweb/tornado\ngithub_url=\"https://github.com/tornadoweb/tornado\"\nstatus=\"OK\"\nCloning into '/workspace/runs/BugsInPy-tornado-5-v1/co/tornado'...\nUpdating files:  81% (287/352)\rUpdating files:  82% (289/352)\rUpdating files:  83% (293/352)\rUpdating files:  84% (296/352)\rUpdating files:  85% (300/352)\rUpdating files:  86% (303/352)\rUpdating files:  87% (307/352)\rUpdating files:  88% (310/352)\rUpdating files:  89% (314/352)\rUpdating files:  90% (317/352)\rUpdating files:  91% (321/352)\rUpdating files:  92% (324/352)\rUpdating files:  93% (328/352)\rUpdating files:  94% (331/352)\rUpdating files:  95% (335/352)\rUpdating files:  96% (338/352)\rUpdating files:  97% (342/352)\rUpdating files:  98% (345/352)\rUpdating files:  99% (349/352)\rUpdating files: 100% (352/352)\rUpdating files: 100% (352/352), done.\nHEAD is now at 88664396 ioloop: Fix PeriodicCallback when system clock moves backwards\n'/workspace/runs/BugsInPy-tornado-5-v1/co/tornado/tornado/ioloop.py' -> '/home/bugsinpy/projects/tornado/bugs/5/tornado/ioloop.py'\n'/workspace/runs/BugsInPy-tornado-5-v1/co/tornado/tornado/test/ioloop_test.py' -> '/home/bugsinpy/projects/tornado/bugs/5/tornado/test/ioloop_test.py'\n'/workspace/runs/BugsInPy-tornado-5-v1/co/tornado/tornado/test/ioloop_test.py' -> '/home/bugsinpy/projects/tornado/bugs/5/tornado/test/ioloop_test.py'\nHEAD is now at 2d4053da ioloop: Factor out the math of PeriodicCallback for easier testing\n",
+    "compile_log_tail": "SETUP: pip install unittest\nCollecting unittest\n  Could not find a version that satisfies the requirement unittest (from versions: )\nNo matching distribution found for unittest\nYou are using pip version 10.0.1, however version 24.0 is available.\nYou should consider upgrading via the 'pip install --upgrade pip' command.\nSETUP_FAIL pip install unittest\nSETUP: pip install python-gettext\nCollecting python-gettext\n  Downloading https://files.pythonhosted.org/packages/0d/e7/70b80ec3480b9c453366a396e31eaa2f00b5a6824e1600d23f796e848b6b/python_gettext-5.0-py3-none-any.whl\nInstalling collected packages: python-gettext\nSuccessfully installed python-gettext-5.0\nYou are using pip version 10.0.1, however version 24.0 is available.\nYou should consider upgrading via the 'pip install --upgrade pip' command.\nPython 3.7.0\n"
+  },
+  "checked_at": "2026-12-07T20:05:33.158601+00:00"
+}

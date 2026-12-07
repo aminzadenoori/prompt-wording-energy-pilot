@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-youtube-dl-18",
+  "eligible": true,
+  "reason": "eligible (tests fail on buggy, pass on fixed, both repeats)",
+  "buggy": {
+    "project": "youtube-dl",
+    "bug": "18",
+    "version": 0,
+    "run_id": "BugsInPy-youtube-dl-18-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.4",
+    "python_used": "3.7.3",
+    "replacement": "",
+    "seconds": 22,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q test.test_YoutubeDL.TestYoutubeDL.test_do_not_override_ie_key_in_url_transparent",
+        "exit_code": 1,
+        "output_tail": "======================================================================\nFAIL: test_do_not_override_ie_key_in_url_transparent (test.test_YoutubeDL.TestYoutubeDL)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-youtube-dl-18-v0/co/youtube-dl/test/test_YoutubeDL.py\", line 792, in test_do_not_override_ie_key_in_url_transparent\n    self.assertEqual(downloaded['id'], 'testid')\nAssertionError: 'foo1_id' != 'testid'\n- foo1_id\n+ testid\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.012s\n\nFAILED (failures=1)\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q test.test_YoutubeDL.TestYoutubeDL.test_do_not_override_ie_key_in_url_transparent",
+        "exit_code": 1,
+        "output_tail": "======================================================================\nFAIL: test_do_not_override_ie_key_in_url_transparent (test.test_YoutubeDL.TestYoutubeDL)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-youtube-dl-18-v0/co/youtube-dl/test/test_YoutubeDL.py\", line 792, in test_do_not_override_ie_key_in_url_transparent\n    self.assertEqual(downloaded['id'], 'testid')\nAssertionError: 'foo1_id' != 'testid'\n- foo1_id\n+ testid\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.012s\n\nFAILED (failures=1)\n"
+      }
+    ],
+    "checkout_log_tail": " (591/788)\rUpdating files:  76% (599/788)\rUpdating files:  77% (607/788)\rUpdating files:  78% (615/788)\rUpdating files:  79% (623/788)\rUpdating files:  80% (631/788)\rUpdating files:  81% (639/788)\rUpdating files:  82% (647/788)\rUpdating files:  82% (651/788)\rUpdating files:  83% (655/788)\rUpdating files:  84% (662/788)\rUpdating files:  85% (670/788)\rUpdating files:  86% (678/788)\rUpdating files:  87% (686/788)\rUpdating files:  88% (694/788)\rUpdating files:  89% (702/788)\rUpdating files:  90% (710/788)\rUpdating files:  91% (718/788)\rUpdating files:  92% (725/788)\rUpdating files:  93% (733/788)\rUpdating files:  94% (741/788)\rUpdating files:  95% (749/788)\rUpdating files:  96% (757/788)\rUpdating files:  97% (765/788)\rUpdating files:  98% (773/788)\rUpdating files:  99% (781/788)\rUpdating files: 100% (788/788)\rUpdating files: 100% (788/788), done.\nHEAD is now at 0396806f6 [YoutubeDL] Do not override id, extractor and extractor_key in url_transparent All these meta fields must be borrowed from final extractor that actually performs extraction. This commit fixes extractor id in download archives for url_transparent downloads. Previously, 'transparent' extractor was erroneously used for extractor archive id, e.g. 'eggheadlesson 4n8ugwwj5t' instead of 'wistia 4n8ugwwj5t'.\n'/workspace/runs/BugsInPy-youtube-dl-18-v0/co/youtube-dl/test/test_YoutubeDL.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/18/test/test_YoutubeDL.py'\nHEAD is now at dc6520aa3 [egghead:lesson] Add extractor (#6635)\n",
+    "compile_log_tail": "Python 3.7.3\n"
+  },
+  "fixed": {
+    "project": "youtube-dl",
+    "bug": "18",
+    "version": 1,
+    "run_id": "BugsInPy-youtube-dl-18-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.4",
+    "python_used": "3.7.3",
+    "replacement": "",
+    "seconds": 22,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q test.test_YoutubeDL.TestYoutubeDL.test_do_not_override_ie_key_in_url_transparent",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.011s\n\nOK\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q test.test_YoutubeDL.TestYoutubeDL.test_do_not_override_ie_key_in_url_transparent",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.011s\n\nOK\n"
+      }
+    ],
+    "checkout_log_tail": " 84% (662/788)\rUpdating files:  85% (670/788)\rUpdating files:  86% (678/788)\rUpdating files:  87% (686/788)\rUpdating files:  88% (694/788)\rUpdating files:  89% (702/788)\rUpdating files:  90% (710/788)\rUpdating files:  91% (718/788)\rUpdating files:  92% (725/788)\rUpdating files:  93% (733/788)\rUpdating files:  94% (741/788)\rUpdating files:  95% (749/788)\rUpdating files:  96% (757/788)\rUpdating files:  97% (765/788)\rUpdating files:  98% (773/788)\rUpdating files:  99% (781/788)\rUpdating files: 100% (788/788)\rUpdating files: 100% (788/788), done.\nHEAD is now at 0396806f6 [YoutubeDL] Do not override id, extractor and extractor_key in url_transparent All these meta fields must be borrowed from final extractor that actually performs extraction. This commit fixes extractor id in download archives for url_transparent downloads. Previously, 'transparent' extractor was erroneously used for extractor archive id, e.g. 'eggheadlesson 4n8ugwwj5t' instead of 'wistia 4n8ugwwj5t'.\n'/workspace/runs/BugsInPy-youtube-dl-18-v1/co/youtube-dl/test/test_YoutubeDL.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/18/test/test_YoutubeDL.py'\n'/workspace/runs/BugsInPy-youtube-dl-18-v1/co/youtube-dl/youtube_dl/YoutubeDL.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/18/youtube_dl/YoutubeDL.py'\n'/workspace/runs/BugsInPy-youtube-dl-18-v1/co/youtube-dl/test/test_YoutubeDL.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/18/test/test_YoutubeDL.py'\nHEAD is now at dc6520aa3 [egghead:lesson] Add extractor (#6635)\n",
+    "compile_log_tail": "Python 3.7.3\n"
+  },
+  "checked_at": "2026-12-07T20:39:36.877703+00:00"
+}

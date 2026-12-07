@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-youtube-dl-12",
+  "eligible": true,
+  "reason": "eligible (tests fail on buggy, pass on fixed, both repeats)",
+  "buggy": {
+    "project": "youtube-dl",
+    "bug": "12",
+    "version": 0,
+    "run_id": "BugsInPy-youtube-dl-12-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.4",
+    "python_used": "3.7.3",
+    "replacement": "",
+    "seconds": 22,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q test.test_YoutubeDL.TestFormatSelection.test_format_selection_string_ops",
+        "exit_code": 1,
+        "output_tail": "======================================================================\nERROR: test_format_selection_string_ops (test.test_YoutubeDL.TestFormatSelection)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-youtube-dl-12-v0/co/youtube-dl/test/test_YoutubeDL.py\", line 257, in test_format_selection_string_ops\n    ydl.process_ie_result(info_dict.copy())\n  File \"/workspace/runs/BugsInPy-youtube-dl-12-v0/co/youtube-dl/youtube_dl/YoutubeDL.py\", line 858, in process_ie_result\n    return self.process_video_result(ie_result, download=download)\n  File \"/workspace/runs/BugsInPy-youtube-dl-12-v0/co/youtube-dl/youtube_dl/YoutubeDL.py\", line 1631, in process_video_result\n    expected=True)\nyoutube_dl.utils.ExtractorError: requested format not available\n\n----------------------------------------------------------------------\nRan 1 test in 0.017s\n\nFAILED (errors=1)\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q test.test_YoutubeDL.TestFormatSelection.test_format_selection_string_ops",
+        "exit_code": 1,
+        "output_tail": "======================================================================\nERROR: test_format_selection_string_ops (test.test_YoutubeDL.TestFormatSelection)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-youtube-dl-12-v0/co/youtube-dl/test/test_YoutubeDL.py\", line 257, in test_format_selection_string_ops\n    ydl.process_ie_result(info_dict.copy())\n  File \"/workspace/runs/BugsInPy-youtube-dl-12-v0/co/youtube-dl/youtube_dl/YoutubeDL.py\", line 858, in process_ie_result\n    return self.process_video_result(ie_result, download=download)\n  File \"/workspace/runs/BugsInPy-youtube-dl-12-v0/co/youtube-dl/youtube_dl/YoutubeDL.py\", line 1631, in process_video_result\n    expected=True)\nyoutube_dl.utils.ExtractorError: requested format not available\n\n----------------------------------------------------------------------\nRan 1 test in 0.017s\n\nFAILED (errors=1)\n"
+      }
+    ],
+    "checkout_log_tail": "24)\rUpdating files:  65% (406/624)\rUpdating files:  66% (412/624)\rUpdating files:  67% (419/624)\rUpdating files:  68% (425/624)\rUpdating files:  69% (431/624)\rUpdating files:  70% (437/624)\rUpdating files:  71% (444/624)\rUpdating files:  72% (450/624)\rUpdating files:  73% (456/624)\rUpdating files:  74% (462/624)\rUpdating files:  75% (468/624)\rUpdating files:  76% (475/624)\rUpdating files:  77% (481/624)\rUpdating files:  78% (487/624)\rUpdating files:  79% (493/624)\rUpdating files:  80% (500/624)\rUpdating files:  81% (506/624)\rUpdating files:  82% (512/624)\rUpdating files:  83% (518/624)\rUpdating files:  84% (525/624)\rUpdating files:  85% (531/624)\rUpdating files:  86% (537/624)\rUpdating files:  87% (543/624)\rUpdating files:  88% (550/624)\rUpdating files:  89% (556/624)\rUpdating files:  90% (562/624)\rUpdating files:  90% (563/624)\rUpdating files:  91% (568/624)\rUpdating files:  92% (575/624)\rUpdating files:  93% (581/624)\rUpdating files:  94% (587/624)\rUpdating files:  95% (593/624)\rUpdating files:  96% (600/624)\rUpdating files:  97% (606/624)\rUpdating files:  98% (612/624)\rUpdating files:  99% (618/624)\rUpdating files: 100% (624/624)\rUpdating files: 100% (624/624), done.\nHEAD is now at e118a8794 [YoutubeDL] Fix typo in string negation implementation and add more tests (closes #18961)\n'/workspace/runs/BugsInPy-youtube-dl-12-v0/co/youtube-dl/test/test_YoutubeDL.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/12/test/test_YoutubeDL.py'\nHEAD is now at 435e38242 release 2019.01.23\n",
+    "compile_log_tail": "Python 3.7.3\n"
+  },
+  "fixed": {
+    "project": "youtube-dl",
+    "bug": "12",
+    "version": 1,
+    "run_id": "BugsInPy-youtube-dl-12-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.4",
+    "python_used": "3.7.3",
+    "replacement": "",
+    "seconds": 21,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q test.test_YoutubeDL.TestFormatSelection.test_format_selection_string_ops",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.081s\n\nOK\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q test.test_YoutubeDL.TestFormatSelection.test_format_selection_string_ops",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.084s\n\nOK\n"
+      }
+    ],
+    "checkout_log_tail": "62/624)\rUpdating files:  75% (468/624)\rUpdating files:  76% (475/624)\rUpdating files:  77% (481/624)\rUpdating files:  78% (487/624)\rUpdating files:  79% (493/624)\rUpdating files:  80% (500/624)\rUpdating files:  81% (506/624)\rUpdating files:  82% (512/624)\rUpdating files:  83% (518/624)\rUpdating files:  84% (525/624)\rUpdating files:  85% (531/624)\rUpdating files:  86% (537/624)\rUpdating files:  87% (543/624)\rUpdating files:  88% (550/624)\rUpdating files:  88% (553/624)\rUpdating files:  89% (556/624)\rUpdating files:  90% (562/624)\rUpdating files:  91% (568/624)\rUpdating files:  92% (575/624)\rUpdating files:  93% (581/624)\rUpdating files:  94% (587/624)\rUpdating files:  95% (593/624)\rUpdating files:  96% (600/624)\rUpdating files:  97% (606/624)\rUpdating files:  98% (612/624)\rUpdating files:  99% (618/624)\rUpdating files: 100% (624/624)\rUpdating files: 100% (624/624), done.\nHEAD is now at e118a8794 [YoutubeDL] Fix typo in string negation implementation and add more tests (closes #18961)\n'/workspace/runs/BugsInPy-youtube-dl-12-v1/co/youtube-dl/test/test_YoutubeDL.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/12/test/test_YoutubeDL.py'\n'/workspace/runs/BugsInPy-youtube-dl-12-v1/co/youtube-dl/youtube_dl/YoutubeDL.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/12/youtube_dl/YoutubeDL.py'\n'/workspace/runs/BugsInPy-youtube-dl-12-v1/co/youtube-dl/test/test_YoutubeDL.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/12/test/test_YoutubeDL.py'\nHEAD is now at 435e38242 release 2019.01.23\n",
+    "compile_log_tail": "Python 3.7.3\n"
+  },
+  "checked_at": "2026-12-07T21:18:21.666154+00:00"
+}

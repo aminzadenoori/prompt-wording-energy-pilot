@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-black-10",
+  "eligible": true,
+  "reason": "eligible (tests fail on buggy, pass on fixed, both repeats)",
+  "buggy": {
+    "project": "black",
+    "bug": "10",
+    "version": 0,
+    "run_id": "BugsInPy-black-10-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 224,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q tests.test_black.BlackTestCase.test_comment_indentation",
+        "exit_code": 1,
+        "output_tail": "       NAME '        ' 'pass'\n            NEWLINE '\\n'\n          /simple_stmt\n          DEDENT ''\n        /suite\n      /if_stmt\n      simple_stmt\n        NAME '    # comment\\n    ' 'pass'\n        NEWLINE '\\n'\n      /simple_stmt\n      DEDENT ''\n    /suite\n  /if_stmt\n  ENDMARKER ''\n/file_input\n======================================================================\nFAIL: test_comment_indentation (tests.test_black.BlackTestCase)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-black-10-v0/co/black/tests/test_black.py\", line 517, in test_comment_indentation\n    self.assertFormatEqual(fs(contents_tab), contents_spc)\n  File \"/workspace/runs/BugsInPy-black-10-v0/co/black/tests/test_black.py\", line 156, in assertFormatEqual\n    self.assertEqual(expected, actual)\nAssertionError: 'if 1:\\n    if 2:\\n        pass\\n        # comment\\n    pass\\n' != 'if 1:\\n    if 2:\\n        pass\\n    # comment\\n    pass\\n'\n  if 1:\n      if 2:\n          pass\n-         # comment\n? ----\n+     # comment\n      pass\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.004s\n\nFAILED (failures=1)\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q tests.test_black.BlackTestCase.test_comment_indentation",
+        "exit_code": 1,
+        "output_tail": "       NAME '        ' 'pass'\n            NEWLINE '\\n'\n          /simple_stmt\n          DEDENT ''\n        /suite\n      /if_stmt\n      simple_stmt\n        NAME '    # comment\\n    ' 'pass'\n        NEWLINE '\\n'\n      /simple_stmt\n      DEDENT ''\n    /suite\n  /if_stmt\n  ENDMARKER ''\n/file_input\n======================================================================\nFAIL: test_comment_indentation (tests.test_black.BlackTestCase)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-black-10-v0/co/black/tests/test_black.py\", line 517, in test_comment_indentation\n    self.assertFormatEqual(fs(contents_tab), contents_spc)\n  File \"/workspace/runs/BugsInPy-black-10-v0/co/black/tests/test_black.py\", line 156, in assertFormatEqual\n    self.assertEqual(expected, actual)\nAssertionError: 'if 1:\\n    if 2:\\n        pass\\n        # comment\\n    pass\\n' != 'if 1:\\n    if 2:\\n        pass\\n    # comment\\n    pass\\n'\n  if 1:\n      if 2:\n          pass\n-         # comment\n? ----\n+     # comment\n      pass\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.004s\n\nFAILED (failures=1)\n"
+      }
+    ],
+    "checkout_log_tail": "files:  72% (430/597)\rUpdating files:  73% (436/597)\rUpdating files:  74% (442/597)\rUpdating files:  75% (448/597)\rUpdating files:  76% (454/597)\rUpdating files:  77% (460/597)\rUpdating files:  78% (466/597)\rUpdating files:  79% (472/597)\rUpdating files:  80% (478/597)\rUpdating files:  81% (484/597)\rUpdating files:  82% (490/597)\rUpdating files:  83% (496/597)\rUpdating files:  84% (502/597)\rUpdating files:  85% (508/597)\rUpdating files:  86% (514/597)\rUpdating files:  87% (520/597)\rUpdating files:  88% (526/597)\rUpdating files:  89% (532/597)\rUpdating files:  90% (538/597)\rUpdating files:  91% (544/597)\rUpdating files:  92% (550/597)\rUpdating files:  93% (556/597)\rUpdating files:  94% (562/597)\rUpdating files:  95% (568/597)\rUpdating files:  96% (574/597)\rUpdating files:  97% (580/597)\rUpdating files:  98% (586/597)\rUpdating files:  99% (592/597)\rUpdating files: 100% (597/597)\rUpdating files: 100% (597/597), done.\nUpdating files:  94% (634/670)\rUpdating files:  95% (637/670)\rUpdating files:  96% (644/670)\rUpdating files:  97% (650/670)\rUpdating files:  98% (657/670)\rUpdating files:  99% (664/670)\rUpdating files: 100% (670/670)\rUpdating files: 100% (670/670), done.\nHEAD is now at 66aa6762 Fix indent calculation with tabs when computing prefixes (#595)\n'/workspace/runs/BugsInPy-black-10-v0/co/black/tests/test_black.py' -> '/home/bugsinpy/projects/black/bugs/10/tests/test_black.py'\nHEAD is now at f6643c4f Fix location of expression.diff in the change notification message (#670)\n",
+    "compile_log_tail": "ERROR: Exception:\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-black-10-v0/co/black/env/lib/python3.8/site-packages/pip/_internal/cli/base_command.py\", line 188, in main\n    status = self.run(options, args)\n  File \"/workspace/runs/BugsInPy-black-10-v0/co/black/env/lib/python3.8/site-packages/pip/_internal/commands/install.py\", line 345, in run\n    resolver.resolve(requirement_set)\n  File \"/workspace/runs/BugsInPy-black-10-v0/co/black/env/lib/python3.8/site-packages/pip/_internal/legacy_resolve.py\", line 196, in resolve\n    self._resolve_one(requirement_set, req)\n  File \"/workspace/runs/BugsInPy-black-10-v0/co/black/env/lib/python3.8/site-packages/pip/_internal/legacy_resolve.py\", line 359, in _resolve_one\n    abstract_dist = self._get_abstract_dist_for(req_to_install)\n  File \"/workspace/runs/BugsInPy-black-10-v0/co/black/env/lib/python3.8/site-packages/pip/_internal/legacy_resolve.py\", line 305, in _get_abstract_dist_for\n    abstract_dist = self.preparer.prepare_linked_requirement(\n  File \"/workspace/runs/BugsInPy-black-10-v0/co/black/env/lib/python3.8/site-packages/pip/_internal/operations/prepare.py\", line 214, in prepare_linked_requirement\n    abstract_dist.prepare_distribution_metadata(\n  File \"/workspace/runs/BugsInPy-black-10-v0/co/black/env/lib/python3.8/site-packages/pip/_internal/distributions/source.py\", line 70, in prepare_distribution_metadata\n    reqs = self.req.pep517_backend.get_requires_for_build_wheel()\n  File \"/workspace/runs/BugsInPy-black-10-v0/co/black/env/lib/python3.8/site-packages/pip/_vendor/pep517/wrappers.py\", line 70, in get_requires_for_build_wheel\n    return self._call_hook('get_requires_for_build_wheel', {\n  File \"/workspace/runs/BugsInPy-black-10-v0/co/black/env/lib/python3.8/site-packages/pip/_vendor/pep517/wrappers.py\", line 162, in _call_hook\n    raise BackendUnavailable\npip._vendor.pep517.wrappers.BackendUnavailable\nPIP_FAIL pre-commit==2.2.0\nERROR: sphinx 7.1.2 has requirement docutils<0.21,>=0.18.1, but you'll have docutils 0.15 which is incompatible.\nERROR: sphinx 7.1.2 has requirement docutils<0.21,>=0.18.1, but you'll have docutils 0.15 which is incompatible.\nERROR: sphinx 7.1.2 has requirement requests>=2.25.0, but you'll have requests 2.21.0 which is incompatible.\nERROR: sphinx 7.1.2 has requirement docutils<0.21,>=0.18.1, but you'll have docutils 0.15 which is incompatible.\nERROR: sphinx 7.1.2 has requirement requests>=2.25.0, but you'll have requests 2.21.0 which is incompatible.\nSETUP: touch tests/__init__.py\nPython 3.8.3\n"
+  },
+  "fixed": {
+    "project": "black",
+    "bug": "10",
+    "version": 1,
+    "run_id": "BugsInPy-black-10-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 224,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q tests.test_black.BlackTestCase.test_comment_indentation",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nOK\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q tests.test_black.BlackTestCase.test_comment_indentation",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nOK\n"
+      }
+    ],
+    "checkout_log_tail": "dating files:  75% (448/597)\rUpdating files:  76% (454/597)\rUpdating files:  77% (460/597)\rUpdating files:  78% (466/597)\rUpdating files:  79% (472/597)\rUpdating files:  80% (478/597)\rUpdating files:  81% (484/597)\rUpdating files:  82% (490/597)\rUpdating files:  83% (496/597)\rUpdating files:  84% (502/597)\rUpdating files:  85% (508/597)\rUpdating files:  86% (514/597)\rUpdating files:  87% (520/597)\rUpdating files:  88% (526/597)\rUpdating files:  89% (532/597)\rUpdating files:  90% (538/597)\rUpdating files:  91% (544/597)\rUpdating files:  92% (550/597)\rUpdating files:  93% (556/597)\rUpdating files:  94% (562/597)\rUpdating files:  95% (568/597)\rUpdating files:  96% (574/597)\rUpdating files:  97% (580/597)\rUpdating files:  98% (586/597)\rUpdating files:  99% (592/597)\rUpdating files: 100% (597/597)\rUpdating files: 100% (597/597), done.\nUpdating files: 100% (670/670)\rUpdating files: 100% (670/670), done.\nHEAD is now at 66aa6762 Fix indent calculation with tabs when computing prefixes (#595)\n'/workspace/runs/BugsInPy-black-10-v1/co/black/blib2to3/pgen2/driver.py' -> '/home/bugsinpy/projects/black/bugs/10/blib2to3/pgen2/driver.py'\n'/workspace/runs/BugsInPy-black-10-v1/co/black/tests/test_black.py' -> '/home/bugsinpy/projects/black/bugs/10/tests/test_black.py'\n'/workspace/runs/BugsInPy-black-10-v1/co/black/tests/test_black.py' -> '/home/bugsinpy/projects/black/bugs/10/tests/test_black.py'\nHEAD is now at f6643c4f Fix location of expression.diff in the change notification message (#670)\n",
+    "compile_log_tail": "ERROR: Exception:\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-black-10-v1/co/black/env/lib/python3.8/site-packages/pip/_internal/cli/base_command.py\", line 188, in main\n    status = self.run(options, args)\n  File \"/workspace/runs/BugsInPy-black-10-v1/co/black/env/lib/python3.8/site-packages/pip/_internal/commands/install.py\", line 345, in run\n    resolver.resolve(requirement_set)\n  File \"/workspace/runs/BugsInPy-black-10-v1/co/black/env/lib/python3.8/site-packages/pip/_internal/legacy_resolve.py\", line 196, in resolve\n    self._resolve_one(requirement_set, req)\n  File \"/workspace/runs/BugsInPy-black-10-v1/co/black/env/lib/python3.8/site-packages/pip/_internal/legacy_resolve.py\", line 359, in _resolve_one\n    abstract_dist = self._get_abstract_dist_for(req_to_install)\n  File \"/workspace/runs/BugsInPy-black-10-v1/co/black/env/lib/python3.8/site-packages/pip/_internal/legacy_resolve.py\", line 305, in _get_abstract_dist_for\n    abstract_dist = self.preparer.prepare_linked_requirement(\n  File \"/workspace/runs/BugsInPy-black-10-v1/co/black/env/lib/python3.8/site-packages/pip/_internal/operations/prepare.py\", line 214, in prepare_linked_requirement\n    abstract_dist.prepare_distribution_metadata(\n  File \"/workspace/runs/BugsInPy-black-10-v1/co/black/env/lib/python3.8/site-packages/pip/_internal/distributions/source.py\", line 70, in prepare_distribution_metadata\n    reqs = self.req.pep517_backend.get_requires_for_build_wheel()\n  File \"/workspace/runs/BugsInPy-black-10-v1/co/black/env/lib/python3.8/site-packages/pip/_vendor/pep517/wrappers.py\", line 70, in get_requires_for_build_wheel\n    return self._call_hook('get_requires_for_build_wheel', {\n  File \"/workspace/runs/BugsInPy-black-10-v1/co/black/env/lib/python3.8/site-packages/pip/_vendor/pep517/wrappers.py\", line 162, in _call_hook\n    raise BackendUnavailable\npip._vendor.pep517.wrappers.BackendUnavailable\nPIP_FAIL pre-commit==2.2.0\nERROR: sphinx 7.1.2 has requirement docutils<0.21,>=0.18.1, but you'll have docutils 0.15 which is incompatible.\nERROR: sphinx 7.1.2 has requirement docutils<0.21,>=0.18.1, but you'll have docutils 0.15 which is incompatible.\nERROR: sphinx 7.1.2 has requirement requests>=2.25.0, but you'll have requests 2.21.0 which is incompatible.\nERROR: sphinx 7.1.2 has requirement docutils<0.21,>=0.18.1, but you'll have docutils 0.15 which is incompatible.\nERROR: sphinx 7.1.2 has requirement requests>=2.25.0, but you'll have requests 2.21.0 which is incompatible.\nSETUP: touch tests/__init__.py\nPython 3.8.3\n"
+  },
+  "checked_at": "2026-12-07T19:48:43.173259+00:00"
+}

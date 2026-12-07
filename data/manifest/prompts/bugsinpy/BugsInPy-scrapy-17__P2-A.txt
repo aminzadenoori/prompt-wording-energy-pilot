@@ -1,0 +1,20 @@
+File: scrapy/utils/response.py
+Repair location: response_status_message
+```python
+def response_status_message(status):
+    """Return status code plus status text descriptive message
+
+    >>> response_status_message(200)
+    '200 OK'
+
+    >>> response_status_message(404)
+    '404 Not Found'
+    """
+    return '%s %s' % (status, to_native_str(http.RESPONSES.get(int(status))))
+```
+
+The code provided contains a defect at the specified location. Modify the affected function to correct the erroneous behaviour without altering unrelated functionality.
+
+Solve the task.
+
+Return only the corrected version of the code at the specified repair location in a single Python code block.

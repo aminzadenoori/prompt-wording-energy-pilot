@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-pandas-72",
+  "eligible": false,
+  "reason": "fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0])",
+  "buggy": {
+    "project": "pandas",
+    "bug": "72",
+    "version": 0,
+    "run_id": "BugsInPy-pandas-72-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 1129,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest pandas/tests/frame/indexing/test_categorical.py::TestDataFrameIndexingCategorical::test_setitem_single_row_categorical ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-72-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:143: in <module>\n    from pandas.io.api import (\npandas/io/api.py:8: in <module>\n    from pandas.io.excel import ExcelFile, ExcelWriter, read_excel\npandas/io/excel/__init__.py:4: in <module>\n    from pandas.io.excel._xlsxwriter import _XlsxWriter\npandas/io/excel/_xlsxwriter.py:1: in <module>\n    import pandas._libs.json as json\nE   ModuleNotFoundError: No module named 'pandas._libs.json'\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest pandas/tests/frame/indexing/test_categorical.py::TestDataFrameIndexingCategorical::test_setitem_single_row_categorical ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-72-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:143: in <module>\n    from pandas.io.api import (\npandas/io/api.py:8: in <module>\n    from pandas.io.excel import ExcelFile, ExcelWriter, read_excel\npandas/io/excel/__init__.py:4: in <module>\n    from pandas.io.excel._xlsxwriter import _XlsxWriter\npandas/io/excel/_xlsxwriter.py:1: in <module>\n    import pandas._libs.json as json\nE   ModuleNotFoundError: No module named 'pandas._libs.json'\n"
+      }
+    ],
+    "checkout_log_tail": ")\rUpdating files:  71% (1874/2639)\rUpdating files:  72% (1901/2639)\rUpdating files:  73% (1927/2639)\rUpdating files:  74% (1953/2639)\rUpdating files:  75% (1980/2639)\rUpdating files:  76% (2006/2639)\rUpdating files:  77% (2033/2639)\rUpdating files:  78% (2059/2639)\rUpdating files:  79% (2085/2639)\rUpdating files:  79% (2105/2639)\rUpdating files:  80% (2112/2639)\rUpdating files:  81% (2138/2639)\rUpdating files:  82% (2164/2639)\rUpdating files:  83% (2191/2639)\rUpdating files:  84% (2217/2639)\rUpdating files:  85% (2244/2639)\rUpdating files:  86% (2270/2639)\rUpdating files:  87% (2296/2639)\rUpdating files:  88% (2323/2639)\rUpdating files:  89% (2349/2639)\rUpdating files:  89% (2372/2639)\rUpdating files:  90% (2376/2639)\rUpdating files:  91% (2402/2639)\rUpdating files:  92% (2428/2639)\rUpdating files:  93% (2455/2639)\rUpdating files:  94% (2481/2639)\rUpdating files:  95% (2508/2639)\rUpdating files:  96% (2534/2639)\rUpdating files:  97% (2560/2639)\rUpdating files:  98% (2587/2639)\rUpdating files:  99% (2613/2639)\rUpdating files: 100% (2639/2639)\rUpdating files: 100% (2639/2639), done.\nHEAD is now at 0c50950f2a BUG: GH25495 incorrect dtype when using .loc to set Categorical value for column in 1-row DataFrame (#29393)\n'/workspace/runs/BugsInPy-pandas-72-v0/co/pandas/pandas/tests/frame/indexing/test_categorical.py' -> '/home/bugsinpy/projects/pandas/bugs/72/pandas/tests/frame/indexing/test_categorical.py'\nHEAD is now at a9b61a9c33 API: DataFrame.take always returns a copy (#30784)\n",
+    "compile_log_tail": "3.8/pandas/_libs/src/ujson/lib\ngcc -pthread -B /workspace/pythons/3.8.3/compiler_compat -Wl,--sysroot=/ -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes -fPIC -DNPY_NO_DEPRECATED_API=0 -Ipandas/_libs/src/ujson/python -Ipandas/_libs/src/ujson/lib -Ipandas/_libs/src/datetime -I/workspace/runs/BugsInPy-pandas-72-v0/co/pandas/env/lib/python3.8/site-packages/numpy/core/include -I/workspace/runs/BugsInPy-pandas-72-v0/co/pandas/env/include -I/workspace/pythons/3.8.3/include/python3.8 -c pandas/_libs/src/ujson/python/ujson.c -o build/temp.linux-x86_64-3.8/pandas/_libs/src/ujson/python/ujson.o -D_GNU_SOURCE\ngcc -pthread -B /workspace/pythons/3.8.3/compiler_compat -Wl,--sysroot=/ -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes -fPIC -DNPY_NO_DEPRECATED_API=0 -Ipandas/_libs/src/ujson/python -Ipandas/_libs/src/ujson/lib -Ipandas/_libs/src/datetime -I/workspace/runs/BugsInPy-pandas-72-v0/co/pandas/env/lib/python3.8/site-packages/numpy/core/include -I/workspace/runs/BugsInPy-pandas-72-v0/co/pandas/env/include -I/workspace/pythons/3.8.3/include/python3.8 -c pandas/_libs/src/ujson/python/objToJSON.c -o build/temp.linux-x86_64-3.8/pandas/_libs/src/ujson/python/objToJSON.o -D_GNU_SOURCE\npandas/_libs/src/ujson/python/objToJSON.c: In function ‘NpyArr_encodeLabels’:\npandas/_libs/src/ujson/python/objToJSON.c:1448:52: error: passing argument 1 of ‘PyDateTimeToEpoch’ from incompatible pointer type [-Wincompatible-pointer-types]\n 1448 |                     nanosecVal = PyDateTimeToEpoch(item, NPY_FR_ns);\n      |                                                    ^~~~\n      |                                                    |\n      |                                                    PyObject * {aka struct _object *}\nIn file included from pandas/_libs/src/ujson/python/objToJSON.c:48:\npandas/_libs/src/ujson/python/date_conversions.h:29:49: note: expected ‘PyDateTime_Date *’ but argument is of type ‘PyObject *’ {aka ‘struct _object *’}\n   29 | npy_datetime PyDateTimeToEpoch(PyDateTime_Date *dt, NPY_DATETIMEUNIT base);\n      |                                ~~~~~~~~~~~~~~~~~^~\npandas/_libs/src/ujson/python/objToJSON.c: In function ‘initObjToJSON’:\npandas/_libs/src/ujson/python/objToJSON.c:180:1: warning: control reaches end of non-void function [-Wreturn-type]\n  180 | }\n      | ^\nwarning: pandas/_libs/groupby.pyx:1087:26: Unreachable code\nwarning: pandas/_libs/window/aggregations.pyx:60:4: Buffer unpacking not optimized away.\nwarning: pandas/_libs/window/aggregations.pyx:60:4: Buffer unpacking not optimized away.\nwarning: pandas/_libs/window/aggregations.pyx:60:36: Buffer unpacking not optimized away.\nwarning: pandas/_libs/window/aggregations.pyx:60:36: Buffer unpacking not optimized away.\nerror: command 'gcc' failed with exit status 1\nSETUP_FAIL python setup.py build_ext --inplace -j 0\nERROR: python-discovery 1.6.1 has requirement filelock>=3.15.4, but you'll have filelock 3.0.12 which is incompatible.\nPython 3.8.3\n"
+  },
+  "fixed": {
+    "project": "pandas",
+    "bug": "72",
+    "version": 1,
+    "run_id": "BugsInPy-pandas-72-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 1201,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest pandas/tests/frame/indexing/test_categorical.py::TestDataFrameIndexingCategorical::test_setitem_single_row_categorical ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-72-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:143: in <module>\n    from pandas.io.api import (\npandas/io/api.py:8: in <module>\n    from pandas.io.excel import ExcelFile, ExcelWriter, read_excel\npandas/io/excel/__init__.py:4: in <module>\n    from pandas.io.excel._xlsxwriter import _XlsxWriter\npandas/io/excel/_xlsxwriter.py:1: in <module>\n    import pandas._libs.json as json\nE   ModuleNotFoundError: No module named 'pandas._libs.json'\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest pandas/tests/frame/indexing/test_categorical.py::TestDataFrameIndexingCategorical::test_setitem_single_row_categorical ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-72-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:143: in <module>\n    from pandas.io.api import (\npandas/io/api.py:8: in <module>\n    from pandas.io.excel import ExcelFile, ExcelWriter, read_excel\npandas/io/excel/__init__.py:4: in <module>\n    from pandas.io.excel._xlsxwriter import _XlsxWriter\npandas/io/excel/_xlsxwriter.py:1: in <module>\n    import pandas._libs.json as json\nE   ModuleNotFoundError: No module named 'pandas._libs.json'\n"
+      }
+    ],
+    "checkout_log_tail": "g files:  85% (2244/2639)\rUpdating files:  86% (2270/2639)\rUpdating files:  87% (2296/2639)\rUpdating files:  88% (2323/2639)\rUpdating files:  89% (2349/2639)\rUpdating files:  90% (2376/2639)\rUpdating files:  91% (2402/2639)\rUpdating files:  92% (2428/2639)\rUpdating files:  92% (2429/2639)\rUpdating files:  93% (2455/2639)\rUpdating files:  94% (2481/2639)\rUpdating files:  95% (2508/2639)\rUpdating files:  96% (2534/2639)\rUpdating files:  97% (2560/2639)\rUpdating files:  98% (2587/2639)\rUpdating files:  99% (2613/2639)\rUpdating files: 100% (2639/2639)\rUpdating files: 100% (2639/2639), done.\nHEAD is now at 0c50950f2a BUG: GH25495 incorrect dtype when using .loc to set Categorical value for column in 1-row DataFrame (#29393)\n'/workspace/runs/BugsInPy-pandas-72-v1/co/pandas/doc/source/whatsnew/v1.0.0.rst' -> '/home/bugsinpy/projects/pandas/bugs/72/doc/source/whatsnew/v1.0.0.rst'\n'/workspace/runs/BugsInPy-pandas-72-v1/co/pandas/pandas/core/internals/blocks.py' -> '/home/bugsinpy/projects/pandas/bugs/72/pandas/core/internals/blocks.py'\n'/workspace/runs/BugsInPy-pandas-72-v1/co/pandas/pandas/tests/frame/indexing/test_categorical.py' -> '/home/bugsinpy/projects/pandas/bugs/72/pandas/tests/frame/indexing/test_categorical.py'\n'/workspace/runs/BugsInPy-pandas-72-v1/co/pandas/pandas/tests/frame/indexing/test_categorical.py' -> '/home/bugsinpy/projects/pandas/bugs/72/pandas/tests/frame/indexing/test_categorical.py'\nHEAD is now at a9b61a9c33 API: DataFrame.take always returns a copy (#30784)\n",
+    "compile_log_tail": "3.8/pandas/_libs/src/ujson/lib\ngcc -pthread -B /workspace/pythons/3.8.3/compiler_compat -Wl,--sysroot=/ -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes -fPIC -DNPY_NO_DEPRECATED_API=0 -Ipandas/_libs/src/ujson/python -Ipandas/_libs/src/ujson/lib -Ipandas/_libs/src/datetime -I/workspace/runs/BugsInPy-pandas-72-v1/co/pandas/env/lib/python3.8/site-packages/numpy/core/include -I/workspace/runs/BugsInPy-pandas-72-v1/co/pandas/env/include -I/workspace/pythons/3.8.3/include/python3.8 -c pandas/_libs/src/ujson/python/ujson.c -o build/temp.linux-x86_64-3.8/pandas/_libs/src/ujson/python/ujson.o -D_GNU_SOURCE\ngcc -pthread -B /workspace/pythons/3.8.3/compiler_compat -Wl,--sysroot=/ -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes -fPIC -DNPY_NO_DEPRECATED_API=0 -Ipandas/_libs/src/ujson/python -Ipandas/_libs/src/ujson/lib -Ipandas/_libs/src/datetime -I/workspace/runs/BugsInPy-pandas-72-v1/co/pandas/env/lib/python3.8/site-packages/numpy/core/include -I/workspace/runs/BugsInPy-pandas-72-v1/co/pandas/env/include -I/workspace/pythons/3.8.3/include/python3.8 -c pandas/_libs/src/ujson/python/objToJSON.c -o build/temp.linux-x86_64-3.8/pandas/_libs/src/ujson/python/objToJSON.o -D_GNU_SOURCE\npandas/_libs/src/ujson/python/objToJSON.c: In function ‘NpyArr_encodeLabels’:\npandas/_libs/src/ujson/python/objToJSON.c:1448:52: error: passing argument 1 of ‘PyDateTimeToEpoch’ from incompatible pointer type [-Wincompatible-pointer-types]\n 1448 |                     nanosecVal = PyDateTimeToEpoch(item, NPY_FR_ns);\n      |                                                    ^~~~\n      |                                                    |\n      |                                                    PyObject * {aka struct _object *}\nIn file included from pandas/_libs/src/ujson/python/objToJSON.c:48:\npandas/_libs/src/ujson/python/date_conversions.h:29:49: note: expected ‘PyDateTime_Date *’ but argument is of type ‘PyObject *’ {aka ‘struct _object *’}\n   29 | npy_datetime PyDateTimeToEpoch(PyDateTime_Date *dt, NPY_DATETIMEUNIT base);\n      |                                ~~~~~~~~~~~~~~~~~^~\npandas/_libs/src/ujson/python/objToJSON.c: In function ‘initObjToJSON’:\npandas/_libs/src/ujson/python/objToJSON.c:180:1: warning: control reaches end of non-void function [-Wreturn-type]\n  180 | }\n      | ^\nwarning: pandas/_libs/groupby.pyx:1087:26: Unreachable code\nwarning: pandas/_libs/window/aggregations.pyx:60:4: Buffer unpacking not optimized away.\nwarning: pandas/_libs/window/aggregations.pyx:60:4: Buffer unpacking not optimized away.\nwarning: pandas/_libs/window/aggregations.pyx:60:36: Buffer unpacking not optimized away.\nwarning: pandas/_libs/window/aggregations.pyx:60:36: Buffer unpacking not optimized away.\nerror: command 'gcc' failed with exit status 1\nSETUP_FAIL python setup.py build_ext --inplace -j 0\nERROR: python-discovery 1.6.1 has requirement filelock>=3.15.4, but you'll have filelock 3.0.12 which is incompatible.\nPython 3.8.3\n"
+  },
+  "checked_at": "2026-12-07T21:49:21.239935+00:00"
+}

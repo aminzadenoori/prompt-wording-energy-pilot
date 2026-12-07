@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-black-13",
+  "eligible": true,
+  "reason": "eligible (tests fail on buggy, pass on fixed, both repeats)",
+  "buggy": {
+    "project": "black",
+    "bug": "13",
+    "version": 0,
+    "run_id": "BugsInPy-black-13-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 223,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q tests.test_black.BlackTestCase.test_python37",
+        "exit_code": 1,
+        "output_tail": "======================================================================\nERROR: test_python37 (tests.test_black.BlackTestCase)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/pythons/3.8.3/lib/python3.8/unittest/mock.py\", line 1325, in patched\n    return func(*newargs, **newkeywargs)\n  File \"/workspace/runs/BugsInPy-black-13-v0/co/black/tests/test_black.py\", line 417, in test_python37\n    actual = fs(source)\n  File \"/workspace/runs/BugsInPy-black-13-v0/co/black/black.py\", line 610, in format_str\n    src_node = lib2to3_parse(src_contents)\n  File \"/workspace/runs/BugsInPy-black-13-v0/co/black/black.py\", line 681, in lib2to3_parse\n    raise exc from None\nValueError: Cannot parse: 4:16:     return (i*2 async for i in arange(42))\n\n----------------------------------------------------------------------\nRan 1 test in 0.004s\n\nFAILED (errors=1)\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q tests.test_black.BlackTestCase.test_python37",
+        "exit_code": 1,
+        "output_tail": "======================================================================\nERROR: test_python37 (tests.test_black.BlackTestCase)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/pythons/3.8.3/lib/python3.8/unittest/mock.py\", line 1325, in patched\n    return func(*newargs, **newkeywargs)\n  File \"/workspace/runs/BugsInPy-black-13-v0/co/black/tests/test_black.py\", line 417, in test_python37\n    actual = fs(source)\n  File \"/workspace/runs/BugsInPy-black-13-v0/co/black/black.py\", line 610, in format_str\n    src_node = lib2to3_parse(src_contents)\n  File \"/workspace/runs/BugsInPy-black-13-v0/co/black/black.py\", line 681, in lib2to3_parse\n    raise exc from None\nValueError: Cannot parse: 4:16:     return (i*2 async for i in arange(42))\n\n----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nFAILED (errors=1)\n"
+      }
+    ],
+    "checkout_log_tail": "Updating files:  68% (406/597)\rUpdating files:  69% (412/597)\rUpdating files:  70% (418/597)\rUpdating files:  71% (424/597)\rUpdating files:  72% (430/597)\rUpdating files:  73% (436/597)\rUpdating files:  74% (442/597)\rUpdating files:  75% (448/597)\rUpdating files:  76% (454/597)\rUpdating files:  77% (460/597)\rUpdating files:  78% (466/597)\rUpdating files:  79% (472/597)\rUpdating files:  80% (478/597)\rUpdating files:  81% (484/597)\rUpdating files:  82% (490/597)\rUpdating files:  83% (496/597)\rUpdating files:  84% (502/597)\rUpdating files:  85% (508/597)\rUpdating files:  86% (514/597)\rUpdating files:  87% (520/597)\rUpdating files:  88% (526/597)\rUpdating files:  89% (532/597)\rUpdating files:  90% (538/597)\rUpdating files:  91% (544/597)\rUpdating files:  92% (550/597)\rUpdating files:  93% (556/597)\rUpdating files:  94% (562/597)\rUpdating files:  95% (568/597)\rUpdating files:  96% (574/597)\rUpdating files:  97% (580/597)\rUpdating files:  98% (586/597)\rUpdating files:  99% (592/597)\rUpdating files: 100% (597/597)\rUpdating files: 100% (597/597), done.\nHEAD is now at 88368936 Support parsing of async generators in non-async functions (#165)\n'/workspace/runs/BugsInPy-black-13-v0/co/black/tests/data/python37.py' -> '/home/bugsinpy/projects/black/bugs/13/tests/data/python37.py'\n'/workspace/runs/BugsInPy-black-13-v0/co/black/tests/test_black.py' -> '/home/bugsinpy/projects/black/bugs/13/tests/test_black.py'\nHEAD is now at b719d85c autodetect Python 3.6 on the basis of underscores (#461)\n",
+    "compile_log_tail": "ERROR: Exception:\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-black-13-v0/co/black/env/lib/python3.8/site-packages/pip/_internal/cli/base_command.py\", line 188, in main\n    status = self.run(options, args)\n  File \"/workspace/runs/BugsInPy-black-13-v0/co/black/env/lib/python3.8/site-packages/pip/_internal/commands/install.py\", line 345, in run\n    resolver.resolve(requirement_set)\n  File \"/workspace/runs/BugsInPy-black-13-v0/co/black/env/lib/python3.8/site-packages/pip/_internal/legacy_resolve.py\", line 196, in resolve\n    self._resolve_one(requirement_set, req)\n  File \"/workspace/runs/BugsInPy-black-13-v0/co/black/env/lib/python3.8/site-packages/pip/_internal/legacy_resolve.py\", line 359, in _resolve_one\n    abstract_dist = self._get_abstract_dist_for(req_to_install)\n  File \"/workspace/runs/BugsInPy-black-13-v0/co/black/env/lib/python3.8/site-packages/pip/_internal/legacy_resolve.py\", line 305, in _get_abstract_dist_for\n    abstract_dist = self.preparer.prepare_linked_requirement(\n  File \"/workspace/runs/BugsInPy-black-13-v0/co/black/env/lib/python3.8/site-packages/pip/_internal/operations/prepare.py\", line 214, in prepare_linked_requirement\n    abstract_dist.prepare_distribution_metadata(\n  File \"/workspace/runs/BugsInPy-black-13-v0/co/black/env/lib/python3.8/site-packages/pip/_internal/distributions/source.py\", line 70, in prepare_distribution_metadata\n    reqs = self.req.pep517_backend.get_requires_for_build_wheel()\n  File \"/workspace/runs/BugsInPy-black-13-v0/co/black/env/lib/python3.8/site-packages/pip/_vendor/pep517/wrappers.py\", line 70, in get_requires_for_build_wheel\n    return self._call_hook('get_requires_for_build_wheel', {\n  File \"/workspace/runs/BugsInPy-black-13-v0/co/black/env/lib/python3.8/site-packages/pip/_vendor/pep517/wrappers.py\", line 162, in _call_hook\n    raise BackendUnavailable\npip._vendor.pep517.wrappers.BackendUnavailable\nPIP_FAIL pre-commit==2.2.0\nERROR: sphinx 7.1.2 has requirement docutils<0.21,>=0.18.1, but you'll have docutils 0.15 which is incompatible.\nERROR: sphinx 7.1.2 has requirement docutils<0.21,>=0.18.1, but you'll have docutils 0.15 which is incompatible.\nERROR: sphinx 7.1.2 has requirement requests>=2.25.0, but you'll have requests 2.21.0 which is incompatible.\nERROR: sphinx 7.1.2 has requirement docutils<0.21,>=0.18.1, but you'll have docutils 0.15 which is incompatible.\nERROR: sphinx 7.1.2 has requirement requests>=2.25.0, but you'll have requests 2.21.0 which is incompatible.\nSETUP: touch tests/__init__.py\nPython 3.8.3\n"
+  },
+  "fixed": {
+    "project": "black",
+    "bug": "13",
+    "version": 1,
+    "run_id": "BugsInPy-black-13-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 226,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q tests.test_black.BlackTestCase.test_python37",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.004s\n\nOK\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q tests.test_black.BlackTestCase.test_python37",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.004s\n\nOK\n"
+      }
+    ],
+    "checkout_log_tail": "iles:  81% (484/597)\rUpdating files:  82% (490/597)\rUpdating files:  83% (496/597)\rUpdating files:  84% (502/597)\rUpdating files:  85% (508/597)\rUpdating files:  86% (514/597)\rUpdating files:  87% (520/597)\rUpdating files:  88% (526/597)\rUpdating files:  89% (532/597)\rUpdating files:  90% (538/597)\rUpdating files:  91% (544/597)\rUpdating files:  92% (550/597)\rUpdating files:  93% (556/597)\rUpdating files:  94% (562/597)\rUpdating files:  95% (568/597)\rUpdating files:  96% (574/597)\rUpdating files:  97% (580/597)\rUpdating files:  98% (586/597)\rUpdating files:  99% (592/597)\rUpdating files: 100% (597/597)\rUpdating files: 100% (597/597), done.\nHEAD is now at 88368936 Support parsing of async generators in non-async functions (#165)\n'/workspace/runs/BugsInPy-black-13-v1/co/black/blib2to3/pgen2/tokenize.py' -> '/home/bugsinpy/projects/black/bugs/13/blib2to3/pgen2/tokenize.py'\n'/workspace/runs/BugsInPy-black-13-v1/co/black/tests/data/python37.py' -> '/home/bugsinpy/projects/black/bugs/13/tests/data/python37.py'\n'/workspace/runs/BugsInPy-black-13-v1/co/black/tests/test_black.py' -> '/home/bugsinpy/projects/black/bugs/13/tests/test_black.py'\n'/workspace/runs/BugsInPy-black-13-v1/co/black/tests/data/python37.py' -> '/home/bugsinpy/projects/black/bugs/13/tests/data/python37.py'\n'/workspace/runs/BugsInPy-black-13-v1/co/black/tests/test_black.py' -> '/home/bugsinpy/projects/black/bugs/13/tests/test_black.py'\nHEAD is now at b719d85c autodetect Python 3.6 on the basis of underscores (#461)\n",
+    "compile_log_tail": "ERROR: Exception:\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-black-13-v1/co/black/env/lib/python3.8/site-packages/pip/_internal/cli/base_command.py\", line 188, in main\n    status = self.run(options, args)\n  File \"/workspace/runs/BugsInPy-black-13-v1/co/black/env/lib/python3.8/site-packages/pip/_internal/commands/install.py\", line 345, in run\n    resolver.resolve(requirement_set)\n  File \"/workspace/runs/BugsInPy-black-13-v1/co/black/env/lib/python3.8/site-packages/pip/_internal/legacy_resolve.py\", line 196, in resolve\n    self._resolve_one(requirement_set, req)\n  File \"/workspace/runs/BugsInPy-black-13-v1/co/black/env/lib/python3.8/site-packages/pip/_internal/legacy_resolve.py\", line 359, in _resolve_one\n    abstract_dist = self._get_abstract_dist_for(req_to_install)\n  File \"/workspace/runs/BugsInPy-black-13-v1/co/black/env/lib/python3.8/site-packages/pip/_internal/legacy_resolve.py\", line 305, in _get_abstract_dist_for\n    abstract_dist = self.preparer.prepare_linked_requirement(\n  File \"/workspace/runs/BugsInPy-black-13-v1/co/black/env/lib/python3.8/site-packages/pip/_internal/operations/prepare.py\", line 214, in prepare_linked_requirement\n    abstract_dist.prepare_distribution_metadata(\n  File \"/workspace/runs/BugsInPy-black-13-v1/co/black/env/lib/python3.8/site-packages/pip/_internal/distributions/source.py\", line 70, in prepare_distribution_metadata\n    reqs = self.req.pep517_backend.get_requires_for_build_wheel()\n  File \"/workspace/runs/BugsInPy-black-13-v1/co/black/env/lib/python3.8/site-packages/pip/_vendor/pep517/wrappers.py\", line 70, in get_requires_for_build_wheel\n    return self._call_hook('get_requires_for_build_wheel', {\n  File \"/workspace/runs/BugsInPy-black-13-v1/co/black/env/lib/python3.8/site-packages/pip/_vendor/pep517/wrappers.py\", line 162, in _call_hook\n    raise BackendUnavailable\npip._vendor.pep517.wrappers.BackendUnavailable\nPIP_FAIL pre-commit==2.2.0\nERROR: sphinx 7.1.2 has requirement docutils<0.21,>=0.18.1, but you'll have docutils 0.15 which is incompatible.\nERROR: sphinx 7.1.2 has requirement docutils<0.21,>=0.18.1, but you'll have docutils 0.15 which is incompatible.\nERROR: sphinx 7.1.2 has requirement requests>=2.25.0, but you'll have requests 2.21.0 which is incompatible.\nERROR: sphinx 7.1.2 has requirement docutils<0.21,>=0.18.1, but you'll have docutils 0.15 which is incompatible.\nERROR: sphinx 7.1.2 has requirement requests>=2.25.0, but you'll have requests 2.21.0 which is incompatible.\nSETUP: touch tests/__init__.py\nPython 3.8.3\n"
+  },
+  "checked_at": "2026-12-07T19:50:28.657354+00:00"
+}

@@ -1,0 +1,7 @@
+Requirement: The response time shall be fast enough to maintain the flow of the game. The response time shall be no more than 2 seconds for 95% of responses and no more than 4% for the remaining responses.
+
+Classify the provided requirement as functional if it describes a system function, or as non-functional if it describes a quality characteristic or constraint.
+
+Solve the task.
+
+Return only one label: F or NF.

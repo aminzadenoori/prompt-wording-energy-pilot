@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-youtube-dl-11",
+  "eligible": true,
+  "reason": "eligible (tests fail on buggy, pass on fixed, both repeats)",
+  "buggy": {
+    "project": "youtube-dl",
+    "bug": "11",
+    "version": 0,
+    "run_id": "BugsInPy-youtube-dl-11-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.4",
+    "python_used": "3.7.3",
+    "replacement": "",
+    "seconds": 20,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q test.test_utils.TestUtil.test_str_to_int",
+        "exit_code": 1,
+        "output_tail": "======================================================================\nERROR: test_str_to_int (test.test_utils.TestUtil)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-youtube-dl-11-v0/co/youtube-dl/test/test_utils.py\", line 502, in test_str_to_int\n    self.assertEqual(str_to_int(523), 523)\n  File \"/workspace/runs/BugsInPy-youtube-dl-11-v0/co/youtube-dl/youtube_dl/utils.py\", line 3524, in str_to_int\n    int_str = re.sub(r'[,\\.\\+]', '', int_str)\n  File \"/workspace/pythons/3.7.3/lib/python3.7/re.py\", line 192, in sub\n    return _compile(pattern, flags).sub(repl, string, count)\nTypeError: expected string or bytes-like object\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (errors=1)\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q test.test_utils.TestUtil.test_str_to_int",
+        "exit_code": 1,
+        "output_tail": "======================================================================\nERROR: test_str_to_int (test.test_utils.TestUtil)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-youtube-dl-11-v0/co/youtube-dl/test/test_utils.py\", line 502, in test_str_to_int\n    self.assertEqual(str_to_int(523), 523)\n  File \"/workspace/runs/BugsInPy-youtube-dl-11-v0/co/youtube-dl/youtube_dl/utils.py\", line 3524, in str_to_int\n    int_str = re.sub(r'[,\\.\\+]', '', int_str)\n  File \"/workspace/pythons/3.7.3/lib/python3.7/re.py\", line 192, in sub\n    return _compile(pattern, flags).sub(repl, string, count)\nTypeError: expected string or bytes-like object\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (errors=1)\n"
+      }
+    ],
+    "checkout_log_tail": "g files:  62% (279/449)\rUpdating files:  63% (283/449)\rUpdating files:  64% (288/449)\rUpdating files:  65% (292/449)\rUpdating files:  66% (297/449)\rUpdating files:  67% (301/449)\rUpdating files:  68% (306/449)\rUpdating files:  69% (310/449)\rUpdating files:  70% (315/449)\rUpdating files:  71% (319/449)\rUpdating files:  72% (324/449)\rUpdating files:  73% (328/449)\rUpdating files:  74% (333/449)\rUpdating files:  75% (337/449)\rUpdating files:  76% (342/449)\rUpdating files:  77% (346/449)\rUpdating files:  78% (351/449)\rUpdating files:  79% (355/449)\rUpdating files:  80% (360/449)\rUpdating files:  81% (364/449)\rUpdating files:  82% (369/449)\rUpdating files:  83% (373/449)\rUpdating files:  84% (378/449)\rUpdating files:  85% (382/449)\rUpdating files:  86% (387/449)\rUpdating files:  87% (391/449)\rUpdating files:  88% (396/449)\rUpdating files:  89% (400/449)\rUpdating files:  90% (405/449)\rUpdating files:  91% (409/449)\rUpdating files:  92% (414/449)\rUpdating files:  93% (418/449)\rUpdating files:  94% (423/449)\rUpdating files:  95% (427/449)\rUpdating files:  96% (432/449)\rUpdating files:  97% (436/449)\rUpdating files:  98% (441/449)\rUpdating files:  99% (445/449)\rUpdating files: 100% (449/449)\rUpdating files: 100% (449/449), done.\nHEAD is now at 348c6bf1c [utils] handle int values passed to str_to_int\n'/workspace/runs/BugsInPy-youtube-dl-11-v0/co/youtube-dl/test/test_utils.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/11/test/test_utils.py'\nHEAD is now at b568561eb release 2019.11.28\n",
+    "compile_log_tail": "Python 3.7.3\n"
+  },
+  "fixed": {
+    "project": "youtube-dl",
+    "bug": "11",
+    "version": 1,
+    "run_id": "BugsInPy-youtube-dl-11-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.4",
+    "python_used": "3.7.3",
+    "replacement": "",
+    "seconds": 20,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q test.test_utils.TestUtil.test_str_to_int",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q test.test_utils.TestUtil.test_str_to_int",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+      }
+    ],
+    "checkout_log_tail": "1% (319/449)\rUpdating files:  72% (324/449)\rUpdating files:  73% (328/449)\rUpdating files:  74% (333/449)\rUpdating files:  75% (337/449)\rUpdating files:  76% (342/449)\rUpdating files:  77% (346/449)\rUpdating files:  78% (351/449)\rUpdating files:  79% (355/449)\rUpdating files:  80% (360/449)\rUpdating files:  81% (364/449)\rUpdating files:  82% (369/449)\rUpdating files:  83% (373/449)\rUpdating files:  84% (378/449)\rUpdating files:  85% (382/449)\rUpdating files:  86% (387/449)\rUpdating files:  87% (391/449)\rUpdating files:  88% (396/449)\rUpdating files:  89% (400/449)\rUpdating files:  90% (405/449)\rUpdating files:  91% (409/449)\rUpdating files:  92% (414/449)\rUpdating files:  93% (418/449)\rUpdating files:  94% (423/449)\rUpdating files:  95% (427/449)\rUpdating files:  96% (432/449)\rUpdating files:  97% (436/449)\rUpdating files:  98% (441/449)\rUpdating files:  99% (445/449)\rUpdating files: 100% (449/449)\rUpdating files: 100% (449/449), done.\nHEAD is now at 348c6bf1c [utils] handle int values passed to str_to_int\n'/workspace/runs/BugsInPy-youtube-dl-11-v1/co/youtube-dl/test/test_utils.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/11/test/test_utils.py'\n'/workspace/runs/BugsInPy-youtube-dl-11-v1/co/youtube-dl/youtube_dl/utils.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/11/youtube_dl/utils.py'\n'/workspace/runs/BugsInPy-youtube-dl-11-v1/co/youtube-dl/test/test_utils.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/11/test/test_utils.py'\nHEAD is now at b568561eb release 2019.11.28\n",
+    "compile_log_tail": "Python 3.7.3\n"
+  },
+  "checked_at": "2026-12-07T21:35:52.153639+00:00"
+}

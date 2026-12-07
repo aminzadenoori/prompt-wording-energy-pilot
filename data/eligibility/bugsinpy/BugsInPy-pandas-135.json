@@ -1,0 +1,94 @@
+{
+  "item_id": "BugsInPy-pandas-135",
+  "eligible": false,
+  "reason": "fixed version: bug's tests do not all pass (repeat 1: failing cmd [0, 1]; repeat 2: failing cmd [0, 1])",
+  "buggy": {
+    "project": "pandas",
+    "bug": "135",
+    "version": 0,
+    "run_id": "BugsInPy-pandas-135-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 921,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-135-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:34: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 1,
+        "index": 1,
+        "command": "pytest pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg_ea_method ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-135-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:34: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-135-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:34: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 2,
+        "index": 1,
+        "command": "pytest pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg_ea_method ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-135-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:34: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      }
+    ],
+    "checkout_log_tail": "099/2997)\rUpdating files:  71% (2128/2997)\rUpdating files:  72% (2158/2997)\rUpdating files:  73% (2188/2997)\rUpdating files:  74% (2218/2997)\rUpdating files:  75% (2248/2997)\rUpdating files:  76% (2278/2997)\rUpdating files:  77% (2308/2997)\rUpdating files:  78% (2338/2997)\rUpdating files:  79% (2368/2997)\rUpdating files:  79% (2369/2997)\rUpdating files:  80% (2398/2997)\rUpdating files:  81% (2428/2997)\rUpdating files:  82% (2458/2997)\rUpdating files:  83% (2488/2997)\rUpdating files:  84% (2518/2997)\rUpdating files:  85% (2548/2997)\rUpdating files:  86% (2578/2997)\rUpdating files:  87% (2608/2997)\rUpdating files:  88% (2638/2997)\rUpdating files:  89% (2668/2997)\rUpdating files:  89% (2684/2997)\rUpdating files:  90% (2698/2997)\rUpdating files:  91% (2728/2997)\rUpdating files:  92% (2758/2997)\rUpdating files:  93% (2788/2997)\rUpdating files:  94% (2818/2997)\rUpdating files:  95% (2848/2997)\rUpdating files:  96% (2878/2997)\rUpdating files:  97% (2908/2997)\rUpdating files:  98% (2938/2997)\rUpdating files:  99% (2968/2997)\rUpdating files:  99% (2977/2997)\rUpdating files: 100% (2997/2997)\rUpdating files: 100% (2997/2997), done.\nHEAD is now at f41219179d BUG/TST: ensure groupby.agg preserves extension dtype (#29144)\n'/workspace/runs/BugsInPy-pandas-135-v0/co/pandas/pandas/tests/extension/decimal/test_decimal.py' -> '/home/bugsinpy/projects/pandas/bugs/135/pandas/tests/extension/decimal/test_decimal.py'\nHEAD is now at 0df22b6de6 Remove TestData from series-tests test_repr.py (#29148)\n",
+    "compile_log_tail": "int’} and ‘__pyx_t_5numpy_uint64_t’ {aka ‘long unsigned int’} [-Wsign-compare]\n13069 |   for (__pyx_t_1 = 0; __pyx_t_1 < __pyx_t_9; __pyx_t_1+=1) {\n      |                                 ^\npandas/_libs/parsers.c: In function ‘__pyx_f_6pandas_5_libs_7parsers__try_double’:\npandas/_libs/parsers.c:23888:107: error: passing argument 2 of ‘__pyx_f_6pandas_5_libs_7parsers__try_double_nogil’ from incompatible pointer type [-Wincompatible-pointer-types]\n23888 |           __pyx_v_error = __pyx_f_6pandas_5_libs_7parsers__try_double_nogil(__pyx_v_parser, __pyx_v_parser->double_converter_nogil, __pyx_v_col, __pyx_v_line_start, __pyx_v_line_end, __pyx_v_na_filter, __pyx_v_na_hashset, __pyx_v_use_na_flist, __pyx_v_na_fset, __pyx_v_NA, __pyx_v_data, (&__pyx_v_na_count));\n      |                                                                                             ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                                                                           |\n      |                                                                                                           double (*)(const char *, char **, char,  char,  char,  int)\npandas/_libs/parsers.c:2699:88: note: expected ‘__pyx_t_5numpy_float64_t (*)(const char *, char **, char,  char,  char,  int,  int *, int *)’ {aka ‘double (*)(const char *, char **, char,  char,  char,  int,  int *, int *)’} but argument is of type ‘double (*)(const char *, char **, char,  char,  char,  int)’\n 2699 | static CYTHON_INLINE int __pyx_f_6pandas_5_libs_7parsers__try_double_nogil(parser_t *, __pyx_t_5numpy_float64_t (*)(char const *, char **, char, char, char, int, int *, int *), int, int, int, int, kh_str_starts_t *, int, kh_float64_t const *, __pyx_t_5numpy_float64_t, __pyx_t_5numpy_float64_t *, int *); /*proto*/\n      |                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nwarning: pandas/_libs/algos_common_helper.pxi:38:26: Unreachable code\nwarning: pandas/_libs/algos_common_helper.pxi:38:26: Unreachable code\nwarning: pandas/_libs/algos_common_helper.pxi:38:26: Unreachable code\nwarning: pandas/_libs/algos_common_helper.pxi:38:26: Unreachable code\nwarning: pandas/_libs/algos_common_helper.pxi:38:26: Unreachable code\nwarning: pandas/_libs/algos_common_helper.pxi:38:26: Unreachable code\nwarning: pandas/_libs/groupby.pyx:1071:26: Unreachable code\nwarning: pandas/_libs/groupby.pyx:1278:32: Unreachable code\nwarning: pandas/_libs/groupby.pyx:1349:32: Unreachable code\nwarning: pandas/_libs/parsers.pyx:1727:34: Casting a GIL-requiring function into a nogil function circumvents GIL validation\nerror: command 'gcc' failed with exit status 1\nSETUP_FAIL python setup.py build_ext --inplace -j 0\nERROR: python-discovery 1.6.1 has requirement filelock>=3.15.4, but you'll have filelock 3.0.12 which is incompatible.\nPython 3.8.3\n"
+  },
+  "fixed": {
+    "project": "pandas",
+    "bug": "135",
+    "version": 1,
+    "run_id": "BugsInPy-pandas-135-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 1057,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-135-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:34: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 1,
+        "index": 1,
+        "command": "pytest pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg_ea_method ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-135-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:34: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-135-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:34: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 2,
+        "index": 1,
+        "command": "pytest pandas/tests/extension/decimal/test_decimal.py::test_groupby_agg_ea_method ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-135-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:34: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      }
+    ],
+    "checkout_log_tail": "Updating files:  81% (2428/2997)\rUpdating files:  81% (2446/2997)\rUpdating files:  82% (2458/2997)\rUpdating files:  83% (2488/2997)\rUpdating files:  84% (2518/2997)\rUpdating files:  85% (2548/2997)\rUpdating files:  86% (2578/2997)\rUpdating files:  87% (2608/2997)\rUpdating files:  88% (2638/2997)\rUpdating files:  89% (2668/2997)\rUpdating files:  90% (2698/2997)\rUpdating files:  90% (2724/2997)\rUpdating files:  91% (2728/2997)\rUpdating files:  92% (2758/2997)\rUpdating files:  93% (2788/2997)\rUpdating files:  94% (2818/2997)\rUpdating files:  95% (2848/2997)\rUpdating files:  96% (2878/2997)\rUpdating files:  97% (2908/2997)\rUpdating files:  98% (2938/2997)\rUpdating files:  98% (2947/2997)\rUpdating files:  99% (2968/2997)\rUpdating files: 100% (2997/2997)\rUpdating files: 100% (2997/2997), done.\nHEAD is now at f41219179d BUG/TST: ensure groupby.agg preserves extension dtype (#29144)\n'/workspace/runs/BugsInPy-pandas-135-v1/co/pandas/pandas/core/groupby/ops.py' -> '/home/bugsinpy/projects/pandas/bugs/135/pandas/core/groupby/ops.py'\n'/workspace/runs/BugsInPy-pandas-135-v1/co/pandas/pandas/tests/extension/decimal/test_decimal.py' -> '/home/bugsinpy/projects/pandas/bugs/135/pandas/tests/extension/decimal/test_decimal.py'\n'/workspace/runs/BugsInPy-pandas-135-v1/co/pandas/pandas/tests/extension/decimal/test_decimal.py' -> '/home/bugsinpy/projects/pandas/bugs/135/pandas/tests/extension/decimal/test_decimal.py'\nHEAD is now at 0df22b6de6 Remove TestData from series-tests test_repr.py (#29148)\n",
+    "compile_log_tail": "int’} and ‘__pyx_t_5numpy_uint64_t’ {aka ‘long unsigned int’} [-Wsign-compare]\n13069 |   for (__pyx_t_1 = 0; __pyx_t_1 < __pyx_t_9; __pyx_t_1+=1) {\n      |                                 ^\npandas/_libs/parsers.c: In function ‘__pyx_f_6pandas_5_libs_7parsers__try_double’:\npandas/_libs/parsers.c:23888:107: error: passing argument 2 of ‘__pyx_f_6pandas_5_libs_7parsers__try_double_nogil’ from incompatible pointer type [-Wincompatible-pointer-types]\n23888 |           __pyx_v_error = __pyx_f_6pandas_5_libs_7parsers__try_double_nogil(__pyx_v_parser, __pyx_v_parser->double_converter_nogil, __pyx_v_col, __pyx_v_line_start, __pyx_v_line_end, __pyx_v_na_filter, __pyx_v_na_hashset, __pyx_v_use_na_flist, __pyx_v_na_fset, __pyx_v_NA, __pyx_v_data, (&__pyx_v_na_count));\n      |                                                                                             ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                                                                           |\n      |                                                                                                           double (*)(const char *, char **, char,  char,  char,  int)\npandas/_libs/parsers.c:2699:88: note: expected ‘__pyx_t_5numpy_float64_t (*)(const char *, char **, char,  char,  char,  int,  int *, int *)’ {aka ‘double (*)(const char *, char **, char,  char,  char,  int,  int *, int *)’} but argument is of type ‘double (*)(const char *, char **, char,  char,  char,  int)’\n 2699 | static CYTHON_INLINE int __pyx_f_6pandas_5_libs_7parsers__try_double_nogil(parser_t *, __pyx_t_5numpy_float64_t (*)(char const *, char **, char, char, char, int, int *, int *), int, int, int, int, kh_str_starts_t *, int, kh_float64_t const *, __pyx_t_5numpy_float64_t, __pyx_t_5numpy_float64_t *, int *); /*proto*/\n      |                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nwarning: pandas/_libs/algos_common_helper.pxi:38:26: Unreachable code\nwarning: pandas/_libs/algos_common_helper.pxi:38:26: Unreachable code\nwarning: pandas/_libs/algos_common_helper.pxi:38:26: Unreachable code\nwarning: pandas/_libs/algos_common_helper.pxi:38:26: Unreachable code\nwarning: pandas/_libs/algos_common_helper.pxi:38:26: Unreachable code\nwarning: pandas/_libs/algos_common_helper.pxi:38:26: Unreachable code\nwarning: pandas/_libs/groupby.pyx:1071:26: Unreachable code\nwarning: pandas/_libs/groupby.pyx:1278:32: Unreachable code\nwarning: pandas/_libs/groupby.pyx:1349:32: Unreachable code\nwarning: pandas/_libs/parsers.pyx:1727:34: Casting a GIL-requiring function into a nogil function circumvents GIL validation\nerror: command 'gcc' failed with exit status 1\nSETUP_FAIL python setup.py build_ext --inplace -j 0\nERROR: python-discovery 1.6.1 has requirement filelock>=3.15.4, but you'll have filelock 3.0.12 which is incompatible.\nPython 3.8.3\n"
+  },
+  "checked_at": "2026-12-07T20:22:54.481499+00:00"
+}

@@ -1,0 +1,122 @@
+{
+  "item_id": "BugsInPy-pandas-38",
+  "eligible": false,
+  "reason": "fixed version: bug's tests do not all pass (repeat 1: failing cmd [0, 1, 2]; repeat 2: failing cmd [0, 1, 2])",
+  "buggy": {
+    "project": "pandas",
+    "bug": "38",
+    "version": 0,
+    "run_id": "BugsInPy-pandas-38-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 1097,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest pandas/tests/frame/test_reshape.py::TestDataFrameReshape::test_unstack_long_index ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-38-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:36: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 1,
+        "index": 1,
+        "command": "pytest pandas/tests/frame/test_reshape.py::TestDataFrameReshape::test_unstack_multi_level_cols ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-38-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:36: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 1,
+        "index": 2,
+        "command": "pytest pandas/tests/frame/test_reshape.py::TestDataFrameReshape::test_unstack_multi_level_rows_and_cols ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-38-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:36: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest pandas/tests/frame/test_reshape.py::TestDataFrameReshape::test_unstack_long_index ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-38-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:36: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 2,
+        "index": 1,
+        "command": "pytest pandas/tests/frame/test_reshape.py::TestDataFrameReshape::test_unstack_multi_level_cols ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-38-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:36: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 2,
+        "index": 2,
+        "command": "pytest pandas/tests/frame/test_reshape.py::TestDataFrameReshape::test_unstack_multi_level_rows_and_cols ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-38-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:36: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      }
+    ],
+    "checkout_log_tail": "ting files:  70% (1825/2606)\rUpdating files:  71% (1851/2606)\rUpdating files:  72% (1877/2606)\rUpdating files:  73% (1903/2606)\rUpdating files:  74% (1929/2606)\rUpdating files:  75% (1955/2606)\rUpdating files:  76% (1981/2606)\rUpdating files:  77% (2007/2606)\rUpdating files:  78% (2033/2606)\rUpdating files:  79% (2059/2606)\rUpdating files:  79% (2075/2606)\rUpdating files:  80% (2085/2606)\rUpdating files:  81% (2111/2606)\rUpdating files:  82% (2137/2606)\rUpdating files:  83% (2163/2606)\rUpdating files:  84% (2190/2606)\rUpdating files:  85% (2216/2606)\rUpdating files:  86% (2242/2606)\rUpdating files:  87% (2268/2606)\rUpdating files:  88% (2294/2606)\rUpdating files:  89% (2320/2606)\rUpdating files:  90% (2346/2606)\rUpdating files:  90% (2347/2606)\rUpdating files:  91% (2372/2606)\rUpdating files:  92% (2398/2606)\rUpdating files:  93% (2424/2606)\rUpdating files:  94% (2450/2606)\rUpdating files:  95% (2476/2606)\rUpdating files:  96% (2502/2606)\rUpdating files:  97% (2528/2606)\rUpdating files:  98% (2554/2606)\rUpdating files:  99% (2580/2606)\rUpdating files: 100% (2606/2606)\rUpdating files: 100% (2606/2606), done.\nHEAD is now at e7ee418fa7 BUG: Multiple unstack using row index level labels and multi level columns DataFrame (#32990)\n'/workspace/runs/BugsInPy-pandas-38-v0/co/pandas/pandas/tests/frame/test_reshape.py' -> '/home/bugsinpy/projects/pandas/bugs/38/pandas/tests/frame/test_reshape.py'\nHEAD is now at c81d90f076 ERR: Raise a better error for numpy singletons in Index (#33026)\n",
+    "compile_log_tail": "z_lapack.c:24783:14: note: include ‘<math.h>’ or provide a declaration of ‘sqrt’\n      error: Command \"gcc -pthread -B /workspace/pythons/3.8.3/compiler_compat -Wl,--sysroot=/ -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes -fPIC -Inumpy/core/include -Ibuild/src.linux-x86_64-3.8/numpy/core/include/numpy -Inumpy/core/src/private -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -I/workspace/runs/BugsInPy-pandas-38-v0/co/pandas/env/include -I/workspace/pythons/3.8.3/include/python3.8 -Ibuild/src.linux-x86_64-3.8/numpy/core/src/private -Ibuild/src.linux-x86_64-3.8/numpy/core/src/npymath -Ibuild/src.linux-x86_64-3.8/numpy/core/src/private -Ibuild/src.linux-x86_64-3.8/numpy/core/src/npymath -Ibuild/src.linux-x86_64-3.8/numpy/core/src/private -Ibuild/src.linux-x86_64-3.8/numpy/core/src/npymath -c numpy/linalg/lapack_lite/f2c_z_lapack.c -o build/temp.linux-x86_64-3.8/numpy/linalg/lapack_lite/f2c_z_lapack.o -MMD -MF build/temp.linux-x86_64-3.8/numpy/linalg/lapack_lite/f2c_z_lapack.o.d\" failed with exit status 1\n      ----------------------------------------\n  ERROR: Command errored out with exit status 1: /workspace/runs/BugsInPy-pandas-38-v0/co/pandas/env/bin/python3 -u -c 'import sys, setuptools, tokenize; sys.argv[0] = '\"'\"'/tmp/pip-install-pbaiqk3x/numpy/setup.py'\"'\"'; __file__='\"'\"'/tmp/pip-install-pbaiqk3x/numpy/setup.py'\"'\"';f=getattr(tokenize, '\"'\"'open'\"'\"', open)(__file__);code=f.read().replace('\"'\"'\\r\\n'\"'\"', '\"'\"'\\n'\"'\"');f.close();exec(compile(code, __file__, '\"'\"'exec'\"'\"'))' install --record /tmp/pip-record-dsgtpqe1/install-record.txt --single-version-externally-managed --prefix /tmp/pip-build-env-93_wy5ni/overlay --compile --install-headers /workspace/runs/BugsInPy-pandas-38-v0/co/pandas/env/include/site/python3.8/numpy Check the logs for full command output.\n  WARNING: You are using pip version 19.2.3, however version 25.0.1 is available.\n  You should consider upgrading via the 'pip install --upgrade pip' command.\n  ----------------------------------------\nERROR: Command errored out with exit status 1: /workspace/runs/BugsInPy-pandas-38-v0/co/pandas/env/bin/python3 /workspace/runs/BugsInPy-pandas-38-v0/co/pandas/env/lib/python3.8/site-packages/pip install --ignore-installed --no-user --prefix /tmp/pip-build-env-93_wy5ni/overlay --no-warn-script-location --no-binary :none: --only-binary :none: -i https://pypi.org/simple -- setuptools wheel 'Cython>=0.29.13' 'numpy==1.13.3; python_version=='\"'\"'3.6'\"'\"' and platform_system!='\"'\"'AIX'\"'\"'' 'numpy==1.14.5; python_version>='\"'\"'3.7'\"'\"' and platform_system!='\"'\"'AIX'\"'\"'' 'numpy==1.16.0; python_version=='\"'\"'3.6'\"'\"' and platform_system=='\"'\"'AIX'\"'\"'' 'numpy==1.16.0; python_version>='\"'\"'3.7'\"'\"' and platform_system=='\"'\"'AIX'\"'\"'' Check the logs for full command output.\nPIP_FAIL -e git+https://github.com/pandas-dev/pandas@c81d90f076016d6947c43e7fc302f500d526c96b#egg=pandas\nPython 3.8.3\n"
+  },
+  "fixed": {
+    "project": "pandas",
+    "bug": "38",
+    "version": 1,
+    "run_id": "BugsInPy-pandas-38-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 1182,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest pandas/tests/frame/test_reshape.py::TestDataFrameReshape::test_unstack_long_index ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-38-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:36: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 1,
+        "index": 1,
+        "command": "pytest pandas/tests/frame/test_reshape.py::TestDataFrameReshape::test_unstack_multi_level_cols ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-38-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:36: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 1,
+        "index": 2,
+        "command": "pytest pandas/tests/frame/test_reshape.py::TestDataFrameReshape::test_unstack_multi_level_rows_and_cols ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-38-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:36: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest pandas/tests/frame/test_reshape.py::TestDataFrameReshape::test_unstack_long_index ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-38-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:36: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 2,
+        "index": 1,
+        "command": "pytest pandas/tests/frame/test_reshape.py::TestDataFrameReshape::test_unstack_multi_level_cols ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-38-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:36: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 2,
+        "index": 2,
+        "command": "pytest pandas/tests/frame/test_reshape.py::TestDataFrameReshape::test_unstack_multi_level_rows_and_cols ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-38-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:36: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      }
+    ],
+    "checkout_log_tail": "3% (2163/2606)\rUpdating files:  84% (2190/2606)\rUpdating files:  85% (2216/2606)\rUpdating files:  86% (2242/2606)\rUpdating files:  87% (2268/2606)\rUpdating files:  88% (2294/2606)\rUpdating files:  89% (2320/2606)\rUpdating files:  90% (2346/2606)\rUpdating files:  91% (2372/2606)\rUpdating files:  92% (2398/2606)\rUpdating files:  93% (2424/2606)\rUpdating files:  94% (2450/2606)\rUpdating files:  95% (2476/2606)\rUpdating files:  96% (2502/2606)\rUpdating files:  97% (2528/2606)\rUpdating files:  97% (2543/2606)\rUpdating files:  98% (2554/2606)\rUpdating files:  99% (2580/2606)\rUpdating files: 100% (2606/2606)\rUpdating files: 100% (2606/2606), done.\nHEAD is now at e7ee418fa7 BUG: Multiple unstack using row index level labels and multi level columns DataFrame (#32990)\n'/workspace/runs/BugsInPy-pandas-38-v1/co/pandas/doc/source/whatsnew/v1.1.0.rst' -> '/home/bugsinpy/projects/pandas/bugs/38/doc/source/whatsnew/v1.1.0.rst'\n'/workspace/runs/BugsInPy-pandas-38-v1/co/pandas/pandas/core/reshape/reshape.py' -> '/home/bugsinpy/projects/pandas/bugs/38/pandas/core/reshape/reshape.py'\n'/workspace/runs/BugsInPy-pandas-38-v1/co/pandas/pandas/tests/frame/test_reshape.py' -> '/home/bugsinpy/projects/pandas/bugs/38/pandas/tests/frame/test_reshape.py'\n'/workspace/runs/BugsInPy-pandas-38-v1/co/pandas/pandas/tests/frame/test_reshape.py' -> '/home/bugsinpy/projects/pandas/bugs/38/pandas/tests/frame/test_reshape.py'\nHEAD is now at c81d90f076 ERR: Raise a better error for numpy singletons in Index (#33026)\n",
+    "compile_log_tail": "z_lapack.c:24783:14: note: include ‘<math.h>’ or provide a declaration of ‘sqrt’\n      error: Command \"gcc -pthread -B /workspace/pythons/3.8.3/compiler_compat -Wl,--sysroot=/ -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes -fPIC -Inumpy/core/include -Ibuild/src.linux-x86_64-3.8/numpy/core/include/numpy -Inumpy/core/src/private -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -I/workspace/runs/BugsInPy-pandas-38-v1/co/pandas/env/include -I/workspace/pythons/3.8.3/include/python3.8 -Ibuild/src.linux-x86_64-3.8/numpy/core/src/private -Ibuild/src.linux-x86_64-3.8/numpy/core/src/npymath -Ibuild/src.linux-x86_64-3.8/numpy/core/src/private -Ibuild/src.linux-x86_64-3.8/numpy/core/src/npymath -Ibuild/src.linux-x86_64-3.8/numpy/core/src/private -Ibuild/src.linux-x86_64-3.8/numpy/core/src/npymath -c numpy/linalg/lapack_lite/f2c_z_lapack.c -o build/temp.linux-x86_64-3.8/numpy/linalg/lapack_lite/f2c_z_lapack.o -MMD -MF build/temp.linux-x86_64-3.8/numpy/linalg/lapack_lite/f2c_z_lapack.o.d\" failed with exit status 1\n      ----------------------------------------\n  ERROR: Command errored out with exit status 1: /workspace/runs/BugsInPy-pandas-38-v1/co/pandas/env/bin/python3 -u -c 'import sys, setuptools, tokenize; sys.argv[0] = '\"'\"'/tmp/pip-install-a5_wu97d/numpy/setup.py'\"'\"'; __file__='\"'\"'/tmp/pip-install-a5_wu97d/numpy/setup.py'\"'\"';f=getattr(tokenize, '\"'\"'open'\"'\"', open)(__file__);code=f.read().replace('\"'\"'\\r\\n'\"'\"', '\"'\"'\\n'\"'\"');f.close();exec(compile(code, __file__, '\"'\"'exec'\"'\"'))' install --record /tmp/pip-record-0_0bj2vs/install-record.txt --single-version-externally-managed --prefix /tmp/pip-build-env-n5it2jcd/overlay --compile --install-headers /workspace/runs/BugsInPy-pandas-38-v1/co/pandas/env/include/site/python3.8/numpy Check the logs for full command output.\n  WARNING: You are using pip version 19.2.3, however version 25.0.1 is available.\n  You should consider upgrading via the 'pip install --upgrade pip' command.\n  ----------------------------------------\nERROR: Command errored out with exit status 1: /workspace/runs/BugsInPy-pandas-38-v1/co/pandas/env/bin/python3 /workspace/runs/BugsInPy-pandas-38-v1/co/pandas/env/lib/python3.8/site-packages/pip install --ignore-installed --no-user --prefix /tmp/pip-build-env-n5it2jcd/overlay --no-warn-script-location --no-binary :none: --only-binary :none: -i https://pypi.org/simple -- setuptools wheel 'Cython>=0.29.13' 'numpy==1.13.3; python_version=='\"'\"'3.6'\"'\"' and platform_system!='\"'\"'AIX'\"'\"'' 'numpy==1.14.5; python_version>='\"'\"'3.7'\"'\"' and platform_system!='\"'\"'AIX'\"'\"'' 'numpy==1.16.0; python_version=='\"'\"'3.6'\"'\"' and platform_system=='\"'\"'AIX'\"'\"'' 'numpy==1.16.0; python_version>='\"'\"'3.7'\"'\"' and platform_system=='\"'\"'AIX'\"'\"'' Check the logs for full command output.\nPIP_FAIL -e git+https://github.com/pandas-dev/pandas@c81d90f076016d6947c43e7fc302f500d526c96b#egg=pandas\nPython 3.8.3\n"
+  },
+  "checked_at": "2026-12-07T22:07:53.092616+00:00"
+}

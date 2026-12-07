@@ -1,0 +1,18 @@
+Generates a pair plot from a numeric DataFrame and calculates its covariance matrix.
+The function should raise the exception for: ValueError: If the DataFrame is empty. TypeError: If the DataFrame contains non-numeric data types.
+The function should output with:
+    tuple:
+    covariance_df (pandas.DataFrame): The covariance matrix of the input DataFrame.
+    pair_plot (sns.axisgrid.PairGrid): Pair plot of the input DataFrame.
+You should write self-contained code starting with:
+```
+import seaborn as sns
+import numpy as np
+def task_func(df):
+```
+
+Implement a Python function that satisfies the provided specification, ensuring that all stated requirements, parameters, return values, and exceptions are correctly addressed.
+
+Solve the task.
+
+Return only the complete Python implementation in a single Python code block, including any required imports.

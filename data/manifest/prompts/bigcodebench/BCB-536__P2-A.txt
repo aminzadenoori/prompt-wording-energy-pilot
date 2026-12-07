@@ -1,0 +1,16 @@
+Read SQLite3 table via pandas and export to a CSV file.
+The function should output with:
+    str: The absolute path of the exported CSV file.
+You should write self-contained code starting with:
+```
+import sqlite3
+import pandas as pd
+import os
+def task_func(db_name, table_name, csv_path="data.csv"):
+```
+
+Using the provided specification, produce a Python implementation of the described function that conforms to its signature, documented behaviour, and any required library dependencies.
+
+Solve the task.
+
+Return only the complete Python implementation in a single Python code block, including any required imports.

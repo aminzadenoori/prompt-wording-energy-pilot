@@ -1,0 +1,94 @@
+{
+  "item_id": "BugsInPy-pandas-158",
+  "eligible": false,
+  "reason": "fixed version: bug's tests do not all pass (repeat 1: failing cmd [0, 1]; repeat 2: failing cmd [0, 1])",
+  "buggy": {
+    "project": "pandas",
+    "bug": "158",
+    "version": 0,
+    "run_id": "BugsInPy-pandas-158-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 1186,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest pandas/tests/series/test_alter_axes.py::TestSeriesAlterAxes::test_rename_with_custom_indexer ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-158-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:34: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 1,
+        "index": 1,
+        "command": "pytest pandas/tests/series/test_alter_axes.py::TestSeriesAlterAxes::test_rename_with_custom_indexer_inplace ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-158-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:34: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest pandas/tests/series/test_alter_axes.py::TestSeriesAlterAxes::test_rename_with_custom_indexer ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-158-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:34: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 2,
+        "index": 1,
+        "command": "pytest pandas/tests/series/test_alter_axes.py::TestSeriesAlterAxes::test_rename_with_custom_indexer_inplace ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-158-v0/co/pandas/pandas/conftest.py'.\npandas/__init__.py:34: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      }
+    ],
+    "checkout_log_tail": "ing files:  71% (2146/3022)\rUpdating files:  72% (2176/3022)\rUpdating files:  73% (2207/3022)\rUpdating files:  74% (2237/3022)\rUpdating files:  75% (2267/3022)\rUpdating files:  76% (2297/3022)\rUpdating files:  77% (2327/3022)\rUpdating files:  78% (2358/3022)\rUpdating files:  78% (2387/3022)\rUpdating files:  79% (2388/3022)\rUpdating files:  80% (2418/3022)\rUpdating files:  81% (2448/3022)\rUpdating files:  82% (2479/3022)\rUpdating files:  83% (2509/3022)\rUpdating files:  84% (2539/3022)\rUpdating files:  85% (2569/3022)\rUpdating files:  86% (2599/3022)\rUpdating files:  87% (2630/3022)\rUpdating files:  88% (2660/3022)\rUpdating files:  88% (2680/3022)\rUpdating files:  89% (2690/3022)\rUpdating files:  90% (2720/3022)\rUpdating files:  91% (2751/3022)\rUpdating files:  92% (2781/3022)\rUpdating files:  93% (2811/3022)\rUpdating files:  94% (2841/3022)\rUpdating files:  95% (2871/3022)\rUpdating files:  96% (2902/3022)\rUpdating files:  97% (2932/3022)\rUpdating files:  97% (2939/3022)\rUpdating files:  98% (2962/3022)\rUpdating files:  99% (2992/3022)\rUpdating files: 100% (3022/3022)\rUpdating files: 100% (3022/3022), done.\nHEAD is now at b1c871ce4b BUG: Series.rename raises error on values accepted by Series construc… (#27814)\n'/workspace/runs/BugsInPy-pandas-158-v0/co/pandas/pandas/tests/series/test_alter_axes.py' -> '/home/bugsinpy/projects/pandas/bugs/158/pandas/tests/series/test_alter_axes.py'\nHEAD is now at a76df79498 Preserve index when setting new column on empty dataframe. (#26471)\n",
+    "compile_log_tail": "sers.c:12285:44: warning: comparison of integer expressions of different signedness: ‘__pyx_t_5numpy_int64_t’ {aka ‘long int’} and ‘uint64_t’ {aka ‘long unsigned int’} [-Wsign-compare]\n12285 |   __pyx_t_3 = ((__pyx_v_self->parser_start >= __pyx_v_self->parser->lines) != 0);\n      |                                            ^~\npandas/_libs/parsers.c: In function ‘__pyx_pf_6pandas_5_libs_7parsers_10TextReader_18_convert_column_data’:\npandas/_libs/parsers.c:13177:33: warning: comparison of integer expressions of different signedness: ‘__pyx_t_5numpy_int64_t’ {aka ‘long int’} and ‘__pyx_t_5numpy_uint64_t’ {aka ‘long unsigned int’} [-Wsign-compare]\n13177 |   for (__pyx_t_1 = 0; __pyx_t_1 < __pyx_t_9; __pyx_t_1+=1) {\n      |                                 ^\npandas/_libs/parsers.c: In function ‘__pyx_f_6pandas_5_libs_7parsers__try_double’:\npandas/_libs/parsers.c:23996:107: error: passing argument 2 of ‘__pyx_f_6pandas_5_libs_7parsers__try_double_nogil’ from incompatible pointer type [-Wincompatible-pointer-types]\n23996 |           __pyx_v_error = __pyx_f_6pandas_5_libs_7parsers__try_double_nogil(__pyx_v_parser, __pyx_v_parser->double_converter_nogil, __pyx_v_col, __pyx_v_line_start, __pyx_v_line_end, __pyx_v_na_filter, __pyx_v_na_hashset, __pyx_v_use_na_flist, __pyx_v_na_fset, __pyx_v_NA, __pyx_v_data, (&__pyx_v_na_count));\n      |                                                                                             ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                                                                           |\n      |                                                                                                           double (*)(const char *, char **, char,  char,  char,  int)\npandas/_libs/parsers.c:2760:88: note: expected ‘__pyx_t_5numpy_float64_t (*)(const char *, char **, char,  char,  char,  int,  int *, int *)’ {aka ‘double (*)(const char *, char **, char,  char,  char,  int,  int *, int *)’} but argument is of type ‘double (*)(const char *, char **, char,  char,  char,  int)’\n 2760 | static CYTHON_INLINE int __pyx_f_6pandas_5_libs_7parsers__try_double_nogil(parser_t *, __pyx_t_5numpy_float64_t (*)(char const *, char **, char, char, char, int, int *, int *), int, int, int, int, kh_str_starts_t *, int, kh_float64_t const *, __pyx_t_5numpy_float64_t, __pyx_t_5numpy_float64_t *, int *); /*proto*/\n      |                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nwarning: pandas/_libs/parsers.pyx:1726:34: Casting a GIL-requiring function into a nogil function circumvents GIL validation\nerror: command 'gcc' failed with exit status 1\nSETUP_FAIL python setup.py build_ext --inplace -j 0\nERROR: python-discovery 1.6.1 has requirement filelock>=3.15.4, but you'll have filelock 3.0.12 which is incompatible.\nPython 3.8.3\n"
+  },
+  "fixed": {
+    "project": "pandas",
+    "bug": "158",
+    "version": 1,
+    "run_id": "BugsInPy-pandas-158-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 1123,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest pandas/tests/series/test_alter_axes.py::TestSeriesAlterAxes::test_rename_with_custom_indexer ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-158-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:34: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 1,
+        "index": 1,
+        "command": "pytest pandas/tests/series/test_alter_axes.py::TestSeriesAlterAxes::test_rename_with_custom_indexer_inplace ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-158-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:34: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest pandas/tests/series/test_alter_axes.py::TestSeriesAlterAxes::test_rename_with_custom_indexer ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-158-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:34: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      },
+      {
+        "repeat": 2,
+        "index": 1,
+        "command": "pytest pandas/tests/series/test_alter_axes.py::TestSeriesAlterAxes::test_rename_with_custom_indexer_inplace ",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-pandas-158-v1/co/pandas/pandas/conftest.py'.\npandas/__init__.py:34: in <module>\n    raise ImportError(\nE   ImportError: C extension: No module named 'pandas._libs.tslibs.conversion' not built. If you want to import pandas from the source directory, you may need to run 'python setup.py build_ext --inplace --force' to build the C extensions first.\n"
+      }
+    ],
+    "checkout_log_tail": "84% (2539/3022)\rUpdating files:  85% (2569/3022)\rUpdating files:  86% (2599/3022)\rUpdating files:  87% (2630/3022)\rUpdating files:  88% (2660/3022)\rUpdating files:  88% (2678/3022)\rUpdating files:  89% (2690/3022)\rUpdating files:  90% (2720/3022)\rUpdating files:  91% (2751/3022)\rUpdating files:  92% (2781/3022)\rUpdating files:  93% (2811/3022)\rUpdating files:  94% (2841/3022)\rUpdating files:  95% (2871/3022)\rUpdating files:  96% (2902/3022)\rUpdating files:  97% (2932/3022)\rUpdating files:  97% (2943/3022)\rUpdating files:  98% (2962/3022)\rUpdating files:  99% (2992/3022)\rUpdating files: 100% (3022/3022)\rUpdating files: 100% (3022/3022), done.\nHEAD is now at b1c871ce4b BUG: Series.rename raises error on values accepted by Series construc… (#27814)\n'/workspace/runs/BugsInPy-pandas-158-v1/co/pandas/doc/source/whatsnew/v0.25.1.rst' -> '/home/bugsinpy/projects/pandas/bugs/158/doc/source/whatsnew/v0.25.1.rst'\n'/workspace/runs/BugsInPy-pandas-158-v1/co/pandas/pandas/core/series.py' -> '/home/bugsinpy/projects/pandas/bugs/158/pandas/core/series.py'\n'/workspace/runs/BugsInPy-pandas-158-v1/co/pandas/pandas/tests/series/test_alter_axes.py' -> '/home/bugsinpy/projects/pandas/bugs/158/pandas/tests/series/test_alter_axes.py'\n'/workspace/runs/BugsInPy-pandas-158-v1/co/pandas/pandas/tests/series/test_alter_axes.py' -> '/home/bugsinpy/projects/pandas/bugs/158/pandas/tests/series/test_alter_axes.py'\nHEAD is now at a76df79498 Preserve index when setting new column on empty dataframe. (#26471)\n",
+    "compile_log_tail": "sers.c:12285:44: warning: comparison of integer expressions of different signedness: ‘__pyx_t_5numpy_int64_t’ {aka ‘long int’} and ‘uint64_t’ {aka ‘long unsigned int’} [-Wsign-compare]\n12285 |   __pyx_t_3 = ((__pyx_v_self->parser_start >= __pyx_v_self->parser->lines) != 0);\n      |                                            ^~\npandas/_libs/parsers.c: In function ‘__pyx_pf_6pandas_5_libs_7parsers_10TextReader_18_convert_column_data’:\npandas/_libs/parsers.c:13177:33: warning: comparison of integer expressions of different signedness: ‘__pyx_t_5numpy_int64_t’ {aka ‘long int’} and ‘__pyx_t_5numpy_uint64_t’ {aka ‘long unsigned int’} [-Wsign-compare]\n13177 |   for (__pyx_t_1 = 0; __pyx_t_1 < __pyx_t_9; __pyx_t_1+=1) {\n      |                                 ^\npandas/_libs/parsers.c: In function ‘__pyx_f_6pandas_5_libs_7parsers__try_double’:\npandas/_libs/parsers.c:23996:107: error: passing argument 2 of ‘__pyx_f_6pandas_5_libs_7parsers__try_double_nogil’ from incompatible pointer type [-Wincompatible-pointer-types]\n23996 |           __pyx_v_error = __pyx_f_6pandas_5_libs_7parsers__try_double_nogil(__pyx_v_parser, __pyx_v_parser->double_converter_nogil, __pyx_v_col, __pyx_v_line_start, __pyx_v_line_end, __pyx_v_na_filter, __pyx_v_na_hashset, __pyx_v_use_na_flist, __pyx_v_na_fset, __pyx_v_NA, __pyx_v_data, (&__pyx_v_na_count));\n      |                                                                                             ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                                                                           |\n      |                                                                                                           double (*)(const char *, char **, char,  char,  char,  int)\npandas/_libs/parsers.c:2760:88: note: expected ‘__pyx_t_5numpy_float64_t (*)(const char *, char **, char,  char,  char,  int,  int *, int *)’ {aka ‘double (*)(const char *, char **, char,  char,  char,  int,  int *, int *)’} but argument is of type ‘double (*)(const char *, char **, char,  char,  char,  int)’\n 2760 | static CYTHON_INLINE int __pyx_f_6pandas_5_libs_7parsers__try_double_nogil(parser_t *, __pyx_t_5numpy_float64_t (*)(char const *, char **, char, char, char, int, int *, int *), int, int, int, int, kh_str_starts_t *, int, kh_float64_t const *, __pyx_t_5numpy_float64_t, __pyx_t_5numpy_float64_t *, int *); /*proto*/\n      |                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nwarning: pandas/_libs/parsers.pyx:1726:34: Casting a GIL-requiring function into a nogil function circumvents GIL validation\nerror: command 'gcc' failed with exit status 1\nSETUP_FAIL python setup.py build_ext --inplace -j 0\nERROR: python-discovery 1.6.1 has requirement filelock>=3.15.4, but you'll have filelock 3.0.12 which is incompatible.\nPython 3.8.3\n"
+  },
+  "checked_at": "2026-12-07T21:07:52.424905+00:00"
+}

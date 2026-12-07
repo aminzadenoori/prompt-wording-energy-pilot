@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-youtube-dl-9",
+  "eligible": true,
+  "reason": "eligible (tests fail on buggy, pass on fixed, both repeats)",
+  "buggy": {
+    "project": "youtube-dl",
+    "bug": "9",
+    "version": 0,
+    "run_id": "BugsInPy-youtube-dl-9-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.0",
+    "python_used": "3.7.0",
+    "replacement": "",
+    "seconds": 19,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q test.test_YoutubeDL.TestFormatSelection.test_youtube_format_selection",
+        "exit_code": 1,
+        "output_tail": "======================================================================\nERROR: test_youtube_format_selection (test.test_YoutubeDL.TestFormatSelection)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-youtube-dl-9-v0/co/youtube-dl/test/test_YoutubeDL.py\", line 252, in test_youtube_format_selection\n    ydl.process_ie_result(info_dict)\n  File \"/workspace/runs/BugsInPy-youtube-dl-9-v0/co/youtube-dl/youtube_dl/YoutubeDL.py\", line 713, in process_ie_result\n    return self.process_video_result(ie_result, download=download)\n  File \"/workspace/runs/BugsInPy-youtube-dl-9-v0/co/youtube-dl/youtube_dl/YoutubeDL.py\", line 1271, in process_video_result\n    expected=True)\nyoutube_dl.utils.ExtractorError: requested format not available\n\n----------------------------------------------------------------------\nRan 1 test in 0.017s\n\nFAILED (errors=1)\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q test.test_YoutubeDL.TestFormatSelection.test_youtube_format_selection",
+        "exit_code": 1,
+        "output_tail": "======================================================================\nERROR: test_youtube_format_selection (test.test_YoutubeDL.TestFormatSelection)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-youtube-dl-9-v0/co/youtube-dl/test/test_YoutubeDL.py\", line 252, in test_youtube_format_selection\n    ydl.process_ie_result(info_dict)\n  File \"/workspace/runs/BugsInPy-youtube-dl-9-v0/co/youtube-dl/youtube_dl/YoutubeDL.py\", line 713, in process_ie_result\n    return self.process_video_result(ie_result, download=download)\n  File \"/workspace/runs/BugsInPy-youtube-dl-9-v0/co/youtube-dl/youtube_dl/YoutubeDL.py\", line 1271, in process_video_result\n    expected=True)\nyoutube_dl.utils.ExtractorError: requested format not available\n\n----------------------------------------------------------------------\nRan 1 test in 0.015s\n\nFAILED (errors=1)\n"
+      }
+    ],
+    "checkout_log_tail": " (700/1060)\rUpdating files:  67% (711/1060)\rUpdating files:  68% (721/1060)\rUpdating files:  69% (732/1060)\rUpdating files:  70% (742/1060)\rUpdating files:  71% (753/1060)\rUpdating files:  72% (764/1060)\rUpdating files:  73% (774/1060)\rUpdating files:  74% (785/1060)\rUpdating files:  75% (795/1060)\rUpdating files:  76% (806/1060)\rUpdating files:  77% (817/1060)\rUpdating files:  78% (827/1060)\rUpdating files:  79% (838/1060)\rUpdating files:  79% (841/1060)\rUpdating files:  80% (848/1060)\rUpdating files:  81% (859/1060)\rUpdating files:  82% (870/1060)\rUpdating files:  83% (880/1060)\rUpdating files:  84% (891/1060)\rUpdating files:  85% (901/1060)\rUpdating files:  86% (912/1060)\rUpdating files:  87% (923/1060)\rUpdating files:  88% (933/1060)\rUpdating files:  89% (944/1060)\rUpdating files:  90% (954/1060)\rUpdating files:  91% (965/1060)\rUpdating files:  92% (976/1060)\rUpdating files:  93% (986/1060)\rUpdating files:  94% (997/1060)\rUpdating files:  95% (1007/1060)\rUpdating files:  96% (1018/1060)\rUpdating files:  97% (1029/1060)\rUpdating files:  98% (1039/1060)\rUpdating files:  99% (1050/1060)\rUpdating files: 100% (1060/1060)\rUpdating files: 100% (1060/1060), done.\nHEAD is now at cf2ac6df6 [YoutubeDL] format spec: Fix handling of '+' with '/'\n'/workspace/runs/BugsInPy-youtube-dl-9-v0/co/youtube-dl/test/test_YoutubeDL.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/9/test/test_YoutubeDL.py'\nHEAD is now at 0130afb76 [YoutubeDL] format spec: allow grouping specifiers with parentheses\n",
+    "compile_log_tail": "Python 3.7.0\n"
+  },
+  "fixed": {
+    "project": "youtube-dl",
+    "bug": "9",
+    "version": 1,
+    "run_id": "BugsInPy-youtube-dl-9-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.0",
+    "python_used": "3.7.0",
+    "replacement": "",
+    "seconds": 20,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q test.test_YoutubeDL.TestFormatSelection.test_youtube_format_selection",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.465s\n\nOK\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q test.test_YoutubeDL.TestFormatSelection.test_youtube_format_selection",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.472s\n\nOK\n"
+      }
+    ],
+    "checkout_log_tail": "dating files:  75% (795/1060)\rUpdating files:  76% (806/1060)\rUpdating files:  77% (817/1060)\rUpdating files:  78% (827/1060)\rUpdating files:  79% (838/1060)\rUpdating files:  80% (848/1060)\rUpdating files:  81% (859/1060)\rUpdating files:  82% (870/1060)\rUpdating files:  83% (880/1060)\rUpdating files:  84% (891/1060)\rUpdating files:  85% (901/1060)\rUpdating files:  86% (912/1060)\rUpdating files:  87% (923/1060)\rUpdating files:  88% (933/1060)\rUpdating files:  89% (944/1060)\rUpdating files:  90% (954/1060)\rUpdating files:  91% (965/1060)\rUpdating files:  92% (976/1060)\rUpdating files:  93% (986/1060)\rUpdating files:  94% (997/1060)\rUpdating files:  95% (1007/1060)\rUpdating files:  96% (1018/1060)\rUpdating files:  97% (1029/1060)\rUpdating files:  98% (1039/1060)\rUpdating files:  99% (1050/1060)\rUpdating files: 100% (1060/1060)\rUpdating files: 100% (1060/1060), done.\nHEAD is now at cf2ac6df6 [YoutubeDL] format spec: Fix handling of '+' with '/'\n'/workspace/runs/BugsInPy-youtube-dl-9-v1/co/youtube-dl/test/test_YoutubeDL.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/9/test/test_YoutubeDL.py'\n'/workspace/runs/BugsInPy-youtube-dl-9-v1/co/youtube-dl/youtube_dl/YoutubeDL.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/9/youtube_dl/YoutubeDL.py'\n'/workspace/runs/BugsInPy-youtube-dl-9-v1/co/youtube-dl/test/test_YoutubeDL.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/9/test/test_YoutubeDL.py'\nHEAD is now at 0130afb76 [YoutubeDL] format spec: allow grouping specifiers with parentheses\n",
+    "compile_log_tail": "Python 3.7.0\n"
+  },
+  "checked_at": "2026-12-07T21:29:47.915833+00:00"
+}

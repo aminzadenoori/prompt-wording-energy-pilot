@@ -1,0 +1,16 @@
+Create a word cloud from the text of a Wikipedia page.
+The function should output with:
+    matplotlib.axes.Axes: The Axes object of the plotted data. Is None if there is no wikipedia page with the title given as input.
+You should write self-contained code starting with:
+```
+import wikipedia
+from wordcloud import WordCloud
+import matplotlib.pyplot as plt
+def task_func(page_title):
+```
+
+Using the provided specification, produce a Python implementation of the described function that conforms to its signature, documented behaviour, and any required library dependencies.
+
+Solve the task.
+
+Return only the complete Python implementation in a single Python code block, including any required imports.

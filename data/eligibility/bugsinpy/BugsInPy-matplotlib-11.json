@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-matplotlib-11",
+  "eligible": false,
+  "reason": "fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0])",
+  "buggy": {
+    "project": "matplotlib",
+    "bug": "11",
+    "version": 0,
+    "run_id": "BugsInPy-matplotlib-11-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.1",
+    "python_used": "3.8.1",
+    "replacement": "",
+    "seconds": 113,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest lib/matplotlib/tests/test_text.py::test_non_default_dpi",
+        "exit_code": 127,
+        "output_tail": "bash: line 1: pytest: command not found\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest lib/matplotlib/tests/test_text.py::test_non_default_dpi",
+        "exit_code": 127,
+        "output_tail": "bash: line 1: pytest: command not found\n"
+      }
+    ],
+    "checkout_log_tail": "790/5275)\rUpdating files:  72% (3798/5275)\rUpdating files:  73% (3851/5275)\rUpdating files:  74% (3904/5275)\rUpdating files:  75% (3957/5275)\rUpdating files:  76% (4009/5275)\rUpdating files:  76% (4045/5275)\rUpdating files:  77% (4062/5275)\rUpdating files:  78% (4115/5275)\rUpdating files:  79% (4168/5275)\rUpdating files:  80% (4220/5275)\rUpdating files:  81% (4273/5275)\rUpdating files:  81% (4300/5275)\rUpdating files:  82% (4326/5275)\rUpdating files:  83% (4379/5275)\rUpdating files:  84% (4431/5275)\rUpdating files:  85% (4484/5275)\rUpdating files:  86% (4537/5275)\rUpdating files:  86% (4551/5275)\rUpdating files:  87% (4590/5275)\rUpdating files:  88% (4642/5275)\rUpdating files:  89% (4695/5275)\rUpdating files:  90% (4748/5275)\rUpdating files:  90% (4770/5275)\rUpdating files:  91% (4801/5275)\rUpdating files:  92% (4853/5275)\rUpdating files:  93% (4906/5275)\rUpdating files:  94% (4959/5275)\rUpdating files:  94% (4976/5275)\rUpdating files:  95% (5012/5275)\rUpdating files:  96% (5064/5275)\rUpdating files:  97% (5117/5275)\rUpdating files:  98% (5170/5275)\rUpdating files:  98% (5203/5275)\rUpdating files:  99% (5223/5275)\rUpdating files: 100% (5275/5275)\rUpdating files: 100% (5275/5275), done.\nHEAD is now at af74526437 Fix Text('').get_window_extent(dpi=...).\n'/workspace/runs/BugsInPy-matplotlib-11-v0/co/matplotlib/lib/matplotlib/tests/test_text.py' -> '/home/bugsinpy/projects/matplotlib/bugs/11/lib/matplotlib/tests/test_text.py'\nHEAD is now at f8459a513c Use cbook._setattr_cm more.\n",
+    "compile_log_tail": "Python 3.8.1\n"
+  },
+  "fixed": {
+    "project": "matplotlib",
+    "bug": "11",
+    "version": 1,
+    "run_id": "BugsInPy-matplotlib-11-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.1",
+    "python_used": "3.8.1",
+    "replacement": "",
+    "seconds": 56,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest lib/matplotlib/tests/test_text.py::test_non_default_dpi",
+        "exit_code": 127,
+        "output_tail": "bash: line 1: pytest: command not found\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest lib/matplotlib/tests/test_text.py::test_non_default_dpi",
+        "exit_code": 127,
+        "output_tail": "bash: line 1: pytest: command not found\n"
+      }
+    ],
+    "checkout_log_tail": "% (4220/5275)\rUpdating files:  81% (4273/5275)\rUpdating files:  82% (4326/5275)\rUpdating files:  82% (4347/5275)\rUpdating files:  83% (4379/5275)\rUpdating files:  84% (4431/5275)\rUpdating files:  85% (4484/5275)\rUpdating files:  86% (4537/5275)\rUpdating files:  86% (4569/5275)\rUpdating files:  87% (4590/5275)\rUpdating files:  88% (4642/5275)\rUpdating files:  89% (4695/5275)\rUpdating files:  90% (4748/5275)\rUpdating files:  91% (4801/5275)\rUpdating files:  91% (4811/5275)\rUpdating files:  92% (4853/5275)\rUpdating files:  93% (4906/5275)\rUpdating files:  94% (4959/5275)\rUpdating files:  94% (5011/5275)\rUpdating files:  95% (5012/5275)\rUpdating files:  96% (5064/5275)\rUpdating files:  97% (5117/5275)\rUpdating files:  98% (5170/5275)\rUpdating files:  99% (5223/5275)\rUpdating files:  99% (5259/5275)\rUpdating files: 100% (5275/5275)\rUpdating files: 100% (5275/5275), done.\nHEAD is now at af74526437 Fix Text('').get_window_extent(dpi=...).\n'/workspace/runs/BugsInPy-matplotlib-11-v1/co/matplotlib/lib/matplotlib/tests/test_text.py' -> '/home/bugsinpy/projects/matplotlib/bugs/11/lib/matplotlib/tests/test_text.py'\n'/workspace/runs/BugsInPy-matplotlib-11-v1/co/matplotlib/lib/matplotlib/text.py' -> '/home/bugsinpy/projects/matplotlib/bugs/11/lib/matplotlib/text.py'\n'/workspace/runs/BugsInPy-matplotlib-11-v1/co/matplotlib/lib/matplotlib/tests/test_text.py' -> '/home/bugsinpy/projects/matplotlib/bugs/11/lib/matplotlib/tests/test_text.py'\nHEAD is now at f8459a513c Use cbook._setattr_cm more.\n",
+    "compile_log_tail": "Python 3.8.1\n"
+  },
+  "checked_at": "2026-12-07T20:44:32.320874+00:00"
+}

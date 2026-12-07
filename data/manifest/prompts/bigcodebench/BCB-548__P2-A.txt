@@ -1,0 +1,17 @@
+Create a random string of a specified length with uppercase letters and digits, compress it with zlib, and then encode the compressed string in base64.
+The function should output with:
+    str: The compressed string in base64.
+You should write self-contained code starting with:
+```
+import random
+import string
+import base64
+import zlib
+def task_func(string_length=100):
+```
+
+Using the provided specification, produce a Python implementation of the described function that conforms to its signature, documented behaviour, and any required library dependencies.
+
+Solve the task.
+
+Return only the complete Python implementation in a single Python code block, including any required imports.

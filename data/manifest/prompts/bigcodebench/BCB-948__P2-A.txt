@@ -1,0 +1,15 @@
+Generate a matrix of random values with specified dimensions and scale it between 0 and 1. >>> task_func(2, 2) array([[0., 1.], [1., 0.]])
+The function should output with:
+    ndarray: A numpy ndarray with scaled values between 0 and 1.
+You should write self-contained code starting with:
+```
+import numpy as np
+from sklearn.preprocessing import MinMaxScaler
+def task_func(rows=3, columns=2, seed=42):
+```
+
+Using the provided specification, produce a Python implementation of the described function that conforms to its signature, documented behaviour, and any required library dependencies.
+
+Solve the task.
+
+Return only the complete Python implementation in a single Python code block, including any required imports.

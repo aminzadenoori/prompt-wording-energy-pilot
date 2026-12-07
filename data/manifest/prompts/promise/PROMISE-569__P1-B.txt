@@ -1,0 +1,7 @@
+Requirement: The product shall be robust.The product shall have fault avoidance based on standards adoption.
+
+Decide if the software requirement is functional, saying what the system must do, or non-functional, saying how well it must work or what limits it must meet.
+
+Solve the task.
+
+Return only one label: F or NF.

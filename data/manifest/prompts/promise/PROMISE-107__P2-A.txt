@@ -1,0 +1,7 @@
+Requirement: Program Administrators and Nursing Staff Members shall be able to specify the preferred sequence of classes for a given cohort.
+
+Classify the provided requirement as functional if it describes a system function, or as non-functional if it describes a quality characteristic or constraint.
+
+Solve the task.
+
+Return only one label: F or NF.

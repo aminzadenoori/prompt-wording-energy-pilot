@@ -1,0 +1,15 @@
+Count the non-stop words in a sentence without the last word.
+The function should output with:
+    count (int): The count of non-stopwords.
+You should write self-contained code starting with:
+```
+import re
+import string
+def task_func(content):
+```
+
+Using the provided specification, produce a Python implementation of the described function that conforms to its signature, documented behaviour, and any required library dependencies.
+
+Solve the task.
+
+Return only the complete Python implementation in a single Python code block, including any required imports.

@@ -1,0 +1,57 @@
+{
+  "items": {
+    "promise": "PROMISE-501",
+    "bigcodebench": "BCB-1033"
+  },
+  "pair": "P1",
+  "formulation": "A",
+  "prompt_ids": {
+    "promise": "PROMISE-501__P1-A",
+    "bigcodebench": "BCB-1033__P1-A"
+  },
+  "individual_calls_per_item": 5,
+  "block_size": 5,
+  "segment_order": {
+    "qwen:start": [
+      "promise_block",
+      "bcb_individual",
+      "promise_individual"
+    ],
+    "qwen:end": [
+      "bcb_individual",
+      "promise_block",
+      "promise_individual"
+    ],
+    "llama:start": [
+      "bcb_individual",
+      "promise_block",
+      "promise_individual"
+    ],
+    "llama:end": [
+      "bcb_individual",
+      "promise_individual",
+      "promise_block"
+    ],
+    "ministral:start": [
+      "promise_individual",
+      "bcb_individual",
+      "promise_block"
+    ],
+    "ministral:end": [
+      "bcb_individual",
+      "promise_block",
+      "promise_individual"
+    ],
+    "granite:start": [
+      "bcb_individual",
+      "promise_block",
+      "promise_individual"
+    ],
+    "granite:end": [
+      "bcb_individual",
+      "promise_block",
+      "promise_individual"
+    ]
+  },
+  "note": "segment order is used for the first session of each model; extra sessions (resume) reuse the same order for their start/end boundaries"
+}

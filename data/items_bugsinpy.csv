@@ -1,0 +1,502 @@
+item_id,project,bug,file,qualname,start,end,python_requested,python_used,seed_order,prompt_tokens_max,function_tokens_max,verdict,reason,selected
+BugsInPy-PySnooper-1,PySnooper,1,,,,,3.8.1,,,,,ineligible,not a single-function candidate: patch touches 3 files: pysnooper/pycompat.py;pysnooper/tracer.py;tests/utils.py,False
+BugsInPy-PySnooper-2,PySnooper,2,,,,,3.8.1,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-PySnooper-3,PySnooper,3,pysnooper/pysnooper.py,get_write_function.write,25,27,3.8.1,,123,120,33,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-ansible-1,ansible,1,lib/ansible/galaxy/collection.py,verify_collections,650,697,3.6.9,,249,723,640,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-ansible-2,ansible,2,,,,,3.6.9,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-ansible-3,ansible,3,lib/ansible/module_utils/facts/system/distribution.py,DistributionFiles.parse_distribution_file_Debian,301,357,3.6.9,3.6.9,50,877,781,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-ansible-4,ansible,4,,,,,3.6.9,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-ansible-5,ansible,5,,,,,3.6.9,,,,,ineligible,not a single-function candidate: patch touches 2 files: lib/ansible/module_utils/common/validation.py;test/units/module_utils/common/validation/test_check_mutually_exclusive.py,False
+BugsInPy-ansible-6,ansible,6,,,,,3.6.9,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-ansible-7,ansible,7,lib/ansible/module_utils/network/eos/config/vlans/vlans.py,generate_commands,206,223,3.6.9,3.6.9,62,243,149,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-ansible-8,ansible,8,,,,,3.6.9,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-ansible-9,ansible,9,,,,,3.6.9,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-ansible-10,ansible,10,,,,,3.6.9,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-ansible-11,ansible,11,,,,,3.6.9,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-ansible-12,ansible,12,,,,,3.6.9,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-ansible-13,ansible,13,,,,,3.6.9,,,,,ineligible,not a single-function candidate: patch touches 2 files: lib/ansible/cli/galaxy.py;lib/ansible/galaxy/collection.py,False
+BugsInPy-ansible-14,ansible,14,,,,,3.6.9,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-ansible-15,ansible,15,lib/ansible/modules/network/eos/eos_eapi.py,map_obj_to_commands,219,282,3.6.9,,132,737,644,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-ansible-16,ansible,16,,,,,3.6.9,,,,,ineligible,not a single-function candidate: patch touches 2 files: lib/ansible/module_utils/facts/hardware/linux.py;test/units/module_utils/facts/hardware/linux_data.py,False
+BugsInPy-ansible-17,ansible,17,,,,,3.6.9,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-ansible-18,ansible,18,,,,,3.6.9,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-black-1,black,1,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-black-2,black,2,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-black-3,black,3,black.py,main,278,498,3.8.3,,227,2052,1978,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-black-4,black,4,black.py,EmptyLineTracker.maybe_empty_lines,1476,1486,3.8.3,,272,210,128,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-black-5,black,5,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-black-6,black,6,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 4 files: black.py;blib2to3/pgen2/driver.py;blib2to3/pgen2/tokenize.py;tests/data/python37.py,False
+BugsInPy-black-7,black,7,black.py,normalize_invisible_parens,2713,2762,3.8.3,,258,690,611,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-black-8,black,8,black.py,bracket_split_build_line,2393,2419,3.8.3,,173,396,316,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-black-9,black,9,black.py,get_grammars,725,735,3.8.3,,263,209,132,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-black-10,black,10,blib2to3/pgen2/driver.py,Driver._partially_consume_prefix,117,144,3.8.3,3.8.3,2,321,230,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-black-11,black,11,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-black-12,black,12,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-black-13,black,13,blib2to3/pgen2/tokenize.py,generate_tokens,337,562,3.8.3,3.8.3,9,2246,2159,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-black-14,black,14,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: black.py;tests/data/python2_unicode_literals.py,False
+BugsInPy-black-15,black,15,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-black-16,black,16,black.py,gen_python_files_in_dir,2934,2962,3.8.3,,89,376,294,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-black-17,black,17,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-black-18,black,18,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-black-19,black,19,black.py,EmptyLineTracker._maybe_empty_lines,1019,1070,3.8.3,,171,579,497,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-black-20,black,20,black.py,format_file_in_place,318,354,3.8.3,3.8.3,8,442,362,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-black-21,black,21,black.py,dump_to_file,2323,2334,3.8.3,,86,188,110,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-black-22,black,22,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-black-23,black,23,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 3 files: black.py;blib2to3/pygram.py;tests/function.py,False
+BugsInPy-cookiecutter-1,cookiecutter,1,cookiecutter/generate.py,generate_context,70,111,3.6.9,,264,517,437,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-cookiecutter-2,cookiecutter,2,,,,,3.6.9,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-cookiecutter-3,cookiecutter,3,cookiecutter/prompt.py,read_user_choice,61,93,3.6.9,,211,394,312,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-cookiecutter-4,cookiecutter,4,,,,,3.6.9,,,,,ineligible,not a single-function candidate: patch touches 3 files: cookiecutter/exceptions.py;cookiecutter/generate.py;cookiecutter/hooks.py,False
+BugsInPy-fastapi-1,fastapi,1,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 5 files: fastapi/applications.py;fastapi/encoders.py;fastapi/openapi/utils.py;fastapi/routing.py;tests/test_skip_defaults.py,False
+BugsInPy-fastapi-2,fastapi,2,fastapi/routing.py,APIRouter.add_api_websocket_route,498,502,3.8.3,,234,147,61,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-fastapi-3,fastapi,3,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-fastapi-4,fastapi,4,fastapi/openapi/utils.py,get_openapi_path,158,268,3.8.3,,203,1329,1244,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-fastapi-5,fastapi,5,fastapi/utils.py,create_cloned_field,89,154,3.8.3,,237,865,783,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-fastapi-6,fastapi,6,fastapi/dependencies/utils.py,request_body_to_args,617,685,3.8.3,3.8.3,73,736,651,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",False
+BugsInPy-fastapi-7,fastapi,7,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-fastapi-8,fastapi,8,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-fastapi-9,fastapi,9,fastapi/dependencies/utils.py,get_body_field,549,579,3.8.3,,141,456,373,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-fastapi-10,fastapi,10,fastapi/routing.py,serialize_response,37,63,3.8.3,,188,285,206,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-fastapi-11,fastapi,11,fastapi/dependencies/utils.py,is_scalar_field,133,139,3.8.3,,105,169,86,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-fastapi-12,fastapi,12,fastapi/security/http.py,HTTPBearer.__call__,102,119,3.8.3,,221,249,166,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-fastapi-13,fastapi,13,fastapi/routing.py,APIRouter.include_router,275,321,3.8.3,3.8.3,77,520,438,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",False
+BugsInPy-fastapi-14,fastapi,14,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-fastapi-15,fastapi,15,fastapi/routing.py,APIRouter.include_router,240,273,3.8.3,,116,417,335,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-fastapi-16,fastapi,16,fastapi/encoders.py,jsonable_encoder,9,79,3.8.3,,236,694,613,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-httpie-1,httpie,1,,,,,3.7.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-httpie-2,httpie,2,,,,,3.7.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: httpie/client.py;httpie/core.py,False
+BugsInPy-httpie-3,httpie,3,httpie/sessions.py,Session.update_headers,95,112,3.7.3,,131,217,136,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-httpie-4,httpie,4,httpie/models.py,HTTPRequest.headers,94,118,3.7.3,,90,288,208,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-httpie-5,httpie,5,,,,,3.7.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-keras-1,keras,1,,,,,3.7.3,,,,,ineligible,not a single-function candidate: patch touches 4 files: keras/backend/tensorflow_backend.py;keras/backend/theano_backend.py;keras/initializers.py;tests/keras/backend/backend_test.py,False
+BugsInPy-keras-2,keras,2,,,,,3.7.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-keras-3,keras,3,keras/models.py,_clone_functional_model,26,169,3.7.3,,246,1635,1554,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-keras-4,keras,4,keras/optimizers.py,TFOptimizer.get_updates,704,711,3.7.3,,92,190,106,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-keras-5,keras,5,keras/utils/data_utils.py,get_file,123,241,3.7.3,3.7.3,18,1397,1315,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-keras-6,keras,6,keras/engine/training_utils.py,weighted_masked_objective.weighted,392,424,3.7.3,3.7.3,69,431,345,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",False
+BugsInPy-keras-7,keras,7,keras/wrappers/scikit_learn.py,KerasRegressor.predict,308,323,3.7.3,,267,242,156,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-keras-8,keras,8,keras/engine/network.py,Network.from_config,933,1046,3.7.3,,194,1277,1195,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-keras-9,keras,9,docs/autogen.py,process_list_block,117,158,3.7.3,,166,598,517,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-keras-10,keras,10,keras/engine/training_utils.py,standardize_weights,428,527,3.7.3,,223,1220,1137,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-keras-11,keras,11,,,,,3.7.3,,,,,ineligible,not a single-function candidate: patch touches 5 files: keras/engine/training_generator.py;keras/engine/training_utils.py;keras/utils/data_utils.py;tests/keras/utils/data_utils_test.py;tests/test_multiprocessing.py,False
+BugsInPy-keras-12,keras,12,,,,,3.7.3,,,,,ineligible,not a single-function candidate: patch touches 0 files: ,False
+BugsInPy-keras-13,keras,13,keras/engine/training_generator.py,fit_generator,21,264,3.7.3,3.7.3,44,2423,2341,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-keras-14,keras,14,keras/metrics.py,sparse_top_k_categorical_accuracy,47,49,3.7.3,,119,156,71,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-keras-15,keras,15,,,,,3.7.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-keras-16,keras,16,,,,,3.7.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-keras-17,keras,17,keras/metrics.py,sparse_categorical_accuracy,36,39,3.7.3,3.7.3,39,151,70,ineligible,buggy version: bug's tests pass (bug not reproduced),False
+BugsInPy-keras-18,keras,18,,,,,3.7.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-keras-19,keras,19,,,,,3.7.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: keras/backend/cntk_backend.py;keras/layers/recurrent.py,False
+BugsInPy-keras-20,keras,20,,,,,3.7.3,,,,,ineligible,not a single-function candidate: patch touches 5 files: keras/backend/cntk_backend.py;keras/backend/tensorflow_backend.py;keras/backend/theano_backend.py;keras/layers/convolutional.py;keras/utils/conv_utils.py,False
+BugsInPy-keras-21,keras,21,,,,,3.7.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-keras-22,keras,22,keras/engine/input_layer.py,InputLayer.__init__,33,103,3.7.3,,157,810,726,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-keras-23,keras,23,keras/engine/sequential.py,Sequential.add,114,197,3.7.3,,159,929,849,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-keras-24,keras,24,keras/callbacks.py,TensorBoard.set_model,734,831,3.7.3,,127,1102,1021,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-keras-25,keras,25,keras/applications/imagenet_utils.py,_preprocess_numpy_input,21,89,3.7.3,,111,775,695,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-keras-26,keras,26,keras/backend/tensorflow_backend.py,rnn._step,2850,2876,3.7.3,,241,424,342,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-keras-27,keras,27,,,,,3.7.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-keras-28,keras,28,,,,,3.7.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-keras-29,keras,29,,,,,3.7.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-keras-30,keras,30,,,,,3.7.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-keras-31,keras,31,keras/backend/tensorflow_backend.py,ctc_batch_cost,3928,3953,3.7.3,,197,414,329,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-keras-32,keras,32,,,,,3.7.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-keras-33,keras,33,keras/preprocessing/text.py,text_to_word_sequence,24,48,3.7.3,3.7.3,35,323,238,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-keras-34,keras,34,,,,,3.7.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: keras/engine/training.py;keras/utils/data_utils.py,False
+BugsInPy-keras-35,keras,35,,,,,3.7.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-keras-36,keras,36,keras/backend/tensorflow_backend.py,separable_conv1d,3391,3439,3.7.3,,185,638,553,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-keras-37,keras,37,,,,,3.7.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: keras/layers/recurrent.py;keras/layers/wrappers.py,False
+BugsInPy-keras-38,keras,38,keras/layers/recurrent.py,StackedRNNCells.build,101,110,3.7.3,,266,197,112,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-keras-39,keras,39,keras/utils/generic_utils.py,Progbar.update,306,419,3.7.3,3.7.3,52,1288,1204,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-keras-40,keras,40,keras/layers/recurrent.py,RNN.compute_output_shape,393,411,3.7.3,,262,281,195,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-keras-41,keras,41,,,,,3.7.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: keras/utils/data_utils.py;tests/test_multiprocessing.py,False
+BugsInPy-keras-42,keras,42,,,,,3.7.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: keras/engine/training.py;keras/models.py,False
+BugsInPy-keras-43,keras,43,keras/utils/np_utils.py,to_categorical,7,30,3.7.3,3.7.3,24,314,231,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-keras-44,keras,44,,,,,3.7.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-keras-45,keras,45,keras/layers/recurrent.py,LSTMCell.call,1786,1853,3.7.3,,213,1003,921,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-luigi-1,luigi,1,luigi/server.py,MetricsHandler.get,281,285,3.8.3,,240,129,49,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-luigi-2,luigi,2,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-luigi-3,luigi,3,luigi/parameter.py,TupleParameter.parse,1095,1118,3.8.3,3.8.3,78,386,306,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-luigi-4,luigi,4,luigi/contrib/redshift.py,S3CopyToTable.copy,348,370,3.8.3,,206,285,199,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-luigi-5,luigi,5,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-luigi-6,luigi,6,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-luigi-7,luigi,7,luigi/scheduler.py,Scheduler.add_task,761,883,3.8.3,,219,1446,1365,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-luigi-8,luigi,8,luigi/contrib/redshift.py,S3CopyToTable.does_table_exist,327,346,3.8.3,,97,264,174,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-luigi-9,luigi,9,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: luigi/execution_summary.py;test/retcodes_test.py,False
+BugsInPy-luigi-10,luigi,10,luigi/scheduler.py,Worker.get_pending_tasks,295,305,3.8.3,,255,189,106,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-luigi-11,luigi,11,luigi/scheduler.py,Scheduler.get_work,818,971,3.8.3,,273,1931,1850,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-luigi-12,luigi,12,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-luigi-13,luigi,13,luigi/file.py,LocalFileSystem.move,86,92,3.8.3,,208,189,109,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-luigi-14,luigi,14,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-luigi-15,luigi,15,luigi/scheduler.py,SimpleTaskState.get_necessary_tasks,482,489,3.8.3,,204,181,96,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-luigi-16,luigi,16,luigi/scheduler.py,CentralPlannerScheduler.prune,550,575,3.8.3,3.8.3,79,359,276,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-luigi-17,luigi,17,luigi/interface.py,_WorkerSchedulerFactory.create_local_scheduler,133,134,3.8.3,3.8.3,53,117,31,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-luigi-18,luigi,18,luigi/scheduler.py,SimpleTaskState.set_status,393,427,3.8.3,,183,439,356,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-luigi-19,luigi,19,luigi/scheduler.py,SimpleTaskState.set_status,393,427,3.8.3,,156,431,348,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-luigi-20,luigi,20,luigi/task.py,Task.to_str_params,302,312,3.8.3,,133,192,109,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-luigi-21,luigi,21,luigi/interface.py,run,327,349,3.8.3,3.8.3,34,305,228,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-luigi-22,luigi,22,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-luigi-23,luigi,23,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: luigi/interface.py;luigi/scheduler.py,False
+BugsInPy-luigi-24,luigi,24,luigi/contrib/spark.py,SparkSubmitTask._dict_arg,268,273,3.8.3,3.8.3,55,150,65,ineligible,"fixed version: bug's tests do not all pass (repeat 1: failing cmd [0, 1]; repeat 2: failing cmd [0, 1])",False
+BugsInPy-luigi-25,luigi,25,luigi/contrib/redshift.py,S3CopyToTable.run,158,185,3.8.3,,229,329,243,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-luigi-26,luigi,26,luigi/contrib/hadoop_jar.py,HadoopJarJobRunner.run_job,70,109,3.8.3,,192,582,492,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-luigi-27,luigi,27,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-luigi-28,luigi,28,luigi/contrib/hive.py,HiveCommandClient.table_exists,137,149,3.8.3,,179,206,121,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-luigi-29,luigi,29,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: luigi/task_register.py;test/cmdline_test.py,False
+BugsInPy-luigi-30,luigi,30,luigi/worker.py,TaskProcess.run,168,219,3.8.3,,268,690,610,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-luigi-31,luigi,31,luigi/scheduler.py,CentralPlannerScheduler.get_work,624,708,3.8.3,,87,1032,948,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-luigi-32,luigi,32,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-luigi-33,luigi,33,luigi/task.py,Task.get_param_values,313,363,3.8.3,3.8.3,49,709,626,ineligible,"fixed version: bug's tests do not all pass (repeat 1: failing cmd [0, 1, 2, 3]; repeat 2: failing cmd [0, 1, 2, 3])",False
+BugsInPy-matplotlib-1,matplotlib,1,,,,,3.8.1,,,,,ineligible,not a single-function candidate: patch touches 3 files: lib/matplotlib/backend_bases.py;lib/matplotlib/figure.py;lib/matplotlib/tight_layout.py,False
+BugsInPy-matplotlib-2,matplotlib,2,lib/matplotlib/axes/_axes.py,Axes.scatter,4313,4521,3.8.1,,174,2276,2194,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-matplotlib-3,matplotlib,3,lib/matplotlib/markers.py,MarkerStyle._recache,225,236,3.8.1,,195,185,103,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-matplotlib-4,matplotlib,4,,,,,3.8.1,,,,,ineligible,not a single-function candidate: patch touches 2 files: lib/matplotlib/axes/_axes.py;lib/matplotlib/pyplot.py,False
+BugsInPy-matplotlib-5,matplotlib,5,lib/matplotlib/axes/_axes.py,Axes.scatter,4328,4531,3.8.1,,215,2227,2145,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-matplotlib-6,matplotlib,6,lib/matplotlib/axes/_axes.py,Axes._parse_scatter_color_args,4179,4320,3.8.1,,198,1595,1507,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-matplotlib-7,matplotlib,7,lib/matplotlib/colors.py,LightSource.shade_rgb,1873,1944,3.8.1,,196,908,825,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-matplotlib-8,matplotlib,8,,,,,3.8.1,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-matplotlib-9,matplotlib,9,lib/matplotlib/projections/polar.py,PolarAxes.draw,949,994,3.8.1,3.8.1,6,691,606,ineligible,buggy version: test command not found (exit 127); BugsInPy provides no environment for this bug (empty requirements.txt and no setup.sh),False
+BugsInPy-matplotlib-10,matplotlib,10,lib/matplotlib/axis.py,Axis.set_tick_params,798,831,3.8.1,,107,456,372,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-matplotlib-11,matplotlib,11,lib/matplotlib/text.py,Text.get_window_extent,870,914,3.8.1,3.8.1,46,549,465,ineligible,buggy version: test command not found (exit 127); BugsInPy provides no environment for this bug (empty requirements.txt and no setup.sh),False
+BugsInPy-matplotlib-12,matplotlib,12,,,,,3.8.1,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-matplotlib-13,matplotlib,13,lib/matplotlib/path.py,Path.make_compound_path,326,344,3.8.1,3.8.1,7,292,208,ineligible,buggy version: test command not found (exit 127); BugsInPy provides no environment for this bug (empty requirements.txt and no setup.sh),False
+BugsInPy-matplotlib-14,matplotlib,14,lib/matplotlib/text.py,Text.update,175,182,3.8.1,,170,164,84,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-matplotlib-15,matplotlib,15,,,,,3.8.1,,,,,ineligible,not a single-function candidate: patch touches 4 files: examples/userdemo/colormap_normalizations.py;examples/userdemo/colormap_normalizations_symlognorm.py;lib/matplotlib/colors.py;tutorials/colors/colormapnorms.py,False
+BugsInPy-matplotlib-16,matplotlib,16,lib/matplotlib/transforms.py,nonsingular,2779,2830,3.8.1,,109,575,498,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-matplotlib-17,matplotlib,17,lib/matplotlib/transforms.py,nonsingular,2758,2809,3.8.1,3.8.1,38,569,492,ineligible,buggy version: test command not found (exit 127); BugsInPy provides no environment for this bug (empty requirements.txt and no setup.sh),False
+BugsInPy-matplotlib-18,matplotlib,18,,,,,3.8.1,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-matplotlib-19,matplotlib,19,,,,,3.8.1,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-matplotlib-20,matplotlib,20,,,,,3.8.1,,,,,ineligible,not a single-function candidate: patch touches 2 files: lib/matplotlib/_constrained_layout.py;lib/matplotlib/backend_bases.py,False
+BugsInPy-matplotlib-21,matplotlib,21,lib/matplotlib/axes/_axes.py,Axes.bxp,3752,4127,3.8.1,,,3957,3874,ineligible,input length: function 3874 tok > 3584 (cannot be returned within num_predict),False
+BugsInPy-matplotlib-22,matplotlib,22,lib/matplotlib/axes/_axes.py,Axes.hist,6338,6813,3.8.1,,,4941,4859,ineligible,input length: function 4859 tok > 3584 (cannot be returned within num_predict),False
+BugsInPy-matplotlib-23,matplotlib,23,lib/matplotlib/axes/_base.py,_AxesBase.apply_aspect,1438,1552,3.8.1,3.8.1,17,1335,1249,ineligible,buggy version: test command not found (exit 127); BugsInPy provides no environment for this bug (empty requirements.txt and no setup.sh),False
+BugsInPy-matplotlib-24,matplotlib,24,lib/matplotlib/axis.py,_make_getset_interval.setter,1885,1897,3.8.1,,85,237,151,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-matplotlib-25,matplotlib,25,lib/matplotlib/collections.py,EventCollection.__init__,1415,1505,3.8.1,,238,879,797,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-matplotlib-26,matplotlib,26,lib/matplotlib/axis.py,_make_getset_interval.setter,1899,1911,3.8.1,,243,237,151,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-matplotlib-27,matplotlib,27,lib/matplotlib/colorbar.py,ColorbarBase.set_label,725,729,3.8.1,,231,136,51,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-matplotlib-28,matplotlib,28,lib/matplotlib/axes/_base.py,_AxesBase.set_xlim,3160,3286,3.8.1,,88,1246,1160,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-matplotlib-29,matplotlib,29,,,,,3.8.1,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-matplotlib-30,matplotlib,30,lib/matplotlib/colors.py,makeMappingArray,336,391,3.8.1,,233,781,701,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-1,pandas,1,pandas/core/dtypes/common.py,is_string_dtype.is_excluded_dtype,598,603,3.8.3,,222,180,88,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-2,pandas,2,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-3,pandas,3,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-4,pandas,4,pandas/core/indexes/base.py,Index._join_multi,3479,3552,3.8.3,3.8.3,54,799,715,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-pandas-5,pandas,5,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/indexes/base.py;pandas/tests/indexes/multi/test_join.py,False
+BugsInPy-pandas-6,pandas,6,pandas/core/groupby/grouper.py,get_grouper.is_in_obj,752,758,3.8.3,,153,153,60,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-7,pandas,7,pandas/core/indexes/base.py,Index._get_nearest_indexer,3067,3088,3.8.3,,178,362,275,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-8,pandas,8,pandas/core/internals/blocks.py,Block.replace,668,763,3.8.3,,209,968,885,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-9,pandas,9,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/arrays/categorical.py;pandas/core/indexes/category.py,False
+BugsInPy-pandas-10,pandas,10,pandas/core/internals/blocks.py,ExtensionBlock.putmask,1590,1608,3.8.3,,235,263,178,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-11,pandas,11,pandas/core/reshape/concat.py,_make_concat_multiindex,590,692,3.8.3,3.8.3,16,1004,918,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-pandas-12,pandas,12,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-13,pandas,13,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-14,pandas,14,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/ops/dispatch.py;pandas/tests/arithmetic/conftest.py,False
+BugsInPy-pandas-15,pandas,15,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/arrays/datetimelike.py;pandas/tests/indexes/timedeltas/test_timedelta.py,False
+BugsInPy-pandas-16,pandas,16,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-17,pandas,17,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 3 files: pandas/core/arrays/datetimelike.py;pandas/tests/indexing/test_coercion.py;pandas/tests/indexing/test_partial.py,False
+BugsInPy-pandas-18,pandas,18,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/window/common.py;pandas/core/window/rolling.py,False
+BugsInPy-pandas-19,pandas,19,pandas/core/indexing.py,_LocIndexer._getitem_axis,1070,1133,3.8.3,,224,684,598,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-20,pandas,20,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-21,pandas,21,pandas/core/series.py,Series._get_with,915,956,3.8.3,3.8.3,51,527,445,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-pandas-22,pandas,22,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/window/common.py;pandas/core/window/rolling.py,False
+BugsInPy-pandas-23,pandas,23,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/indexes/datetimelike.py;pandas/tests/indexes/datetimes/test_indexing.py,False
+BugsInPy-pandas-24,pandas,24,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/arrays/datetimes.py;pandas/tests/series/test_arithmetic.py,False
+BugsInPy-pandas-25,pandas,25,pandas/core/arrays/datetimes.py,DatetimeArray.isocalendar,1245,1286,3.8.3,,91,426,339,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-26,pandas,26,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-27,pandas,27,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-28,pandas,28,pandas/core/strings.py,StringMethods._get_series_list,2273,2328,3.8.3,,271,689,604,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-29,pandas,29,pandas/core/arrays/interval.py,IntervalArray.__setitem__,515,558,3.8.3,,220,574,489,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-30,pandas,30,pandas/io/json/_json.py,Parser._try_convert_to_date,953,988,3.8.3,,176,408,320,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-31,pandas,31,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-32,pandas,32,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-33,pandas,33,pandas/core/arrays/integer.py,IntegerArray._values_for_argsort,487,503,3.8.3,,155,189,101,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-34,pandas,34,pandas/core/resample.py,TimeGrouper._get_time_bins,1406,1460,3.8.3,3.8.3,20,596,508,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-pandas-35,pandas,35,pandas/core/indexes/period.py,PeriodIndex._engine,325,329,3.8.3,,165,143,60,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-36,pandas,36,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-37,pandas,37,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-38,pandas,38,pandas/core/reshape/reshape.py,_unstack_multiple,312,395,3.8.3,3.8.3,67,952,868,ineligible,"fixed version: bug's tests do not all pass (repeat 1: failing cmd [0, 1, 2]; repeat 2: failing cmd [0, 1, 2])",False
+BugsInPy-pandas-39,pandas,39,pandas/core/ops/methods.py,add_special_arithmetic_methods._wrap_inplace_method.f,94,103,3.8.3,,214,182,86,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-40,pandas,40,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-41,pandas,41,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-42,pandas,42,pandas/_testing.py,assert_series_equal,1048,1198,3.8.3,,152,1599,1519,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-43,pandas,43,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-44,pandas,44,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 5 files: pandas/core/indexes/base.py;pandas/core/indexes/datetimelike.py;pandas/core/indexes/datetimes.py;pandas/core/indexes/period.py;pandas/core/indexes/timedeltas.py,False
+BugsInPy-pandas-45,pandas,45,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-46,pandas,46,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 3 files: pandas/core/indexes/multi.py;pandas/core/reshape/util.py;pandas/tests/reshape/test_util.py,False
+BugsInPy-pandas-47,pandas,47,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/frame.py;pandas/core/indexing.py,False
+BugsInPy-pandas-48,pandas,48,pandas/core/groupby/generic.py,DataFrameGroupBy._cython_agg_blocks,999,1129,3.8.3,,253,1394,1304,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-49,pandas,49,pandas/core/strings.py,str_repeat.rep,777,781,3.8.3,,150,121,39,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-50,pandas,50,pandas/core/arrays/categorical.py,_cat_compare_op.func,68,140,3.8.3,,99,854,766,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-51,pandas,51,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-52,pandas,52,pandas/core/groupby/generic.py,SeriesGroupBy.nunique,581,644,3.8.3,3.8.3,29,712,626,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-pandas-53,pandas,53,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 3 files: pandas/core/indexes/base.py;pandas/core/series.py;pandas/tests/indexing/test_scalar.py,False
+BugsInPy-pandas-54,pandas,54,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/dtypes/dtypes.py;pandas/tests/indexes/common.py,False
+BugsInPy-pandas-55,pandas,55,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/generic.py;pandas/core/indexing.py,False
+BugsInPy-pandas-56,pandas,56,pandas/core/frame.py,DataFrame._get_value,2610,2644,3.8.3,,230,346,264,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-57,pandas,57,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/_testing.py;pandas/core/arrays/categorical.py,False
+BugsInPy-pandas-58,pandas,58,pandas/core/arrays/categorical.py,Categorical.from_codes,592,654,3.8.3,,187,677,591,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-59,pandas,59,pandas/core/window/rolling.py,_Rolling_and_Expanding.corr,1779,1799,3.8.3,,146,310,221,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-60,pandas,60,pandas/core/window/rolling.py,_Rolling_and_Expanding.apply,1259,1306,3.8.3,,216,533,444,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-61,pandas,61,pandas/core/series.py,Series._get_with,884,935,3.8.3,,115,602,520,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-62,pandas,62,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/internals/blocks.py;pandas/io/stata.py,False
+BugsInPy-pandas-63,pandas,63,pandas/core/indexing.py,_AtIndexer._convert_key,2081,2104,3.8.3,,217,288,203,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-64,pandas,64,pandas/io/formats/excel.py,ExcelFormatter.__init__,372,414,3.8.3,3.8.3,22,480,396,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-pandas-65,pandas,65,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/io/common.py;pandas/io/parsers.py,False
+BugsInPy-pandas-66,pandas,66,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/generic.py;pandas/core/internals/managers.py,False
+BugsInPy-pandas-67,pandas,67,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-68,pandas,68,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/arrays/interval.py;pandas/tests/extension/base/methods.py,False
+BugsInPy-pandas-69,pandas,69,pandas/core/indexing.py,_AtIndexer._convert_key,2110,2133,3.8.3,,199,280,195,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-70,pandas,70,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 5 files: pandas/core/groupby/groupby.py;pandas/core/groupby/ops.py;pandas/tests/groupby/aggregate/test_aggregate.py;pandas/tests/resample/test_datetime_index.py;pandas/tests/resample/test_timedelta.py,False
+BugsInPy-pandas-71,pandas,71,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-72,pandas,72,pandas/core/internals/blocks.py,Block.setitem,808,909,3.8.3,3.8.3,58,898,814,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-pandas-73,pandas,73,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/frame.py;pandas/core/ops/missing.py,False
+BugsInPy-pandas-74,pandas,74,pandas/core/indexes/timedeltas.py,TimedeltaIndex.__new__,142,182,3.8.3,,189,420,333,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-75,pandas,75,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-76,pandas,76,pandas/io/json/_json.py,Parser._try_convert_data,886,958,3.8.3,,137,581,495,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-77,pandas,77,pandas/core/ops/array_ops.py,na_logical_op,263,301,3.8.3,,130,502,416,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-78,pandas,78,pandas/core/frame.py,DataFrame._reduce,7903,8017,3.8.3,,149,1229,1149,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-79,pandas,79,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 4 files: pandas/core/groupby/grouper.py;pandas/core/indexes/datetimes.py;pandas/core/indexes/multi.py;pandas/core/series.py,False
+BugsInPy-pandas-80,pandas,80,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 7 files: pandas/core/arrays/masked.py;pandas/core/generic.py;pandas/core/indexing.py;pandas/tests/arrays/test_boolean.py;pandas/tests/extension/base/__init__.py;pandas/tests/extension/base/ops.py;pandas/tests/frame/test_operators.py,False
+BugsInPy-pandas-81,pandas,81,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-82,pandas,82,pandas/core/internals/concat.py,_get_empty_dtype_and_na,268,372,3.8.3,,83,1153,1063,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-83,pandas,83,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/indexes/api.py;pandas/core/reshape/concat.py,False
+BugsInPy-pandas-84,pandas,84,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/reshape/reshape.py;pandas/tests/series/test_analytics.py,False
+BugsInPy-pandas-85,pandas,85,pandas/core/indexes/multi.py,MultiIndex._get_grouper_for_level,1234,1265,3.8.3,,193,427,336,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-86,pandas,86,pandas/core/reshape/pivot.py,pivot,429,450,3.8.3,,93,317,237,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-87,pandas,87,pandas/core/reshape/pivot.py,crosstab,453,607,3.8.3,3.8.3,57,1564,1482,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-pandas-88,pandas,88,pandas/core/reshape/pivot.py,pivot_table,25,184,3.8.3,,190,1376,1294,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-89,pandas,89,pandas/core/reshape/reshape.py,_unstack_multiple,312,390,3.8.3,3.8.3,14,881,797,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-pandas-90,pandas,90,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/_testing.py;pandas/io/pickle.py,False
+BugsInPy-pandas-91,pandas,91,pandas/core/indexes/timedeltas.py,TimedeltaIndex.searchsorted,356,364,3.8.3,,177,209,122,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-92,pandas,92,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 5 files: pandas/core/generic.py;pandas/core/indexes/period.py;pandas/core/resample.py;pandas/tests/indexes/period/test_period.py;pandas/tests/indexes/period/test_tools.py,False
+BugsInPy-pandas-93,pandas,93,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-94,pandas,94,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-95,pandas,95,pandas/core/arrays/period.py,_period_array_cmp.wrapper,74,139,3.8.3,,112,670,583,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-96,pandas,96,pandas/tseries/offsets.py,BusinessHourMixin.apply,857,948,3.8.3,,245,912,828,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-97,pandas,97,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-98,pandas,98,pandas/core/indexes/base.py,Index.__new__,271,407,3.8.3,,191,1637,1554,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-99,pandas,99,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-100,pandas,100,pandas/core/generic.py,NDFrame.pct_change,9850,9865,3.8.3,,136,325,241,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-101,pandas,101,pandas/core/dtypes/cast.py,astype_nansafe,792,888,3.8.3,,100,1040,954,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-102,pandas,102,pandas/core/internals/construction.py,init_ndarray,123,202,3.8.3,3.8.3,72,920,836,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",False
+BugsInPy-pandas-103,pandas,103,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/groupby/generic.py;pandas/core/groupby/groupby.py,False
+BugsInPy-pandas-104,pandas,104,pandas/core/groupby/groupby.py,GroupBy.quantile,1845,1955,3.8.3,,257,1086,1000,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-105,pandas,105,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 6 files: pandas/core/frame.py;pandas/core/generic.py;pandas/tests/arithmetic/conftest.py;pandas/tests/extension/base/reshaping.py;pandas/tests/extension/json/test_json.py;pandas/tests/extension/test_numpy.py,False
+BugsInPy-pandas-106,pandas,106,pandas/core/indexes/base.py,Index.get_indexer_non_unique,4545,4560,3.8.3,,169,289,200,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-107,pandas,107,pandas/core/frame.py,DataFrame.append,6658,6800,3.8.3,3.8.3,68,1284,1204,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-pandas-108,pandas,108,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-109,pandas,109,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-110,pandas,110,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/indexes/base.py;pandas/core/indexes/category.py,False
+BugsInPy-pandas-111,pandas,111,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/indexes/base.py;pandas/core/indexes/category.py,False
+BugsInPy-pandas-112,pandas,112,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/indexes/interval.py;pandas/tests/indexes/interval/test_indexing.py,False
+BugsInPy-pandas-113,pandas,113,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/conftest.py;pandas/core/arrays/integer.py,False
+BugsInPy-pandas-114,pandas,114,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-115,pandas,115,pandas/core/missing.py,interpolate_1d,167,316,3.8.3,3.8.3,71,1555,1474,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",False
+BugsInPy-pandas-116,pandas,116,pandas/core/reshape/merge.py,_MergeOperation._get_merge_keys,924,1038,3.8.3,3.8.3,25,1300,1212,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-pandas-117,pandas,117,pandas/core/dtypes/missing.py,_isna_old,160,188,3.8.3,,110,358,273,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-118,pandas,118,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-119,pandas,119,pandas/core/reshape/pivot.py,_add_margins,187,275,3.8.3,,244,909,825,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-120,pandas,120,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/groupby/generic.py;pandas/core/groupby/groupby.py,False
+BugsInPy-pandas-121,pandas,121,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/internals/blocks.py;pandas/core/internals/managers.py,False
+BugsInPy-pandas-122,pandas,122,pandas/core/internals/managers.py,BlockManager.equals,1386,1408,3.8.3,,151,357,272,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-123,pandas,123,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 3 files: pandas/core/indexes/base.py;pandas/core/indexes/numeric.py;pandas/core/indexes/range.py,False
+BugsInPy-pandas-124,pandas,124,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-125,pandas,125,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/arrays/categorical.py;pandas/core/internals/blocks.py,False
+BugsInPy-pandas-126,pandas,126,pandas/core/frame.py,DataFrame.append,6822,6962,3.8.3,3.8.3,15,1310,1230,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-pandas-127,pandas,127,pandas/core/generic.py,NDFrame.pct_change,10436,10450,3.8.3,,261,309,225,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-128,pandas,128,pandas/io/json/_json.py,read_json,352,610,3.8.3,,121,2594,2512,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-129,pandas,129,pandas/core/arrays/datetimelike.py,DatetimeLikeArrayMixin.__rsub__,1302,1339,3.8.3,3.8.3,40,504,412,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-pandas-130,pandas,130,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-131,pandas,131,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-132,pandas,132,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/nanops.py;pandas/core/series.py,False
+BugsInPy-pandas-133,pandas,133,pandas/core/generic.py,NDFrame.interpolate,7034,7128,3.8.3,,269,907,825,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-134,pandas,134,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/tests/groupby/test_categorical.py;pandas/tseries/holiday.py,False
+BugsInPy-pandas-135,pandas,135,pandas/core/groupby/ops.py,BaseGrouper.agg_series,661,675,3.8.3,3.8.3,19,204,116,ineligible,"fixed version: bug's tests do not all pass (repeat 1: failing cmd [0, 1]; repeat 2: failing cmd [0, 1])",False
+BugsInPy-pandas-136,pandas,136,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-137,pandas,137,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-138,pandas,138,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/reshape/tile.py;pandas/tests/reshape/test_cut.py,False
+BugsInPy-pandas-139,pandas,139,pandas/core/groupby/grouper.py,Grouping.__init__,246,366,3.8.3,,200,1333,1246,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-140,pandas,140,pandas/core/groupby/generic.py,_recast_datetimelike_result,1895,1926,3.8.3,,225,305,214,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-141,pandas,141,pandas/core/indexes/range.py,RangeIndex.get_indexer,381,407,3.8.3,,181,448,362,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-142,pandas,142,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/algorithms.py;pandas/tests/series/test_timeseries.py,False
+BugsInPy-pandas-143,pandas,143,pandas/core/indexes/range.py,RangeIndex.get_indexer,381,405,3.8.3,,260,434,348,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-144,pandas,144,pandas/plotting/_matplotlib/core.py,BarPlot._decorate_ticks,1436,1441,3.8.3,3.8.3,80,178,92,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-pandas-145,pandas,145,pandas/core/ops/__init__.py,dispatch_to_series,463,515,3.8.3,,120,615,531,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-146,pandas,146,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: pandas/core/dtypes/missing.py;pandas/core/indexes/base.py,False
+BugsInPy-pandas-147,pandas,147,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-148,pandas,148,pandas/core/apply.py,FrameApply.apply_empty_result,188,219,3.8.3,,98,334,249,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-149,pandas,149,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-150,pandas,150,pandas/core/dtypes/missing.py,array_equivalent,393,477,3.8.3,3.8.3,56,861,777,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-pandas-151,pandas,151,pandas/core/arrays/numpy_.py,PandasArray.__setitem__,229,246,3.8.3,,102,261,175,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-152,pandas,152,pandas/core/series.py,Series.append,2660,2738,3.8.3,,270,696,616,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-153,pandas,153,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-154,pandas,154,pandas/core/groupby/groupby.py,GroupBy._get_cythonized_result,2192,2304,3.8.3,,144,1078,987,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-155,pandas,155,pandas/core/window/rolling.py,Rolling._on,1652,1664,3.8.3,,162,195,113,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-156,pandas,156,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-157,pandas,157,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-158,pandas,158,pandas/core/series.py,Series.rename,4105,4173,3.8.3,3.8.3,36,672,592,ineligible,"fixed version: bug's tests do not all pass (repeat 1: failing cmd [0, 1]; repeat 2: failing cmd [0, 1])",False
+BugsInPy-pandas-159,pandas,159,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-pandas-160,pandas,160,pandas/core/computation/expressions.py,_can_use_numexpr,73,95,3.8.3,,82,309,221,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-161,pandas,161,pandas/core/arrays/categorical.py,Categorical.fillna,1782,1866,3.8.3,,145,897,813,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-162,pandas,162,pandas/core/reshape/pivot.py,_normalize,585,654,3.8.3,,94,696,615,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-163,pandas,163,pandas/core/window.py,_Window._prep_values,226,252,3.8.3,,118,365,282,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-164,pandas,164,pandas/core/tools/datetimes.py,_convert_listlike_datetimes,265,475,3.8.3,3.8.3,63,1938,1850,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-pandas-165,pandas,165,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 3 files: pandas/core/arrays/datetimelike.py;pandas/tests/arithmetic/test_period.py;pandas/tests/arithmetic/test_timedelta64.py,False
+BugsInPy-pandas-166,pandas,166,pandas/core/frame.py,DataFrame._join_compat,7178,7225,3.8.3,,117,462,380,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-pandas-167,pandas,167,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 4 files: pandas/core/indexes/base.py;pandas/core/indexes/datetimes.py;pandas/core/indexes/period.py;pandas/core/indexing.py,False
+BugsInPy-pandas-168,pandas,168,pandas/core/groupby/grouper.py,_get_grouper,425,659,3.8.3,3.8.3,75,2307,2219,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-pandas-169,pandas,169,pandas/core/frame.py,DataFrame.quantile,8143,8230,3.8.3,,184,989,908,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-sanic-1,sanic,1,sanic/app.py,Sanic.register_named_middleware,642,656,3.8.3,,212,275,191,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-sanic-2,sanic,2,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-sanic-3,sanic,3,sanic/app.py,Sanic.url_for,798,925,3.8.3,,96,1228,1146,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-sanic-4,sanic,4,sanic/request.py,Request.url_for,511,538,3.8.3,,95,389,308,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-sanic-5,sanic,5,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-scrapy-1,scrapy,1,scrapy/spidermiddlewares/offsite.py,OffsiteMiddleware.get_host_regex,51,64,3.8.3,3.8.3,81,288,199,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",False
+BugsInPy-scrapy-2,scrapy,2,scrapy/utils/datatypes.py,LocalCache.__setitem__,317,320,3.8.3,,147,135,51,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-scrapy-3,scrapy,3,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-scrapy-4,scrapy,4,scrapy/contracts/__init__.py,ContractsManager._clean_req.eb_wrapper,85,88,3.8.3,,106,144,57,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-scrapy-5,scrapy,5,scrapy/http/response/__init__.py,Response.follow,107,133,3.8.3,,125,354,272,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-scrapy-6,scrapy,6,scrapy/pipelines/images.py,ImagesPipeline.convert_image,130,144,3.8.3,3.8.3,45,230,146,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-scrapy-7,scrapy,7,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-scrapy-8,scrapy,8,scrapy/item.py,ItemMeta.__new__,27,42,3.8.3,,247,273,193,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-scrapy-9,scrapy,9,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-scrapy-10,scrapy,10,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-scrapy-11,scrapy,11,scrapy/utils/gz.py,gunzip,27,51,3.8.3,3.8.3,1,284,205,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-scrapy-12,scrapy,12,scrapy/selector/unified.py,Selector.__init__,48,67,3.8.3,3.8.3,74,293,211,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-scrapy-13,scrapy,13,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-scrapy-14,scrapy,14,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-scrapy-15,scrapy,15,scrapy/utils/url.py,_safe_ParseResult,43,56,3.8.3,,226,257,175,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-scrapy-16,scrapy,16,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-scrapy-17,scrapy,17,scrapy/utils/response.py,response_status_message,48,57,3.8.3,3.8.3,5,170,88,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-scrapy-18,scrapy,18,scrapy/responsetypes.py,ResponseTypes.from_content_disposition,60,66,3.8.3,,163,162,75,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-scrapy-19,scrapy,19,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-scrapy-20,scrapy,20,scrapy/spiders/sitemap.py,SitemapSpider._parse_sitemap,33,54,3.8.3,,135,328,243,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-scrapy-21,scrapy,21,scrapy/downloadermiddlewares/robotstxt.py,RobotsTxtMiddleware._robots_error,103,104,3.8.3,,168,117,29,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-scrapy-22,scrapy,22,scrapy/exporters.py,XmlItemExporter._export_xml_field,139,149,3.8.3,,124,220,135,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-scrapy-23,scrapy,23,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 2 files: scrapy/downloadermiddlewares/httpproxy.py;tests/test_downloadermiddleware_retry.py,False
+BugsInPy-scrapy-24,scrapy,24,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-scrapy-25,scrapy,25,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-scrapy-26,scrapy,26,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-scrapy-27,scrapy,27,scrapy/downloadermiddlewares/redirect.py,RedirectMiddleware.process_response,56,79,3.8.3,3.8.3,4,396,311,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-scrapy-28,scrapy,28,scrapy/dupefilters.py,RFPDupeFilter.__init__,31,39,3.8.3,,248,194,109,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-scrapy-29,scrapy,29,scrapy/utils/request.py,request_httprepr,73,87,3.8.3,,239,289,208,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-scrapy-30,scrapy,30,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 3 files: scrapy/cmdline.py;scrapy/utils/testproc.py;tests/test_cmdline/__init__.py,False
+BugsInPy-scrapy-31,scrapy,31,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-scrapy-32,scrapy,32,scrapy/crawler.py,CrawlerProcess.__init__,209,213,3.8.3,,182,137,56,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-scrapy-33,scrapy,33,,,,,3.8.3,,,,,ineligible,not a single-function candidate: patch touches 8 files: scrapy/core/engine.py;scrapy/core/scraper.py;scrapy/downloadermiddlewares/robotstxt.py;scrapy/extensions/feedexport.py;scrapy/log.py;scrapy/pipelines/files.py;scrapy/pipelines/media.py;scrapy/utils/signal.py,False
+BugsInPy-scrapy-34,scrapy,34,,,,,3.8.3,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-scrapy-35,scrapy,35,scrapy/crawler.py,_get_spider_loader,187,199,3.8.3,,207,248,166,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-scrapy-36,scrapy,36,scrapy/utils/misc.py,create_instance,128,150,3.8.3,,186,345,265,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-scrapy-37,scrapy,37,scrapy/http/request/__init__.py,Request._set_url,62,70,3.8.3,,103,190,106,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-scrapy-38,scrapy,38,scrapy/http/request/form.py,_get_clickable,165,209,3.8.3,3.8.3,28,574,490,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-scrapy-39,scrapy,39,scrapy/spiders/__init__.py,Spider.start_requests,68,79,3.8.3,,180,221,138,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-scrapy-40,scrapy,40,scrapy/exporters.py,PythonItemExporter._serialize_value,269,279,3.8.3,3.8.3,23,205,122,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-spacy-1,spacy,1,spacy/errors.py,add_codes.ErrorsWithCodes.__getattribute__,9,11,3.7.7,,251,129,42,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-spacy-2,spacy,2,spacy/util.py,load_model_from_path,191,214,3.7.7,,164,393,310,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-spacy-3,spacy,3,,,,,3.7.7,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-spacy-4,spacy,4,spacy/cli/converters/conllu2json.py,read_conllx,57,86,3.8.3,3.8.3,27,411,323,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-spacy-5,spacy,5,spacy/language.py,Language.evaluate,652,692,3.7.7,3.7.6,42,516,437,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-spacy-6,spacy,6,spacy/language.py,Language.remove_pipe,395,407,3.7.7,3.7.6,76,233,152,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-spacy-7,spacy,7,,,,,3.7.7,,,,,ineligible,not a single-function candidate: patch touches 2 files: examples/information_extraction/entity_relations.py;spacy/util.py,False
+BugsInPy-spacy-8,spacy,8,,,,,3.7.7,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-spacy-9,spacy,9,,,,,3.7.7,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-spacy-10,spacy,10,,,,,3.7.7,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-thefuck-1,thefuck,1,thefuck/rules/pip_unknown_command.py,get_new_command,14,19,3.7.0,,218,180,93,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-thefuck-2,thefuck,2,thefuck/utils.py,get_all_executables,107,128,3.7.0,3.7.0,30,293,210,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-thefuck-3,thefuck,3,thefuck/shells/fish.py,Fish.info,106,111,3.7.0,3.7.0,41,162,80,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-thefuck-4,thefuck,4,thefuck/shells/fish.py,_get_aliases,19,28,3.7.0,3.7.0,59,209,126,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-thefuck-5,thefuck,5,thefuck/rules/git_push.py,match,6,9,3.7.0,3.7.0,11,117,36,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-thefuck-6,thefuck,6,,,,,3.7.0,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-thefuck-7,thefuck,7,,,,,3.7.0,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-thefuck-8,thefuck,8,,,,,3.7.0,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-thefuck-9,thefuck,9,thefuck/rules/git_push.py,get_new_command,11,30,3.7.0,3.7.0,21,321,236,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-thefuck-10,thefuck,10,thefuck/rules/man.py,get_new_command,9,27,3.7.0,,122,247,164,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-thefuck-11,thefuck,11,thefuck/rules/git_push.py,get_new_command,11,14,3.7.0,,256,144,59,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-thefuck-12,thefuck,12,,,,,3.7.0,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-thefuck-13,thefuck,13,,,,,3.7.0,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-thefuck-14,thefuck,14,thefuck/shells/fish.py,Fish._get_overridden_aliases,9,14,3.7.0,3.7.0,37,173,86,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-thefuck-15,thefuck,15,,,,,3.7.0,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-thefuck-16,thefuck,16,,,,,3.7.0,,,,,ineligible,not a single-function candidate: patch touches 4 files: thefuck/shells/bash.py;thefuck/shells/fish.py;thefuck/shells/zsh.py;thefuck/types.py,False
+BugsInPy-thefuck-17,thefuck,17,,,,,3.7.0,,,,,ineligible,not a single-function candidate: patch touches 2 files: thefuck/shells/bash.py;thefuck/shells/zsh.py,False
+BugsInPy-thefuck-18,thefuck,18,thefuck/rules/sudo.py,match,23,28,3.7.0,,265,127,48,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-thefuck-19,thefuck,19,thefuck/rules/git_push_force.py,get_new_command,13,15,3.7.0,3.7.0,31,120,33,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-thefuck-20,thefuck,20,,,,,3.7.0,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-thefuck-21,thefuck,21,thefuck/rules/git_fix_stash.py,match,6,9,3.7.0,3.7.0,32,120,37,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-thefuck-22,thefuck,22,thefuck/types.py,SortedCorrectedCommandsSequence._realise,82,89,3.7.0,,205,197,113,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-thefuck-23,thefuck,23,,,,,3.7.0,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-thefuck-24,thefuck,24,,,,,3.7.0,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-thefuck-25,thefuck,25,thefuck/rules/mkdir_p.py,get_new_command,11,13,3.7.0,3.7.0,61,123,38,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-thefuck-26,thefuck,26,thefuck/rules/vagrant_up.py,get_new_command,8,13,3.7.0,,250,151,65,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-thefuck-27,thefuck,27,thefuck/rules/open.py,get_new_command,25,26,3.7.0,,154,108,25,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-thefuck-28,thefuck,28,,,,,3.7.0,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-thefuck-29,thefuck,29,thefuck/types.py,Settings.update,25,29,3.7.0,,160,125,46,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-thefuck-30,thefuck,30,thefuck/rules/fix_file.py,match,52,53,3.7.0,,210,107,26,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-thefuck-31,thefuck,31,thefuck/rules/git_diff_staged.py,get_new_command,11,13,3.7.0,3.7.0,47,120,32,ineligible,fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0]),False
+BugsInPy-thefuck-32,thefuck,32,thefuck/rules/ls_lah.py,match,1,2,3.7.0,,158,109,28,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-tornado-1,tornado,1,,,,,3.7.0,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-tornado-2,tornado,2,tornado/http1connection.py,HTTP1Connection.write_headers,376,462,3.7.0,,202,1172,1088,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-tornado-3,tornado,3,tornado/httpclient.py,AsyncHTTPClient.close,219,238,3.7.0,,143,285,204,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-tornado-4,tornado,4,tornado/web.py,StaticFileHandler.get,2577,2650,3.7.0,3.7.0,33,883,803,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-tornado-5,tornado,5,tornado/ioloop.py,PeriodicCallback._update_next,1219,1223,3.7.0,3.7.0,26,171,87,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-tornado-6,tornado,6,,,,,3.7.0,,,,,ineligible,not a single-function candidate: patch touches 2 files: tornado/ioloop.py;tornado/platform/asyncio.py,False
+BugsInPy-tornado-7,tornado,7,,,,,3.7.0,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-tornado-8,tornado,8,tornado/websocket.py,WebSocketProtocol13.accept_connection,616,624,3.7.0,,84,148,66,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-tornado-9,tornado,9,tornado/httputil.py,url_concat,592,625,3.7.0,,126,496,416,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-tornado-10,tornado,10,,,,,3.7.0,,,,,ineligible,not a single-function candidate: patch touches 2 files: tornado/web.py;tornado/websocket.py,False
+BugsInPy-tornado-11,tornado,11,tornado/http1connection.py,HTTP1Connection._read_body,525,572,3.7.0,3.7.0,10,655,571,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-tornado-12,tornado,12,,,,,3.7.0,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-tornado-13,tornado,13,,,,,3.7.0,,,,,ineligible,not a single-function candidate: patch touches 2 files: tornado/http1connection.py;tornado/test/runtests.py,False
+BugsInPy-tornado-14,tornado,14,tornado/ioloop.py,IOLoop.initialize,247,254,3.7.0,3.7.0,13,170,88,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-tornado-15,tornado,15,,,,,3.7.0,,,,,ineligible,not a single-function candidate: patch touches 2 files: setup.py;tornado/web.py,False
+BugsInPy-tornado-16,tornado,16,,,,,3.7.0,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-tqdm-1,tqdm,1,tqdm/contrib/__init__.py,tenumerate,24,41,3.6.9,,140,251,171,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-tqdm-2,tqdm,2,,,,,3.6.9,,,,,ineligible,not a single-function candidate: patch touches 2 files: tqdm/std.py;tqdm/utils.py,False
+BugsInPy-tqdm-3,tqdm,3,,,,,3.6.9,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-tqdm-4,tqdm,4,tqdm/_tqdm.py,tqdm.format_meter,252,451,3.6.9,,201,2314,2232,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-tqdm-5,tqdm,5,tqdm/_tqdm.py,tqdm.__init__,641,866,3.6.9,,129,2445,2364,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-tqdm-6,tqdm,6,tqdm/_tqdm.py,tqdm.__len__,852,856,3.6.9,,138,155,74,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-tqdm-7,tqdm,7,,,,,3.6.9,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-tqdm-8,tqdm,8,tqdm/_tqdm.py,tqdm.format_meter,103,265,3.6.9,,101,1812,1730,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-tqdm-9,tqdm,9,,,,,3.6.9,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-youtube-dl-1,youtube-dl,1,youtube_dl/utils.py,_match_one,2523,2590,3.7.0,,139,954,873,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-youtube-dl-2,youtube-dl,2,youtube_dl/extractor/common.py,InfoExtractor._parse_mpd_formats,1753,2022,3.7.0,,108,3668,3579,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-youtube-dl-3,youtube-dl,3,youtube_dl/utils.py,unescapeHTML,593,599,3.7.0,,232,143,63,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-youtube-dl-4,youtube-dl,4,youtube_dl/jsinterp.py,JSInterpreter.interpret_expression,58,211,3.7.0,3.7.0,48,1592,1508,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-youtube-dl-5,youtube-dl,5,youtube_dl/utils.py,unified_timestamp,1098,1118,3.7.0,3.7.0,12,322,242,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-youtube-dl-6,youtube-dl,6,,,,,3.7.0,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-youtube-dl-7,youtube-dl,7,youtube_dl/utils.py,js_to_json.fix_kv,1699,1712,3.7.0,,128,213,127,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-youtube-dl-8,youtube-dl,8,youtube_dl/YoutubeDL.py,YoutubeDL.build_format_selector._parse_format_selection,934,983,3.7.0,,142,638,546,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-youtube-dl-9,youtube-dl,9,youtube_dl/YoutubeDL.py,YoutubeDL.build_format_selector,913,1124,3.7.0,3.7.0,66,2298,2212,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-youtube-dl-10,youtube-dl,10,youtube_dl/utils.py,js_to_json,1546,1568,3.7.0,,228,327,245,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-youtube-dl-11,youtube-dl,11,youtube_dl/utils.py,str_to_int,3520,3525,3.7.4,3.7.3,70,150,68,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",False
+BugsInPy-youtube-dl-12,youtube-dl,12,youtube_dl/YoutubeDL.py,YoutubeDL._build_format_filter,1032,1093,3.7.4,3.7.3,60,815,729,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-youtube-dl-13,youtube-dl,13,youtube_dl/utils.py,urljoin,1866,1878,3.7.4,3.7.3,64,221,142,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-youtube-dl-14,youtube-dl,14,,,,,3.7.4,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-youtube-dl-15,youtube-dl,15,youtube_dl/utils.py,js_to_json,2235,2273,3.7.4,,172,617,535,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-youtube-dl-16,youtube-dl,16,,,,,3.7.4,,,,,ineligible,not a single-function candidate: patch touches 2 files: youtube_dl/postprocessor/ffmpeg.py;youtube_dl/utils.py,False
+BugsInPy-youtube-dl-17,youtube-dl,17,youtube_dl/utils.py,cli_bool_option,2734,2739,3.7.4,,242,176,94,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-youtube-dl-18,youtube-dl,18,youtube_dl/YoutubeDL.py,YoutubeDL.process_ie_result,820,1005,3.7.4,3.7.3,43,2144,2058,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-youtube-dl-19,youtube-dl,19,,,,,3.7.4,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-youtube-dl-20,youtube-dl,20,youtube_dl/utils.py,get_elements_by_attribute,360,382,3.7.4,,175,373,289,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-youtube-dl-21,youtube-dl,21,youtube_dl/utils.py,urljoin,1750,1757,3.7.4,,148,177,98,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-youtube-dl-22,youtube-dl,22,youtube_dl/utils.py,_match_one,2372,2434,3.7.4,,161,853,772,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-youtube-dl-23,youtube-dl,23,youtube_dl/utils.py,js_to_json,2105,2141,3.7.4,,114,526,444,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-youtube-dl-24,youtube-dl,24,youtube_dl/utils.py,_match_one,2327,2383,3.7.4,,259,752,671,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-youtube-dl-25,youtube-dl,25,youtube_dl/utils.py,js_to_json.fix_kv,2025,2051,3.7.4,,134,347,261,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-youtube-dl-26,youtube-dl,26,youtube_dl/utils.py,js_to_json,1939,1975,3.7.4,,113,515,433,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-youtube-dl-27,youtube-dl,27,youtube_dl/utils.py,parse_dfxp_time_expr,1977,1987,3.7.4,,104,244,159,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-youtube-dl-28,youtube-dl,28,youtube_dl/utils.py,_htmlentity_transform,385,402,3.7.4,3.7.3,65,277,195,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-youtube-dl-29,youtube-dl,29,youtube_dl/utils.py,unified_strdate,852,914,3.7.4,,167,839,758,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-youtube-dl-30,youtube-dl,30,youtube_dl/YoutubeDL.py,YoutubeDL.build_format_selector._build_selector_function.selector_function,1007,1054,3.7.4,3.7.3,3,644,548,eligible,"eligible (tests fail on buggy, pass on fixed, both repeats)",True
+BugsInPy-youtube-dl-31,youtube-dl,31,,,,,3.7.4,,,,,ineligible,not a single-function candidate: patch touches 2 files: youtube_dl/extractor/minhateca.py;youtube_dl/utils.py,False
+BugsInPy-youtube-dl-32,youtube-dl,32,,,,,3.7.4,,,,,ineligible,not a single-function candidate: patch touches 2 files: youtube_dl/extractor/npo.py;youtube_dl/utils.py,False
+BugsInPy-youtube-dl-33,youtube-dl,33,,,,,3.7.4,,,,,ineligible,not a single-function candidate: patch touches 2 files: youtube_dl/extractor/drtv.py;youtube_dl/utils.py,False
+BugsInPy-youtube-dl-34,youtube-dl,34,,,,,3.7.4,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-youtube-dl-35,youtube-dl,35,,,,,3.7.4,,,,,ineligible,not a single-function candidate: patch touches 2 files: youtube_dl/extractor/arte.py;youtube_dl/utils.py,False
+BugsInPy-youtube-dl-36,youtube-dl,36,,,,,3.7.4,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-youtube-dl-37,youtube-dl,37,,,,,3.7.4,,,,,ineligible,not a single-function candidate: changes not confined to a single function,False
+BugsInPy-youtube-dl-38,youtube-dl,38,,,,,3.7.4,,,,,ineligible,not a single-function candidate: patch touches 2 files: youtube_dl/extractor/facebook.py;youtube_dl/utils.py,False
+BugsInPy-youtube-dl-39,youtube-dl,39,,,,,3.7.4,,,,,ineligible,not a single-function candidate: patch touches 2 files: youtube_dl/extractor/facebook.py;youtube_dl/utils.py,False
+BugsInPy-youtube-dl-40,youtube-dl,40,,,,,3.7.4,,,,,ineligible,not a single-function candidate: patch touches 2 files: youtube_dl/downloader/f4m.py;youtube_dl/utils.py,False
+BugsInPy-youtube-dl-41,youtube-dl,41,youtube_dl/utils.py,unified_strdate,755,786,3.7.4,,252,472,391,not evaluated,after the seed-42 stopping point (30 eligible reached),False
+BugsInPy-youtube-dl-42,youtube-dl,42,,,,,3.7.4,,,,,ineligible,not a single-function candidate: patch touches 4 files: youtube_dl/extractor/clipsyndicate.py;youtube_dl/extractor/metacritic.py;youtube_dl/extractor/mtv.py;youtube_dl/utils.py,False
+BugsInPy-youtube-dl-43,youtube-dl,43,youtube_dl/utils.py,url_basename,1089,1093,3.7.4,,254,147,67,not evaluated,after the seed-42 stopping point (30 eligible reached),False

@@ -1,0 +1,18 @@
+Parses XML content from a string and converts it into a CSV format.
+Note that: Ensure that the XML content passed to the function is well-formed. The output CSV path should be a valid file path where the user has write permissions, to prevent IOError.
+The function should raise the exception for: ET.ParseError: This exception is raised if the input XML content is malformed or cannot be successfully parsed. The exception message includes details about the parsing error. IOError: Raised if there is an issue with writing to the specified CSV file path. This can happen due to reasons like invalid file path, full disk space, lack of write permissions, etc. The exception message provides details about the IO error.
+The function should output with:
+    None: The function does not return any value. Instead, it writes the output to
+    a CSV file at the specified path.
+You should write self-contained code starting with:
+```
+import xml.etree.ElementTree as ET
+import csv
+def task_func(xml_content, output_csv_path):
+```
+
+Implement a Python function that satisfies the provided specification, ensuring that all stated requirements, parameters, return values, and exceptions are correctly addressed.
+
+Solve the task.
+
+Return only the complete Python implementation in a single Python code block, including any required imports.

@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-thefuck-14",
+  "eligible": false,
+  "reason": "fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0])",
+  "buggy": {
+    "project": "thefuck",
+    "bug": "14",
+    "version": 0,
+    "run_id": "BugsInPy-thefuck-14-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.0",
+    "python_used": "3.7.0",
+    "replacement": "",
+    "seconds": 120,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest tests/shells/test_fish.py::TestFish::test_get_overridden_aliases",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-thefuck-14-v0/co/thefuck/tests/conftest.py'.\ntests/conftest.py:3: in <module>\n    from thefuck import shells\nthefuck/shells/__init__.py:6: in <module>\n    from psutil import Process\nE   ModuleNotFoundError: No module named 'psutil'\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest tests/shells/test_fish.py::TestFish::test_get_overridden_aliases",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-thefuck-14-v0/co/thefuck/tests/conftest.py'.\ntests/conftest.py:3: in <module>\n    from thefuck import shells\nthefuck/shells/__init__.py:6: in <module>\n    from psutil import Process\nE   ModuleNotFoundError: No module named 'psutil'\n"
+      }
+    ],
+    "checkout_log_tail": "PROJECT_NAME: thefuck\nBUG_ID: 14\nVERSION_ID: 0\nWORK_DIR: /workspace/runs/BugsInPy-thefuck-14-v0/co\nhttps://github.com/nvbn/thefuck\ngithub_url=\"https://github.com/nvbn/thefuck\"\nstatus=\"OK\"\ncause=\"N.A.\"\nCloning into '/workspace/runs/BugsInPy-thefuck-14-v0/co/thefuck'...\nUpdating files:  93% (408/436)\rUpdating files:  94% (410/436)\rUpdating files:  95% (415/436)\rUpdating files:  96% (419/436)\rUpdating files:  97% (423/436)\rUpdating files:  98% (428/436)\rUpdating files:  99% (432/436)\rUpdating files: 100% (436/436)\rUpdating files: 100% (436/436), done.\nHEAD is now at db6053b #253: Update default overridden aliases with user's\n'/workspace/runs/BugsInPy-thefuck-14-v0/co/thefuck/tests/shells/test_fish.py' -> '/home/bugsinpy/projects/thefuck/bugs/14/tests/shells/test_fish.py'\nHEAD is now at 183b70c Merge branch 'scorphus-git-branch-exists'\n",
+    "compile_log_tail": "ngle-version-externally-managed --compile --install-headers /workspace/runs/BugsInPy-thefuck-14-v0/co/thefuck/env/include/site/python3.7/psutil\" failed with error code 1 in /tmp/pip-install-wretrams/psutil/\nPIP_FAIL -e git+https://github.com/nvbn/thefuck@183b70c8b8885843efefd2bd4e74dc0a7d42d173#egg=thefuck\nException:\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-thefuck-14-v0/co/thefuck/env/lib/python3.7/site-packages/pip/_internal/basecommand.py\", line 228, in main\n    status = self.run(options, args)\n  File \"/workspace/runs/BugsInPy-thefuck-14-v0/co/thefuck/env/lib/python3.7/site-packages/pip/_internal/commands/install.py\", line 291, in run\n    resolver.resolve(requirement_set)\n  File \"/workspace/runs/BugsInPy-thefuck-14-v0/co/thefuck/env/lib/python3.7/site-packages/pip/_internal/resolve.py\", line 103, in resolve\n    self._resolve_one(requirement_set, req)\n  File \"/workspace/runs/BugsInPy-thefuck-14-v0/co/thefuck/env/lib/python3.7/site-packages/pip/_internal/resolve.py\", line 257, in _resolve_one\n    abstract_dist = self._get_abstract_dist_for(req_to_install)\n  File \"/workspace/runs/BugsInPy-thefuck-14-v0/co/thefuck/env/lib/python3.7/site-packages/pip/_internal/resolve.py\", line 210, in _get_abstract_dist_for\n    self.require_hashes\n  File \"/workspace/runs/BugsInPy-thefuck-14-v0/co/thefuck/env/lib/python3.7/site-packages/pip/_internal/operations/prepare.py\", line 324, in prepare_linked_requirement\n    abstract_dist.prep_for_dist(finder, self.build_isolation)\n  File \"/workspace/runs/BugsInPy-thefuck-14-v0/co/thefuck/env/lib/python3.7/site-packages/pip/_internal/operations/prepare.py\", line 126, in prep_for_dist\n    build_requirements, isolate = self.req.get_pep_518_info()\n  File \"/workspace/runs/BugsInPy-thefuck-14-v0/co/thefuck/env/lib/python3.7/site-packages/pip/_internal/req/req_install.py\", line 448, in get_pep_518_info\n    pp_toml = pytoml.load(f)\n  File \"/workspace/runs/BugsInPy-thefuck-14-v0/co/thefuck/env/lib/python3.7/site-packages/pip/_vendor/pytoml/parser.py\", line 10, in load\n    return loads(fin.read(), translate=translate, filename=getattr(fin, 'name', repr(fin)))\n  File \"/workspace/runs/BugsInPy-thefuck-14-v0/co/thefuck/env/lib/python3.7/site-packages/pip/_vendor/pytoml/parser.py\", line 23, in loads\n    ast = _p_toml(src)\n  File \"/workspace/runs/BugsInPy-thefuck-14-v0/co/thefuck/env/lib/python3.7/site-packages/pip/_vendor/pytoml/parser.py\", line 352, in _p_toml\n    s.expect_eof()\n  File \"/workspace/runs/BugsInPy-thefuck-14-v0/co/thefuck/env/lib/python3.7/site-packages/pip/_vendor/pytoml/parser.py\", line 124, in expect_eof\n    return self._expect(self.consume_eof())\n  File \"/workspace/runs/BugsInPy-thefuck-14-v0/co/thefuck/env/lib/python3.7/site-packages/pip/_vendor/pytoml/parser.py\", line 164, in _expect\n    raise TomlError('msg', self._pos[0], self._pos[1], self._filename)\npip._vendor.pytoml.core.TomlError: /tmp/pip-install-nwmfsm7f/cryptography/pyproject.toml(180, 1): msg\nPIP_FAIL twine==3.1.1\nPython 3.7.0\n"
+  },
+  "fixed": {
+    "project": "thefuck",
+    "bug": "14",
+    "version": 1,
+    "run_id": "BugsInPy-thefuck-14-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.0",
+    "python_used": "3.7.0",
+    "replacement": "",
+    "seconds": 120,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest tests/shells/test_fish.py::TestFish::test_get_overridden_aliases",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-thefuck-14-v1/co/thefuck/tests/conftest.py'.\ntests/conftest.py:3: in <module>\n    from thefuck import shells\nthefuck/shells/__init__.py:6: in <module>\n    from psutil import Process\nE   ModuleNotFoundError: No module named 'psutil'\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest tests/shells/test_fish.py::TestFish::test_get_overridden_aliases",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-thefuck-14-v1/co/thefuck/tests/conftest.py'.\ntests/conftest.py:3: in <module>\n    from thefuck import shells\nthefuck/shells/__init__.py:6: in <module>\n    from psutil import Process\nE   ModuleNotFoundError: No module named 'psutil'\n"
+      }
+    ],
+    "checkout_log_tail": "PROJECT_NAME: thefuck\nBUG_ID: 14\nVERSION_ID: 1\nWORK_DIR: /workspace/runs/BugsInPy-thefuck-14-v1/co\nhttps://github.com/nvbn/thefuck\ngithub_url=\"https://github.com/nvbn/thefuck\"\nstatus=\"OK\"\ncause=\"N.A.\"\nCloning into '/workspace/runs/BugsInPy-thefuck-14-v1/co/thefuck'...\nUpdating files:  88% (387/436)\rUpdating files:  89% (389/436)\rUpdating files:  90% (393/436)\rUpdating files:  91% (397/436)\rUpdating files:  92% (402/436)\rUpdating files:  93% (406/436)\rUpdating files:  94% (410/436)\rUpdating files:  95% (415/436)\rUpdating files:  96% (419/436)\rUpdating files:  97% (423/436)\rUpdating files:  98% (428/436)\rUpdating files:  99% (432/436)\rUpdating files: 100% (436/436)\rUpdating files: 100% (436/436), done.\nUpdating files:  98% (411/417)\rUpdating files:  99% (413/417)\rUpdating files: 100% (417/417)\rUpdating files: 100% (417/417), done.\nHEAD is now at db6053b #253: Update default overridden aliases with user's\n'/workspace/runs/BugsInPy-thefuck-14-v1/co/thefuck/tests/shells/test_fish.py' -> '/home/bugsinpy/projects/thefuck/bugs/14/tests/shells/test_fish.py'\n'/workspace/runs/BugsInPy-thefuck-14-v1/co/thefuck/thefuck/shells/fish.py' -> '/home/bugsinpy/projects/thefuck/bugs/14/thefuck/shells/fish.py'\n'/workspace/runs/BugsInPy-thefuck-14-v1/co/thefuck/tests/shells/test_fish.py' -> '/home/bugsinpy/projects/thefuck/bugs/14/tests/shells/test_fish.py'\nHEAD is now at 183b70c Merge branch 'scorphus-git-branch-exists'\n",
+    "compile_log_tail": "ngle-version-externally-managed --compile --install-headers /workspace/runs/BugsInPy-thefuck-14-v1/co/thefuck/env/include/site/python3.7/psutil\" failed with error code 1 in /tmp/pip-install-a31ix19y/psutil/\nPIP_FAIL -e git+https://github.com/nvbn/thefuck@183b70c8b8885843efefd2bd4e74dc0a7d42d173#egg=thefuck\nException:\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-thefuck-14-v1/co/thefuck/env/lib/python3.7/site-packages/pip/_internal/basecommand.py\", line 228, in main\n    status = self.run(options, args)\n  File \"/workspace/runs/BugsInPy-thefuck-14-v1/co/thefuck/env/lib/python3.7/site-packages/pip/_internal/commands/install.py\", line 291, in run\n    resolver.resolve(requirement_set)\n  File \"/workspace/runs/BugsInPy-thefuck-14-v1/co/thefuck/env/lib/python3.7/site-packages/pip/_internal/resolve.py\", line 103, in resolve\n    self._resolve_one(requirement_set, req)\n  File \"/workspace/runs/BugsInPy-thefuck-14-v1/co/thefuck/env/lib/python3.7/site-packages/pip/_internal/resolve.py\", line 257, in _resolve_one\n    abstract_dist = self._get_abstract_dist_for(req_to_install)\n  File \"/workspace/runs/BugsInPy-thefuck-14-v1/co/thefuck/env/lib/python3.7/site-packages/pip/_internal/resolve.py\", line 210, in _get_abstract_dist_for\n    self.require_hashes\n  File \"/workspace/runs/BugsInPy-thefuck-14-v1/co/thefuck/env/lib/python3.7/site-packages/pip/_internal/operations/prepare.py\", line 324, in prepare_linked_requirement\n    abstract_dist.prep_for_dist(finder, self.build_isolation)\n  File \"/workspace/runs/BugsInPy-thefuck-14-v1/co/thefuck/env/lib/python3.7/site-packages/pip/_internal/operations/prepare.py\", line 126, in prep_for_dist\n    build_requirements, isolate = self.req.get_pep_518_info()\n  File \"/workspace/runs/BugsInPy-thefuck-14-v1/co/thefuck/env/lib/python3.7/site-packages/pip/_internal/req/req_install.py\", line 448, in get_pep_518_info\n    pp_toml = pytoml.load(f)\n  File \"/workspace/runs/BugsInPy-thefuck-14-v1/co/thefuck/env/lib/python3.7/site-packages/pip/_vendor/pytoml/parser.py\", line 10, in load\n    return loads(fin.read(), translate=translate, filename=getattr(fin, 'name', repr(fin)))\n  File \"/workspace/runs/BugsInPy-thefuck-14-v1/co/thefuck/env/lib/python3.7/site-packages/pip/_vendor/pytoml/parser.py\", line 23, in loads\n    ast = _p_toml(src)\n  File \"/workspace/runs/BugsInPy-thefuck-14-v1/co/thefuck/env/lib/python3.7/site-packages/pip/_vendor/pytoml/parser.py\", line 352, in _p_toml\n    s.expect_eof()\n  File \"/workspace/runs/BugsInPy-thefuck-14-v1/co/thefuck/env/lib/python3.7/site-packages/pip/_vendor/pytoml/parser.py\", line 124, in expect_eof\n    return self._expect(self.consume_eof())\n  File \"/workspace/runs/BugsInPy-thefuck-14-v1/co/thefuck/env/lib/python3.7/site-packages/pip/_vendor/pytoml/parser.py\", line 164, in _expect\n    raise TomlError('msg', self._pos[0], self._pos[1], self._filename)\npip._vendor.pytoml.core.TomlError: /tmp/pip-install-ck67jimd/cryptography/pyproject.toml(180, 1): msg\nPIP_FAIL twine==3.1.1\nPython 3.7.0\n"
+  },
+  "checked_at": "2026-12-07T20:34:21.388727+00:00"
+}

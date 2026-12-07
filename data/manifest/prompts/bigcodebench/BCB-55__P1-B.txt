@@ -1,0 +1,16 @@
+Given a text as input, the function should split it into multiple sentences and build a dictionary where each key is associated with a sentence and the corresponding value is the number of words in the sentence. The function returns a pandas Series built from the dictionary. - The keys of the dictionary (which correspond to the Index of the pandas Series) should be named "Sentence 1", "Sentence 2" etc. - When counting the words in a sentence, do not consider those included in the constant STOPWORDS. - Do not consider empty sentences.
+The function should output with:
+    pandas.core.series.Series: A pandas Series each sentence and its number of words that are not in STOPWORDS.
+You should write self-contained code starting with:
+```
+import re
+import pandas as pd
+STOPWORDS = ["Those", "are", "the", "words", "to", "ignore"]
+def task_func(text):
+```
+
+Write a Python function that follows the provided spec. Meet all its requirements and handle the parameters, return values, and exceptions as stated.
+
+Solve the task.
+
+Return only the complete Python implementation in a single Python code block, including any required imports.

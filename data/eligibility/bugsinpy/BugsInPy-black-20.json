@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-black-20",
+  "eligible": true,
+  "reason": "eligible (tests fail on buggy, pass on fixed, both repeats)",
+  "buggy": {
+    "project": "black",
+    "bug": "20",
+    "version": 0,
+    "run_id": "BugsInPy-black-20-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 220,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q tests.test_black.BlackTestCase.test_expression_diff",
+        "exit_code": 1,
+        "output_tail": "aaaaaaaaaaaaaaaaaaaaaaaaaaaa\n  +    & aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n  +):\n  +    return True\n  +\n  +if (\n  +    aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n  +    + aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n  +):\n  +    return True\n  +\n  +if (\n  +    aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n  +    - aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n  +):\n  +    return True\n  +\n  +if (\n  +    aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n  +    * aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n  +):\n  +    return True\n  +\n  +if (\n  +    aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n  +    / aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n  +):\n  +    return True\n  +\n   last_call()\n   # standalone comment at ENDMARKER\n : Expected diff isn't equal to the actual. If you made changes to expression.py and this is an anticipated difference, overwrite tests/expression.diff with /tmp/blk_n18igfc4.log\n\n----------------------------------------------------------------------\nRan 1 test in 0.071s\n\nFAILED (failures=1)\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q tests.test_black.BlackTestCase.test_expression_diff",
+        "exit_code": 1,
+        "output_tail": "aaaaaaaaaaaaaaaaaaaaaaaaaaaa\n  +    & aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n  +):\n  +    return True\n  +\n  +if (\n  +    aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n  +    + aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n  +):\n  +    return True\n  +\n  +if (\n  +    aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n  +    - aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n  +):\n  +    return True\n  +\n  +if (\n  +    aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n  +    * aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n  +):\n  +    return True\n  +\n  +if (\n  +    aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n  +    / aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n  +):\n  +    return True\n  +\n   last_call()\n   # standalone comment at ENDMARKER\n : Expected diff isn't equal to the actual. If you made changes to expression.py and this is an anticipated difference, overwrite tests/expression.diff with /tmp/blk_jjg8c39w.log\n\n----------------------------------------------------------------------\nRan 1 test in 0.071s\n\nFAILED (failures=1)\n"
+      }
+    ],
+    "checkout_log_tail": "ting files:  68% (406/597)\rUpdating files:  69% (412/597)\rUpdating files:  70% (418/597)\rUpdating files:  71% (424/597)\rUpdating files:  72% (430/597)\rUpdating files:  73% (436/597)\rUpdating files:  74% (442/597)\rUpdating files:  75% (448/597)\rUpdating files:  76% (454/597)\rUpdating files:  77% (460/597)\rUpdating files:  78% (466/597)\rUpdating files:  79% (472/597)\rUpdating files:  80% (478/597)\rUpdating files:  81% (484/597)\rUpdating files:  82% (490/597)\rUpdating files:  83% (496/597)\rUpdating files:  84% (502/597)\rUpdating files:  85% (508/597)\rUpdating files:  86% (514/597)\rUpdating files:  87% (520/597)\rUpdating files:  88% (526/597)\rUpdating files:  89% (532/597)\rUpdating files:  90% (538/597)\rUpdating files:  91% (544/597)\rUpdating files:  92% (550/597)\rUpdating files:  93% (556/597)\rUpdating files:  94% (562/597)\rUpdating files:  95% (568/597)\rUpdating files:  96% (574/597)\rUpdating files:  97% (580/597)\rUpdating files:  98% (586/597)\rUpdating files:  99% (592/597)\rUpdating files: 100% (597/597)\rUpdating files: 100% (597/597), done.\nUpdating files:  95% (645/673)\rUpdating files:  96% (647/673)\rUpdating files:  97% (653/673)\rUpdating files:  98% (660/673)\rUpdating files:  99% (667/673)\rUpdating files: 100% (673/673)\rUpdating files: 100% (673/673), done.\nHEAD is now at 06e95b1e Show full path on diffs\n'/workspace/runs/BugsInPy-black-20-v0/co/black/tests/test_black.py' -> '/home/bugsinpy/projects/black/bugs/20/tests/test_black.py'\nHEAD is now at 2e52a2b3 acks += csurfer\n",
+    "compile_log_tail": "ERROR: Exception:\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-black-20-v0/co/black/env/lib/python3.8/site-packages/pip/_internal/cli/base_command.py\", line 188, in main\n    status = self.run(options, args)\n  File \"/workspace/runs/BugsInPy-black-20-v0/co/black/env/lib/python3.8/site-packages/pip/_internal/commands/install.py\", line 345, in run\n    resolver.resolve(requirement_set)\n  File \"/workspace/runs/BugsInPy-black-20-v0/co/black/env/lib/python3.8/site-packages/pip/_internal/legacy_resolve.py\", line 196, in resolve\n    self._resolve_one(requirement_set, req)\n  File \"/workspace/runs/BugsInPy-black-20-v0/co/black/env/lib/python3.8/site-packages/pip/_internal/legacy_resolve.py\", line 359, in _resolve_one\n    abstract_dist = self._get_abstract_dist_for(req_to_install)\n  File \"/workspace/runs/BugsInPy-black-20-v0/co/black/env/lib/python3.8/site-packages/pip/_internal/legacy_resolve.py\", line 305, in _get_abstract_dist_for\n    abstract_dist = self.preparer.prepare_linked_requirement(\n  File \"/workspace/runs/BugsInPy-black-20-v0/co/black/env/lib/python3.8/site-packages/pip/_internal/operations/prepare.py\", line 214, in prepare_linked_requirement\n    abstract_dist.prepare_distribution_metadata(\n  File \"/workspace/runs/BugsInPy-black-20-v0/co/black/env/lib/python3.8/site-packages/pip/_internal/distributions/source.py\", line 70, in prepare_distribution_metadata\n    reqs = self.req.pep517_backend.get_requires_for_build_wheel()\n  File \"/workspace/runs/BugsInPy-black-20-v0/co/black/env/lib/python3.8/site-packages/pip/_vendor/pep517/wrappers.py\", line 70, in get_requires_for_build_wheel\n    return self._call_hook('get_requires_for_build_wheel', {\n  File \"/workspace/runs/BugsInPy-black-20-v0/co/black/env/lib/python3.8/site-packages/pip/_vendor/pep517/wrappers.py\", line 162, in _call_hook\n    raise BackendUnavailable\npip._vendor.pep517.wrappers.BackendUnavailable\nPIP_FAIL pre-commit==2.2.0\nERROR: sphinx 7.1.2 has requirement docutils<0.21,>=0.18.1, but you'll have docutils 0.15 which is incompatible.\nERROR: sphinx 7.1.2 has requirement docutils<0.21,>=0.18.1, but you'll have docutils 0.15 which is incompatible.\nERROR: sphinx 7.1.2 has requirement requests>=2.25.0, but you'll have requests 2.21.0 which is incompatible.\nERROR: sphinx 7.1.2 has requirement docutils<0.21,>=0.18.1, but you'll have docutils 0.15 which is incompatible.\nERROR: sphinx 7.1.2 has requirement requests>=2.25.0, but you'll have requests 2.21.0 which is incompatible.\nSETUP: touch tests/__init__.py\nPython 3.8.3\n"
+  },
+  "fixed": {
+    "project": "black",
+    "bug": "20",
+    "version": 1,
+    "run_id": "BugsInPy-black-20-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 219,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q tests.test_black.BlackTestCase.test_expression_diff",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.069s\n\nOK\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q tests.test_black.BlackTestCase.test_expression_diff",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.070s\n\nOK\n"
+      }
+    ],
+    "checkout_log_tail": "g files:  72% (430/597)\rUpdating files:  73% (436/597)\rUpdating files:  74% (442/597)\rUpdating files:  75% (448/597)\rUpdating files:  76% (454/597)\rUpdating files:  77% (460/597)\rUpdating files:  78% (466/597)\rUpdating files:  79% (472/597)\rUpdating files:  80% (478/597)\rUpdating files:  81% (484/597)\rUpdating files:  82% (490/597)\rUpdating files:  83% (496/597)\rUpdating files:  84% (502/597)\rUpdating files:  85% (508/597)\rUpdating files:  86% (514/597)\rUpdating files:  87% (520/597)\rUpdating files:  88% (526/597)\rUpdating files:  89% (532/597)\rUpdating files:  90% (538/597)\rUpdating files:  91% (544/597)\rUpdating files:  92% (550/597)\rUpdating files:  93% (556/597)\rUpdating files:  94% (562/597)\rUpdating files:  95% (568/597)\rUpdating files:  96% (574/597)\rUpdating files:  97% (580/597)\rUpdating files:  98% (586/597)\rUpdating files:  99% (592/597)\rUpdating files: 100% (597/597)\rUpdating files: 100% (597/597), done.\nHEAD is now at 06e95b1e Show full path on diffs\n'/workspace/runs/BugsInPy-black-20-v1/co/black/README.md' -> '/home/bugsinpy/projects/black/bugs/20/README.md'\n'/workspace/runs/BugsInPy-black-20-v1/co/black/black.py' -> '/home/bugsinpy/projects/black/bugs/20/black.py'\n'/workspace/runs/BugsInPy-black-20-v1/co/black/tests/test_black.py' -> '/home/bugsinpy/projects/black/bugs/20/tests/test_black.py'\n'/workspace/runs/BugsInPy-black-20-v1/co/black/tests/test_black.py' -> '/home/bugsinpy/projects/black/bugs/20/tests/test_black.py'\nHEAD is now at 2e52a2b3 acks += csurfer\n",
+    "compile_log_tail": "ERROR: Exception:\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-black-20-v1/co/black/env/lib/python3.8/site-packages/pip/_internal/cli/base_command.py\", line 188, in main\n    status = self.run(options, args)\n  File \"/workspace/runs/BugsInPy-black-20-v1/co/black/env/lib/python3.8/site-packages/pip/_internal/commands/install.py\", line 345, in run\n    resolver.resolve(requirement_set)\n  File \"/workspace/runs/BugsInPy-black-20-v1/co/black/env/lib/python3.8/site-packages/pip/_internal/legacy_resolve.py\", line 196, in resolve\n    self._resolve_one(requirement_set, req)\n  File \"/workspace/runs/BugsInPy-black-20-v1/co/black/env/lib/python3.8/site-packages/pip/_internal/legacy_resolve.py\", line 359, in _resolve_one\n    abstract_dist = self._get_abstract_dist_for(req_to_install)\n  File \"/workspace/runs/BugsInPy-black-20-v1/co/black/env/lib/python3.8/site-packages/pip/_internal/legacy_resolve.py\", line 305, in _get_abstract_dist_for\n    abstract_dist = self.preparer.prepare_linked_requirement(\n  File \"/workspace/runs/BugsInPy-black-20-v1/co/black/env/lib/python3.8/site-packages/pip/_internal/operations/prepare.py\", line 214, in prepare_linked_requirement\n    abstract_dist.prepare_distribution_metadata(\n  File \"/workspace/runs/BugsInPy-black-20-v1/co/black/env/lib/python3.8/site-packages/pip/_internal/distributions/source.py\", line 70, in prepare_distribution_metadata\n    reqs = self.req.pep517_backend.get_requires_for_build_wheel()\n  File \"/workspace/runs/BugsInPy-black-20-v1/co/black/env/lib/python3.8/site-packages/pip/_vendor/pep517/wrappers.py\", line 70, in get_requires_for_build_wheel\n    return self._call_hook('get_requires_for_build_wheel', {\n  File \"/workspace/runs/BugsInPy-black-20-v1/co/black/env/lib/python3.8/site-packages/pip/_vendor/pep517/wrappers.py\", line 162, in _call_hook\n    raise BackendUnavailable\npip._vendor.pep517.wrappers.BackendUnavailable\nPIP_FAIL pre-commit==2.2.0\nERROR: sphinx 7.1.2 has requirement docutils<0.21,>=0.18.1, but you'll have docutils 0.15 which is incompatible.\nERROR: sphinx 7.1.2 has requirement docutils<0.21,>=0.18.1, but you'll have docutils 0.15 which is incompatible.\nERROR: sphinx 7.1.2 has requirement requests>=2.25.0, but you'll have requests 2.21.0 which is incompatible.\nERROR: sphinx 7.1.2 has requirement docutils<0.21,>=0.18.1, but you'll have docutils 0.15 which is incompatible.\nERROR: sphinx 7.1.2 has requirement requests>=2.25.0, but you'll have requests 2.21.0 which is incompatible.\nSETUP: touch tests/__init__.py\nPython 3.8.3\n"
+  },
+  "checked_at": "2026-12-07T19:48:33.385178+00:00"
+}

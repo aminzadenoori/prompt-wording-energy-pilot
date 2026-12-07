@@ -1,0 +1,16 @@
+Retrieves the names of the repositories of a specified GitHub user, sorted in ascending order by their creation date. The function queries the GitHub API for all repositories of a given user, parses the response to extract the names and creation dates, and returns the repository names sorted by the date they were created.
+The function should output with:
+    list of str: A list of repository names, sorted by their creation dates from oldest to newest.
+You should write self-contained code starting with:
+```
+import collections
+import json
+import requests
+def task_func(user, API_URL = 'https://api.github.com/users/'):
+```
+
+Using the provided specification, produce a Python implementation of the described function that conforms to its signature, documented behaviour, and any required library dependencies.
+
+Solve the task.
+
+Return only the complete Python implementation in a single Python code block, including any required imports.

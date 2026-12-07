@@ -1,0 +1,18 @@
+{
+  "planned_main_calls": 2880,
+  "sha256_manifest_main": "26c146a3a17ed54ff0e97446043fd753d42315bfb2c49198e0dacb3342f4acf9",
+  "sha256_prompts": "c40c9a423cedaeaa3c71749f3a5c4defc5c0b29fdc2232cbd7904cbfe2884455",
+  "seed": 42,
+  "model_order": [
+    "qwen",
+    "llama",
+    "ministral",
+    "granite"
+  ],
+  "dataset_block_order": [
+    "promise",
+    "bigcodebench",
+    "bugsinpy"
+  ],
+  "created": "2026-12-07T22:45:09.803766+00:00"
+}

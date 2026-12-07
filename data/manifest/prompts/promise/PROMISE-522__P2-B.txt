@@ -1,0 +1,7 @@
+Requirement: When both players have positioned their 5 ships on their defensive grids the product shall define the status of each player for the first turn.
+
+Label the requirement functional if it says what the system must do, or non-functional if it says how well it must work or what limits it must meet.
+
+Solve the task.
+
+Return only one label: F or NF.

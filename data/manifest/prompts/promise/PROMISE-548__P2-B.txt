@@ -1,0 +1,7 @@
+Requirement: On a 56k connection the system response time for all operations must be no more than 6 seconds 90% of the time.
+
+Label the requirement functional if it says what the system must do, or non-functional if it says how well it must work or what limits it must meet.
+
+Solve the task.
+
+Return only one label: F or NF.

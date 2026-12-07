@@ -1,0 +1,15 @@
+File: tornado/ioloop.py
+Repair location: PeriodicCallback._update_next
+```python
+    def _update_next(self, current_time):
+        if self._next_timeout <= current_time:
+            callback_time_sec = self.callback_time / 1000.0
+            self._next_timeout += (math.floor((current_time - self._next_timeout) /
+                                              callback_time_sec) + 1) * callback_time_sec
+```
+
+Fix the bug at the marked spot in the provided code. Keep the rest of the code working as before and keep its interfaces unchanged.
+
+Solve the task.
+
+Return only the corrected version of the code at the specified repair location in a single Python code block.

@@ -4,5 +4,59 @@
   "bugs_total": 501,
   "single_function_candidates": 275,
   "candidate_rule": "bug_patch.txt touches exactly one non-test .py file and all removed lines / insertion points fall inside one function (deepest common enclosing def, decorators included) of the buggy file at buggy_commit_id, parsed with Python 3.12 ast",
-  "created": "2026-12-07T18:26:31.870550+00:00"
+  "created": "2026-12-07T18:26:31.870550+00:00",
+  "eligibility": {
+    "rule": "buggy (-v 0): every run_test.sh repeat has >=1 failing command, same set in both repeats; fixed (-v 1): all commands exit 0 in both repeats; judged by exit code",
+    "sampling": "Eligibility checks (decided before inference; never on energy or effectiveness).\n\nSampling design for BugsInPy (expensive harness): candidates passing the cheap input-length check are\nput in one seed-42 random order; the harness is run along that order and the sample is the FIRST 30\neligible items in that order. This is a simple random sample of 30 from the eligible pool (each\neligible item is equally likely to be among the first 30 eligible of a uniform random permutation),\nwithout running the harness on every candidate. Candidates beyond the stopping point are recorded\nas \"not evaluated\". BigCodeBench (cheap harness) is checked exhaustively and then sampled.",
+    "length_ok": 273,
+    "evaluated": 81,
+    "eligible_found": 37,
+    "verdicts": {
+      "ineligible": 272,
+      "not evaluated": 192,
+      "eligible": 37
+    },
+    "selected": [
+      "BugsInPy-ansible-3",
+      "BugsInPy-ansible-7",
+      "BugsInPy-black-10",
+      "BugsInPy-black-13",
+      "BugsInPy-black-20",
+      "BugsInPy-keras-13",
+      "BugsInPy-keras-33",
+      "BugsInPy-keras-39",
+      "BugsInPy-keras-43",
+      "BugsInPy-keras-5",
+      "BugsInPy-pandas-107",
+      "BugsInPy-pandas-116",
+      "BugsInPy-pandas-126",
+      "BugsInPy-pandas-87",
+      "BugsInPy-pandas-89",
+      "BugsInPy-scrapy-17",
+      "BugsInPy-scrapy-27",
+      "BugsInPy-scrapy-40",
+      "BugsInPy-tornado-11",
+      "BugsInPy-tornado-14",
+      "BugsInPy-tornado-4",
+      "BugsInPy-tornado-5",
+      "BugsInPy-youtube-dl-12",
+      "BugsInPy-youtube-dl-13",
+      "BugsInPy-youtube-dl-18",
+      "BugsInPy-youtube-dl-28",
+      "BugsInPy-youtube-dl-30",
+      "BugsInPy-youtube-dl-4",
+      "BugsInPy-youtube-dl-5",
+      "BugsInPy-youtube-dl-9"
+    ],
+    "project_distribution": {
+      "black": 3,
+      "keras": 5,
+      "tornado": 4,
+      "youtube-dl": 8,
+      "scrapy": 3,
+      "pandas": 5,
+      "ansible": 2
+    },
+    "updated": "2026-12-07T22:45:07.040682+00:00"
+  }
 }

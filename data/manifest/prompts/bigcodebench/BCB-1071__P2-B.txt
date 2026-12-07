@@ -1,0 +1,19 @@
+Plots a series of lines for each list in `list_of_lists`. Each line is plotted with shuffled y-values and sequential x-values starting from 1. The function shuffles the y-values of each inner list before plotting. Each line is plotted with a different color from a predetermined set of colors. The function cycles through these colors for each inner list.
+Note that: If an inner list is empty, it will be skipped and no line will be plotted for it. The colors are reused cyclically if there are more inner lists than colors available. The shuffling of y-values is random and different each time the function is called, unless a random seed is set externally. The function uses a default set of colors defined in the COLORS constant.
+The function should output with:
+    tuple: A tuple containing the figure and axes objects of the plotted graph.
+You should write self-contained code starting with:
+```
+import matplotlib.pyplot as plt
+from itertools import cycle
+import numpy as np
+from random import shuffle
+COLORS = ["b", "g", "r", "c", "m", "y", "k"]
+def task_func(list_of_lists):
+```
+
+Read the provided spec and write the Python function it describes. Keep its signature, follow the stated behaviour, and use the required libraries.
+
+Solve the task.
+
+Return only the complete Python implementation in a single Python code block, including any required imports.

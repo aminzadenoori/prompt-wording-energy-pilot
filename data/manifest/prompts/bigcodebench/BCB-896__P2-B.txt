@@ -1,0 +1,16 @@
+Generate a number of random strings with a specified length from a fixed set of letters ('a', 'b', 'c', 'd', 'e'), and analyze the frequency of each letter in the generated strings.
+The function should output with:
+    Counter: A collections.Counter object containing the frequency of each letter in the generated strings.
+You should write self-contained code starting with:
+```
+from collections import Counter
+import random
+import itertools
+def task_func(length, count, seed=0):
+```
+
+Read the provided spec and write the Python function it describes. Keep its signature, follow the stated behaviour, and use the required libraries.
+
+Solve the task.
+
+Return only the complete Python implementation in a single Python code block, including any required imports.

@@ -1,0 +1,21 @@
+File: scrapy/exporters.py
+Repair location: PythonItemExporter._serialize_value
+```python
+    def _serialize_value(self, value):
+        if isinstance(value, BaseItem):
+            return self.export_item(value)
+        if isinstance(value, dict):
+            return dict(self._serialize_dict(value))
+        if is_listlike(value):
+            return [self._serialize_value(v) for v in value]
+        if self.binary:
+            return to_bytes(value, encoding=self.encoding)
+        else:
+            return to_unicode(value, encoding=self.encoding)
+```
+
+Fix the bug at the marked spot in the provided code. Keep the rest of the code working as before and keep its interfaces unchanged.
+
+Solve the task.
+
+Return only the corrected version of the code at the specified repair location in a single Python code block.

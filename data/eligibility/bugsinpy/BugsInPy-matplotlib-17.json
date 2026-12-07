@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-matplotlib-17",
+  "eligible": false,
+  "reason": "fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0])",
+  "buggy": {
+    "project": "matplotlib",
+    "bug": "17",
+    "version": 0,
+    "run_id": "BugsInPy-matplotlib-17-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.1",
+    "python_used": "3.8.1",
+    "replacement": "",
+    "seconds": 76,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest lib/matplotlib/tests/test_colorbar.py::test_colorbar_int",
+        "exit_code": 127,
+        "output_tail": "bash: line 1: pytest: command not found\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest lib/matplotlib/tests/test_colorbar.py::test_colorbar_int",
+        "exit_code": 127,
+        "output_tail": "bash: line 1: pytest: command not found\n"
+      }
+    ],
+    "checkout_log_tail": "ting files:  72% (3854/5320)\rUpdating files:  73% (3884/5320)\rUpdating files:  74% (3937/5320)\rUpdating files:  75% (3990/5320)\rUpdating files:  76% (4044/5320)\rUpdating files:  76% (4075/5320)\rUpdating files:  77% (4097/5320)\rUpdating files:  78% (4150/5320)\rUpdating files:  79% (4203/5320)\rUpdating files:  80% (4256/5320)\rUpdating files:  81% (4310/5320)\rUpdating files:  81% (4337/5320)\rUpdating files:  82% (4363/5320)\rUpdating files:  83% (4416/5320)\rUpdating files:  84% (4469/5320)\rUpdating files:  85% (4522/5320)\rUpdating files:  85% (4568/5320)\rUpdating files:  86% (4576/5320)\rUpdating files:  87% (4629/5320)\rUpdating files:  88% (4682/5320)\rUpdating files:  89% (4735/5320)\rUpdating files:  90% (4788/5320)\rUpdating files:  90% (4823/5320)\rUpdating files:  91% (4842/5320)\rUpdating files:  92% (4895/5320)\rUpdating files:  93% (4948/5320)\rUpdating files:  94% (5001/5320)\rUpdating files:  95% (5054/5320)\rUpdating files:  95% (5061/5320)\rUpdating files:  96% (5108/5320)\rUpdating files:  97% (5161/5320)\rUpdating files:  98% (5214/5320)\rUpdating files:  99% (5267/5320)\rUpdating files: 100% (5320/5320)\rUpdating files: 100% (5320/5320), done.\nHEAD is now at 05a5db0fec Cast vmin/vmax to floats before nonsingular-expanding them.\n'/workspace/runs/BugsInPy-matplotlib-17-v0/co/matplotlib/lib/matplotlib/tests/test_colorbar.py' -> '/home/bugsinpy/projects/matplotlib/bugs/17/lib/matplotlib/tests/test_colorbar.py'\nHEAD is now at 58c66982d9 Merge pull request #16265 from anntzer/lowerspy\n",
+    "compile_log_tail": "Python 3.8.1\n"
+  },
+  "fixed": {
+    "project": "matplotlib",
+    "bug": "17",
+    "version": 1,
+    "run_id": "BugsInPy-matplotlib-17-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.1",
+    "python_used": "3.8.1",
+    "replacement": "",
+    "seconds": 91,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest lib/matplotlib/tests/test_colorbar.py::test_colorbar_int",
+        "exit_code": 127,
+        "output_tail": "bash: line 1: pytest: command not found\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest lib/matplotlib/tests/test_colorbar.py::test_colorbar_int",
+        "exit_code": 127,
+        "output_tail": "bash: line 1: pytest: command not found\n"
+      }
+    ],
+    "checkout_log_tail": " (4310/5320)\rUpdating files:  81% (4316/5320)\rUpdating files:  82% (4363/5320)\rUpdating files:  83% (4416/5320)\rUpdating files:  84% (4469/5320)\rUpdating files:  85% (4522/5320)\rUpdating files:  85% (4575/5320)\rUpdating files:  86% (4576/5320)\rUpdating files:  87% (4629/5320)\rUpdating files:  88% (4682/5320)\rUpdating files:  89% (4735/5320)\rUpdating files:  90% (4788/5320)\rUpdating files:  90% (4807/5320)\rUpdating files:  91% (4842/5320)\rUpdating files:  92% (4895/5320)\rUpdating files:  93% (4948/5320)\rUpdating files:  94% (5001/5320)\rUpdating files:  95% (5054/5320)\rUpdating files:  95% (5059/5320)\rUpdating files:  96% (5108/5320)\rUpdating files:  97% (5161/5320)\rUpdating files:  98% (5214/5320)\rUpdating files:  99% (5267/5320)\rUpdating files: 100% (5320/5320)\rUpdating files: 100% (5320/5320), done.\nHEAD is now at 05a5db0fec Cast vmin/vmax to floats before nonsingular-expanding them.\n'/workspace/runs/BugsInPy-matplotlib-17-v1/co/matplotlib/lib/matplotlib/tests/test_colorbar.py' -> '/home/bugsinpy/projects/matplotlib/bugs/17/lib/matplotlib/tests/test_colorbar.py'\n'/workspace/runs/BugsInPy-matplotlib-17-v1/co/matplotlib/lib/matplotlib/transforms.py' -> '/home/bugsinpy/projects/matplotlib/bugs/17/lib/matplotlib/transforms.py'\n'/workspace/runs/BugsInPy-matplotlib-17-v1/co/matplotlib/lib/matplotlib/tests/test_colorbar.py' -> '/home/bugsinpy/projects/matplotlib/bugs/17/lib/matplotlib/tests/test_colorbar.py'\nHEAD is now at 58c66982d9 Merge pull request #16265 from anntzer/lowerspy\n",
+    "compile_log_tail": "Python 3.8.1\n"
+  },
+  "checked_at": "2026-12-07T20:34:11.044741+00:00"
+}

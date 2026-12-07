@@ -1,0 +1,17 @@
+Simulates a delay and then returns a message indicating the elapsed time. This is repeated for a specified number of iterations. For each iteration the delay is randomly sampled from a uniform distribution specified by min_delay and max_delay. After each iteration the message: '{delay} seconds have passed', where {delay} is replaces with the actual delay of the iteration with 2 positions after the decimal point, is saved to an array. The function returns a list of all messages, as well as the total delay. >>> messages, delay = task_func(2, 2.0, 4.2, seed=12) >>> print(messages) ['3.04 seconds have passed', '3.45 seconds have passed'] >>> print(delay) 6.490494998960768
+The function should raise the exception for: ValueError: If iterations is not a positive integer or if min_delay/max_delay is not a positive floating point value.
+The function should output with:
+    list of str: A list of messages indicating the elapsed time for each iteration.
+    float: The total amount of delay
+You should write self-contained code starting with:
+```
+import time
+import random
+def task_func(iterations=5, min_delay=1.0, max_delay=2.0, seed=None):
+```
+
+Write a Python function that follows the provided spec. Meet all its requirements and handle the parameters, return values, and exceptions as stated.
+
+Solve the task.
+
+Return only the complete Python implementation in a single Python code block, including any required imports.

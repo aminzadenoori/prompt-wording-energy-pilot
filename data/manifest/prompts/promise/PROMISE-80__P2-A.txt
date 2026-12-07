@@ -1,0 +1,7 @@
+Requirement: The system shall be available for use between the hours of 8am and 6pm.
+
+Classify the provided requirement as functional if it describes a system function, or as non-functional if it describes a quality characteristic or constraint.
+
+Solve the task.
+
+Return only one label: F or NF.

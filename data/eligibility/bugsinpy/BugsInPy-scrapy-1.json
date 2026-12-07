@@ -1,0 +1,94 @@
+{
+  "item_id": "BugsInPy-scrapy-1",
+  "eligible": true,
+  "reason": "eligible (tests fail on buggy, pass on fixed, both repeats)",
+  "buggy": {
+    "project": "scrapy",
+    "bug": "1",
+    "version": 0,
+    "run_id": "BugsInPy-scrapy-1-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 216,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q tests.test_spidermiddleware_offsite.TestOffsiteMiddleware4._get_spiderargs",
+        "exit_code": 1,
+        "output_tail": "======================================================================\nERROR: _get_spiderargs (tests.test_spidermiddleware_offsite.TestOffsiteMiddleware4)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-scrapy-1-v0/co/scrapy/tests/test_spidermiddleware_offsite.py\", line 17, in setUp\n    self.mw.spider_opened(self.spider)\n  File \"/workspace/runs/BugsInPy-scrapy-1-v0/co/scrapy/scrapy/spidermiddlewares/offsite.py\", line 67, in spider_opened\n    self.host_regex = self.get_host_regex(spider)\n  File \"/workspace/runs/BugsInPy-scrapy-1-v0/co/scrapy/scrapy/spidermiddlewares/offsite.py\", line 58, in get_host_regex\n    if url_pattern.match(domain):\nTypeError: expected string or bytes-like object\n\n----------------------------------------------------------------------\nRan 1 test in 0.314s\n\nFAILED (errors=1)\n"
+      },
+      {
+        "repeat": 1,
+        "index": 1,
+        "command": "python -m unittest -q tests.test_spidermiddleware_offsite.TestOffsiteMiddleware4.test_process_spider_output",
+        "exit_code": 1,
+        "output_tail": "======================================================================\nERROR: test_process_spider_output (tests.test_spidermiddleware_offsite.TestOffsiteMiddleware4)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-scrapy-1-v0/co/scrapy/tests/test_spidermiddleware_offsite.py\", line 17, in setUp\n    self.mw.spider_opened(self.spider)\n  File \"/workspace/runs/BugsInPy-scrapy-1-v0/co/scrapy/scrapy/spidermiddlewares/offsite.py\", line 67, in spider_opened\n    self.host_regex = self.get_host_regex(spider)\n  File \"/workspace/runs/BugsInPy-scrapy-1-v0/co/scrapy/scrapy/spidermiddlewares/offsite.py\", line 58, in get_host_regex\n    if url_pattern.match(domain):\nTypeError: expected string or bytes-like object\n\n----------------------------------------------------------------------\nRan 1 test in 0.081s\n\nFAILED (errors=1)\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q tests.test_spidermiddleware_offsite.TestOffsiteMiddleware4._get_spiderargs",
+        "exit_code": 1,
+        "output_tail": "======================================================================\nERROR: _get_spiderargs (tests.test_spidermiddleware_offsite.TestOffsiteMiddleware4)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-scrapy-1-v0/co/scrapy/tests/test_spidermiddleware_offsite.py\", line 17, in setUp\n    self.mw.spider_opened(self.spider)\n  File \"/workspace/runs/BugsInPy-scrapy-1-v0/co/scrapy/scrapy/spidermiddlewares/offsite.py\", line 67, in spider_opened\n    self.host_regex = self.get_host_regex(spider)\n  File \"/workspace/runs/BugsInPy-scrapy-1-v0/co/scrapy/scrapy/spidermiddlewares/offsite.py\", line 58, in get_host_regex\n    if url_pattern.match(domain):\nTypeError: expected string or bytes-like object\n\n----------------------------------------------------------------------\nRan 1 test in 0.060s\n\nFAILED (errors=1)\n"
+      },
+      {
+        "repeat": 2,
+        "index": 1,
+        "command": "python -m unittest -q tests.test_spidermiddleware_offsite.TestOffsiteMiddleware4.test_process_spider_output",
+        "exit_code": 1,
+        "output_tail": "======================================================================\nERROR: test_process_spider_output (tests.test_spidermiddleware_offsite.TestOffsiteMiddleware4)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-scrapy-1-v0/co/scrapy/tests/test_spidermiddleware_offsite.py\", line 17, in setUp\n    self.mw.spider_opened(self.spider)\n  File \"/workspace/runs/BugsInPy-scrapy-1-v0/co/scrapy/scrapy/spidermiddlewares/offsite.py\", line 67, in spider_opened\n    self.host_regex = self.get_host_regex(spider)\n  File \"/workspace/runs/BugsInPy-scrapy-1-v0/co/scrapy/scrapy/spidermiddlewares/offsite.py\", line 58, in get_host_regex\n    if url_pattern.match(domain):\nTypeError: expected string or bytes-like object\n\n----------------------------------------------------------------------\nRan 1 test in 0.054s\n\nFAILED (errors=1)\n"
+      }
+    ],
+    "checkout_log_tail": "4% (482/753)\rUpdating files:  65% (490/753)\rUpdating files:  66% (497/753)\rUpdating files:  67% (505/753)\rUpdating files:  68% (513/753)\rUpdating files:  69% (520/753)\rUpdating files:  70% (528/753)\rUpdating files:  71% (535/753)\rUpdating files:  72% (543/753)\rUpdating files:  73% (550/753)\rUpdating files:  74% (558/753)\rUpdating files:  75% (565/753)\rUpdating files:  76% (573/753)\rUpdating files:  77% (580/753)\rUpdating files:  78% (588/753)\rUpdating files:  79% (595/753)\rUpdating files:  80% (603/753)\rUpdating files:  81% (610/753)\rUpdating files:  82% (618/753)\rUpdating files:  83% (625/753)\rUpdating files:  84% (633/753)\rUpdating files:  85% (641/753)\rUpdating files:  86% (648/753)\rUpdating files:  87% (656/753)\rUpdating files:  88% (663/753)\rUpdating files:  89% (671/753)\rUpdating files:  90% (678/753)\rUpdating files:  91% (686/753)\rUpdating files:  92% (693/753)\rUpdating files:  93% (701/753)\rUpdating files:  94% (708/753)\rUpdating files:  95% (716/753)\rUpdating files:  96% (723/753)\rUpdating files:  97% (731/753)\rUpdating files:  98% (738/753)\rUpdating files:  98% (740/753)\rUpdating files:  99% (746/753)\rUpdating files: 100% (753/753)\rUpdating files: 100% (753/753), done.\nHEAD is now at 9d9dea0d6 Fix handling of None in allowed_domains.\n'/workspace/runs/BugsInPy-scrapy-1-v0/co/scrapy/tests/test_spidermiddleware_offsite.py' -> '/home/bugsinpy/projects/scrapy/bugs/1/tests/test_spidermiddleware_offsite.py'\nHEAD is now at c57512fa6 Merge pull request #4384 from nyov/nodeb\n",
+    "compile_log_tail": "roxy\n  Found existing installation: hyperframe 5.2.0\n    Uninstalling hyperframe-5.2.0:\n      Successfully uninstalled hyperframe-5.2.0\n  Found existing installation: hpack 3.0.0\n    Uninstalling hpack-3.0.0:\n      Successfully uninstalled hpack-3.0.0\n  Found existing installation: h2 3.2.0\n    Uninstalling h2-3.2.0:\n      Successfully uninstalled h2-3.2.0\n  Running setup.py install for pyperclip: started\n    Running setup.py install for pyperclip: finished with status 'done'\n  Found existing installation: cryptography 2.9.2\n    Uninstalling cryptography-2.9.2:\n      Successfully uninstalled cryptography-2.9.2\nERROR: Could not install packages due to an EnvironmentError: [Errno 13] Permission denied: 'bindings'\nConsider using the `--user` option or check the permissions.\n\nWARNING: You are using pip version 19.2.3, however version 25.0.1 is available.\nYou should consider upgrading via the 'pip install --upgrade pip' command.\nSETUP_FAIL pip install mitmproxy\nSETUP: pip install leveldb\nCollecting leveldb\n  Downloading https://files.pythonhosted.org/packages/48/6e/9da3c29c0cbeb5871241ef154f11196867712ee3adc4077a94fa5f7d9dbd/leveldb-0.201.tar.gz (236kB)\nInstalling collected packages: leveldb\n  Running setup.py install for leveldb: started\n    Running setup.py install for leveldb: finished with status 'done'\nSuccessfully installed leveldb-0.201\n/workspace/runs/BugsInPy-scrapy-1-v0/co/scrapy/env/lib/python3.8/site-packages/cryptography/hazmat/backends/openssl/x509.py:14: CryptographyDeprecationWarning: This version of cryptography contains a temporary pyOpenSSL fallback path. Upgrade pyOpenSSL now.\n  warnings.warn(\nWARNING: You are using pip version 19.2.3, however version 25.0.1 is available.\nYou should consider upgrading via the 'pip install --upgrade pip' command.\n/workspace/runs/BugsInPy-scrapy-1-v0/co/scrapy/env/lib/python3.8/site-packages/cryptography/hazmat/backends/openssl/x509.py:14: CryptographyDeprecationWarning: This version of cryptography contains a temporary pyOpenSSL fallback path. Upgrade pyOpenSSL now.\n  warnings.warn(\n/workspace/runs/BugsInPy-scrapy-1-v0/co/scrapy/env/lib/python3.8/site-packages/cryptography/hazmat/backends/openssl/x509.py:14: CryptographyDeprecationWarning: This version of cryptography contains a temporary pyOpenSSL fallback path. Upgrade pyOpenSSL now.\n  warnings.warn(\n/workspace/runs/BugsInPy-scrapy-1-v0/co/scrapy/env/lib/python3.8/site-packages/cryptography/hazmat/backends/openssl/x509.py:14: CryptographyDeprecationWarning: This version of cryptography contains a temporary pyOpenSSL fallback path. Upgrade pyOpenSSL now.\n  warnings.warn(\nERROR: Could not install packages due to an EnvironmentError: [Errno 13] Permission denied: 'bindings'\nConsider using the `--user` option or check the permissions.\n\nPIP_FAIL cryptography==2.9.2\n  ERROR: Could not find a version that satisfies the requirement pywin32==227 (from versions: none)\nERROR: No matching distribution found for pywin32==227\nPIP_FAIL pywin32==227\nPython 3.8.3\n"
+  },
+  "fixed": {
+    "project": "scrapy",
+    "bug": "1",
+    "version": 1,
+    "run_id": "BugsInPy-scrapy-1-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.3",
+    "python_used": "3.8.3",
+    "replacement": "",
+    "seconds": 209,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q tests.test_spidermiddleware_offsite.TestOffsiteMiddleware4._get_spiderargs",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.317s\n\nOK\n"
+      },
+      {
+        "repeat": 1,
+        "index": 1,
+        "command": "python -m unittest -q tests.test_spidermiddleware_offsite.TestOffsiteMiddleware4.test_process_spider_output",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.112s\n\nOK\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q tests.test_spidermiddleware_offsite.TestOffsiteMiddleware4._get_spiderargs",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.068s\n\nOK\n"
+      },
+      {
+        "repeat": 2,
+        "index": 1,
+        "command": "python -m unittest -q tests.test_spidermiddleware_offsite.TestOffsiteMiddleware4.test_process_spider_output",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.049s\n\nOK\n"
+      }
+    ],
+    "checkout_log_tail": "les:  74% (558/753)\rUpdating files:  75% (565/753)\rUpdating files:  76% (573/753)\rUpdating files:  77% (580/753)\rUpdating files:  78% (588/753)\rUpdating files:  79% (595/753)\rUpdating files:  80% (603/753)\rUpdating files:  81% (610/753)\rUpdating files:  82% (618/753)\rUpdating files:  83% (625/753)\rUpdating files:  84% (633/753)\rUpdating files:  85% (641/753)\rUpdating files:  86% (648/753)\rUpdating files:  87% (656/753)\rUpdating files:  88% (663/753)\rUpdating files:  89% (671/753)\rUpdating files:  90% (678/753)\rUpdating files:  91% (686/753)\rUpdating files:  92% (693/753)\rUpdating files:  93% (701/753)\rUpdating files:  94% (708/753)\rUpdating files:  95% (716/753)\rUpdating files:  96% (723/753)\rUpdating files:  97% (731/753)\rUpdating files:  98% (738/753)\rUpdating files:  99% (746/753)\rUpdating files: 100% (753/753)\rUpdating files: 100% (753/753), done.\nHEAD is now at 9d9dea0d6 Fix handling of None in allowed_domains.\n'/workspace/runs/BugsInPy-scrapy-1-v1/co/scrapy/scrapy/spidermiddlewares/offsite.py' -> '/home/bugsinpy/projects/scrapy/bugs/1/scrapy/spidermiddlewares/offsite.py'\n'/workspace/runs/BugsInPy-scrapy-1-v1/co/scrapy/tests/test_spidermiddleware_offsite.py' -> '/home/bugsinpy/projects/scrapy/bugs/1/tests/test_spidermiddleware_offsite.py'\n'/workspace/runs/BugsInPy-scrapy-1-v1/co/scrapy/tests/test_spidermiddleware_offsite.py' -> '/home/bugsinpy/projects/scrapy/bugs/1/tests/test_spidermiddleware_offsite.py'\nHEAD is now at c57512fa6 Merge pull request #4384 from nyov/nodeb\n",
+    "compile_log_tail": "itmproxy\n  Running setup.py install for blinker: started\n    Running setup.py install for blinker: finished with status 'done'\n  Found existing installation: hpack 3.0.0\n    Uninstalling hpack-3.0.0:\n      Successfully uninstalled hpack-3.0.0\n  Found existing installation: hyperframe 5.2.0\n    Uninstalling hyperframe-5.2.0:\n      Successfully uninstalled hyperframe-5.2.0\n  Found existing installation: h2 3.2.0\n    Uninstalling h2-3.2.0:\n      Successfully uninstalled h2-3.2.0\n  Found existing installation: cryptography 2.9.2\n    Uninstalling cryptography-2.9.2:\n      Successfully uninstalled cryptography-2.9.2\nERROR: Could not install packages due to an EnvironmentError: [Errno 13] Permission denied: 'bindings'\nConsider using the `--user` option or check the permissions.\n\nWARNING: You are using pip version 19.2.3, however version 25.0.1 is available.\nYou should consider upgrading via the 'pip install --upgrade pip' command.\nSETUP_FAIL pip install mitmproxy\nSETUP: pip install leveldb\nCollecting leveldb\n  Downloading https://files.pythonhosted.org/packages/48/6e/9da3c29c0cbeb5871241ef154f11196867712ee3adc4077a94fa5f7d9dbd/leveldb-0.201.tar.gz (236kB)\nInstalling collected packages: leveldb\n  Running setup.py install for leveldb: started\n    Running setup.py install for leveldb: finished with status 'done'\nSuccessfully installed leveldb-0.201\n/workspace/runs/BugsInPy-scrapy-1-v1/co/scrapy/env/lib/python3.8/site-packages/cryptography/hazmat/backends/openssl/x509.py:14: CryptographyDeprecationWarning: This version of cryptography contains a temporary pyOpenSSL fallback path. Upgrade pyOpenSSL now.\n  warnings.warn(\nWARNING: You are using pip version 19.2.3, however version 25.0.1 is available.\nYou should consider upgrading via the 'pip install --upgrade pip' command.\n/workspace/runs/BugsInPy-scrapy-1-v1/co/scrapy/env/lib/python3.8/site-packages/cryptography/hazmat/backends/openssl/x509.py:14: CryptographyDeprecationWarning: This version of cryptography contains a temporary pyOpenSSL fallback path. Upgrade pyOpenSSL now.\n  warnings.warn(\n/workspace/runs/BugsInPy-scrapy-1-v1/co/scrapy/env/lib/python3.8/site-packages/cryptography/hazmat/backends/openssl/x509.py:14: CryptographyDeprecationWarning: This version of cryptography contains a temporary pyOpenSSL fallback path. Upgrade pyOpenSSL now.\n  warnings.warn(\n/workspace/runs/BugsInPy-scrapy-1-v1/co/scrapy/env/lib/python3.8/site-packages/cryptography/hazmat/backends/openssl/x509.py:14: CryptographyDeprecationWarning: This version of cryptography contains a temporary pyOpenSSL fallback path. Upgrade pyOpenSSL now.\n  warnings.warn(\nERROR: Could not install packages due to an EnvironmentError: [Errno 13] Permission denied: 'bindings'\nConsider using the `--user` option or check the permissions.\n\nPIP_FAIL cryptography==2.9.2\n  ERROR: Could not find a version that satisfies the requirement pywin32==227 (from versions: none)\nERROR: No matching distribution found for pywin32==227\nPIP_FAIL pywin32==227\nPython 3.8.3\n"
+  },
+  "checked_at": "2026-12-07T22:19:51.248459+00:00"
+}

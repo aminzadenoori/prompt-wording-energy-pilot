@@ -1,0 +1,7 @@
+Requirement: The product shall be robust.The product shall have fault avoidance based on standards adoption.
+
+Classify the provided requirement as functional if it describes a system function, or as non-functional if it describes a quality characteristic or constraint.
+
+Solve the task.
+
+Return only one label: F or NF.

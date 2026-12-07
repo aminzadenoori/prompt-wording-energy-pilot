@@ -1,0 +1,17 @@
+Convert a dictionary of test results into a pandas DataFrame and Calculate the average test score and the standard deviation for a particular student from this DataFrame. >>> scores = {'Student': [1, 2, 1, 1], 'Score': [10, 1, 1, 1]} >>> task_func(scores, 1) (array([4.        , 5.19615242]),    Student  Score 0        1     10 1        2      1 2        1      1 3        1      1)
+The function should raise the exception for: ValueError: student is not present in the test_scores dataframe
+The function should output with:
+    np.array([float, float]): A numpy array containing the average score and the standard deviation for the student.
+    DataFrame: the converted dictionary.
+You should write self-contained code starting with:
+```
+import pandas as pd
+import numpy as np
+def task_func(test_scores, student):
+```
+
+Using the provided specification, produce a Python implementation of the described function that conforms to its signature, documented behaviour, and any required library dependencies.
+
+Solve the task.
+
+Return only the complete Python implementation in a single Python code block, including any required imports.

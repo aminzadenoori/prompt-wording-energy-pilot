@@ -1,0 +1,35 @@
+File: keras/preprocessing/text.py
+Repair location: text_to_word_sequence
+```python
+def text_to_word_sequence(text,
+                          filters='!"#$%&()*+,-./:;<=>?@[\\]^_`{|}~\t\n',
+                          lower=True, split=" "):
+    """Converts a text to a sequence of words (or tokens).
+
+    # Arguments
+        text: Input text (string).
+        filters: Sequence of characters to filter out.
+        lower: Whether to convert the input to lowercase.
+        split: Sentence split marker (string).
+
+    # Returns
+        A list of words (or tokens).
+    """
+    if lower:
+        text = text.lower()
+
+    if sys.version_info < (3,) and isinstance(text, unicode):
+        translate_map = dict((ord(c), unicode(split)) for c in filters)
+    else:
+        translate_map = maketrans(filters, split * len(filters))
+
+    text = text.translate(translate_map)
+    seq = text.split(split)
+    return [i for i in seq if i]
+```
+
+The code provided has a bug at the given spot. Fix the function so it works as it should and keep its other behaviour unchanged.
+
+Solve the task.
+
+Return only the corrected version of the code at the specified repair location in a single Python code block.

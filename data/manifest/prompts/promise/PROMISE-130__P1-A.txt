@@ -1,0 +1,7 @@
+Requirement: Program Administrators/Nursing Staff Members shall be able to cancel a clinical lab section only if there are no students registered for that clinical lab section.
+
+Determine whether the software requirement specifies a system function, constituting a functional requirement, or a quality attribute or constraint, constituting a non-functional requirement.
+
+Solve the task.
+
+Return only one label: F or NF.

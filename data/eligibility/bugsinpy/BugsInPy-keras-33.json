@@ -1,0 +1,94 @@
+{
+  "item_id": "BugsInPy-keras-33",
+  "eligible": true,
+  "reason": "eligible (tests fail on buggy, pass on fixed, both repeats)",
+  "buggy": {
+    "project": "keras",
+    "bug": "33",
+    "version": 0,
+    "run_id": "BugsInPy-keras-33-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.3",
+    "python_used": "3.7.3",
+    "replacement": "",
+    "seconds": 232,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest tests/keras/preprocessing/text_test.py::test_text_to_word_sequence_multichar_split",
+        "exit_code": 1,
+        "output_tail": "eckpointable/util.py:448\nenv/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/util.py:448\n  /workspace/runs/BugsInPy-keras-33-v0/co/keras/env/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/util.py:448: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated, and in 3.8 it will stop working\n    class _ObjectIdentitySet(collections.MutableSet):\n\nkeras/callbacks.py:18\nkeras/callbacks.py:18\n  /workspace/runs/BugsInPy-keras-33-v0/co/keras/keras/callbacks.py:18: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated, and in 3.8 it will stop working\n    from collections import Iterable\n\n-- Docs: https://docs.pytest.org/en/latest/warnings.html\n========================== slowest 10 test durations ===========================\n\n(0.00 durations hidden.  Use -vv to show these durations.)\n=========================== short test summary info ============================\nFAILED tests/keras/preprocessing/text_test.py::test_text_to_word_sequence_multichar_split\n======================== 1 failed, 26 warnings in 5.50s ========================\n"
+      },
+      {
+        "repeat": 1,
+        "index": 1,
+        "command": "pytest tests/keras/preprocessing/text_test.py::test_text_to_word_sequence_unicode_multichar_split",
+        "exit_code": 1,
+        "output_tail": "able/util.py:448\nenv/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/util.py:448\n  /workspace/runs/BugsInPy-keras-33-v0/co/keras/env/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/util.py:448: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated, and in 3.8 it will stop working\n    class _ObjectIdentitySet(collections.MutableSet):\n\nkeras/callbacks.py:18\nkeras/callbacks.py:18\n  /workspace/runs/BugsInPy-keras-33-v0/co/keras/keras/callbacks.py:18: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated, and in 3.8 it will stop working\n    from collections import Iterable\n\n-- Docs: https://docs.pytest.org/en/latest/warnings.html\n========================== slowest 10 test durations ===========================\n\n(0.00 durations hidden.  Use -vv to show these durations.)\n=========================== short test summary info ============================\nFAILED tests/keras/preprocessing/text_test.py::test_text_to_word_sequence_unicode_multichar_split\n======================== 1 failed, 26 warnings in 2.94s ========================\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest tests/keras/preprocessing/text_test.py::test_text_to_word_sequence_multichar_split",
+        "exit_code": 1,
+        "output_tail": "eckpointable/util.py:448\nenv/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/util.py:448\n  /workspace/runs/BugsInPy-keras-33-v0/co/keras/env/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/util.py:448: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated, and in 3.8 it will stop working\n    class _ObjectIdentitySet(collections.MutableSet):\n\nkeras/callbacks.py:18\nkeras/callbacks.py:18\n  /workspace/runs/BugsInPy-keras-33-v0/co/keras/keras/callbacks.py:18: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated, and in 3.8 it will stop working\n    from collections import Iterable\n\n-- Docs: https://docs.pytest.org/en/latest/warnings.html\n========================== slowest 10 test durations ===========================\n\n(0.00 durations hidden.  Use -vv to show these durations.)\n=========================== short test summary info ============================\nFAILED tests/keras/preprocessing/text_test.py::test_text_to_word_sequence_multichar_split\n======================== 1 failed, 26 warnings in 2.96s ========================\n"
+      },
+      {
+        "repeat": 2,
+        "index": 1,
+        "command": "pytest tests/keras/preprocessing/text_test.py::test_text_to_word_sequence_unicode_multichar_split",
+        "exit_code": 1,
+        "output_tail": "able/util.py:448\nenv/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/util.py:448\n  /workspace/runs/BugsInPy-keras-33-v0/co/keras/env/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/util.py:448: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated, and in 3.8 it will stop working\n    class _ObjectIdentitySet(collections.MutableSet):\n\nkeras/callbacks.py:18\nkeras/callbacks.py:18\n  /workspace/runs/BugsInPy-keras-33-v0/co/keras/keras/callbacks.py:18: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated, and in 3.8 it will stop working\n    from collections import Iterable\n\n-- Docs: https://docs.pytest.org/en/latest/warnings.html\n========================== slowest 10 test durations ===========================\n\n(0.00 durations hidden.  Use -vv to show these durations.)\n=========================== short test summary info ============================\nFAILED tests/keras/preprocessing/text_test.py::test_text_to_word_sequence_unicode_multichar_split\n======================== 1 failed, 26 warnings in 3.37s ========================\n"
+      }
+    ],
+    "checkout_log_tail": ")\rUpdating files:  67% (844/1259)\rUpdating files:  68% (857/1259)\rUpdating files:  69% (869/1259)\rUpdating files:  70% (882/1259)\rUpdating files:  71% (894/1259)\rUpdating files:  72% (907/1259)\rUpdating files:  73% (920/1259)\rUpdating files:  74% (932/1259)\rUpdating files:  75% (945/1259)\rUpdating files:  76% (957/1259)\rUpdating files:  77% (970/1259)\rUpdating files:  78% (983/1259)\rUpdating files:  79% (995/1259)\rUpdating files:  80% (1008/1259)\rUpdating files:  81% (1020/1259)\rUpdating files:  82% (1033/1259)\rUpdating files:  83% (1045/1259)\rUpdating files:  84% (1058/1259)\rUpdating files:  85% (1071/1259)\rUpdating files:  86% (1083/1259)\rUpdating files:  87% (1096/1259)\rUpdating files:  88% (1108/1259)\rUpdating files:  89% (1121/1259)\rUpdating files:  90% (1134/1259)\rUpdating files:  91% (1146/1259)\rUpdating files:  92% (1159/1259)\rUpdating files:  93% (1171/1259)\rUpdating files:  94% (1184/1259)\rUpdating files:  95% (1197/1259)\rUpdating files:  96% (1209/1259)\rUpdating files:  96% (1210/1259)\rUpdating files:  97% (1222/1259)\rUpdating files:  98% (1234/1259)\rUpdating files:  99% (1247/1259)\rUpdating files: 100% (1259/1259)\rUpdating files: 100% (1259/1259), done.\nHEAD is now at 70ad0d6e4 Correct tokenization with multi-character `split` (#9585)\n'/workspace/runs/BugsInPy-keras-33-v0/co/keras/tests/keras/preprocessing/text_test.py' -> '/home/bugsinpy/projects/keras/bugs/33/tests/keras/preprocessing/text_test.py'\nHEAD is now at 1c9a49781 Fix `pool3d` padding of Theano (#9578)\n",
+    "compile_log_tail": "Python 3.7.3\n"
+  },
+  "fixed": {
+    "project": "keras",
+    "bug": "33",
+    "version": 1,
+    "run_id": "BugsInPy-keras-33-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.3",
+    "python_used": "3.7.3",
+    "replacement": "",
+    "seconds": 225,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest tests/keras/preprocessing/text_test.py::test_text_to_word_sequence_multichar_split",
+        "exit_code": 0,
+        "output_tail": " is deprecated, and in 3.8 it will stop working\n    class _DictWrapper(Mapping, collections.MutableMapping):\n\nenv/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/util.py:448\nenv/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/util.py:448\n  /workspace/runs/BugsInPy-keras-33-v1/co/keras/env/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/util.py:448: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated, and in 3.8 it will stop working\n    class _ObjectIdentitySet(collections.MutableSet):\n\nkeras/callbacks.py:18\nkeras/callbacks.py:18\n  /workspace/runs/BugsInPy-keras-33-v1/co/keras/keras/callbacks.py:18: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated, and in 3.8 it will stop working\n    from collections import Iterable\n\n-- Docs: https://docs.pytest.org/en/latest/warnings.html\n========================== slowest 10 test durations ===========================\n\n(0.00 durations hidden.  Use -vv to show these durations.)\n======================== 1 passed, 26 warnings in 5.52s ========================\n"
+      },
+      {
+        "repeat": 1,
+        "index": 1,
+        "command": "pytest tests/keras/preprocessing/text_test.py::test_text_to_word_sequence_unicode_multichar_split",
+        "exit_code": 0,
+        "output_tail": " is deprecated, and in 3.8 it will stop working\n    class _DictWrapper(Mapping, collections.MutableMapping):\n\nenv/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/util.py:448\nenv/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/util.py:448\n  /workspace/runs/BugsInPy-keras-33-v1/co/keras/env/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/util.py:448: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated, and in 3.8 it will stop working\n    class _ObjectIdentitySet(collections.MutableSet):\n\nkeras/callbacks.py:18\nkeras/callbacks.py:18\n  /workspace/runs/BugsInPy-keras-33-v1/co/keras/keras/callbacks.py:18: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated, and in 3.8 it will stop working\n    from collections import Iterable\n\n-- Docs: https://docs.pytest.org/en/latest/warnings.html\n========================== slowest 10 test durations ===========================\n\n(0.00 durations hidden.  Use -vv to show these durations.)\n======================== 1 passed, 26 warnings in 2.74s ========================\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest tests/keras/preprocessing/text_test.py::test_text_to_word_sequence_multichar_split",
+        "exit_code": 0,
+        "output_tail": " is deprecated, and in 3.8 it will stop working\n    class _DictWrapper(Mapping, collections.MutableMapping):\n\nenv/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/util.py:448\nenv/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/util.py:448\n  /workspace/runs/BugsInPy-keras-33-v1/co/keras/env/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/util.py:448: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated, and in 3.8 it will stop working\n    class _ObjectIdentitySet(collections.MutableSet):\n\nkeras/callbacks.py:18\nkeras/callbacks.py:18\n  /workspace/runs/BugsInPy-keras-33-v1/co/keras/keras/callbacks.py:18: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated, and in 3.8 it will stop working\n    from collections import Iterable\n\n-- Docs: https://docs.pytest.org/en/latest/warnings.html\n========================== slowest 10 test durations ===========================\n\n(0.00 durations hidden.  Use -vv to show these durations.)\n======================== 1 passed, 26 warnings in 2.81s ========================\n"
+      },
+      {
+        "repeat": 2,
+        "index": 1,
+        "command": "pytest tests/keras/preprocessing/text_test.py::test_text_to_word_sequence_unicode_multichar_split",
+        "exit_code": 0,
+        "output_tail": " is deprecated, and in 3.8 it will stop working\n    class _DictWrapper(Mapping, collections.MutableMapping):\n\nenv/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/util.py:448\nenv/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/util.py:448\n  /workspace/runs/BugsInPy-keras-33-v1/co/keras/env/lib/python3.7/site-packages/tensorflow/python/training/checkpointable/util.py:448: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated, and in 3.8 it will stop working\n    class _ObjectIdentitySet(collections.MutableSet):\n\nkeras/callbacks.py:18\nkeras/callbacks.py:18\n  /workspace/runs/BugsInPy-keras-33-v1/co/keras/keras/callbacks.py:18: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated, and in 3.8 it will stop working\n    from collections import Iterable\n\n-- Docs: https://docs.pytest.org/en/latest/warnings.html\n========================== slowest 10 test durations ===========================\n\n(0.00 durations hidden.  Use -vv to show these durations.)\n======================== 1 passed, 26 warnings in 2.60s ========================\n"
+      }
+    ],
+    "checkout_log_tail": "1259)\rUpdating files:  77% (970/1259)\rUpdating files:  78% (983/1259)\rUpdating files:  79% (995/1259)\rUpdating files:  80% (1008/1259)\rUpdating files:  81% (1020/1259)\rUpdating files:  82% (1033/1259)\rUpdating files:  83% (1045/1259)\rUpdating files:  84% (1058/1259)\rUpdating files:  85% (1071/1259)\rUpdating files:  86% (1083/1259)\rUpdating files:  87% (1096/1259)\rUpdating files:  88% (1108/1259)\rUpdating files:  89% (1121/1259)\rUpdating files:  90% (1134/1259)\rUpdating files:  91% (1146/1259)\rUpdating files:  92% (1159/1259)\rUpdating files:  93% (1171/1259)\rUpdating files:  94% (1184/1259)\rUpdating files:  95% (1197/1259)\rUpdating files:  95% (1203/1259)\rUpdating files:  96% (1209/1259)\rUpdating files:  97% (1222/1259)\rUpdating files:  98% (1234/1259)\rUpdating files:  99% (1247/1259)\rUpdating files: 100% (1259/1259)\rUpdating files: 100% (1259/1259), done.\nHEAD is now at 70ad0d6e4 Correct tokenization with multi-character `split` (#9585)\n'/workspace/runs/BugsInPy-keras-33-v1/co/keras/keras/preprocessing/text.py' -> '/home/bugsinpy/projects/keras/bugs/33/keras/preprocessing/text.py'\n'/workspace/runs/BugsInPy-keras-33-v1/co/keras/tests/keras/preprocessing/text_test.py' -> '/home/bugsinpy/projects/keras/bugs/33/tests/keras/preprocessing/text_test.py'\n'/workspace/runs/BugsInPy-keras-33-v1/co/keras/tests/keras/preprocessing/text_test.py' -> '/home/bugsinpy/projects/keras/bugs/33/tests/keras/preprocessing/text_test.py'\nHEAD is now at 1c9a49781 Fix `pool3d` padding of Theano (#9578)\n",
+    "compile_log_tail": "Python 3.7.3\n"
+  },
+  "checked_at": "2026-12-07T20:36:04.599277+00:00"
+}

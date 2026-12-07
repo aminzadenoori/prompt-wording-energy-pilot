@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-spacy-5",
+  "eligible": false,
+  "reason": "fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0])",
+  "buggy": {
+    "project": "spacy",
+    "bug": "5",
+    "version": 0,
+    "run_id": "BugsInPy-spacy-5-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.7",
+    "python_used": "3.7.6",
+    "replacement": "",
+    "seconds": 136,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "py.test spacy/tests/test_language.py::test_evaluate_no_pipe",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-spacy-5-v0/co/spacy/spacy/tests/conftest.py'.\nspacy/__init__.py:10: in <module>\n    from thinc.neural.util import prefer_gpu, require_gpu\nE   ModuleNotFoundError: No module named 'thinc'\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "py.test spacy/tests/test_language.py::test_evaluate_no_pipe",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-spacy-5-v0/co/spacy/spacy/tests/conftest.py'.\nspacy/__init__.py:10: in <module>\n    from thinc.neural.util import prefer_gpu, require_gpu\nE   ModuleNotFoundError: No module named 'thinc'\n"
+      }
+    ],
+    "checkout_log_tail": " 68% (1238/1820)\rUpdating files:  69% (1256/1820)\rUpdating files:  70% (1274/1820)\rUpdating files:  71% (1293/1820)\rUpdating files:  72% (1311/1820)\rUpdating files:  72% (1327/1820)\rUpdating files:  73% (1329/1820)\rUpdating files:  74% (1347/1820)\rUpdating files:  75% (1365/1820)\rUpdating files:  76% (1384/1820)\rUpdating files:  77% (1402/1820)\rUpdating files:  78% (1420/1820)\rUpdating files:  79% (1438/1820)\rUpdating files:  80% (1456/1820)\rUpdating files:  81% (1475/1820)\rUpdating files:  82% (1493/1820)\rUpdating files:  83% (1511/1820)\rUpdating files:  84% (1529/1820)\rUpdating files:  85% (1547/1820)\rUpdating files:  86% (1566/1820)\rUpdating files:  87% (1584/1820)\rUpdating files:  88% (1602/1820)\rUpdating files:  88% (1605/1820)\rUpdating files:  89% (1620/1820)\rUpdating files:  90% (1638/1820)\rUpdating files:  91% (1657/1820)\rUpdating files:  92% (1675/1820)\rUpdating files:  93% (1693/1820)\rUpdating files:  94% (1711/1820)\rUpdating files:  95% (1729/1820)\rUpdating files:  96% (1748/1820)\rUpdating files:  97% (1766/1820)\rUpdating files:  98% (1784/1820)\rUpdating files:  99% (1802/1820)\rUpdating files: 100% (1820/1820)\rUpdating files: 100% (1820/1820), done.\nHEAD is now at 3bd15055c Fix bug in Language.evaluate for components without .pipe (#4662)\n'/workspace/runs/BugsInPy-spacy-5-v0/co/spacy/spacy/tests/test_language.py' -> '/home/bugsinpy/projects/spacy/bugs/5/spacy/tests/test_language.py'\nHEAD is now at bdfb69667 Fix conllu2json converter to output all sentences (#4656)\n",
+    "compile_log_tail": "/co/spacy/env/bin/python3 /workspace/runs/BugsInPy-spacy-5-v0/co/spacy/env/lib/python3.7/site-packages/pip install --ignore-installed --no-user --prefix /tmp/pip-build-env-6mj1dfsv/overlay --no-warn-script-location --no-binary :none: --only-binary :none: -i https://pypi.org/simple -- setuptools 'cython>=3.1' Check the logs for full command output.\nPIP_FAIL thinc>=7.3.0,<7.4.0\n  ERROR: Command errored out with exit status 1:\n   command: /workspace/runs/BugsInPy-spacy-5-v0/co/spacy/env/bin/python3 /workspace/runs/BugsInPy-spacy-5-v0/co/spacy/env/lib/python3.7/site-packages/pip install --ignore-installed --no-user --prefix /tmp/pip-build-env-8lkplbuu/overlay --no-warn-script-location --no-binary :none: --only-binary :none: -i https://pypi.org/simple -- setuptools 'cython>=3.1'\n       cwd: None\n  Complete output (7 lines):\n  Collecting setuptools\n    Using cached https://files.pythonhosted.org/packages/c7/42/be1c7bbdd83e1bfb160c94b9cafd8e25efc7400346cf7ccdbdb452c467fa/setuptools-68.0.0-py3-none-any.whl\n  Collecting cython>=3.1\n    ERROR: Could not find a version that satisfies the requirement cython>=3.1 (from versions: 0.9.6.5, 0.9.6.6, 0.9.6.7, 0.9.6.8, 0.9.6.10b0, 0.9.6.10, 0.9.6.10.1, 0.9.6.11b0, 0.9.6.11, 0.9.6.12, 0.9.6.13, 0.9.6.13.1, 0.9.6.14, 0.9.8, 0.9.8.1, 0.9.8.1.1, 0.10, 0.10.1, 0.10.2, 0.10.3, 0.11, 0.11.1, 0.11.2, 0.11.3, 0.12, 0.12.1, 0.13, 0.14, 0.14.1, 0.15, 0.15.1, 0.16, 0.17, 0.17.1, 0.17.2, 0.17.3, 0.17.4, 0.18, 0.19, 0.19.1, 0.19.2, 0.20, 0.20.1, 0.20.2, 0.21, 0.21.1, 0.21.2, 0.22, 0.22.1, 0.23, 0.23.1, 0.23.2, 0.23.3, 0.23.4, 0.23.5, 0.24, 0.24.1, 0.25, 0.25.1, 0.25.2, 0.26, 0.26.1, 0.27, 0.27.1, 0.27.2, 0.27.3, 0.28, 0.28.1, 0.28.2, 0.28.3, 0.28.4, 0.28.5, 0.28.6, 0.29, 0.29.1, 0.29.2, 0.29.3, 0.29.4, 0.29.5, 0.29.6, 0.29.7, 0.29.8, 0.29.9, 0.29.10, 0.29.11, 0.29.12, 0.29.13, 0.29.14, 0.29.15, 0.29.16, 0.29.17, 0.29.18, 0.29.19, 0.29.20, 0.29.21, 0.29.22, 0.29.23, 0.29.24, 0.29.25, 0.29.26, 0.29.27, 0.29.28, 0.29.29, 0.29.30, 0.29.31, 0.29.32, 0.29.33, 0.29.34, 0.29.35, 0.29.36, 0.29.37, 3.0.0b1, 3.0.0b2, 3.0.0b3, 3.0.0rc1, 3.0.0rc2, 3.0.0, 3.0.1, 3.0.2, 3.0.3, 3.0.4, 3.0.5, 3.0.6, 3.0.7, 3.0.8, 3.0.9, 3.0.10, 3.0.11, 3.0.12)\n  ERROR: No matching distribution found for cython>=3.1\n  WARNING: You are using pip version 19.2.3, however version 24.0 is available.\n  You should consider upgrading via the 'pip install --upgrade pip' command.\n  ----------------------------------------\nERROR: Command errored out with exit status 1: /workspace/runs/BugsInPy-spacy-5-v0/co/spacy/env/bin/python3 /workspace/runs/BugsInPy-spacy-5-v0/co/spacy/env/lib/python3.7/site-packages/pip install --ignore-installed --no-user --prefix /tmp/pip-build-env-8lkplbuu/overlay --no-warn-script-location --no-binary :none: --only-binary :none: -i https://pypi.org/simple -- setuptools 'cython>=3.1' Check the logs for full command output.\nPIP_FAIL murmurhash>=0.28.0,<1.1.0\nERROR: Invalid requirement: '<'\nPIP_FAIL pathlib==1.0.1; python_version < \"3.4\"\nPython 3.7.6\n"
+  },
+  "fixed": {
+    "project": "spacy",
+    "bug": "5",
+    "version": 1,
+    "run_id": "BugsInPy-spacy-5-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.7",
+    "python_used": "3.7.6",
+    "replacement": "",
+    "seconds": 132,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "py.test spacy/tests/test_language.py::test_evaluate_no_pipe",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-spacy-5-v1/co/spacy/spacy/tests/conftest.py'.\nspacy/__init__.py:10: in <module>\n    from thinc.neural.util import prefer_gpu, require_gpu\nE   ModuleNotFoundError: No module named 'thinc'\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "py.test spacy/tests/test_language.py::test_evaluate_no_pipe",
+        "exit_code": 4,
+        "output_tail": "ImportError while loading conftest '/workspace/runs/BugsInPy-spacy-5-v1/co/spacy/spacy/tests/conftest.py'.\nspacy/__init__.py:10: in <module>\n    from thinc.neural.util import prefer_gpu, require_gpu\nE   ModuleNotFoundError: No module named 'thinc'\n"
+      }
+    ],
+    "checkout_log_tail": "84/1820)\rUpdating files:  77% (1402/1820)\rUpdating files:  78% (1420/1820)\rUpdating files:  79% (1438/1820)\rUpdating files:  80% (1456/1820)\rUpdating files:  81% (1475/1820)\rUpdating files:  82% (1493/1820)\rUpdating files:  82% (1494/1820)\rUpdating files:  83% (1511/1820)\rUpdating files:  84% (1529/1820)\rUpdating files:  85% (1547/1820)\rUpdating files:  86% (1566/1820)\rUpdating files:  87% (1584/1820)\rUpdating files:  88% (1602/1820)\rUpdating files:  89% (1620/1820)\rUpdating files:  90% (1638/1820)\rUpdating files:  91% (1657/1820)\rUpdating files:  92% (1675/1820)\rUpdating files:  93% (1693/1820)\rUpdating files:  94% (1711/1820)\rUpdating files:  95% (1729/1820)\rUpdating files:  96% (1748/1820)\rUpdating files:  97% (1766/1820)\rUpdating files:  97% (1779/1820)\rUpdating files:  98% (1784/1820)\rUpdating files:  99% (1802/1820)\rUpdating files: 100% (1820/1820)\rUpdating files: 100% (1820/1820), done.\nHEAD is now at 3bd15055c Fix bug in Language.evaluate for components without .pipe (#4662)\n'/workspace/runs/BugsInPy-spacy-5-v1/co/spacy/spacy/language.py' -> '/home/bugsinpy/projects/spacy/bugs/5/spacy/language.py'\n'/workspace/runs/BugsInPy-spacy-5-v1/co/spacy/spacy/tests/test_language.py' -> '/home/bugsinpy/projects/spacy/bugs/5/spacy/tests/test_language.py'\n'/workspace/runs/BugsInPy-spacy-5-v1/co/spacy/spacy/tests/test_language.py' -> '/home/bugsinpy/projects/spacy/bugs/5/spacy/tests/test_language.py'\nHEAD is now at bdfb69667 Fix conllu2json converter to output all sentences (#4656)\n",
+    "compile_log_tail": "/co/spacy/env/bin/python3 /workspace/runs/BugsInPy-spacy-5-v1/co/spacy/env/lib/python3.7/site-packages/pip install --ignore-installed --no-user --prefix /tmp/pip-build-env-36huxcfd/overlay --no-warn-script-location --no-binary :none: --only-binary :none: -i https://pypi.org/simple -- setuptools 'cython>=3.1' Check the logs for full command output.\nPIP_FAIL thinc>=7.3.0,<7.4.0\n  ERROR: Command errored out with exit status 1:\n   command: /workspace/runs/BugsInPy-spacy-5-v1/co/spacy/env/bin/python3 /workspace/runs/BugsInPy-spacy-5-v1/co/spacy/env/lib/python3.7/site-packages/pip install --ignore-installed --no-user --prefix /tmp/pip-build-env-a9o6wz__/overlay --no-warn-script-location --no-binary :none: --only-binary :none: -i https://pypi.org/simple -- setuptools 'cython>=3.1'\n       cwd: None\n  Complete output (7 lines):\n  Collecting setuptools\n    Using cached https://files.pythonhosted.org/packages/c7/42/be1c7bbdd83e1bfb160c94b9cafd8e25efc7400346cf7ccdbdb452c467fa/setuptools-68.0.0-py3-none-any.whl\n  Collecting cython>=3.1\n    ERROR: Could not find a version that satisfies the requirement cython>=3.1 (from versions: 0.9.6.5, 0.9.6.6, 0.9.6.7, 0.9.6.8, 0.9.6.10b0, 0.9.6.10, 0.9.6.10.1, 0.9.6.11b0, 0.9.6.11, 0.9.6.12, 0.9.6.13, 0.9.6.13.1, 0.9.6.14, 0.9.8, 0.9.8.1, 0.9.8.1.1, 0.10, 0.10.1, 0.10.2, 0.10.3, 0.11, 0.11.1, 0.11.2, 0.11.3, 0.12, 0.12.1, 0.13, 0.14, 0.14.1, 0.15, 0.15.1, 0.16, 0.17, 0.17.1, 0.17.2, 0.17.3, 0.17.4, 0.18, 0.19, 0.19.1, 0.19.2, 0.20, 0.20.1, 0.20.2, 0.21, 0.21.1, 0.21.2, 0.22, 0.22.1, 0.23, 0.23.1, 0.23.2, 0.23.3, 0.23.4, 0.23.5, 0.24, 0.24.1, 0.25, 0.25.1, 0.25.2, 0.26, 0.26.1, 0.27, 0.27.1, 0.27.2, 0.27.3, 0.28, 0.28.1, 0.28.2, 0.28.3, 0.28.4, 0.28.5, 0.28.6, 0.29, 0.29.1, 0.29.2, 0.29.3, 0.29.4, 0.29.5, 0.29.6, 0.29.7, 0.29.8, 0.29.9, 0.29.10, 0.29.11, 0.29.12, 0.29.13, 0.29.14, 0.29.15, 0.29.16, 0.29.17, 0.29.18, 0.29.19, 0.29.20, 0.29.21, 0.29.22, 0.29.23, 0.29.24, 0.29.25, 0.29.26, 0.29.27, 0.29.28, 0.29.29, 0.29.30, 0.29.31, 0.29.32, 0.29.33, 0.29.34, 0.29.35, 0.29.36, 0.29.37, 3.0.0b1, 3.0.0b2, 3.0.0b3, 3.0.0rc1, 3.0.0rc2, 3.0.0, 3.0.1, 3.0.2, 3.0.3, 3.0.4, 3.0.5, 3.0.6, 3.0.7, 3.0.8, 3.0.9, 3.0.10, 3.0.11, 3.0.12)\n  ERROR: No matching distribution found for cython>=3.1\n  WARNING: You are using pip version 19.2.3, however version 24.0 is available.\n  You should consider upgrading via the 'pip install --upgrade pip' command.\n  ----------------------------------------\nERROR: Command errored out with exit status 1: /workspace/runs/BugsInPy-spacy-5-v1/co/spacy/env/bin/python3 /workspace/runs/BugsInPy-spacy-5-v1/co/spacy/env/lib/python3.7/site-packages/pip install --ignore-installed --no-user --prefix /tmp/pip-build-env-a9o6wz__/overlay --no-warn-script-location --no-binary :none: --only-binary :none: -i https://pypi.org/simple -- setuptools 'cython>=3.1' Check the logs for full command output.\nPIP_FAIL murmurhash>=0.28.0,<1.1.0\nERROR: Invalid requirement: '<'\nPIP_FAIL pathlib==1.0.1; python_version < \"3.4\"\nPython 3.7.6\n"
+  },
+  "checked_at": "2026-12-07T20:41:27.368141+00:00"
+}

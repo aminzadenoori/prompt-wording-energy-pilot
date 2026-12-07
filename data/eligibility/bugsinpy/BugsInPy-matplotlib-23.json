@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-matplotlib-23",
+  "eligible": false,
+  "reason": "fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0])",
+  "buggy": {
+    "project": "matplotlib",
+    "bug": "23",
+    "version": 0,
+    "run_id": "BugsInPy-matplotlib-23-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.1",
+    "python_used": "3.8.1",
+    "replacement": "",
+    "seconds": 50,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest lib/matplotlib/tests/test_axes.py::test_aspect_nonlinear_adjustable_datalim",
+        "exit_code": 127,
+        "output_tail": "bash: line 1: pytest: command not found\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest lib/matplotlib/tests/test_axes.py::test_aspect_nonlinear_adjustable_datalim",
+        "exit_code": 127,
+        "output_tail": "bash: line 1: pytest: command not found\n"
+      }
+    ],
+    "checkout_log_tail": " files:  72% (3899/5414)\rUpdating files:  73% (3953/5414)\rUpdating files:  74% (4007/5414)\rUpdating files:  75% (4061/5414)\rUpdating files:  76% (4115/5414)\rUpdating files:  76% (4142/5414)\rUpdating files:  77% (4169/5414)\rUpdating files:  78% (4223/5414)\rUpdating files:  79% (4278/5414)\rUpdating files:  80% (4332/5414)\rUpdating files:  81% (4386/5414)\rUpdating files:  81% (4416/5414)\rUpdating files:  82% (4440/5414)\rUpdating files:  83% (4494/5414)\rUpdating files:  84% (4548/5414)\rUpdating files:  85% (4602/5414)\rUpdating files:  86% (4657/5414)\rUpdating files:  86% (4689/5414)\rUpdating files:  87% (4711/5414)\rUpdating files:  88% (4765/5414)\rUpdating files:  89% (4819/5414)\rUpdating files:  90% (4873/5414)\rUpdating files:  91% (4927/5414)\rUpdating files:  91% (4954/5414)\rUpdating files:  92% (4981/5414)\rUpdating files:  93% (5036/5414)\rUpdating files:  94% (5090/5414)\rUpdating files:  95% (5144/5414)\rUpdating files:  96% (5198/5414)\rUpdating files:  96% (5236/5414)\rUpdating files:  97% (5252/5414)\rUpdating files:  98% (5306/5414)\rUpdating files:  99% (5360/5414)\rUpdating files: 100% (5414/5414)\rUpdating files: 100% (5414/5414), done.\nHEAD is now at 418a1adf59 Fix nonsensical transform in mixed-mode axes aspect computation.\n'/workspace/runs/BugsInPy-matplotlib-23-v0/co/matplotlib/lib/matplotlib/tests/test_axes.py' -> '/home/bugsinpy/projects/matplotlib/bugs/23/lib/matplotlib/tests/test_axes.py'\nHEAD is now at bb6a4af984 Merge pull request #14702 from anntzer/qtnavbarhighdpi\n",
+    "compile_log_tail": "Python 3.8.1\n"
+  },
+  "fixed": {
+    "project": "matplotlib",
+    "bug": "23",
+    "version": 1,
+    "run_id": "BugsInPy-matplotlib-23-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.1",
+    "python_used": "3.8.1",
+    "replacement": "",
+    "seconds": 82,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest lib/matplotlib/tests/test_axes.py::test_aspect_nonlinear_adjustable_datalim",
+        "exit_code": 127,
+        "output_tail": "bash: line 1: pytest: command not found\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest lib/matplotlib/tests/test_axes.py::test_aspect_nonlinear_adjustable_datalim",
+        "exit_code": 127,
+        "output_tail": "bash: line 1: pytest: command not found\n"
+      }
+    ],
+    "checkout_log_tail": " 80% (4377/5414)\rUpdating files:  81% (4386/5414)\rUpdating files:  82% (4440/5414)\rUpdating files:  83% (4494/5414)\rUpdating files:  84% (4548/5414)\rUpdating files:  85% (4602/5414)\rUpdating files:  85% (4642/5414)\rUpdating files:  86% (4657/5414)\rUpdating files:  87% (4711/5414)\rUpdating files:  88% (4765/5414)\rUpdating files:  89% (4819/5414)\rUpdating files:  90% (4873/5414)\rUpdating files:  90% (4907/5414)\rUpdating files:  91% (4927/5414)\rUpdating files:  92% (4981/5414)\rUpdating files:  93% (5036/5414)\rUpdating files:  94% (5090/5414)\rUpdating files:  95% (5144/5414)\rUpdating files:  95% (5175/5414)\rUpdating files:  96% (5198/5414)\rUpdating files:  97% (5252/5414)\rUpdating files:  98% (5306/5414)\rUpdating files:  99% (5360/5414)\rUpdating files: 100% (5414/5414)\rUpdating files: 100% (5414/5414), done.\nHEAD is now at 418a1adf59 Fix nonsensical transform in mixed-mode axes aspect computation.\n'/workspace/runs/BugsInPy-matplotlib-23-v1/co/matplotlib/lib/matplotlib/axes/_base.py' -> '/home/bugsinpy/projects/matplotlib/bugs/23/lib/matplotlib/axes/_base.py'\n'/workspace/runs/BugsInPy-matplotlib-23-v1/co/matplotlib/lib/matplotlib/tests/test_axes.py' -> '/home/bugsinpy/projects/matplotlib/bugs/23/lib/matplotlib/tests/test_axes.py'\n'/workspace/runs/BugsInPy-matplotlib-23-v1/co/matplotlib/lib/matplotlib/tests/test_axes.py' -> '/home/bugsinpy/projects/matplotlib/bugs/23/lib/matplotlib/tests/test_axes.py'\nHEAD is now at bb6a4af984 Merge pull request #14702 from anntzer/qtnavbarhighdpi\n",
+    "compile_log_tail": "Python 3.8.1\n"
+  },
+  "checked_at": "2026-12-07T19:51:12.985347+00:00"
+}

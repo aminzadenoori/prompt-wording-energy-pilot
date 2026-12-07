@@ -1,0 +1,7 @@
+Requirement: The product shall be able to handle up to 1500 simultaneous users. The system shall perform with 1500 users as a time.
+
+Classify the provided requirement as functional if it describes a system function, or as non-functional if it describes a quality characteristic or constraint.
+
+Solve the task.
+
+Return only one label: F or NF.

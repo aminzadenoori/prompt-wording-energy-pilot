@@ -1,0 +1,19 @@
+Extract numeric data from all text files matching a given pattern in a directory and compile it into a Pandas DataFrame.
+The function should raise the exception for: FileNotFoundError: If the specified directory does not exist. ValueError: If no files matching the pattern are found.
+The function should output with:
+    DataFrame: A pandas DataFrame with two columns: 'Filename' and 'Numeric Data'. Each row represents a file and its extracted numeric data.
+You should write self-contained code starting with:
+```
+import re
+import os
+import glob
+import natsort
+import pandas as pd
+def task_func(directory='./', file_pattern='*.txt', regex=r'([0-9]+)'):
+```
+
+Write a Python function that follows the provided spec. Meet all its requirements and handle the parameters, return values, and exceptions as stated.
+
+Solve the task.
+
+Return only the complete Python implementation in a single Python code block, including any required imports.

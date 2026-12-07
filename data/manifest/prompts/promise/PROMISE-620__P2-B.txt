@@ -1,0 +1,7 @@
+Requirement: New branches/complexes/districts/regions and revenue/expense accounts added to the BDW must be reflected in the RFS system. 100% of the entities (mentioned above) available as of October month-end will be loaded into the RFS system prior to the budget start process.
+
+Label the requirement functional if it says what the system must do, or non-functional if it says how well it must work or what limits it must meet.
+
+Solve the task.
+
+Return only one label: F or NF.

@@ -1,0 +1,7 @@
+Requirement: When purchasing a streaming movie or pre-paid card via credit card the processing time should have a maximum response time of 15 seconds.
+
+Decide if the software requirement is functional, saying what the system must do, or non-functional, saying how well it must work or what limits it must meet.
+
+Solve the task.
+
+Return only one label: F or NF.

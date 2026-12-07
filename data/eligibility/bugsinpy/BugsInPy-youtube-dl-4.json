@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-youtube-dl-4",
+  "eligible": true,
+  "reason": "eligible (tests fail on buggy, pass on fixed, both repeats)",
+  "buggy": {
+    "project": "youtube-dl",
+    "bug": "4",
+    "version": 0,
+    "run_id": "BugsInPy-youtube-dl-4-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.0",
+    "python_used": "3.7.0",
+    "replacement": "",
+    "seconds": 21,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q test.test_jsinterp.TestJSInterpreter.test_call",
+        "exit_code": 1,
+        "output_tail": "res, abort = self.interpret_statement(stmt, local_vars)\n  File \"/workspace/runs/BugsInPy-youtube-dl-4-v0/co/youtube-dl/youtube_dl/jsinterp.py\", line 55, in interpret_statement\n    v = self.interpret_expression(expr, local_vars, allow_recursion)\n  File \"/workspace/runs/BugsInPy-youtube-dl-4-v0/co/youtube-dl/youtube_dl/jsinterp.py\", line 189, in interpret_expression\n    m.group('x'), local_vars, allow_recursion - 1)\n  File \"/workspace/runs/BugsInPy-youtube-dl-4-v0/co/youtube-dl/youtube_dl/jsinterp.py\", line 55, in interpret_statement\n    v = self.interpret_expression(expr, local_vars, allow_recursion)\n  File \"/workspace/runs/BugsInPy-youtube-dl-4-v0/co/youtube-dl/youtube_dl/jsinterp.py\", line 211, in interpret_expression\n    raise ExtractorError('Unsupported JS expression %r' % expr)\nyoutube_dl.utils.ExtractorError: Unsupported JS expression 'x()'; please report this issue on https://yt-dl.org/bug . Make sure you are using the latest version; see  https://yt-dl.org/update  on how to update. Be sure to call youtube-dl with the --verbose flag and include its complete output.\n\n----------------------------------------------------------------------\nRan 1 test in 0.006s\n\nFAILED (errors=1)\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q test.test_jsinterp.TestJSInterpreter.test_call",
+        "exit_code": 1,
+        "output_tail": "res, abort = self.interpret_statement(stmt, local_vars)\n  File \"/workspace/runs/BugsInPy-youtube-dl-4-v0/co/youtube-dl/youtube_dl/jsinterp.py\", line 55, in interpret_statement\n    v = self.interpret_expression(expr, local_vars, allow_recursion)\n  File \"/workspace/runs/BugsInPy-youtube-dl-4-v0/co/youtube-dl/youtube_dl/jsinterp.py\", line 189, in interpret_expression\n    m.group('x'), local_vars, allow_recursion - 1)\n  File \"/workspace/runs/BugsInPy-youtube-dl-4-v0/co/youtube-dl/youtube_dl/jsinterp.py\", line 55, in interpret_statement\n    v = self.interpret_expression(expr, local_vars, allow_recursion)\n  File \"/workspace/runs/BugsInPy-youtube-dl-4-v0/co/youtube-dl/youtube_dl/jsinterp.py\", line 211, in interpret_expression\n    raise ExtractorError('Unsupported JS expression %r' % expr)\nyoutube_dl.utils.ExtractorError: Unsupported JS expression 'x()'; please report this issue on https://yt-dl.org/bug . Make sure you are using the latest version; see  https://yt-dl.org/update  on how to update. Be sure to call youtube-dl with the --verbose flag and include its complete output.\n\n----------------------------------------------------------------------\nRan 1 test in 0.006s\n\nFAILED (errors=1)\n"
+      }
+    ],
+    "checkout_log_tail": "iles:  64% (604/943)\rUpdating files:  65% (613/943)\rUpdating files:  66% (623/943)\rUpdating files:  67% (632/943)\rUpdating files:  68% (642/943)\rUpdating files:  69% (651/943)\rUpdating files:  70% (661/943)\rUpdating files:  71% (670/943)\rUpdating files:  72% (679/943)\rUpdating files:  73% (689/943)\rUpdating files:  74% (698/943)\rUpdating files:  75% (708/943)\rUpdating files:  76% (717/943)\rUpdating files:  77% (727/943)\rUpdating files:  77% (732/943)\rUpdating files:  78% (736/943)\rUpdating files:  79% (745/943)\rUpdating files:  80% (755/943)\rUpdating files:  81% (764/943)\rUpdating files:  82% (774/943)\rUpdating files:  83% (783/943)\rUpdating files:  84% (793/943)\rUpdating files:  85% (802/943)\rUpdating files:  86% (811/943)\rUpdating files:  87% (821/943)\rUpdating files:  88% (830/943)\rUpdating files:  89% (840/943)\rUpdating files:  90% (849/943)\rUpdating files:  91% (859/943)\rUpdating files:  92% (868/943)\rUpdating files:  93% (877/943)\rUpdating files:  94% (887/943)\rUpdating files:  95% (896/943)\rUpdating files:  96% (906/943)\rUpdating files:  97% (915/943)\rUpdating files:  98% (925/943)\rUpdating files:  99% (934/943)\rUpdating files: 100% (943/943)\rUpdating files: 100% (943/943), done.\nHEAD is now at 189935f15 [jsinterp] Fix function calls without arguments.\n'/workspace/runs/BugsInPy-youtube-dl-4-v0/co/youtube-dl/test/test_jsinterp.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/4/test/test_jsinterp.py'\nHEAD is now at bc40b3a5b [eagleplatform] Fix extraction (closes #11160)\n",
+    "compile_log_tail": "Python 3.7.0\n"
+  },
+  "fixed": {
+    "project": "youtube-dl",
+    "bug": "4",
+    "version": 1,
+    "run_id": "BugsInPy-youtube-dl-4-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.0",
+    "python_used": "3.7.0",
+    "replacement": "",
+    "seconds": 21,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q test.test_jsinterp.TestJSInterpreter.test_call",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nOK\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q test.test_jsinterp.TestJSInterpreter.test_call",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nOK\n"
+      }
+    ],
+    "checkout_log_tail": ")\rUpdating files:  74% (698/943)\rUpdating files:  75% (708/943)\rUpdating files:  76% (717/943)\rUpdating files:  77% (727/943)\rUpdating files:  78% (736/943)\rUpdating files:  79% (745/943)\rUpdating files:  80% (755/943)\rUpdating files:  81% (764/943)\rUpdating files:  82% (774/943)\rUpdating files:  83% (783/943)\rUpdating files:  84% (793/943)\rUpdating files:  85% (802/943)\rUpdating files:  86% (811/943)\rUpdating files:  87% (821/943)\rUpdating files:  88% (830/943)\rUpdating files:  89% (840/943)\rUpdating files:  90% (849/943)\rUpdating files:  91% (859/943)\rUpdating files:  92% (868/943)\rUpdating files:  93% (877/943)\rUpdating files:  94% (887/943)\rUpdating files:  95% (896/943)\rUpdating files:  96% (906/943)\rUpdating files:  96% (913/943)\rUpdating files:  97% (915/943)\rUpdating files:  98% (925/943)\rUpdating files:  99% (934/943)\rUpdating files: 100% (943/943)\rUpdating files: 100% (943/943), done.\nHEAD is now at 189935f15 [jsinterp] Fix function calls without arguments.\n'/workspace/runs/BugsInPy-youtube-dl-4-v1/co/youtube-dl/test/test_jsinterp.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/4/test/test_jsinterp.py'\n'/workspace/runs/BugsInPy-youtube-dl-4-v1/co/youtube-dl/youtube_dl/jsinterp.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/4/youtube_dl/jsinterp.py'\n'/workspace/runs/BugsInPy-youtube-dl-4-v1/co/youtube-dl/test/test_jsinterp.py' -> '/home/bugsinpy/projects/youtube-dl/bugs/4/test/test_jsinterp.py'\nHEAD is now at bc40b3a5b [eagleplatform] Fix extraction (closes #11160)\n",
+    "compile_log_tail": "Python 3.7.0\n"
+  },
+  "checked_at": "2026-12-07T20:49:05.763914+00:00"
+}
