@@ -1,0 +1,7 @@
+{task_input}
+
+{task_instruction}
+
+{role_instruction}
+
+{output_format}

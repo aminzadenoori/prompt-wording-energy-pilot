@@ -1,0 +1,71 @@
+{
+  "source": "Promise_NFR_dataset.csv supplied by the authors (tab-separated)",
+  "sha256": "2b1b6086f910d7674a5caa5bbeaef0d375fa78a292000cc04ef50034f61c8778",
+  "known_defects": [
+    "commas stripped in source (0 commas; double spaces in their place) - not restored",
+    "mojibake (UTF-8 decoded as cp1252/cp1256) - repaired, see promise_mojibake_repairs.csv"
+  ],
+  "project_distribution": "unavailable (no project ID column in the supplied file)",
+  "sampling": "seed 42, random.Random; F sampled first then NF from same RNG; pools sorted by line",
+  "created": "2026-12-07T18:22:21.950136+00:00",
+  "rows": 625,
+  "labelled_rows": {
+    "F": 253,
+    "NF": 368
+  },
+  "malformed": [
+    "PROMISE-191",
+    "PROMISE-193",
+    "PROMISE-409",
+    "PROMISE-468"
+  ],
+  "duplicates_dropped": [
+    "PROMISE-109",
+    "PROMISE-506"
+  ],
+  "label_conflicts": [
+    "PROMISE-427",
+    "PROMISE-461"
+  ],
+  "mojibake_repaired": 37,
+  "mojibake_methods": {
+    "cp1256->utf-8 round trip": 4,
+    "cp1252->utf-8 round trip": 33
+  },
+  "eligible": {
+    "F": 251,
+    "NF": 366
+  },
+  "selected": [
+    "PROMISE-16",
+    "PROMISE-35",
+    "PROMISE-37",
+    "PROMISE-38",
+    "PROMISE-61",
+    "PROMISE-65",
+    "PROMISE-67",
+    "PROMISE-80",
+    "PROMISE-107",
+    "PROMISE-130",
+    "PROMISE-135",
+    "PROMISE-143",
+    "PROMISE-206",
+    "PROMISE-216",
+    "PROMISE-224",
+    "PROMISE-328",
+    "PROMISE-340",
+    "PROMISE-360",
+    "PROMISE-370",
+    "PROMISE-397",
+    "PROMISE-399",
+    "PROMISE-443",
+    "PROMISE-458",
+    "PROMISE-459",
+    "PROMISE-501",
+    "PROMISE-522",
+    "PROMISE-548",
+    "PROMISE-569",
+    "PROMISE-593",
+    "PROMISE-620"
+  ]
+}

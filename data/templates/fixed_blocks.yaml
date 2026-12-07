@@ -1,0 +1,6 @@
+role_instruction: "Solve the task."
+output_format:
+  promise: "Return only one label: F or NF."
+  bigcodebench: "Return only the complete Python implementation in a single Python code block, including any required imports."
+  bugsinpy: "Return only the corrected version of the code at the specified repair location in a single Python code block."
+serialization: "one user message; no system message; no history; Ollama /api/chat; model's own chat template"

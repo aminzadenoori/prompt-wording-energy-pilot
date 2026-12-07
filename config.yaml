@@ -1,0 +1,97 @@
+# SANER 2027 RR #437 — pilot configuration.
+# Values marked TODO are filled in by the pipeline (digests, versions) or still pending.
+# Every value used at run time is copied into results/ provenance files.
+
+study:
+  id: saner2027-rr437-pilot
+  protocol: SANER_Pilot_Protocol_Operational.pdf (7 Dec 2026)
+  workflow: D1
+  seed: 42
+  repetitions: 2
+  pairs_per_dataset: 2
+  planned_main_calls: 2880          # 90 items x 4 models x 2 pairs x 2 formulations x 2 reps
+
+datasets:
+  promise:
+    source_file: data/raw/Promise_NFR_dataset.csv
+    n_per_class: {F: 15, NF: 15}
+    project_ids: unavailable          # no project column in the supplied file
+  bigcodebench:
+    hf_repo: bigcode/bigcodebench
+    split: v0.1.4
+    revision: TODO                    # filled by `prepare_experiment.py bcb`
+    n_items: 30
+    eligibility_test_runs: 2
+  bugsinpy:
+    repo: https://github.com/soarsmu/BugsInPy
+    commit: TODO                      # filled by `prepare_experiment.py bugsinpy-candidates`
+    n_items: 30
+    workspace: TODO                   # bind-mounted writable workspace for checkouts
+
+instructions:
+  candidates: data/instructions/candidates.csv
+  thresholds:
+    max_word_diff_pct: 20
+    min_delta_fre: 20
+  metric_runtime:
+    warmup_runs: 1
+    timed_repetitions: 10
+
+models:                               # 16-bit tags (decision: user, 2026-12-07)
+  - key: qwen
+    name: Qwen3.5-9B
+    ollama_tag: qwen3.5:9b-bf16
+    hf_tokenizer: Qwen/Qwen3.5-9B
+    hf_revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a
+    think: false
+  - key: llama
+    name: Llama-3.1-8B-Instruct
+    ollama_tag: llama3.1:8b-instruct-fp16
+    hf_tokenizer: meta-llama/Llama-3.1-8B-Instruct   # gated; falls back to tokenizer in the GGUF (see README)
+    hf_revision: 0e9e39f249a16976918f6564b8830bc894c89659
+    think: false
+  - key: ministral
+    name: Ministral-3-8B-Instruct-2512
+    ollama_tag: ministral-3:8b-instruct-2512-fp16
+    hf_tokenizer: mistralai/Ministral-3-8B-Instruct-2512
+    hf_revision: d2ff65a33fc5f72d77a65a2bc366feefd44ca320
+    think: false
+  - key: granite
+    name: Granite-4.2-8B
+    ollama_tag: granite4.2:8b-bf16
+    hf_tokenizer: ibm-granite/granite-4.2-8b
+    hf_revision: a7042144125ce5ae64f89610e8289647fc000b9a
+    think: false
+
+generation:
+  temperature: 0
+  seed: 42
+  num_ctx: TODO                       # fixed per checkpoint after the input-length check
+  num_predict: TODO                   # fixed per checkpoint; must fit longest eligible prompt
+  stream: false
+  tools: none
+  history: none
+
+runtime:
+  ollama_image: docker://ollama/ollama   # TODO pin digest
+  ollama_num_parallel: 1
+  ollama_max_loaded_models: 1
+  slurm: {partition: gpuq, gres: "gpu:h200:1"}
+
+measurement:
+  codecarbon:
+    tracking_mode: machine
+    measure_power_secs: 1
+    offline: true
+    country_iso_code: ITA
+  nvml_energy_counter: true
+  kwh_to_joule: 3600000
+  cpu_warmup:
+    enabled: false                    # DEVIATION from protocol §6 Step 3, authorised by user 2026-12-07
+    duration_s: 300
+
+reference_workload:
+  individual_calls_per_item: 5
+  block_size: 5
+  pair: P1
+  formulation: A

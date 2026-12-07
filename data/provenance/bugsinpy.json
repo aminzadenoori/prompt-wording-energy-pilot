@@ -1,0 +1,8 @@
+{
+  "repo": "https://github.com/soarsmu/BugsInPy",
+  "commit": "11c5f1eea954a42132cfd06bf257766a7963e0fd",
+  "bugs_total": 501,
+  "single_function_candidates": 275,
+  "candidate_rule": "bug_patch.txt touches exactly one non-test .py file and all removed lines / insertion points fall inside one function (deepest common enclosing def, decorators included) of the buggy file at buggy_commit_id, parsed with Python 3.12 ast",
+  "created": "2026-12-07T18:26:31.870550+00:00"
+}
