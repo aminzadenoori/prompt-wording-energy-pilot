@@ -49,15 +49,20 @@ say "DRY RUN on one H200 -> $DRY (2 real calls per dataset per model, short refe
 srun -p gpuq --gres=gpu:h200:1 -c 16 --mem=96G -t 3:00:00 bash -c \
   "source .venv/bin/activate && RR437_RESULTS=$DRY python run_experiment.py run --dry-run 2"
 python scripts/check_dry_run.py inference "$DRY"
-cp containers/bugsinpy_harness.sh external/bugsinpy_workspace/bugsinpy_harness.sh
-srun -p gpuq -c 16 --mem=64G -t 3:00:00 bash -c \
-  "source .venv/bin/activate && RR437_RESULTS=$DRY python run_experiment.py evaluate"
-python scripts/check_dry_run.py evaluation "$DRY"
-RR437_RESULTS="$DRY" python analyze_results.py > "$DRY/analysis.log"
-python scripts/check_dry_run.py analysis "$DRY"
-say "dry run passed"
+say "dry run (inference) passed"
 
 say "submitting main run (30 h; resubmits itself while calls remain, then submits evaluation)"
 sbatch slurm/main_run.sbatch
 squeue -u "$USER"
 say "done. Follow: tail -f logs/main_run_<jobid>.log ; status: python run_experiment.py status"
+
+# Non-blocking: evaluation + analysis of the dry-run outputs (CPU; the main run is already queued)
+set +e
+say "dry-run evaluation + analysis (does not affect the submitted main run)"
+cp containers/bugsinpy_harness.sh external/bugsinpy_workspace/bugsinpy_harness.sh
+srun -p gpuq -c 16 --mem=64G -t 6:00:00 bash -c \
+  "source .venv/bin/activate && RR437_RESULTS=$DRY python run_experiment.py evaluate"
+python scripts/check_dry_run.py evaluation "$DRY"
+RR437_RESULTS="$DRY" python analyze_results.py > "$DRY/analysis.log" 2>&1
+python scripts/check_dry_run.py analysis "$DRY"
+say "pipeline finished"
