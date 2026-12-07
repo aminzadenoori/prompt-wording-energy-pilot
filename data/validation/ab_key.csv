@@ -1,0 +1,13 @@
+sheet,row_id,dataset,pair,text_1_version,text_2_version,text_1_candidate,text_2_candidate
+E1,E1-01,bugsinpy,P2,B,A,bugsinpy-P2-B-r1,bugsinpy-P2-A-r1
+E1,E1-02,bigcodebench,P2,B,A,bigcodebench-P2-B-r1,bigcodebench-P2-A-r1
+E1,E1-03,bugsinpy,P1,B,A,bugsinpy-P1-B-r1,bugsinpy-P1-A-r1
+E1,E1-04,promise,P1,B,A,promise-P1-B-r1,promise-P1-A-r1
+E1,E1-05,bigcodebench,P1,B,A,bigcodebench-P1-B-r1,bigcodebench-P1-A-r1
+E1,E1-06,promise,P2,A,B,promise-P2-A-r1,promise-P2-B-r2
+E2,E2-01,bigcodebench,P2,B,A,bigcodebench-P2-B-r1,bigcodebench-P2-A-r1
+E2,E2-02,bugsinpy,P1,B,A,bugsinpy-P1-B-r1,bugsinpy-P1-A-r1
+E2,E2-03,bugsinpy,P2,A,B,bugsinpy-P2-A-r1,bugsinpy-P2-B-r1
+E2,E2-04,promise,P1,B,A,promise-P1-B-r1,promise-P1-A-r1
+E2,E2-05,promise,P2,A,B,promise-P2-A-r1,promise-P2-B-r2
+E2,E2-06,bigcodebench,P1,A,B,bigcodebench-P1-A-r1,bigcodebench-P1-B-r1
