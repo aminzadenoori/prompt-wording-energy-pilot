@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-matplotlib-13",
+  "eligible": false,
+  "reason": "fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0])",
+  "buggy": {
+    "project": "matplotlib",
+    "bug": "13",
+    "version": 0,
+    "run_id": "BugsInPy-matplotlib-13-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.1",
+    "python_used": "3.8.1",
+    "replacement": "",
+    "seconds": 49,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest lib/matplotlib/tests/test_path.py::test_make_compound_path_stops",
+        "exit_code": 127,
+        "output_tail": "bash: line 1: pytest: command not found\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest lib/matplotlib/tests/test_path.py::test_make_compound_path_stops",
+        "exit_code": 127,
+        "output_tail": "bash: line 1: pytest: command not found\n"
+      }
+    ],
+    "checkout_log_tail": "5268)\rUpdating files:  72% (3821/5268)\rUpdating files:  73% (3846/5268)\rUpdating files:  74% (3899/5268)\rUpdating files:  75% (3951/5268)\rUpdating files:  76% (4004/5268)\rUpdating files:  77% (4057/5268)\rUpdating files:  77% (4100/5268)\rUpdating files:  78% (4110/5268)\rUpdating files:  79% (4162/5268)\rUpdating files:  80% (4215/5268)\rUpdating files:  81% (4268/5268)\rUpdating files:  82% (4320/5268)\rUpdating files:  83% (4373/5268)\rUpdating files:  83% (4379/5268)\rUpdating files:  84% (4426/5268)\rUpdating files:  85% (4478/5268)\rUpdating files:  86% (4531/5268)\rUpdating files:  87% (4584/5268)\rUpdating files:  88% (4636/5268)\rUpdating files:  88% (4651/5268)\rUpdating files:  89% (4689/5268)\rUpdating files:  90% (4742/5268)\rUpdating files:  91% (4794/5268)\rUpdating files:  92% (4847/5268)\rUpdating files:  93% (4900/5268)\rUpdating files:  93% (4926/5268)\rUpdating files:  94% (4952/5268)\rUpdating files:  95% (5005/5268)\rUpdating files:  96% (5058/5268)\rUpdating files:  97% (5110/5268)\rUpdating files:  98% (5163/5268)\rUpdating files:  98% (5212/5268)\rUpdating files:  99% (5216/5268)\rUpdating files: 100% (5268/5268)\rUpdating files: 100% (5268/5268), done.\nHEAD is now at eb4b15b47a fix bug where make_compound_path kept all STOPs\n'/workspace/runs/BugsInPy-matplotlib-13-v0/co/matplotlib/lib/matplotlib/tests/test_path.py' -> '/home/bugsinpy/projects/matplotlib/bugs/13/lib/matplotlib/tests/test_path.py'\nHEAD is now at 2c845db9d9 Merge pull request #16779 from pibion/improve-doc-contrib\n",
+    "compile_log_tail": "Python 3.8.1\n"
+  },
+  "fixed": {
+    "project": "matplotlib",
+    "bug": "13",
+    "version": 1,
+    "run_id": "BugsInPy-matplotlib-13-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.1",
+    "python_used": "3.8.1",
+    "replacement": "",
+    "seconds": 49,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest lib/matplotlib/tests/test_path.py::test_make_compound_path_stops",
+        "exit_code": 127,
+        "output_tail": "bash: line 1: pytest: command not found\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest lib/matplotlib/tests/test_path.py::test_make_compound_path_stops",
+        "exit_code": 127,
+        "output_tail": "bash: line 1: pytest: command not found\n"
+      }
+    ],
+    "checkout_log_tail": "215/5268)\rUpdating files:  81% (4268/5268)\rUpdating files:  81% (4293/5268)\rUpdating files:  82% (4320/5268)\rUpdating files:  83% (4373/5268)\rUpdating files:  84% (4426/5268)\rUpdating files:  85% (4478/5268)\rUpdating files:  86% (4531/5268)\rUpdating files:  86% (4561/5268)\rUpdating files:  87% (4584/5268)\rUpdating files:  88% (4636/5268)\rUpdating files:  89% (4689/5268)\rUpdating files:  90% (4742/5268)\rUpdating files:  91% (4794/5268)\rUpdating files:  91% (4826/5268)\rUpdating files:  92% (4847/5268)\rUpdating files:  93% (4900/5268)\rUpdating files:  94% (4952/5268)\rUpdating files:  95% (5005/5268)\rUpdating files:  96% (5058/5268)\rUpdating files:  97% (5110/5268)\rUpdating files:  97% (5118/5268)\rUpdating files:  98% (5163/5268)\rUpdating files:  99% (5216/5268)\rUpdating files: 100% (5268/5268)\rUpdating files: 100% (5268/5268), done.\nHEAD is now at eb4b15b47a fix bug where make_compound_path kept all STOPs\n'/workspace/runs/BugsInPy-matplotlib-13-v1/co/matplotlib/lib/matplotlib/path.py' -> '/home/bugsinpy/projects/matplotlib/bugs/13/lib/matplotlib/path.py'\n'/workspace/runs/BugsInPy-matplotlib-13-v1/co/matplotlib/lib/matplotlib/tests/test_path.py' -> '/home/bugsinpy/projects/matplotlib/bugs/13/lib/matplotlib/tests/test_path.py'\n'/workspace/runs/BugsInPy-matplotlib-13-v1/co/matplotlib/lib/matplotlib/tests/test_path.py' -> '/home/bugsinpy/projects/matplotlib/bugs/13/lib/matplotlib/tests/test_path.py'\nHEAD is now at 2c845db9d9 Merge pull request #16779 from pibion/improve-doc-contrib\n",
+    "compile_log_tail": "Python 3.8.1\n"
+  },
+  "checked_at": "2026-12-07T19:42:46.067120+00:00"
+}

@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-matplotlib-9",
+  "eligible": false,
+  "reason": "fixed version: bug's tests do not all pass (repeat 1: failing cmd [0]; repeat 2: failing cmd [0])",
+  "buggy": {
+    "project": "matplotlib",
+    "bug": "9",
+    "version": 0,
+    "run_id": "BugsInPy-matplotlib-9-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.1",
+    "python_used": "3.8.1",
+    "replacement": "",
+    "seconds": 49,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest lib/matplotlib/tests/test_polar.py::test_polar_invertedylim_rorigin",
+        "exit_code": 127,
+        "output_tail": "bash: line 1: pytest: command not found\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest lib/matplotlib/tests/test_polar.py::test_polar_invertedylim_rorigin",
+        "exit_code": 127,
+        "output_tail": "bash: line 1: pytest: command not found\n"
+      }
+    ],
+    "checkout_log_tail": "771/5269)\rUpdating files:  72% (3794/5269)\rUpdating files:  73% (3847/5269)\rUpdating files:  74% (3900/5269)\rUpdating files:  75% (3952/5269)\rUpdating files:  76% (4005/5269)\rUpdating files:  76% (4044/5269)\rUpdating files:  77% (4058/5269)\rUpdating files:  78% (4110/5269)\rUpdating files:  79% (4163/5269)\rUpdating files:  80% (4216/5269)\rUpdating files:  81% (4268/5269)\rUpdating files:  81% (4315/5269)\rUpdating files:  82% (4321/5269)\rUpdating files:  83% (4374/5269)\rUpdating files:  84% (4426/5269)\rUpdating files:  85% (4479/5269)\rUpdating files:  86% (4532/5269)\rUpdating files:  86% (4581/5269)\rUpdating files:  87% (4585/5269)\rUpdating files:  88% (4637/5269)\rUpdating files:  89% (4690/5269)\rUpdating files:  90% (4743/5269)\rUpdating files:  91% (4795/5269)\rUpdating files:  92% (4848/5269)\rUpdating files:  92% (4852/5269)\rUpdating files:  93% (4901/5269)\rUpdating files:  94% (4953/5269)\rUpdating files:  95% (5006/5269)\rUpdating files:  96% (5059/5269)\rUpdating files:  97% (5111/5269)\rUpdating files:  97% (5135/5269)\rUpdating files:  98% (5164/5269)\rUpdating files:  99% (5217/5269)\rUpdating files: 100% (5269/5269)\rUpdating files: 100% (5269/5269), done.\nHEAD is now at c01f9d3eff Unstale viewlims before draw()ing polar axes.\n'/workspace/runs/BugsInPy-matplotlib-9-v0/co/matplotlib/lib/matplotlib/tests/test_polar.py' -> '/home/bugsinpy/projects/matplotlib/bugs/9/lib/matplotlib/tests/test_polar.py'\nHEAD is now at 8673167d4c Merge pull request #17415 from Sonic-Amiga/p.fedin/5962\n",
+    "compile_log_tail": "Python 3.8.1\n"
+  },
+  "fixed": {
+    "project": "matplotlib",
+    "bug": "9",
+    "version": 1,
+    "run_id": "BugsInPy-matplotlib-9-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.8.1",
+    "python_used": "3.8.1",
+    "replacement": "",
+    "seconds": 48,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "pytest lib/matplotlib/tests/test_polar.py::test_polar_invertedylim_rorigin",
+        "exit_code": 127,
+        "output_tail": "bash: line 1: pytest: command not found\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "pytest lib/matplotlib/tests/test_polar.py::test_polar_invertedylim_rorigin",
+        "exit_code": 127,
+        "output_tail": "bash: line 1: pytest: command not found\n"
+      }
+    ],
+    "checkout_log_tail": "iles:  81% (4268/5269)\rUpdating files:  82% (4321/5269)\rUpdating files:  83% (4374/5269)\rUpdating files:  83% (4388/5269)\rUpdating files:  84% (4426/5269)\rUpdating files:  85% (4479/5269)\rUpdating files:  86% (4532/5269)\rUpdating files:  87% (4585/5269)\rUpdating files:  88% (4637/5269)\rUpdating files:  88% (4674/5269)\rUpdating files:  89% (4690/5269)\rUpdating files:  90% (4743/5269)\rUpdating files:  91% (4795/5269)\rUpdating files:  92% (4848/5269)\rUpdating files:  93% (4901/5269)\rUpdating files:  94% (4953/5269)\rUpdating files:  94% (4960/5269)\rUpdating files:  95% (5006/5269)\rUpdating files:  96% (5059/5269)\rUpdating files:  97% (5111/5269)\rUpdating files:  98% (5164/5269)\rUpdating files:  99% (5217/5269)\rUpdating files:  99% (5265/5269)\rUpdating files: 100% (5269/5269)\rUpdating files: 100% (5269/5269), done.\nHEAD is now at c01f9d3eff Unstale viewlims before draw()ing polar axes.\n'/workspace/runs/BugsInPy-matplotlib-9-v1/co/matplotlib/lib/matplotlib/projections/polar.py' -> '/home/bugsinpy/projects/matplotlib/bugs/9/lib/matplotlib/projections/polar.py'\n'/workspace/runs/BugsInPy-matplotlib-9-v1/co/matplotlib/lib/matplotlib/tests/test_polar.py' -> '/home/bugsinpy/projects/matplotlib/bugs/9/lib/matplotlib/tests/test_polar.py'\n'/workspace/runs/BugsInPy-matplotlib-9-v1/co/matplotlib/lib/matplotlib/tests/test_polar.py' -> '/home/bugsinpy/projects/matplotlib/bugs/9/lib/matplotlib/tests/test_polar.py'\nHEAD is now at 8673167d4c Merge pull request #17415 from Sonic-Amiga/p.fedin/5962\n",
+    "compile_log_tail": "Python 3.8.1\n"
+  },
+  "checked_at": "2026-12-07T19:42:46.013684+00:00"
+}

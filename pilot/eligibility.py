@@ -106,6 +106,12 @@ def bugsinpy_verdict(buggy: dict, fixed: dict, repeats: int) -> tuple[bool, str]
             return False, f"{name} version: {r.get('failed_stage') or 'harness error'}"
         if not r.get("tests"):
             return False, f"{name} version: no test commands ran"
+    for name, r in (("buggy", buggy), ("fixed", fixed)):
+        if any(t["exit_code"] == 127 for t in r["tests"]):
+            return False, (f"{name} version: test command not found (exit 127); BugsInPy provides no "
+                           "environment for this bug (empty requirements.txt and no setup.sh)"
+                           if "not found" in " ".join(t["output_tail"] for t in r["tests"]) else
+                           f"{name} version: exit 127")
     fb, ff = failing_sets(buggy), failing_sets(fixed)
     if len(fb) != repeats or len(ff) != repeats:
         return False, "incomplete test repeats"

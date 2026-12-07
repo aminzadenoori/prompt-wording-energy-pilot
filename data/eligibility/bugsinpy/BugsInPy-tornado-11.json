@@ -1,0 +1,66 @@
+{
+  "item_id": "BugsInPy-tornado-11",
+  "eligible": true,
+  "reason": "eligible (tests fail on buggy, pass on fixed, both repeats)",
+  "buggy": {
+    "project": "tornado",
+    "bug": "11",
+    "version": 0,
+    "run_id": "BugsInPy-tornado-11-v0",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.0",
+    "python_used": "3.7.0",
+    "replacement": "",
+    "seconds": 12,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q tornado.test.httpserver_test.HTTPServerRawTest.test_chunked_request_uppercase",
+        "exit_code": 1,
+        "output_tail": "======================================================================\nFAIL: test_chunked_request_uppercase (tornado.test.httpserver_test.HTTPServerRawTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-tornado-11-v0/co/tornado/tornado/testing.py\", line 136, in __call__\n    result = self.orig_method(*args, **kwargs)\n  File \"/workspace/runs/BugsInPy-tornado-11-v0/co/tornado/tornado/test/httpserver_test.py\", line 461, in test_chunked_request_uppercase\n    self.assertEqual(json_decode(response), {u'foo': [u'bar']})\nAssertionError: {} != {'foo': ['bar']}\n- {}\n+ {'foo': ['bar']}\n\n----------------------------------------------------------------------\nRan 1 test in 0.008s\n\nFAILED (failures=1)\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q tornado.test.httpserver_test.HTTPServerRawTest.test_chunked_request_uppercase",
+        "exit_code": 1,
+        "output_tail": "======================================================================\nFAIL: test_chunked_request_uppercase (tornado.test.httpserver_test.HTTPServerRawTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/runs/BugsInPy-tornado-11-v0/co/tornado/tornado/testing.py\", line 136, in __call__\n    result = self.orig_method(*args, **kwargs)\n  File \"/workspace/runs/BugsInPy-tornado-11-v0/co/tornado/tornado/test/httpserver_test.py\", line 461, in test_chunked_request_uppercase\n    self.assertEqual(json_decode(response), {u'foo': [u'bar']})\nAssertionError: {} != {'foo': ['bar']}\n- {}\n+ {'foo': ['bar']}\n\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nFAILED (failures=1)\n"
+      }
+    ],
+    "checkout_log_tail": "PROJECT_NAME: tornado\nBUG_ID: 11\nVERSION_ID: 0\nWORK_DIR: /workspace/runs/BugsInPy-tornado-11-v0/co\nhttps://github.com/tornadoweb/tornado\ngithub_url=\"https://github.com/tornadoweb/tornado\"\nstatus=\"OK\"\nCloning into '/workspace/runs/BugsInPy-tornado-11-v0/co/tornado'...\nHEAD is now at 1131c9b5 Fix handling of chunked-encoded requests with uppercase \"Transfer-Encoding\" value\n'/workspace/runs/BugsInPy-tornado-11-v0/co/tornado/tornado/test/httpserver_test.py' -> '/home/bugsinpy/projects/tornado/bugs/11/tornado/test/httpserver_test.py'\nHEAD is now at 79ef301e Set version number to 4.4\n",
+    "compile_log_tail": "SETUP: pip install unittest\nCollecting unittest\n  Could not find a version that satisfies the requirement unittest (from versions: )\nNo matching distribution found for unittest\nYou are using pip version 10.0.1, however version 24.0 is available.\nYou should consider upgrading via the 'pip install --upgrade pip' command.\nSETUP_FAIL pip install unittest\nSETUP: pip install python-gettext\nCollecting python-gettext\n  Downloading https://files.pythonhosted.org/packages/0d/e7/70b80ec3480b9c453366a396e31eaa2f00b5a6824e1600d23f796e848b6b/python_gettext-5.0-py3-none-any.whl\nInstalling collected packages: python-gettext\nSuccessfully installed python-gettext-5.0\nYou are using pip version 10.0.1, however version 24.0 is available.\nYou should consider upgrading via the 'pip install --upgrade pip' command.\nSETUP: pip install tornado\nCollecting tornado\n  Downloading https://files.pythonhosted.org/packages/19/bb/b6c3d1668d2b10ad38a584f3a1ec9737984e274f8b708e09fcbb96427f5c/tornado-6.2-cp37-abi3-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (423kB)\nInstalling collected packages: tornado\nSuccessfully installed tornado-6.2\nYou are using pip version 10.0.1, however version 24.0 is available.\nYou should consider upgrading via the 'pip install --upgrade pip' command.\nPython 3.7.0\n"
+  },
+  "fixed": {
+    "project": "tornado",
+    "bug": "11",
+    "version": 1,
+    "run_id": "BugsInPy-tornado-11-v1",
+    "status": "ok",
+    "failed_stage": "",
+    "python_requested": "3.7.0",
+    "python_used": "3.7.0",
+    "replacement": "",
+    "seconds": 12,
+    "tests": [
+      {
+        "repeat": 1,
+        "index": 0,
+        "command": "python -m unittest -q tornado.test.httpserver_test.HTTPServerRawTest.test_chunked_request_uppercase",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.008s\n\nOK\n"
+      },
+      {
+        "repeat": 2,
+        "index": 0,
+        "command": "python -m unittest -q tornado.test.httpserver_test.HTTPServerRawTest.test_chunked_request_uppercase",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nOK\n"
+      }
+    ],
+    "checkout_log_tail": "PROJECT_NAME: tornado\nBUG_ID: 11\nVERSION_ID: 1\nWORK_DIR: /workspace/runs/BugsInPy-tornado-11-v1/co\nhttps://github.com/tornadoweb/tornado\ngithub_url=\"https://github.com/tornadoweb/tornado\"\nstatus=\"OK\"\nCloning into '/workspace/runs/BugsInPy-tornado-11-v1/co/tornado'...\nHEAD is now at 1131c9b5 Fix handling of chunked-encoded requests with uppercase \"Transfer-Encoding\" value\n'/workspace/runs/BugsInPy-tornado-11-v1/co/tornado/tornado/http1connection.py' -> '/home/bugsinpy/projects/tornado/bugs/11/tornado/http1connection.py'\n'/workspace/runs/BugsInPy-tornado-11-v1/co/tornado/tornado/test/httpserver_test.py' -> '/home/bugsinpy/projects/tornado/bugs/11/tornado/test/httpserver_test.py'\n'/workspace/runs/BugsInPy-tornado-11-v1/co/tornado/tornado/test/httpserver_test.py' -> '/home/bugsinpy/projects/tornado/bugs/11/tornado/test/httpserver_test.py'\nHEAD is now at 79ef301e Set version number to 4.4\n",
+    "compile_log_tail": "SETUP: pip install unittest\nCollecting unittest\n  Could not find a version that satisfies the requirement unittest (from versions: )\nNo matching distribution found for unittest\nYou are using pip version 10.0.1, however version 24.0 is available.\nYou should consider upgrading via the 'pip install --upgrade pip' command.\nSETUP_FAIL pip install unittest\nSETUP: pip install python-gettext\nCollecting python-gettext\n  Downloading https://files.pythonhosted.org/packages/0d/e7/70b80ec3480b9c453366a396e31eaa2f00b5a6824e1600d23f796e848b6b/python_gettext-5.0-py3-none-any.whl\nInstalling collected packages: python-gettext\nSuccessfully installed python-gettext-5.0\nYou are using pip version 10.0.1, however version 24.0 is available.\nYou should consider upgrading via the 'pip install --upgrade pip' command.\nSETUP: pip install tornado\nCollecting tornado\n  Downloading https://files.pythonhosted.org/packages/19/bb/b6c3d1668d2b10ad38a584f3a1ec9737984e274f8b708e09fcbb96427f5c/tornado-6.2-cp37-abi3-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (423kB)\nInstalling collected packages: tornado\nSuccessfully installed tornado-6.2\nYou are using pip version 10.0.1, however version 24.0 is available.\nYou should consider upgrading via the 'pip install --upgrade pip' command.\nPython 3.7.0\n"
+  },
+  "checked_at": "2026-12-07T19:43:23.146430+00:00"
+}

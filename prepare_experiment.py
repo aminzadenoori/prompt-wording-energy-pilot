@@ -496,8 +496,13 @@ def cmd_bugsinpy_eligibility(args) -> None:
 
     # 2) harness along the seed-42 order until the first `target` eligible (prefix rule)
     def done(iid):
+        """Stored raw harness results; verdict always recomputed with the current rule."""
         f = outdir / f"{iid}.json"
-        return json.loads(f.read_text()) if f.exists() else None
+        if not f.exists():
+            return None
+        rec = json.loads(f.read_text())
+        rec["eligible"], rec["reason"] = E.bugsinpy_verdict(rec["buggy"], rec["fixed"], repeats)
+        return rec
 
     lock = threading.Lock()
 
