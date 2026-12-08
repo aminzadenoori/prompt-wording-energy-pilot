@@ -129,8 +129,8 @@ dependency distance, Zipf frequency, MIS, token counts, runtimes): `data/metrics
 | D3 | Reload before each measured call + unmeasured 1-token request after each reload | No cache switch in Ollama; post-load GPU initialisation |
 | D4 | BugsInPy environments: each bug's Python from conda-forge (3.7.4→3.7.3, 3.7.7→3.7.6), compiler added, requirement lines word-split, tests judged by exit code, per-run `HOME`/`PYTHONPATH` | Upstream image uses Python 3.12 for every bug and mis-handles `-e` requirements |
 | D5 | BugsInPy sample = first 30 eligible in a seed-42 order | Cost; equivalent to sampling from the eligible pool |
-| D7 | PROMISE responses with the label followed by extra text are scored on the label (protocol: anything other than exactly F/NF is invalid); strict compliance reported separately | Authors' decision 2026-12-08; Llama 3.1 appends explanations (seen in the dry run) |
 | D6 | Prompt follows the protocol's component order ("Solve the task." included) | Protocol is authoritative |
+| D7 | PROMISE responses with the label followed by extra text are scored on the label (protocol: anything other than exactly F/NF is invalid); strict compliance reported separately | Authors' decision 2026-12-08; Llama 3.1 appends explanations (seen in the dry run) |
 
 ## Limitations
 
