@@ -43,6 +43,7 @@ import requests
 from pilot.common import DATA, RESULTS, ROOT, load_config, sha256, write_json
 
 RAW = RESULTS / "raw"
+MAX_ATTEMPTS = 3  # per main call (identical settings); all attempts kept
 KWH_TO_J = 3_600_000
 STOP_REQUESTED = False
 
@@ -571,7 +572,17 @@ def cmd_run(args, smoke_only=False) -> None:
     overheads = json.loads((RAW / "template_overhead.json").read_text()) if (RAW / "template_overhead.json").exists() else {}
 
     for m in models:
-        todo = [r for r in rows if r["model_key"] == m["key"] and r["call_id"] not in done_calls()]
+        done = done_calls()
+        n_att = {}
+        for x in read_jsonl(RAW / "main_calls.jsonl"):
+            n_att[x["call_id"]] = n_att.get(x["call_id"], 0) + 1
+        exhausted = [r["call_id"] for r in rows if r["model_key"] == m["key"] and r["call_id"] not in done
+                     and n_att.get(r["call_id"], 0) >= MAX_ATTEMPTS]
+        if exhausted:
+            print(f"[{m['key']}] {len(exhausted)} call(s) failed all {MAX_ATTEMPTS} attempts; reported as technical "
+                  f"failures, not retried: {exhausted[:5]}", flush=True)
+        todo = [r for r in rows if r["model_key"] == m["key"] and r["call_id"] not in done
+                and n_att.get(r["call_id"], 0) < MAX_ATTEMPTS]
         if dry:
             todo = [r for ds in ("promise", "bigcodebench", "bugsinpy") for r in [x for x in todo if x["dataset"] == ds][:dry]]
         if not smoke_only and not todo:
@@ -614,7 +625,7 @@ def cmd_run(args, smoke_only=False) -> None:
                     break
                 ds = r["dataset"]
                 exp = expected[r["prompt_id"]][m["key"]] + overheads[m["key"]] if overheads.get(m["key"]) is not None else None
-                for attempt in range(attempts_so_far(r["call_id"]) + 1, attempts_so_far(r["call_id"]) + 4):
+                for attempt in range(attempts_so_far(r["call_id"]) + 1, MAX_ATTEMPTS + 1):
                     rec = runner.measured_call(prompt_text(r["prompt_id"]), r["call_id"])
                     cls = classify(rec, ds, exp)
                     full = {**{k: r[k] for k in ("seq", "call_id", "dataset", "item_id", "checkpoint", "model_key",

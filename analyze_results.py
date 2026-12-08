@@ -534,6 +534,8 @@ def analyze() -> None:
         "main_calls_final_technical_failure": int(((df["status"] != "ok") & (df["status"] != "not_run")).sum()),
         "main_attempts_total": len(read_jsonl(RAW / "main_calls.jsonl")),
         "main_retries": int((df["attempts"] - 1).clip(lower=0).sum()),
+        "failed_attempt_reasons": dict(__import__("collections").Counter(
+            r.get("technical_failure_reason", "") for r in read_jsonl(RAW / "main_calls.jsonl") if r.get("status") != "ok")),
         "reference_individual_attempts": len(ref_ind),
         "reference_individual_ok": sum(r.get("status") == "ok" for r in ref_ind),
         "reference_block_attempts": len(ref_blk), "reference_block_ok": sum(r.get("status") == "ok" for r in ref_blk),

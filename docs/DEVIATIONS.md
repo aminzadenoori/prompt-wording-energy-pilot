@@ -20,6 +20,11 @@
 * **Reload overhead.** A call right after a reload costs ~0.5–2 s more on long prompts than in a warm
   steady state. This is the same for A and B, so it raises the energy per call and pulls the B/A ratios
   towards 1, but it does not create differences between wordings.
+* **Very short calls.** The GPU energy counter advances in steps of roughly 10 J. A call shorter than about
+  0.1 s (e.g. a one-word PROMISE answer) can therefore read 0 J. The protocol treats such readings as
+  invalid and retries the call (up to 3 attempts, all kept). Keeping only the non-zero attempt slightly
+  overestimates the energy of the shortest calls. The number of affected calls is reported (Table 2
+  retries; `summary.json` → `failed_attempt_reasons`).
 * **Answer format.** Llama 3.1 adds explanations to its PROMISE labels, which adds output tokens and energy
   to its calls. This is reported, not corrected.
 * **Benchmark tests.** Some BigCodeBench tests contain no assertions (e.g. BigCodeBench/59). The sample was

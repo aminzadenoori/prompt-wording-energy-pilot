@@ -26,8 +26,13 @@ if [ "$rc" -eq 0 ]; then
   left=$(python - <<'P'
 import csv, json
 rows = list(csv.DictReader(open("data/manifest/manifest_main.csv")))
-ok = {json.loads(l)["call_id"] for l in open("results/raw/main_calls.jsonl") if l.strip() and json.loads(l).get("status") == "ok"}
-print(sum(r["call_id"] not in ok for r in rows))
+recs = [json.loads(l) for l in open("results/raw/main_calls.jsonl") if l.strip()]
+ok = {r["call_id"] for r in recs if r.get("status") == "ok"}
+att = {}
+for r in recs:
+    att[r["call_id"]] = att.get(r["call_id"], 0) + 1
+# calls that failed all 3 attempts are final technical failures, not "remaining"
+print(sum(r["call_id"] not in ok and att.get(r["call_id"], 0) < 3 for r in rows))
 P
 )
   n=${RR437_RESUBMITS:-0}
