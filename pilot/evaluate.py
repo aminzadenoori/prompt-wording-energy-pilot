@@ -196,9 +196,9 @@ def eval_bugsinpy(jobs: list[dict], workers: int, repeats: int) -> dict[str, dic
 def evaluate_all(bcb_workers: int | None = None, bugsinpy_workers: int | None = None) -> None:
     ncpu = int(os.environ.get("SLURM_CPUS_PER_TASK") or os.cpu_count() or 8)
     # BigCodeBench keeps 8 workers: its time limits derive from measured ground-truth times, and extra load
-    # could cause spurious timeouts. BugsInPy uses half the cores, leaving headroom for timing-sensitive tests.
+    # could cause spurious timeouts. BugsInPy uses 3/4 of the cores, leaving headroom for timing-sensitive tests.
     bcb_workers = bcb_workers or int(os.environ.get("RR437_BCB_WORKERS", 8))
-    bugsinpy_workers = bugsinpy_workers or int(os.environ.get("RR437_BIP_WORKERS", max(1, ncpu // 2)))
+    bugsinpy_workers = bugsinpy_workers or int(os.environ.get("RR437_BIP_WORKERS", max(1, ncpu * 3 // 4)))
     print(f"evaluation workers: bigcodebench {bcb_workers}, bugsinpy {bugsinpy_workers}", flush=True)
     from run_experiment import check_output
     from pilot.bugsinpy import fetch_buggy_file, read_kv
