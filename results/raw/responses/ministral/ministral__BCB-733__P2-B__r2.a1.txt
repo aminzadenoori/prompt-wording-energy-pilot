@@ -1,0 +1,35 @@
+```python
+import re
+import string
+
+def task_func(content):
+    # Define stopwords (common English stopwords)
+    stopwords = {
+        'a', 'an', 'and', 'are', 'as', 'at', 'be', 'by', 'for', 'from',
+        'has', 'he', 'in', 'is', 'it', 'its', 'of', 'on', 'that', 'the',
+        'to', 'was', 'were', 'will', 'with', 'i', 'you', 'your', 'they',
+        'this', 'that', 'these', 'those', 'am', 'do', 'does', 'did', 'have',
+        'has', 'had', 'but', 'or', 'not', 'so', 'if', 'because', 'as', 'until',
+        'while', 'of', 'at', 'by', 'for', 'about', 'into', 'through', 'during',
+        'before', 'after', 'above', 'below', 'to', 'from', 'up', 'down', 'in',
+        'out', 'on', 'off', 'over', 'under', 'again', 'further', 'then', 'once',
+        'here', 'there', 'when', 'where', 'why', 'how', 'all', 'any', 'both',
+        'each', 'few', 'more', 'most', 'other', 'some', 'such', 'no', 'nor',
+        'only', 'own', 'same', 'than', 'too', 'very', 'can', 'will', 'just',
+        'don', 'should', 'now'
+    }
+
+    # Split the content into words, ignoring punctuation
+    words = re.findall(r'\b\w+\b', content.lower())
+
+    # Remove the last word if the sentence has words
+    if words:
+        words = words[:-1]
+
+    # Count non-stopwords
+    count = sum(1 for word in words if word not in stopwords)
+
+    return {
+        "count": count
+    }
+```

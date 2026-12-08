@@ -1,0 +1,69 @@
+```python
+import re
+import os
+import glob
+import natsort
+import pandas as pd
+
+def task_func(directory='./', file_pattern='*.txt', regex=r'([0-9]+)'):
+    # Validate directory existence
+    if not os.path.isdir(directory):
+        raise FileNotFoundError(f"Directory does not exist: {directory}")
+    
+    # Build full pattern for glob search
+    pattern = os.path.join(directory, file_pattern)
+    files = glob.glob(pattern)
+    
+    # Sort files naturally using natsort
+    files = natsort.natsort(files)
+    
+    # Check if any files match
+    if not files:
+        raise ValueError(f"No files matching pattern '{file_pattern}' found in directory '{directory}'")
+    
+    # Compile regex pattern
+    try:
+        pattern_re = re.compile(regex)
+    except re.error as e:
+        raise ValueError(f"Invalid regex pattern: {regex}") from e
+    
+    # Extract numeric data from each file
+    data = []
+    for file_path in files:
+        try:
+            with open(file_path, 'r', encoding='utf-8') as f:
+                content = f.read()
+            # Find all matches of the regex
+            matches = pattern_re.findall(content)
+            # If no matches found, store empty list or None? Spec says "extracted numeric data"
+            # We'll store the list of matched strings (numbers as strings) or empty list
+            # But spec says "numeric data" - we'll keep as strings from regex (since regex may capture numbers)
+            # However, to be safe, we'll store the first numeric value if exists? No: "extracted numeric data" per file
+            # The spec says "extracted numeric data" without specifying format. We'll store all matched numbers as strings
+            # But if regex captures multiple numbers, we might want to join or list? The spec says "Numeric Data" column
+            # Since it's ambiguous, we'll store the first match if exists, or empty string? But better to store all matches as a string representation
+            # However, typical interpretation: extract all numbers from file using regex, return as list or string?
+            # The spec says "Numeric Data" column - likely a string or list? But DataFrame column should be consistent.
+            # We'll store the first numeric match if any, else empty string? But that loses data.
+            # Re-read: "extract numeric data from all text files" - could be multiple numbers per file.
+            # But the output is one row per file with "Numeric Data". So we need to represent all extracted numbers per file.
+            # Simplest: join all matches with space or comma. But spec doesn't specify.
+            # However, the regex is provided by user, so they expect to capture numbers. We'll return all matches as a string of space-separated numbers.
+            # But if regex captures groups (e.g., r'([0-9]+)'), findall returns list of strings for the group.
+            # So we'll join them with a space.
+            if matches:
+                numeric_data = ' '.join(matches)
+            else:
+                numeric_data = ''  # or None? empty string is safer for DataFrame
+            data.append((os.path.basename(file_path), numeric_data))
+        except Exception as e:
+            # If file cannot be read, we should still process others? Spec doesn't say, but we'll skip? No, raise? 
+            # But spec only mentions FileNotFoundError for directory and ValueError for no files.
+            # So for file read errors, we'll treat as no data for that file? But better to skip? However, to be safe, we'll extract what we can.
+            # Since spec doesn't specify, we'll catch and store empty string for that file.
+            data.append((os.path.basename(file_path), ''))
+    
+    # Create DataFrame
+    df = pd.DataFrame(data, columns=['Filename', 'Numeric Data'])
+    return df
+```

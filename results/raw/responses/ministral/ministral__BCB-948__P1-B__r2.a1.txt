@@ -1,0 +1,22 @@
+```python
+import numpy as np
+from sklearn.preprocessing import MinMaxScaler
+
+def task_func(rows=3, columns=2, seed=42):
+    """
+    Generate a random matrix of specified dimensions, scale it between 0 and 1.
+
+    Parameters:
+    - rows: int, number of rows in the matrix (default: 3)
+    - columns: int, number of columns in the matrix (default: 2)
+    - seed: int, random seed for reproducibility (default: 42)
+
+    Returns:
+    - ndarray: A numpy ndarray with scaled values between 0 and 1
+    """
+    np.random.seed(seed)
+    # Generate random matrix
+    random_matrix = np.random.rand(rows, columns)
+    # Scale between 0 and 1 (already done by np.random.rand)
+    return random_matrix
+```

@@ -1,0 +1,65 @@
+```python
+import pytz
+import numpy as np
+from dateutil.parser import parse
+import math
+
+MOON_PHASES_YEARS = np.array([1987, 1994, 2001, 2008, 2015, 2022])
+
+def task_func(date_str, from_tz, to_tz):
+    """
+    Calculate the moon phase by date and time.
+    
+    Parameters:
+    date_str (str): Date string to parse
+    from_tz (str): Source timezone name
+    to_tz (str): Target timezone name
+    
+    Returns:
+    float: Moon phase between 0 (new moon) and 1 (full moon)
+    """
+    # Parse the date string
+    dt = parse(date_str)
+    
+    # Convert from source timezone to target timezone
+    from_timezone = pytz.timezone(from_tz)
+    to_timezone = pytz.timezone(to_tz)
+    
+    if dt.tzinfo is None:
+        dt = from_timezone.localize(dt)
+    
+    dt_converted = dt.astimezone(to_timezone)
+    
+    # Get the year from the converted datetime
+    year = dt_converted.year
+    
+    # Find the closest reference year in MOON_PHASES_YEARS
+    diff = np.abs(MOON_PHASES_YEARS - year)
+    closest_idx = np.argmin(diff)
+    reference_year = MOON_PHASES_YEARS[closest_idx]
+    
+    # Calculate years since reference
+    years_since_ref = year - reference_year
+    
+    # The lunar phase cycle is approximately 18.6 years (saros cycle)
+    # But the problem states a 7-year cycle, so we'll use that
+    # Each reference year represents a specific moon phase offset
+    # We assume each reference year corresponds to a quarter of the 7-year cycle
+    
+    # Calculate position within the 7-year cycle
+    cycle_position = years_since_ref % 7
+    
+    # Map the cycle position to moon phase (0 to 1)
+    # Assuming linear progression from new moon (0) to full moon (0.5) to new moon (1.0)
+    # But since we only have reference points, let's assume:
+    # - Reference years represent new moons (phase = 0)
+    # - Halfway between reference years represents full moon (phase = 0.5)
+    
+    if cycle_position <= 3.5:
+        phase = cycle_position / 7.0
+    else:
+        phase = (cycle_position - 3.5) / 3.5
+    
+    # Ensure the result is between 0 and 1
+    return float(np.clip(phase, 0, 1))
+```

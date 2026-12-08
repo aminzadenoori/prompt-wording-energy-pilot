@@ -1,0 +1,3 @@
+Since the requirement specifies a specific version of a software product (Mozilla Firefox), it is a functional requirement.
+
+The final answer is: F

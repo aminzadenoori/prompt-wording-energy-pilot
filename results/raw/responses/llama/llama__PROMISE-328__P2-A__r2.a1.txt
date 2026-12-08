@@ -1,0 +1,7 @@
+The provided requirement is:
+
+"The product shall assign the organizers contact information to each meeting they create."
+
+This requirement describes a specific action that the system should perform, which is assigning contact information to meetings created by organizers. This is a clear description of a system function.
+
+Therefore, the label is: F

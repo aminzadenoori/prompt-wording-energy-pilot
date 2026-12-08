@@ -1,0 +1,23 @@
+```python
+def _extract_archive(fpath, target_dir, archive_format):
+    if archive_format == 'auto':
+        if fpath.endswith('.tar.gz') or fpath.endswith('.tar.bz'):
+            archive_format = 'tar'
+        elif fpath.endswith('.zip'):
+            archive_format = 'zip'
+        else:
+            return
+    elif archive_format is None:
+        return
+
+    if archive_format == 'tar':
+        import tarfile
+        with tarfile.open(fpath, 'r:gz') as tar:
+            tar.extractall(target_dir)
+    elif archive_format == 'zip':
+        import zipfile
+        with zipfile.ZipFile(fpath, 'r') as zip_ref:
+            zip_ref.extractall(target_dir)
+    else:
+        raise ValueError('Unsupported archive format: ' + archive_format)
+```

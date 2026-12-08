@@ -1,0 +1,44 @@
+```python
+import wikipedia
+from wordcloud import WordCloud
+import matplotlib.pyplot as plt
+
+def task_func(page_title):
+    """
+    Generate a word cloud from the text of a Wikipedia page.
+    
+    Args:
+        page_title (str): The title of the Wikipedia page.
+    
+    Returns:
+        matplotlib.axes.Axes: The Axes object of the plotted word cloud. Returns None if the page does not exist.
+    """
+    try:
+        # Attempt to retrieve the Wikipedia page
+        page = wikipedia.page(page_title)
+    except (wikipedia.DisambiguationError, wikipedia.PageError, wikipedia.WikipediaException):
+        # Handle disambiguation, page not found, or other Wikipedia errors
+        return None
+    
+    # Get the page content (first paragraph or full content; using page.content for full text)
+    text = page.content
+    
+    # If text is empty or too short, return None or empty plot? Per spec: return None if no page with title exists.
+    # Since we already handled page existence, text should be non-empty.
+    # However, to avoid empty wordcloud, check if text has meaningful content.
+    if not text or len(text.strip()) == 0:
+        return None
+    
+    # Generate word cloud
+    wc = WordCloud(width=800, height=400, background_color="white", max_words=200, 
+                   stopwords=None, collocations=False).generate(text)
+    
+    # Create figure and axis
+    fig, ax = plt.subplots(figsize=(10, 5))
+    # Plot the word cloud on the axis
+    ax.imshow(wc, interpolation='bilinear')
+    ax.axis('off')  # Hide axes
+    
+    # Return the Axes object
+    return ax
+```

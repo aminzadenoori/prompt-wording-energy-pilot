@@ -1,0 +1,66 @@
+```python
+import pytz
+import numpy as np
+from dateutil.parser import parse
+import math
+
+MOON_PHASES_YEARS = np.array([1987, 1994, 2001, 2008, 2015, 2022])
+
+def task_func(date_str, from_tz, to_tz):
+    """
+    Calculate the moon phase by date and time.
+    
+    Parameters:
+    date_str (str): Date string to parse
+    from_tz (str): Source timezone name
+    to_tz (str): Target timezone name
+    
+    Returns:
+    float: Moon phase between 0 (new moon) and 1 (full moon)
+    
+    Raises:
+    ValueError: If date parsing fails or timezones are invalid
+    """
+    try:
+        # Parse the date string
+        dt_naive = parse(date_str)
+        
+        # Get timezone objects
+        from_tz_obj = pytz.timezone(from_tz)
+        to_tz_obj = pytz.timezone(to_tz)
+        
+        # Convert to source timezone first, then to target timezone
+        if dt_naive.tzinfo is None:
+            dt_source = from_tz_obj.localize(dt_naive)
+        else:
+            dt_source = dt_naive.astimezone(from_tz_obj)
+            
+        dt_target = dt_source.astimezone(to_tz_obj)
+        
+        # Get the year from the target datetime
+        current_year = dt_target.year
+        
+        # Find the closest reference year in MOON_PHASES_YEARS
+        diff = np.abs(MOON_PHASES_YEARS - current_year)
+        closest_idx = np.argmin(diff)
+        reference_year = MOON_PHASES_YEARS[closest_idx]
+        
+        # Calculate days since the reference year (January 1st)
+        days_since_ref = (dt_target.toordinal() - np.datetime64(f'{reference_year}-01-01').astype(int))
+        
+        # The lunar cycle is approximately 29.53 days
+        LUNAR_CYCLE = 29.53
+        
+        # Calculate the phase within the current lunar cycle
+        phase_in_cycle = (days_since_ref % LUNAR_CYCLE) / LUNAR_CYCLE
+        
+        # Adjust to get phase between 0 (new moon) and 1 (full moon)
+        # New moon is at 0, full moon is at 0.5 in this calculation
+        if phase_in_cycle > 0.5:
+            return 1.0 - (phase_in_cycle - 0.5) * 2.0
+        else:
+            return phase_in_cycle * 2.0
+            
+    except Exception as e:
+        raise ValueError(f"Error calculating moon phase: {str(e)}")
+```

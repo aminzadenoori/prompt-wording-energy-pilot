@@ -1,0 +1,202 @@
+```python
+    def process_response(self, request, response, spider):
+        if (request.meta.get('dont_redirect', False) or
+               response.status in getattr(spider, 'handle_httpstatus_list', [])):
+            return response
+
+        if request.method == 'HEAD':
+            if response.status in [301, 302, 303, 307] and 'Location' in response.headers:
+                redirected_url = urljoin(request.url, response.headers['location'])
+                redirected = request.replace(url=redirected_url)
+                return self._redirect(redirected, request, spider, response.status)
+            else:
+                return response
+
+        if response.status in [302, 303] and 'Location' in response.headers:
+            redirected_url = urljoin(request.url, response.headers['location'])
+            redirected = self._redirect_request_using_get(request, redirected_url)
+            return self._redirect(redirected, request, spider, response.status)
+
+        if response.status in [301, 307] and 'Location' in response.headers:
+            redirected_url = urljoin(request.url, response.headers['location'])
+            redirected = request.replace(url=redirected_url)
+            return self._redirect(redirected, request, spider, response.status)
+
+        return response
+```
+
+The provided code appears logically consistent and correct at first glance. However, upon closer inspection, there is a subtle redundancy and potential bug in the handling of `HEAD` requests and redirects.
+
+Specifically, in the `HEAD` block, the condition checks for status codes `[301, 302, 303, 307]`, but then inside it only performs a redirect if `'Location' in response.headers`. That is correct. However, the same logic for `301` and `307` is repeated later for non-HEAD requests.
+
+But the issue might be that `HEAD` requests should not follow redirects that change the method (e.g., 303 → GET), but the current code for `HEAD` simply redirects with the same method (i.e., HEAD), which is correct because `301` and `307` preserve the method, while `302` and `303` typically change to GET. However, for `HEAD` requests, the standard says that a 303 redirect should be followed with a GET request, not HEAD.
+
+But the current code treats `HEAD` separately: it only redirects if the status is in `[301, 302, 303, 307]`, and it uses `request.replace(url=...)` — i.e., keeps the HEAD method — which is incorrect for `302` and `303` when the original request was HEAD.
+
+However, the code in the `HEAD` block does **not** call `_redirect_request_using_get` for `302` or `303`; it always uses `request.replace(url=...)`, which preserves the HEAD method. That is a bug.
+
+But the task says: "preserving the original functionality and interfaces of all unaffected components." So we must not change behavior beyond fixing defects.
+
+However, the code as written may be defective because for a HEAD request receiving a 302 or 303 redirect, it should follow with a GET request (per HTTP spec), not HEAD.
+
+But the current code in the HEAD block does:
+
+```python
+        if request.method == 'HEAD':
+            if response.status in [301, 302, 303, 307] and 'Location' in response.headers:
+                redirected_url = urljoin(request.url, response.headers['location'])
+                redirected = request.replace(url=redirected_url)
+                return self._redirect(redirected, request, spider, response.status)
+```
+
+It uses `request.replace(url=...)`, which keeps the method as HEAD. But for 302 and 303, the correct behavior is to convert to GET.
+
+However, the non-HEAD block correctly uses `_redirect_request_using_get` for 302 and 303.
+
+Thus, the HEAD block should also use `_redirect_request_using_get` for 302 and 303, and only use `request.replace` for 301 and 307.
+
+But the current HEAD block treats all four statuses the same way — always using `request.replace`. That is incorrect for 302 and 303.
+
+Therefore, the defect is in the HEAD block: it should not redirect HEAD requests with 302 or 303 using the same method; it should convert to GET.
+
+But the instruction says: "Repair the defective implementation located at the indicated position in the provided code".
+
+So we must fix the HEAD block to correctly handle 302 and 303 for HEAD requests.
+
+Thus, the corrected HEAD block should:
+
+- For 301 and 307: redirect with same method (HEAD → HEAD)
+- For 302 and 303: redirect with GET (i.e., use `_redirect_request_using_get`)
+
+But note: `_redirect_request_using_get` is defined elsewhere (not shown), and it likely takes `request` and `url` and returns a request with method GET.
+
+So we should adjust the HEAD block accordingly.
+
+However, the current code in the HEAD block does not distinguish between 301/307 and 302/303.
+
+Thus, the fix is:
+
+```python
+        if request.method == 'HEAD':
+            if response.status in [301, 307] and 'Location' in response.headers:
+                redirected_url = urljoin(request.url, response.headers['location'])
+                redirected = request.replace(url=redirected_url)
+                return self._redirect(redirected, request, spider, response.status)
+            elif response.status in [302, 303] and 'Location' in response.headers:
+                redirected_url = urljoin(request.url, response.headers['location'])
+                redirected = self._redirect_request_using_get(request, redirected_url)
+                return self._redirect(redirected, request, spider, response.status)
+            else:
+                return response
+```
+
+But note: the original code had `if response.status in [301, 302, 303, 307]` and then used `request.replace`. We must change it to branch.
+
+However, the task says "preserving the original functionality and interfaces of all unaffected components". Changing the HEAD handling to use `_redirect_request_using_get` for 302/303 is consistent with the non-HEAD behavior and correct per HTTP spec.
+
+Thus, the corrected `process_response` should be:
+
+```python
+    def process_response(self, request, response, spider):
+        if (request.meta.get('dont_redirect', False) or
+               response.status in getattr(spider, 'handle_httpstatus_list', [])):
+            return response
+
+        if request.method == 'HEAD':
+            if response.status in [301, 307] and 'Location' in response.headers:
+                redirected_url = urljoin(request.url, response.headers['location'])
+                redirected = request.replace(url=redirected_url)
+                return self._redirect(redirected, request, spider, response.status)
+            elif response.status in [302, 303] and 'Location' in response.headers:
+                redirected_url = urljoin(request.url, response.headers['location'])
+                redirected = self._redirect_request_using_get(request, redirected_url)
+                return self._redirect(redirected, request, spider, response.status)
+            else:
+                return response
+
+        if response.status in [302, 303] and 'Location' in response.headers:
+            redirected_url = urljoin(request.url, response.headers['location'])
+            redirected = self._redirect_request_using_get(request, redirected_url)
+            return self._redirect(redirected, request, spider, response.status)
+
+        if response.status in [301, 307] and 'Location' in response.headers:
+            redirected_url = urljoin(request.url, response.headers['location'])
+            redirected = request.replace(url=redirected_url)
+            return self._redirect(redirected, request, spider, response.status)
+
+        return response
+```
+
+This ensures that HEAD requests follow 301/307 with HEAD, and 302/303 with GET — matching the behavior for non-HEAD requests.
+
+Thus, the corrected code is as above.
+
+Note: The original code had the HEAD block checking all four statuses and using `request.replace` for all, which is incorrect for 302/303. This fix corrects that.
+
+Therefore, the final corrected code block is:
+
+```python
+    def process_response(self, request, response, spider):
+        if (request.meta.get('dont_redirect', False) or
+               response.status in getattr(spider, 'handle_httpstatus_list', [])):
+            return response
+
+        if request.method == 'HEAD':
+            if response.status in [301, 307] and 'Location' in response.headers:
+                redirected_url = urljoin(request.url, response.headers['location'])
+                redirected = request.replace(url=redirected_url)
+                return self._redirect(redirected, request, spider, response.status)
+            elif response.status in [302, 303] and 'Location' in response.headers:
+                redirected_url = urljoin(request.url, response.headers['location'])
+                redirected = self._redirect_request_using_get(request, redirected_url)
+                return self._redirect(redirected, request, spider, response.status)
+            else:
+                return response
+
+        if response.status in [302, 303] and 'Location' in response.headers:
+            redirected_url = urljoin(request.url, response.headers['location'])
+            redirected = self._redirect_request_using_get(request, redirected_url)
+            return self._redirect(redirected, request, spider, response.status)
+
+        if response.status in [301, 307] and 'Location' in response.headers:
+            redirected_url = urljoin(request.url, response.headers['location'])
+            redirected = request.replace(url=redirected_url)
+            return self._redirect(redirected, request, spider, response.status)
+
+        return response
+```
+
+This is the minimal fix that corrects the HEAD redirect behavior while preserving all other logic.
+
+Return only this code block.
+</think>
+```python
+    def process_response(self, request, response, spider):
+        if (request.meta.get('dont_redirect', False) or
+               response.status in getattr(spider, 'handle_httpstatus_list', [])):
+            return response
+
+        if request.method == 'HEAD':
+            if response.status in [301, 307] and 'Location' in response.headers:
+                redirected_url = urljoin(request.url, response.headers['location'])
+                redirected = request.replace(url=redirected_url)
+                return self._redirect(redirected, request, spider, response.status)
+            elif response.status in [302, 303] and 'Location' in response.headers:
+                redirected_url = urljoin(request.url, response.headers['location'])
+                redirected = self._redirect_request_using_get(request, redirected_url)
+                return self._redirect(redirected, request, spider, response.status)
+            else:
+                return response
+
+        if response.status in [302, 303] and 'Location' in response.headers:
+            redirected_url = urljoin(request.url, response.headers['location'])
+            redirected = self._redirect_request_using_get(request, redirected_url)
+            return self._redirect(redirected, request, spider, response.status)
+
+        if response.status in [301, 307] and 'Location' in response.headers:
+            redirected_url = urljoin(request.url, response.headers['location'])
+            redirected = request.replace(url=redirected_url)
+            return self._redirect(redirected, request, spider, response.status)
+
+        return response
+```

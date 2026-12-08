@@ -1,0 +1,70 @@
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+from matplotlib.collections import PathCollection
+import numpy as np
+
+def task_func(data, n_clusters=3):
+    """
+    Perform K-means clustering on a dataset and generate a scatter plot visualizing clusters and centroids.
+    
+    Args:
+        data (pd.DataFrame): Input dataset with numeric columns.
+        n_clusters (int): Number of clusters (must be > 1).
+    
+    Returns:
+        tuple: (np.ndarray, plt.Axes)
+            - np.ndarray: Cluster labels assigned to each sample.
+            - plt.Axes: Axes object with scatter plot showing clusters and centroids.
+    
+    Raises:
+        ValueError: If 'data' is not a pd.DataFrame.
+        ValueError: If 'n_clusters' is not an integer greater than 1.
+    """
+    # Validate data type
+    if not isinstance(data, pd.DataFrame):
+        raise ValueError("data must be a pd.DataFrame")
+    
+    # Validate n_clusters
+    if not isinstance(n_clusters, int) or n_clusters <= 1:
+        raise ValueError("n_clusters must be an integer greater than 1")
+    
+    # Ensure data contains only numeric columns for clustering
+    numeric_data = data.select_dtypes(include=[np.number]).copy()
+    if numeric_data.empty:
+        raise ValueError("No numeric columns found in the DataFrame")
+    
+    # Perform K-means clustering
+    kmeans = KMeans(n_clusters=n_clusters, random_state=42, n_init='auto')
+    labels = kmeans.fit_predict(numeric_data)
+    
+    # Create scatter plot
+    fig, ax = plt.subplots(figsize=(8, 6))
+    
+    # Scatter plot of data points colored by cluster
+    scatter = ax.scatter(numeric_data.values[:, 0], numeric_data.values[:, 1], 
+                         c=labels, cmap='viridis', alpha=0.7, s=50)
+    
+    # Plot centroids
+    centroids = kmeans.cluster_centers_
+    # If data has more than 2 features, plot in 2D (first two features)
+    if centroids.shape[1] >= 2:
+        ax.scatter(centroids[:, 0], centroids[:, 1], 
+                   c='red', marker='X', s=200, linewidths=2, label='Centroids')
+    else:
+        # Fallback for 1D case (plot centroids on the same axis)
+        ax.scatter([centroids[0]] * len(centroids), [centroids[0]] * len(centroids),
+                   c='red', marker='X', s=200, linewidths=2, label='Centroids')
+    
+    # Add labels and title
+    ax.set_xlabel('Feature 1')
+    ax.set_ylabel('Feature 2')
+    ax.set_title(f'K-means Clustering (n_clusters={n_clusters})')
+    ax.legend()
+    
+    # Adjust layout
+    plt.tight_layout()
+    
+    return labels.astype(int), ax
+```

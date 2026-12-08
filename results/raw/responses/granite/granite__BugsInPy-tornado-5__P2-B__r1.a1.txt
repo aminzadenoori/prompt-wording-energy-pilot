@@ -1,0 +1,22 @@
+```python
+    def _update_next(self, current_time):
+        if self._next_timeout <= current_time:
+            callback_time_sec = self.callback_time / 1000.0
+            # Compute the smallest multiple of callback_time_sec that is > current_time
+            # Equivalent to: round up current_time to the next period
+            # We want self._next_timeout to be the next scheduled execution time
+            # after or at current_time
+            # The formula should be: self._next_timeout = self._next_timeout + ceil((current_time - self._next_timeout) / callback_time_sec) * callback_time_sec
+            # But since we already have self._next_timeout <= current_time, we compute the number of full periods elapsed since last scheduled time
+            # and then schedule the next one
+            # The current buggy line uses floor, which can lead to self._next_timeout not advancing enough
+            # Correct approach: compute how many full periods have passed since self._next_timeout, then add one more period
+            # Let delta = current_time - self._next_timeout
+            # Let n = floor(delta / callback_time_sec)  # number of full periods that have passed
+            # Then the next timeout should be self._next_timeout + (n + 1) * callback_time_sec
+            # But note: if delta < 0, it's not possible since self._next_timeout <= current_time
+            # So:
+            delta = current_time - self._next_timeout
+            n = math.floor(delta / callback_time_sec)
+            self._next_timeout += (n + 1) * callback_time_sec
+```

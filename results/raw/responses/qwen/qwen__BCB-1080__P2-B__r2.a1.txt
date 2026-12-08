@@ -1,0 +1,38 @@
+```python
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+
+DATA = {
+    "Area_String": ["1,000", "2,000", "3,000", "4,000", "5,000"],
+    "Price": [100, 200, 300, 400, 500],
+}
+
+def task_func(area_string, data=DATA):
+    """
+    Predicts the price based on a given area after training a linear regression model.
+    
+    Parameters:
+        area_string (str): The area as a string with commas (e.g., "3,000").
+        data (dict): Dictionary containing 'Area_String' and 'Price' keys.
+    
+    Returns:
+        float: The predicted price for the given area.
+    """
+    # Convert area strings to numeric values by removing commas
+    df = pd.DataFrame(data)
+    df['Area'] = df['Area_String'].str.replace(',', '').astype(float)
+    
+    # Prepare features and target
+    X = df[['Area']]
+    y = df['Price']
+    
+    # Train the linear regression model
+    model = LinearRegression()
+    model.fit(X, y)
+    
+    # Predict the price for the given area string
+    input_area = float(area_string.replace(',', ''))
+    predicted_price = model.predict([[input_area]])[0]
+    
+    return float(predicted_price)
+```

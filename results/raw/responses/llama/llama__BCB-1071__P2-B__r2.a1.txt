@@ -1,0 +1,57 @@
+```python
+import matplotlib.pyplot as plt
+from itertools import cycle
+import numpy as np
+from random import shuffle, seed
+
+COLORS = ["b", "g", "r", "c", "m", "y", "k"]
+
+def task_func(list_of_lists, seed_value=None):
+    """
+    Plots a series of lines for each list in `list_of_lists`. Each line is plotted with shuffled y-values and sequential x-values starting from 1.
+    
+    Args:
+        list_of_lists (list): A list of lists where each inner list contains y-values for a line.
+        seed_value (int, optional): A random seed to ensure reproducibility. Defaults to None.
+    
+    Returns:
+        tuple: A tuple containing the figure and axes objects of the plotted graph.
+    """
+
+    # Set the random seed if provided
+    if seed_value is not None:
+        seed(seed_value)
+
+    # Create a cycle of colors
+    color_cycle = cycle(COLORS)
+
+    # Initialize the figure and axes
+    fig, ax = plt.subplots()
+
+    # Iterate over each list in list_of_lists
+    for i, inner_list in enumerate(list_of_lists):
+        # Check if the inner list is not empty
+        if inner_list:
+            # Shuffle the y-values of the inner list
+            shuffle(inner_list)
+
+            # Get the next color from the color cycle
+            color = next(color_cycle)
+
+            # Generate sequential x-values starting from 1
+            x_values = np.arange(1, len(inner_list) + 1)
+
+            # Plot the line
+            ax.plot(x_values, inner_list, color=color, label=f"List {i+1}")
+
+    # Set the title and labels
+    ax.set_title("Plot of Lists")
+    ax.set_xlabel("X")
+    ax.set_ylabel("Y")
+
+    # Show the legend
+    ax.legend()
+
+    # Return the figure and axes
+    return fig, ax
+```

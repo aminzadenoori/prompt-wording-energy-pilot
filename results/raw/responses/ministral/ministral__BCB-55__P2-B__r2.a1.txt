@@ -1,0 +1,27 @@
+```python
+import re
+import pandas as pd
+
+STOPWORDS = {"Those", "are", "the", "words", "to", "ignore"}
+
+def task_func(text):
+    # Split text into sentences using regex (simple approach)
+    sentences = re.split(r'(?<=[.!?])\s+', text.strip())
+
+    # Filter out empty sentences
+    sentences = [s for s in sentences if s.strip()]
+
+    # Process each sentence
+    sentence_word_counts = {}
+    for i, sentence in enumerate(sentences, start=1):
+        # Split into words and filter out stopwords
+        words = re.findall(r'\b\w+\b', sentence.lower())
+        filtered_words = [word for word in words if word not in STOPWORDS]
+        count = len(filtered_words)
+
+        if count > 0:  # Only include non-empty counts
+            sentence_word_counts[f"Sentence {i}"] = count
+
+    # Create pandas Series
+    return pd.Series(sentence_word_counts)
+```

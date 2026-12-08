@@ -1,0 +1,28 @@
+```python
+import seaborn as sns
+import numpy as np
+import pandas as pd
+
+def task_func(df):
+    # Check if DataFrame is empty
+    if df.empty:
+        raise ValueError("DataFrame is empty.")
+    
+    # Check if all columns are numeric
+    numeric_cols = df.select_dtypes(include=[np.number]).columns
+    if len(numeric_cols) < len(df.columns):
+        # Get non-numeric column names for error message
+        non_numeric = set(df.columns) - set(numeric_cols)
+        raise TypeError(f"DataFrame contains non-numeric data types: {non_numeric}")
+    
+    # Use only numeric columns for calculations
+    df_numeric = df[numeric_cols].copy()
+    
+    # Calculate covariance matrix
+    covariance_df = df_numeric.cov()
+    
+    # Create pair plot
+    pair_plot = sns.pairplot(df_numeric)
+    
+    return covariance_df, pair_plot
+```

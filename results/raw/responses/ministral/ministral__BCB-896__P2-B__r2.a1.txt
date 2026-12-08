@@ -1,0 +1,11 @@
+```python
+from collections import Counter
+import random
+
+def task_func(length, count, seed=0):
+    random.seed(seed)
+    letters = ['a', 'b', 'c', 'd', 'e']
+    strings = [''.join(random.choices(letters, k=length)) for _ in range(count)]
+    combined = ''.join(strings)
+    return Counter(combined)
+```

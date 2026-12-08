@@ -1,0 +1,63 @@
+```python
+import pandas as pd
+import random
+
+def task_func(s: str, seed: int = 0) -> pd.DataFrame:
+    # Set seed for reproducibility
+    random.seed(seed)
+    
+    # List of possible product names
+    product_names = ['Apple', 'Banana', 'Orange', 'Pear', 'Grape']
+    
+    # Parse the input string
+    lines = s.split('\n')
+    rows = []
+    
+    # Map code -> product name (assign once per code encountered)
+    code_to_product = {}
+    
+    for line in lines:
+        # Split by whitespace and clean trailing spaces (strip each field)
+        parts = line.split()
+        if len(parts) < 5:
+            continue  # skip malformed lines
+        
+        id_str, qty_str, code_str, price_str, *desc_parts = parts
+        
+        # Clean trailing whitespace (split already removes leading/trailing whitespace per field)
+        id_val = id_str.strip()
+        qty_val = qty_str.strip()
+        code_val = code_str.strip()
+        price_val = price_str.strip()
+        description = ' '.join(desc_parts).strip() if desc_parts else ''
+        
+        # Convert ID, Quantity, Price to integers
+        try:
+            id_int = int(id_val)
+            qty_int = int(qty_val)
+            price_int = int(price_val)
+        except ValueError:
+            # If conversion fails, skip or handle as needed; per spec assume valid
+            continue
+        
+        # Assign product name to code if not already assigned
+        if code_val not in code_to_product:
+            # Randomly sample a product name from the list
+            code_to_product[code_val] = random.choice(product_names)
+        
+        product_name = code_to_product[code_val]
+        
+        rows.append({
+            'ID': id_int,
+            'Quantity': qty_int,
+            'Code': code_val,
+            'Price': price_int,
+            'Product': product_name,
+            'Description': description
+        })
+    
+    # Create DataFrame with specified column order
+    df = pd.DataFrame(rows, columns=['ID', 'Quantity', 'Code', 'Price', 'Product', 'Description'])
+    
+    return df
+```

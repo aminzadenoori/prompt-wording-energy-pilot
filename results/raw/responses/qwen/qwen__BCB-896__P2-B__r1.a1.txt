@@ -1,0 +1,41 @@
+```python
+from collections import Counter
+import random
+import itertools
+
+def task_func(length, count, seed=0):
+    """
+    Generates a specified number of random strings with a given length from a fixed set of letters,
+    and returns the frequency of each letter across all generated strings.
+    
+    Parameters:
+    length (int): Length of each random string.
+    count (int): Number of random strings to generate.
+    seed (int): Random seed for reproducibility.
+    
+    Returns:
+    Counter: A Counter object containing the frequency of each letter in the generated strings.
+    """
+    # Set the random seed for reproducibility
+    random.seed(seed)
+    
+    # Fixed set of letters
+    letters = ['a', 'b', 'c', 'd', 'e']
+    
+    # Generate all possible combinations with replacement (Cartesian product)
+    # This creates a pool of all possible strings of the given length
+    all_strings = itertools.product(letters, repeat=length)
+    
+    # Convert iterator to list so we can sample from it
+    string_pool = list(all_strings)
+    
+    # Randomly select 'count' number of strings from the pool
+    selected_strings = random.choices(string_pool, k=count)
+    
+    # Join each tuple into a string and count frequencies
+    all_letters = []
+    for s in selected_strings:
+        all_letters.extend(s)
+    
+    return Counter(all_letters)
+```

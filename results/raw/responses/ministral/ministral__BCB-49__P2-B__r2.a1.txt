@@ -1,0 +1,30 @@
+```python
+from datetime import datetime
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Constants
+DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
+
+def task_func(timestamps):
+    if not timestamps:
+        raise ValueError("Input list of timestamps is empty.")
+
+    # Convert timestamps to datetime objects
+    datetime_objects = [datetime.fromtimestamp(ts).strftime(DATE_FORMAT) for ts in timestamps]
+
+    # Create DataFrame
+    df = pd.DataFrame({
+        'Timestamp': timestamps,
+        'Datetime': datetime_objects
+    })
+
+    # Convert 'Datetime' column to datetime objects for plotting
+    df['Datetime'] = pd.to_datetime(df['Datetime'], format=DATE_FORMAT)
+
+    # Create histogram
+    plt.figure(figsize=(10, 6))
+    ax = df['Datetime'].hist(bins=10, edgecolor='black')
+
+    return df, ax
+```

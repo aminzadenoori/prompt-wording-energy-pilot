@@ -1,0 +1,93 @@
+```python
+# Prepare data for validation
+if len(validation_data) == 2:
+    val_x, val_y = validation_data
+    val_sample_weight = None
+elif len(validation_data) == 3:
+    val_x, val_y, val_sample_weight = validation_data
+else:
+    raise ValueError('`validation_data` should be a tuple '
+                     '`(val_x, val_y, val_sample_weight)` '
+                     'or `(val_x, val_y)`. Found: ' +
+                     str(validation_data))
+val_x, val_y, val_sample_weights = model._standardize_user_data(
+    val_x, val_y, val_sample_weight)
+val_data = val_x + val_y + val_sample_weights
+if model.uses_learning_phase and not isinstance(K.learning_phase(),
+                                                int):
+    val_data += [0.]
+for cbk in callbacks:
+    cbk.validation_data = val_data
+```
+
+should be replaced with:
+
+```python
+# Prepare data for validation
+if len(validation_data) == 2:
+    val_x, val_y = validation_data
+    val_sample_weight = None
+elif len(validation_data) == 3:
+    val_x, val_y, val_sample_weight = validation_data
+else:
+    raise ValueError('`validation_data` should be a tuple '
+                     '`(val_x, val_y, val_sample_weight)` '
+                     'or `(val_x, val_y)`. Found: ' +
+                     str(validation_data))
+val_x, val_y, val_sample_weights = model._standardize_user_data(
+    val_x, val_y, val_sample_weight)
+val_data = val_x + val_y + val_sample_weights
+if model.uses_learning_phase and not isinstance(K.learning_phase(),
+                                                int):
+    val_data += [0.]
+for cbk in callbacks:
+    cbk.validation_data = val_data
+```
+
+However, the bug is in the following lines:
+
+```python
+if val_gen and workers > 0:
+    # Create an Enqueuer that can be reused
+    val_data = validation_data
+    if isinstance(val_data, Sequence):
+        val_enqueuer = OrderedEnqueuer(
+            val_data,
+            use_multiprocessing=use_multiprocessing)
+        validation_steps = validation_steps or len(val_data)
+    else:
+        val_enqueuer = GeneratorEnqueuer(
+            val_data,
+            use_multiprocessing=use_multiprocessing)
+    val_enqueuer.start(workers=workers,
+                       max_queue_size=max_queue_size)
+    val_enqueuer_gen = val_enqueuer.get()
+```
+
+The bug is that the `val_enqueuer` is not stopped when an exception occurs. This can cause the `val_enqueuer` to continue running even after the `try` block has finished executing, which can lead to unexpected behavior.
+
+Here is the corrected code:
+
+```python
+if val_gen and workers > 0:
+    # Create an Enqueuer that can be reused
+    val_data = validation_data
+    if isinstance(val_data, Sequence):
+        val_enqueuer = OrderedEnqueuer(
+            val_data,
+            use_multiprocessing=use_multiprocessing)
+        validation_steps = validation_steps or len(val_data)
+    else:
+        val_enqueuer = GeneratorEnqueuer(
+            val_data,
+            use_multiprocessing=use_multiprocessing)
+    try:
+        val_enqueuer.start(workers=workers,
+                           max_queue_size=max_queue_size)
+        val_enqueuer_gen = val_enqueuer.get()
+    except Exception as e:
+        val_enqueuer.stop()
+        raise e
+```
+
+This code will stop the `val_enqueuer` when an exception occurs, preventing unexpected behavior.

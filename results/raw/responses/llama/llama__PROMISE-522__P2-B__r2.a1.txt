@@ -1,0 +1,5 @@
+The requirement is: "When both players have positioned their 5 ships on their defensive grids the product shall define the status of each player for the first turn."
+
+This requirement is functional because it describes what the system must do (define the status of each player for the first turn) rather than how well it must work or what limits it must meet.
+
+Label: F

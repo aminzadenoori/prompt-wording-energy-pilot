@@ -1,0 +1,3 @@
+NF
+
+This requirement is non-functional because it specifies a condition under which a certain action (cancelling a clinical lab section) can be performed, rather than describing what the system must do.

@@ -1,0 +1,47 @@
+```python
+import collections
+import json
+import requests
+
+def task_func(user, API_URL = 'https://api.github.com/users/'):
+    """
+    Retrieves the names of the repositories of a specified GitHub user, 
+    sorted in ascending order by their creation date.
+
+    Args:
+        user (str): The GitHub username.
+        API_URL (str, optional): The base URL for the GitHub API. Defaults to 'https://api.github.com/users/'.
+
+    Returns:
+        list of str: A list of repository names, sorted by their creation dates from oldest to newest.
+    """
+
+    # Construct the full API URL by appending the user's username to the base URL
+    full_url = API_URL + user + '/repos'
+
+    # Send a GET request to the constructed API URL to retrieve the user's repositories
+    response = requests.get(full_url)
+
+    # Check if the request was successful (status code 200)
+    if response.status_code == 200:
+        # Parse the JSON response into a Python dictionary
+        data = json.loads(response.text)
+
+        # Use a list comprehension to extract the repository names and creation dates
+        # The creation date is extracted from the 'created_at' key in each repository's dictionary
+        repo_names_and_dates = [(repo['name'], repo['created_at']) for repo in data]
+
+        # Sort the list of repository names and creation dates based on the creation dates
+        # The sorted function returns a new list and does not modify the original list
+        sorted_repo_names_and_dates = sorted(repo_names_and_dates, key=lambda x: x[1])
+
+        # Use a list comprehension to extract the repository names from the sorted list
+        # The repository names are the first element of each tuple in the sorted list
+        sorted_repo_names = [repo[0] for repo in sorted_repo_names_and_dates]
+
+        # Return the sorted list of repository names
+        return sorted_repo_names
+    else:
+        # If the request was not successful, return an empty list
+        return []
+```

@@ -1,0 +1,49 @@
+```python
+import sqlite3
+import pandas as pd
+import os
+
+def task_func(db_name, table_name, csv_path="data.csv"):
+    """
+    Reads an SQLite3 table via pandas and exports it to a CSV file.
+
+    Args:
+        db_name (str): Path to the SQLite3 database file.
+        table_name (str): Name of the table to read from the database.
+        csv_path (str): Path where the CSV file will be saved. Defaults to "data.csv".
+
+    Returns:
+        str: Absolute path of the exported CSV file.
+
+    Raises:
+        FileNotFoundError: If the database file does not exist.
+        sqlite3.Error: If there is an error connecting to the database or querying the table.
+        pd.errors.EmptyDataError: If the table is empty.
+    """
+    try:
+        # Connect to the SQLite database
+        conn = sqlite3.connect(db_name)
+        cursor = conn.cursor()
+
+        # Read the table into a pandas DataFrame
+        df = pd.read_sql_query(f"SELECT * FROM {table_name}", conn)
+
+        # Ensure the output directory exists
+        os.makedirs(os.path.dirname(csv_path), exist_ok=True)
+
+        # Export to CSV
+        df.to_csv(csv_path, index=False)
+
+        # Return absolute path
+        return os.path.abspath(csv_path)
+
+    except FileNotFoundError as e:
+        raise FileNotFoundError(f"Database file not found: {db_name}") from e
+    except sqlite3.Error as e:
+        raise sqlite3.Error(f"Database error: {e}") from e
+    except pd.errors.EmptyDataError:
+        raise pd.errors.EmptyDataError(f"Table '{table_name}' is empty") from None
+    finally:
+        if 'conn' in locals():
+            conn.close()
+```

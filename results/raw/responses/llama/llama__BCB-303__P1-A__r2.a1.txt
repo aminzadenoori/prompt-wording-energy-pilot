@@ -1,0 +1,36 @@
+```python
+import pytz
+import numpy as np
+from dateutil.parser import parse
+import math
+
+MOON_PHASES_YEARS = np.array([1987, 1994, 2001, 2008, 2015, 2022])
+
+def task_func(date_str, from_tz, to_tz):
+    """
+    Calculate the moon phase by the date and time taking into account the lunar phase cycle of 7 years.
+
+    Args:
+        date_str (str): The date string in the format 'YYYY-MM-DD HH:MM:SS'.
+        from_tz (str): The time zone of the input date string.
+        to_tz (str): The time zone to convert the output date to.
+
+    Returns:
+        float: The moon phase between 0 and 1. A value of 0 indicates a new moon and a value of 1 indicates a full moon.
+    """
+
+    # Parse the input date string into a datetime object
+    date = parse(date_str)
+
+    # Convert the datetime object to the specified time zone
+    date = date.astimezone(pytz.timezone(from_tz))
+
+    # Calculate the number of days since the start of the lunar cycle
+    days_since_start = (date.year - MOON_PHASES_YEARS[0]) * 365 + (date.year - MOON_PHASES_YEARS[0]) // 4
+
+    # Calculate the moon phase
+    moon_phase = (days_since_start % 7) / 7
+
+    # Return the moon phase
+    return moon_phase
+```

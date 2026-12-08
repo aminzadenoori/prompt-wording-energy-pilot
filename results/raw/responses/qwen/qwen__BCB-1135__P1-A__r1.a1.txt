@@ -1,0 +1,50 @@
+```python
+import collections
+import json
+import requests
+
+def task_func(user, API_URL = 'https://api.github.com/users/'):
+    """
+    Retrieves the names of the repositories of a specified GitHub user, 
+    sorted in ascending order by their creation date.
+    
+    Parameters:
+    user (str): The GitHub username
+    API_URL (str): The base URL for the GitHub API
+    
+    Returns:
+    list of str: A list of repository names, sorted by their creation dates from oldest to newest.
+    
+    Raises:
+    requests.exceptions.RequestException: If there's an error with the HTTP request
+    ValueError: If the user doesn't exist or has no repositories
+    """
+    # Construct the full API URL for the user's repositories
+    repos_url = f"{API_URL}{user}/repos"
+    
+    try:
+        response = requests.get(repos_url)
+        response.raise_for_status()
+    except requests.exceptions.RequestException as e:
+        raise requests.exceptions.RequestException(f"Failed to fetch repositories: {str(e)}")
+    
+    repos_data = response.json()
+    
+    if not repos_data:
+        raise ValueError("User has no repositories or user doesn't exist")
+    
+    # Extract repository names and creation dates
+    repo_info = []
+    for repo in repos_data:
+        name = repo['name']
+        created_at = repo['created_at']
+        repo_info.append((name, created_at))
+    
+    # Sort by creation date (ascending)
+    repo_info.sort(key=lambda x: x[1])
+    
+    # Extract just the names in sorted order
+    sorted_repo_names = [repo_name for repo_name, _ in repo_info]
+    
+    return sorted_repo_names
+```

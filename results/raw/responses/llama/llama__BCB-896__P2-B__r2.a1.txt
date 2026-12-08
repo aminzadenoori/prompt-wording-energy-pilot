@@ -1,0 +1,33 @@
+```python
+from collections import Counter
+import random
+import itertools
+
+def task_func(length, count, seed=0):
+    """
+    Generate a number of random strings with a specified length from a fixed set of letters ('a', 'b', 'c', 'd', 'e'), 
+    and analyze the frequency of each letter in the generated strings.
+
+    Args:
+        length (int): The length of each string.
+        count (int): The number of strings to generate.
+        seed (int, optional): The seed for the random number generator. Defaults to 0.
+
+    Returns:
+        Counter: A collections.Counter object containing the frequency of each letter in the generated strings.
+    """
+    
+    # Set the seed for the random number generator to ensure reproducibility
+    random.seed(seed)
+    
+    # Define the set of letters to use
+    letters = 'abcde'
+    
+    # Generate the specified number of random strings
+    strings = [''.join(random.choice(letters) for _ in range(length)) for _ in range(count)]
+    
+    # Count the frequency of each letter in the generated strings
+    letter_counts = Counter(itertools.chain(*strings))
+    
+    return letter_counts
+```

@@ -1,0 +1,34 @@
+```python
+from datetime import datetime
+import pandas as pd
+import matplotlib.pyplot as plt
+# Constants
+DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
+
+def task_func(timestamps):
+    if not timestamps:
+        raise ValueError("Input list of timestamps is empty.")
+    
+    # Convert Unix timestamps to datetime objects
+    datetime_objs = [datetime.fromtimestamp(ts) for ts in timestamps]
+    
+    # Create DataFrame with 'Timestamp' and 'Datetime' columns
+    df = pd.DataFrame({
+        'Timestamp': timestamps,
+        'Datetime': datetime_objs
+    })
+    
+    # Convert Datetime column to string in DATE_FORMAT for consistent representation
+    df['Datetime'] = df['Datetime'].dt.strftime(DATE_FORMAT)
+    
+    # Create histogram of datetime objects (using the underlying numeric timestamp for binning)
+    # We use the original timestamps for histogram to represent distribution over time
+    fig, ax = plt.subplots()
+    ax.hist(timestamps, bins=10, edgecolor='black')
+    ax.set_title('Distribution of Timestamps')
+    ax.set_xlabel('Unix Timestamp')
+    ax.set_ylabel('Frequency')
+    
+    # Return DataFrame and Axes
+    return df, ax
+```

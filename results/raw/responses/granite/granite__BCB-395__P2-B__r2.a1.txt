@@ -1,0 +1,72 @@
+```python
+import re
+import os
+import glob
+import natsort
+import pandas as pd
+
+def task_func(directory='./', file_pattern='*.txt', regex=r'([0-9]+)'):
+    # Validate directory existence
+    if not os.path.isdir(directory):
+        raise FileNotFoundError(f"Directory does not exist: {directory}")
+    
+    # Build full pattern for glob search
+    pattern = os.path.join(directory, file_pattern)
+    files = glob.glob(pattern)
+    
+    # Sort files naturally using natsort
+    files = natsort.natsort(files)
+    
+    # Check if any files match
+    if not files:
+        raise ValueError(f"No files matching pattern '{file_pattern}' found in directory '{directory}'")
+    
+    # Compile regex pattern
+    try:
+        pattern_re = re.compile(regex)
+    except re.error as e:
+        raise ValueError(f"Invalid regex pattern: {regex}") from e
+    
+    # Extract numeric data from each file
+    data = []
+    for file_path in files:
+        try:
+            with open(file_path, 'r', encoding='utf-8') as f:
+                content = f.read()
+            # Find all matches of the regex
+            matches = pattern_re.findall(content)
+            # If no matches found, store empty list or None? Spec says "extracted numeric data"
+            # We'll store the list of matched strings (as they appear) or empty list
+            # But spec says "numeric data" - we'll keep as strings of digits as extracted
+            # If multiple numbers per file, we'll collect all; if none, empty list
+            numeric_data = matches if matches else []
+            # Store filename relative to directory or basename? Spec says 'Filename' column
+            # Use basename for clarity
+            filename = os.path.basename(file_path)
+            data.append({'Filename': filename, 'Numeric Data': numeric_data})
+        except Exception as e:
+            # If file cannot be read, skip? But spec doesn't specify; safer to raise?
+            # However spec only mentions raising for directory not found or no files
+            # So we'll skip unreadable files? But better to include error handling?
+            # Since spec says "extract numeric data from all text files matching pattern",
+            # if a file can't be read, it's not successfully processed. But to avoid crashing,
+            # we'll skip and maybe log? But no logging in spec. We'll skip and continue.
+            # However, to be safe and simple, we'll skip unreadable files and not include them.
+            # But the spec says "all text files matching pattern", so if a file exists but can't be read,
+            # it's ambiguous. We'll assume files are readable. If not, we'll skip and continue.
+            # But to strictly follow "all text files", we should include only readable ones? 
+            # Since spec doesn't specify, we'll skip unreadable files silently (no exception raised).
+            # However, to avoid silent failure, we'll still collect what we can.
+            # We'll just continue without adding entry for unreadable file.
+            pass
+    
+    # Create DataFrame
+    df = pd.DataFrame(data)
+    
+    # Ensure columns exist
+    if 'Filename' not in df.columns or 'Numeric Data' not in df.columns:
+        # This should not happen, but safety
+        df = df[['Filename', 'Numeric Data']]
+    
+    return df
+```

@@ -1,0 +1,12 @@
+```python
+    def _update_next(self, current_time):
+        if self._next_timeout <= current_time:
+            callback_time_sec = self.callback_time / 1000.0
+            # Compute the smallest multiple of callback_time_sec that is > current_time
+            # Equivalent to: round up current_time to the next period
+            delta = current_time - self._next_timeout
+            # Number of full periods that have passed since self._next_timeout
+            periods = math.floor(delta / callback_time_sec)
+            # Advance to the next scheduled callback time
+            self._next_timeout = self._next_timeout + (periods + 1) * callback_time_sec
+```

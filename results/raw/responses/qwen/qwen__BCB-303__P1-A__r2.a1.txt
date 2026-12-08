@@ -1,0 +1,67 @@
+```python
+import pytz
+import numpy as np
+from dateutil.parser import parse
+import math
+
+MOON_PHASES_YEARS = np.array([1987, 1994, 2001, 2008, 2015, 2022])
+
+def task_func(date_str, from_tz, to_tz):
+    """
+    Calculate the moon phase by date and time.
+    
+    Parameters:
+    date_str (str): Date string to parse
+    from_tz (str): Source timezone name (e.g., 'UTC', 'America/New_York')
+    to_tz (str): Target timezone name
+    
+    Returns:
+    float: Moon phase between 0 (new moon) and 1 (full moon)
+    
+    Raises:
+    ValueError: If date parsing fails or invalid timezone names are provided
+    """
+    try:
+        # Parse the input date string
+        dt = parse(date_str)
+        
+        # Convert to source timezone if naive datetime
+        if dt.tzinfo is None:
+            from_tz_obj = pytz.timezone(from_tz)
+            dt = from_tz.localize(dt)
+        
+        # Convert to target timezone
+        to_tz_obj = pytz.timezone(to_tz)
+        dt_target = dt.astimezone(to_tz_obj)
+        
+        # Get the date in target timezone
+        date_only = dt_target.date()
+        year = date_only.year
+        
+        # Find the closest reference year from MOON_PHASES_YEARS
+        if len(MOON_PHASES_YEARS) == 0:
+            raise ValueError("MOON_PHASES_YEARS array is empty")
+        
+        diff = np.abs(MOON_PHASES_YEARS - year)
+        closest_idx = np.argmin(diff)
+        reference_year = MOON_PHASES_YEARS[closest_idx]
+        
+        # Calculate days since reference year (January 1st)
+        days_since_ref = (date_only - date_only.replace(year=reference_year)).days
+        
+        # Lunar cycle is approximately 29.53 days
+        lunar_cycle_days = 29.53
+        
+        # Calculate position in lunar cycle
+        phase_position = days_since_ref % lunar_cycle_days
+        
+        # Normalize to 0-1 range where 0 = new moon, 0.5 = full moon
+        # New moon at day 0, Full moon at day ~14.765 (half of 29.53)
+        phase_value = phase_position / lunar_cycle_days
+        
+        # Ensure value is within [0, 1]
+        return float(np.clip(phase_value, 0.0, 1.0))
+        
+    except Exception as e:
+        raise ValueError(f"Error calculating moon phase: {str(e)}")
+```

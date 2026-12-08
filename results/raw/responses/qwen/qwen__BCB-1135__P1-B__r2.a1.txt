@@ -1,0 +1,72 @@
+```python
+import collections
+import json
+import requests
+
+def task_func(user, API_URL = 'https://api.github.com/users/'):
+    """
+    Retrieves the names of the repositories of a specified GitHub user, 
+    sorted in ascending order by their creation date.
+    
+    Parameters:
+    user (str): The GitHub username
+    API_URL (str): The base URL for the GitHub API
+    
+    Returns:
+    list of str: A list of repository names, sorted by their creation dates from oldest to newest.
+    
+    Raises:
+    requests.exceptions.RequestException: If there's an error with the HTTP request
+    ValueError: If the user is not found or has no repositories
+    """
+    # Construct the full API URL for the user
+    user_url = f"{API_URL}{user}"
+    
+    try:
+        response = requests.get(user_url)
+        response.raise_for_status()
+        
+        user_data = response.json()
+        
+        # Get repositories from the user data
+        repos_url = user_data.get('repos_url')
+        if not repos_url:
+            raise ValueError("User data does not contain repositories URL")
+        
+        # Fetch all repositories (GitHub API paginates results)
+        all_repos = []
+        page = 1
+        while True:
+            params = {'per_page': 100, 'page': page}
+            repo_response = requests.get(repos_url, params=params)
+            repo_response.raise_for_status()
+            
+            repos_data = repo_response.json()
+            if not repos_data:
+                break
+                
+            for repo in repos_data:
+                all_repos.append({
+                    'name': repo['name'],
+                    'created_at': repo['created_at']
+                })
+            
+            # Check if there are more pages
+            if len(repos_data) < 100:
+                break
+            page += 1
+        
+        if not all_repos:
+            raise ValueError("User has no repositories")
+        
+        # Sort by creation date (oldest first)
+        sorted_repos = sorted(all_repos, key=lambda x: x['created_at'])
+        
+        # Return just the names
+        return [repo['name'] for repo in sorted_repos]
+    
+    except requests.exceptions.RequestException as e:
+        raise requests.exceptions.RequestException(f"Error fetching data from GitHub API: {str(e)}")
+    except ValueError as e:
+        raise ValueError(str(e))
+```

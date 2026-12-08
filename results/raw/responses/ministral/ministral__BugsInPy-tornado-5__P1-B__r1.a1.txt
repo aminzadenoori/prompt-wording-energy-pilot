@@ -1,0 +1,9 @@
+```python
+    def _update_next(self, current_time):
+        if self._next_timeout <= current_time:
+            callback_time_sec = self.callback_time / 1000.0
+            self._next_timeout += (math.floor((current_time - self._next_timeout) /
+                                              callback_time_sec) + 1) * callback_time_sec
+            # Ensure we don't underflow (next timeout shouldn't go below current_time)
+            self._next_timeout = max(self._next_timeout, current_time)
+```

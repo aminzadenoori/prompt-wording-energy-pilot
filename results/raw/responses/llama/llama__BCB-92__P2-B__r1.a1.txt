@@ -1,0 +1,44 @@
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+from matplotlib.collections import PathCollection
+
+def task_func(data, n_clusters=3):
+    """
+    Perform K-means clustering on a dataset and generate a scatter plot visualizing the clusters and their centroids.
+
+    Args:
+        data (pd.DataFrame): The input dataset.
+        n_clusters (int, optional): The number of clusters. Defaults to 3.
+
+    Returns:
+        tuple: A tuple containing the cluster labels and the scatter plot axes.
+
+    Raises:
+        ValueError: If 'data' is not a pd.DataFrame.
+        ValueError: If 'n_clusters' is not an integer greater than 1.
+    """
+
+    # Check if data is a pd.DataFrame
+    if not isinstance(data, pd.DataFrame):
+        raise ValueError("Input 'data' must be a pd.DataFrame")
+
+    # Check if n_clusters is an integer greater than 1
+    if not isinstance(n_clusters, int) or n_clusters <= 1:
+        raise ValueError("Input 'n_clusters' must be an integer greater than 1")
+
+    # Perform K-means clustering
+    kmeans = KMeans(n_clusters=n_clusters)
+    cluster_labels = kmeans.fit_predict(data)
+
+    # Create a scatter plot of the clusters
+    plt.scatter(data.iloc[:, 0], data.iloc[:, 1], c=cluster_labels)
+
+    # Plot the centroids
+    centroids = kmeans.cluster_centers_
+    plt.scatter(centroids[:, 0], centroids[:, 1], marker='*', s=200, c='red')
+
+    # Return the cluster labels and the scatter plot axes
+    return cluster_labels, plt.gca()
+```

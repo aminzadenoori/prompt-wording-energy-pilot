@@ -1,0 +1,35 @@
+from collections import Counter
+import random
+import itertools
+
+def task_func(length, count, seed=0):
+    """
+    Generate `count` random strings, each of specified `length`,
+    using only letters from the set {'a', 'b', 'c', 'd', 'e'}.
+    Return a Counter object with the total frequency of each letter
+    across all generated strings.
+    """
+    letters = ['a', 'b', 'c', 'd', 'e']
+    
+    # Set seed for reproducibility
+    random.seed(seed)
+    
+    # Generate `count` strings, each of `length` characters
+    all_strings = []
+    for _ in range(count):
+        # Choose `length` letters randomly with replacement
+        s = ''.join(random.choice(letters) for _ in range(length))
+        all_strings.append(s)
+    
+    # Flatten all characters from all strings
+    all_chars = ''.join(all_strings)
+    
+    # Count frequency of each letter
+    counter = Counter(all_chars)
+    
+    return counter
+
+# Example usage (not part of the required output, but for clarity):
+# task_func(5, 3, seed=42)  # Would return a Counter with frequencies
+
+# Note: The function returns exactly a collections.Counter object as required.

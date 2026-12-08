@@ -1,0 +1,61 @@
+Here's the complete Python implementation that meets all the specified requirements:
+
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+from datetime import datetime
+
+def task_func(temperatures):
+    """
+    Plots daytime temperatures for New York over a given period.
+
+    Args:
+        temperatures: A pandas DataFrame with columns 'Date' (datetime) and 'Temperature (°C)' (numeric).
+                      Must contain at least one row of data.
+
+    Returns:
+        matplotlib.axes.Axes: The Axes object containing the temperature plot.
+
+    Raises:
+        ValueError: If the input DataFrame is not in the expected format or empty.
+    """
+    # Validate input DataFrame
+    if not isinstance(temperatures, pd.DataFrame):
+        raise ValueError("Input must be a pandas DataFrame")
+
+    if temperatures.empty:
+        raise ValueError("Input DataFrame cannot be empty")
+
+    required_columns = {'Date', 'Temperature (°C)'}
+    if not required_columns.issubset(temperatures.columns):
+        raise ValueError("DataFrame must contain 'Date' and 'Temperature (°C)' columns")
+
+    # Convert Date to datetime if not already
+    if not pd.api.types.is_datetime64_any_dtype(temperatures['Date']):
+        temperatures['Date'] = pd.to_datetime(temperatures['Date'])
+
+    # Create plot
+    fig, ax = plt.subplots(figsize=(10, 6))
+
+    # Plot with Arial font
+    plt.rcParams['font.family'] = 'Arial'
+
+    # Plot the data
+    ax.plot(temperatures['Date'], temperatures['Temperature (°C)'],
+            marker='o', linestyle='-', color='b', linewidth=2)
+
+    # Set labels and title
+    ax.set_xlabel('Date', fontsize=12)
+    ax.set_ylabel('Temperature (°C)', fontsize=12)
+    ax.set_title('Daily Temperatures in New York', fontsize=14, pad=20)
+
+    # Format x-axis to show dates properly
+    ax.xaxis.set_major_formatter(plt.matplotlib.dates.DateFormatter('%Y-%m-%d'))
+    ax.xaxis.set_major_locator(plt.matplotlib.dates.AutoDateLocator())
+    plt.xticks(rotation=45)
+
+    # Adjust layout to prevent label cutoff
+    plt.tight_layout()
+
+    return ax
+```

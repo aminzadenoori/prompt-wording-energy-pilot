@@ -1,0 +1,3 @@
+The requirement specifies a system's capacity to handle a certain number of users, which is a characteristic of the system's performance. This is a non-functional requirement, as it describes a quality attribute or constraint of the system, rather than a specific function it must perform.
+
+Label: NF

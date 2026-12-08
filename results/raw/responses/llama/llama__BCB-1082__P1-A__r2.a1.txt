@@ -1,0 +1,32 @@
+```python
+import pandas as pd
+from scipy.stats import pearsonr
+
+def task_func(data):
+    """
+    This function calculates the Pearson correlation coefficient between numerical scores and categorical grades.
+    
+    Parameters:
+    data (pd.DataFrame): A DataFrame containing numerical scores and categorical grades.
+    
+    Returns:
+    correlation (float): The Pearson correlation coefficient between the converted numerical scores and encoded grades.
+    """
+    
+    # Check if the input data frame has less than 2 rows
+    if len(data) < 2:
+        return float('nan')  # Return NaN if the input data frame has less than 2 rows
+    
+    # Convert scores from string format to floats
+    data['scores'] = pd.to_numeric(data['scores'])
+    
+    # Encode categorical grades into numerical values based on their rank order
+    grades = data['grades'].unique()
+    grades.sort()  # Sort the grades in ascending order
+    data['grades'] = data['grades'].map(lambda x: grades.index(x) + 1)  # Map each grade to its rank order
+    
+    # Compute the Pearson correlation coefficient between the numerical scores and the encoded grades
+    correlation, _ = pearsonr(data['scores'], data['grades'])
+    
+    return correlation
+```

@@ -1,0 +1,61 @@
+```python
+import pandas as pd
+import re
+import random
+
+def task_func(s: str, seed: int = 0) -> pd.DataFrame:
+    """
+    Generate a Pandas DataFrame of products with their ID, quantity, code, price, product, and description based on a specified string of product data.
+
+    Parameters:
+    s (str): A string of product data divided into segments by newlines. Each segment is further split into parts by whitespace: ID, quantity, code, price, and a product description.
+    seed (int): A random seed for reproducibility. Default is 0.
+
+    Returns:
+    pd.DataFrame: A DataFrame with columns: ['ID', 'Quantity', 'Code', 'Price', 'Product', 'Description'].
+    Quantity and Price are expected to be integers.
+    """
+    
+    # Set the random seed for reproducibility
+    random.seed(seed)
+    
+    # Split the input string into segments by newlines
+    segments = s.split('\n')
+    
+    # Initialize an empty list to store the product data
+    data = []
+    
+    # Initialize a dictionary to map product codes to product names
+    code_to_product = {}
+    
+    # Randomly sample product names from the list
+    product_names = ['Apple', 'Banana', 'Orange', 'Pear', 'Grape']
+    for code in set(re.findall(r'\w+', s)):
+        code_to_product[code] = random.choice(product_names)
+    
+    # Iterate over each segment
+    for segment in segments:
+        # Split the segment into parts by whitespace
+        parts = re.findall(r'\w+', segment)
+        
+        # Extract the product code
+        code = parts[2]
+        
+        # Get the product name from the code
+        product = code_to_product[code]
+        
+        # Extract the product description
+        description = ' '.join(parts[4:])
+        
+        # Extract the ID, quantity, and price
+        id, quantity, price = map(int, parts[:3])
+        
+        # Append the product data to the list
+        data.append([id, quantity, code, price, product, description])
+    
+    # Create a DataFrame from the product data
+    df = pd.DataFrame(data, columns=['ID', 'Quantity', 'Code', 'Price', 'Product', 'Description'])
+    
+    # Return the DataFrame
+    return df
+```

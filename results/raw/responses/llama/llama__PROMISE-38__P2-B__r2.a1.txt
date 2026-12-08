@@ -1,0 +1,3 @@
+NF
+
+Explanation: The requirement states that the product shall produce search results in an acceptable time, which implies a limit on how well it must work (i.e., how quickly it must produce results). This is a non-functional requirement because it describes a performance characteristic of the system.

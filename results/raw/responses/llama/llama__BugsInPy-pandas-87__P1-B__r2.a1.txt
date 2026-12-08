@@ -1,0 +1,19 @@
+```python
+if normalize is not False:
+    table = _normalize(
+        table, normalize=normalize, margins=margins, margins_name=margins_name
+    )
+    # Fix the bug: normalize over each row or column separately
+    if normalize in ['index', 'columns']:
+        if normalize == 'index':
+            table = table.div(table.sum(axis=1), axis=0)
+        else:
+            table = table.div(table.sum(axis=0), axis=1)
+    # Normalize over all values
+    elif normalize == 'all':
+        table = table.div(table.sum().sum())
+    # Normalize by 0 or 1
+    elif normalize in [0, 1]:
+        table = table.div(table.sum() * normalize)
+    return table
+```

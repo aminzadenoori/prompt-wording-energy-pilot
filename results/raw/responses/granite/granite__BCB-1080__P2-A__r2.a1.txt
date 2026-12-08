@@ -1,0 +1,30 @@
+```python
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+
+DATA = {
+    "Area_String": ["1,000", "2,000", "3,000", "4,000", "5,000"],
+    "Price": [100, 200, 300, 400, 500],
+}
+
+def task_func(area_string, data=DATA):
+    # Convert area strings to numeric (remove commas)
+    df = pd.DataFrame(data)
+    df["Area_Numeric"] = df["Area_String"].str.replace(",", "").astype(float)
+    
+    # Prepare features and target
+    X = df[["Area_Numeric"]].values
+    y = df["Price"].values
+    
+    # Train linear regression model
+    model = LinearRegression()
+    model.fit(X, y)
+    
+    # Convert input area_string to numeric
+    area_numeric = float(area_string.replace(",", ""))
+    
+    # Predict price
+    prediction = model.predict([[area_numeric]])[0]
+    
+    return float(prediction)
+```

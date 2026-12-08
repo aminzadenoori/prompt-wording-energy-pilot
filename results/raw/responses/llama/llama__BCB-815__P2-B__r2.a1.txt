@@ -1,0 +1,42 @@
+```python
+import pandas as pd
+import numpy as np
+
+def task_func(test_scores, student):
+    """
+    This function converts a dictionary of test results into a pandas DataFrame and 
+    calculates the average test score and the standard deviation for a particular student 
+    from this DataFrame.
+
+    Args:
+        test_scores (dict): A dictionary containing test scores.
+        student (int): The student for whom the average score and standard deviation are to be calculated.
+
+    Returns:
+        tuple: A numpy array containing the average score and the standard deviation for the student, 
+               and the converted dictionary as a pandas DataFrame.
+    """
+
+    # Convert the dictionary into a pandas DataFrame
+    df = pd.DataFrame(test_scores)
+
+    # Check if the student is present in the DataFrame
+    if student not in df['Student'].values:
+        raise ValueError("Student is not present in the test_scores dataframe")
+
+    # Filter the DataFrame for the given student
+    student_df = df[df['Student'] == student]
+
+    # Calculate the average score for the student
+    avg_score = student_df['Score'].mean()
+
+    # Calculate the standard deviation of the scores for the student
+    std_dev = student_df['Score'].std()
+
+    # Return the average score, standard deviation, and the DataFrame
+    return np.array([avg_score, std_dev]), student_df
+
+# Test the function
+scores = {'Student': [1, 2, 1, 1], 'Score': [10, 1, 1, 1]}
+print(task_func(scores, 1))
+```

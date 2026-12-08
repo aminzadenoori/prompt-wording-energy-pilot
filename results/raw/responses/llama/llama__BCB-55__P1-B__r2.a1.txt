@@ -1,0 +1,52 @@
+```python
+import re
+import pandas as pd
+from nltk.corpus import stopwords
+import nltk
+nltk.download('stopwords')
+
+STOPWORDS = ["Those", "are", "the", "words", "to", "ignore"]
+
+def task_func(text):
+    """
+    This function splits the input text into multiple sentences, counts the number of words in each sentence 
+    excluding the stopwords, and returns a pandas Series with the sentence as the index and the word count as the value.
+
+    Parameters:
+    text (str): The input text to be processed.
+
+    Returns:
+    pandas.core.series.Series: A pandas Series with each sentence and its number of words that are not in STOPWORDS.
+    """
+
+    # Convert the text to lowercase to ensure the word count is case-insensitive
+    text = text.lower()
+
+    # Use regular expression to split the text into sentences
+    sentences = re.split(r'[.!?]\s*', text)
+
+    # Filter out empty sentences
+    sentences = [sentence for sentence in sentences if sentence]
+
+    # Initialize an empty dictionary to store the word count for each sentence
+    word_count_dict = {}
+
+    # Iterate over each sentence
+    for i, sentence in enumerate(sentences, start=1):
+        # Tokenize the sentence into words
+        words = nltk.word_tokenize(sentence)
+
+        # Filter out stopwords
+        words = [word for word in words if word not in STOPWORDS]
+
+        # Count the number of words in the sentence
+        word_count = len(words)
+
+        # Store the word count in the dictionary
+        word_count_dict[f'Sentence {i}'] = word_count
+
+    # Convert the dictionary to a pandas Series
+    series = pd.Series(word_count_dict)
+
+    return series
+```

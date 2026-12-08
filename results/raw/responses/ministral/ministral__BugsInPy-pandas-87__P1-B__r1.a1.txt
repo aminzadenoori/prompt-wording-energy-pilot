@@ -1,0 +1,43 @@
+```python
+    # Correct the data dictionary construction to properly handle multi-level indexing
+    # and ensure all combinations are represented
+    from itertools import product
+    from pandas import MultiIndex
+
+    # Create all possible combinations of index and columns
+    all_combinations = list(product(*[x if isinstance(x, (ABCSeries, ABCDataFrame)) else x for x in index + columns]))
+
+    # Create a DataFrame with all combinations
+    df = DataFrame(
+        [[0] * len(colnames) for _ in range(len(rownames))],
+        index=MultiIndex.from_tuples(rownames, names=[f"{prefix}_0" for prefix in ["row"]*len(rownames)]),
+        columns=MultiIndex.from_tuples(colnames, names=[f"{prefix}_0" for prefix in ["col"]*len(colnames)])
+    )
+
+    # If values are provided, replace the dummy values
+    if values is not None:
+        # Create a mapping from (index, columns) to values
+        value_map = {}
+        for i, (idx_vals, col_vals) in enumerate(zip(index, columns)):
+            if isinstance(idx_vals, ABCSeries):
+                idx_vals = idx_vals.values
+            if isinstance(col_vals, ABCSeries):
+                col_vals = col_vals.values
+
+            for idx_val, col_val in zip(idx_vals, col_vals):
+                key = (idx_val, col_val)
+                value_map[key] = values[i] if isinstance(values, (list, tuple)) else values
+
+        # Fill the DataFrame with actual values
+        for (idx, col), val in value_map.items():
+            if idx in rownames and col in colnames:
+                df.loc[(idx,), (col,)] = val
+
+    # If no values provided, we'll use the dummy values approach
+    if values is None:
+        df["__dummy__"] = 0
+        kwargs = {"aggfunc": len, "fill_value": 0}
+    else:
+        df["__dummy__"] = df.sum(axis=1)  # Use the actual values we've populated
+        kwargs = {"aggfunc": aggfunc}
+```

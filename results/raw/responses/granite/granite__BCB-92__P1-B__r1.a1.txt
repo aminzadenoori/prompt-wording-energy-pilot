@@ -1,0 +1,48 @@
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+from matplotlib.collections import PathCollection
+
+def task_func(data, n_clusters=3):
+    # Validate data is a pandas DataFrame
+    if not isinstance(data, pd.DataFrame):
+        raise ValueError("'data' is not a pd.DataFrame.")
+    
+    # Validate n_clusters is an integer greater than 1
+    if not isinstance(n_clusters, int) or n_clusters <= 1:
+        raise ValueError("'n_clusters' is not an integer greater than 1.")
+    
+    # Extract features (all columns) for clustering
+    X = data.values
+    
+    # Perform K-means clustering
+    kmeans = KMeans(n_clusters=n_clusters, random_state=42, n_init='auto')
+    labels = kmeans.fit_predict(X)
+    
+    # Get centroids
+    centroids = kmeans.cluster_centers_
+    
+    # Create scatter plot
+    fig, ax = plt.subplots(figsize=(8, 6))
+    
+    # Scatter plot of data points colored by cluster
+    scatter = ax.scatter(X[:, 0], X[:, 1], c=labels, cmap='viridis', alpha=0.7, s=30)
+    
+    # Plot centroids
+    centroid_x = centroids[:, 0]
+    centroid_y = centroids[:, 1]
+    ax.scatter(centroid_x, centroid_y, c='red', marker='x', s=100, linewidths=2, label='Centroids')
+    
+    # Add labels and title
+    ax.set_xlabel('Feature 1')
+    ax.set_ylabel('Feature 2')
+    ax.set_title('K-means Clustering with Centroids')
+    ax.legend()
+    
+    # Adjust layout
+    plt.tight_layout()
+    
+    # Return cluster labels and the Axes object
+    return labels.astype(int), ax
+```

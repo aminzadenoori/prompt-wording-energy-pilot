@@ -1,0 +1,35 @@
+\begin{table*}[t]
+\centering\scriptsize
+\caption{Reference checks: start/end, individual vs block (per call), CV and invalid readings}
+\label{tab:table3_reference}
+\begin{tabular}{lllllllllllllllll}
+\toprule
+model\_key & session\_id & boundary & mode & n\_attempts & n\_valid & n\_invalid\_reading & energy\_j\_mean & energy\_j\_median & energy\_j\_sd & cv\_pct & duration\_s\_mean & inter\_call\_gap\_s\_median & nvml\_gpu\_j\_mean & block\_total\_j & end\_vs\_start\_median\_pct & block\_vs\_individual\_mean\_pct \\
+\midrule
+granite & granite-20261208T150600-8b88ab & end & bigcodebench individual & 5 & 5 & 0 & 1315.137 & 1316.180 & 28.982 & 2.204 & 2.567 & 9.115 & 1110.427 &  & 3.473 &  \\
+granite & granite-20261208T150600-8b88ab & end & promise individual & 5 & 5 & 0 & 80.318 & 59.279 & 32.979 & 41.060 & 0.429 & 9.564 & 44.650 &  & -23.754 &  \\
+granite & granite-20261208T150600-8b88ab & start & bigcodebench individual & 5 & 5 & 0 & 1291.825 & 1272.008 & 55.055 & 4.262 & 2.615 & 9.089 & 1083.804 &  &  &  \\
+granite & granite-20261208T150600-8b88ab & start & promise individual & 5 & 5 & 0 & 70.800 & 77.748 & 10.383 & 14.666 & 0.365 & 8.940 & 40.669 &  &  &  \\
+llama & llama-20261208T100320-19b265 & end & bigcodebench individual & 5 & 5 & 0 & 962.034 & 957.417 & 20.933 & 2.176 & 2.066 & 8.597 & 807.482 &  & -0.544 &  \\
+llama & llama-20261208T100320-19b265 & end & promise individual & 5 & 5 & 0 & 142.647 & 141.453 & 21.354 & 14.970 & 0.617 & 8.601 & 92.867 &  & 10.652 &  \\
+llama & llama-20261208T100320-19b265 & start & bigcodebench individual & 5 & 5 & 0 & 961.756 & 962.655 & 17.263 & 1.795 & 2.121 & 8.588 & 793.405 &  &  &  \\
+llama & llama-20261208T100320-19b265 & start & promise individual & 5 & 5 & 0 & 125.497 & 127.836 & 25.563 & 20.369 & 0.580 & 8.519 & 78.845 &  &  &  \\
+ministral & ministral-20261208T122207-67a082 & end & bigcodebench individual & 5 & 5 & 0 & 761.454 & 755.055 & 23.189 & 3.045 & 1.746 & 10.548 & 626.936 &  & 1.074 &  \\
+ministral & ministral-20261208T122207-67a082 & end & promise individual & 5 & 5 & 0 & 83.769 & 82.911 & 21.259 & 25.378 & 0.400 & 10.417 & 50.649 &  & 28.864 &  \\
+ministral & ministral-20261208T122207-67a082 & start & bigcodebench individual & 5 & 5 & 0 & 762.280 & 747.035 & 41.874 & 5.493 & 1.840 & 10.165 & 616.155 &  &  &  \\
+ministral & ministral-20261208T122207-67a082 & start & promise individual & 5 & 5 & 0 & 68.248 & 64.340 & 10.387 & 15.220 & 0.366 & 10.216 & 38.392 &  &  &  \\
+qwen & qwen-20261208T071250-1ac9eb & end & bigcodebench individual & 5 & 5 & 0 & 1220.832 & 1214.890 & 21.784 & 1.784 & 2.983 & 9.633 & 984.141 &  & 0.730 &  \\
+qwen & qwen-20261208T071250-1ac9eb & end & promise individual & 5 & 5 & 0 & 130.622 & 146.152 & 37.574 & 28.766 & 0.702 & 9.623 & 74.174 &  & -1.758 &  \\
+qwen & qwen-20261208T071250-1ac9eb & start & bigcodebench individual & 5 & 5 & 0 & 1205.943 & 1206.092 & 17.127 & 1.420 & 2.952 & 10.264 & 971.441 &  &  &  \\
+qwen & qwen-20261208T071250-1ac9eb & start & promise individual & 5 & 5 & 0 & 144.483 & 148.767 & 23.013 & 15.928 & 0.821 & 10.332 & 78.209 &  &  &  \\
+granite & granite-20261208T150600-8b88ab & end & promise block of 5 (per call) & 1 & 1 & 0 & 21.255 &  &  &  & 0.099 &  &  & 106.275 &  & -73.536 \\
+granite & granite-20261208T150600-8b88ab & start & promise block of 5 (per call) & 1 & 1 & 0 & 17.530 &  &  &  & 0.079 &  &  & 87.651 &  & -75.240 \\
+llama & llama-20261208T100320-19b265 & end & promise block of 5 (per call) & 1 & 1 & 0 & 79.412 &  &  &  & 0.233 &  &  & 397.058 &  & -44.330 \\
+llama & llama-20261208T100320-19b265 & start & promise block of 5 (per call) & 1 & 1 & 0 & 75.391 &  &  &  & 0.186 &  &  & 376.953 &  & -39.926 \\
+ministral & ministral-20261208T122207-67a082 & end & promise block of 5 (per call) & 1 & 1 & 0 & 18.527 &  &  &  & 0.082 &  &  & 92.637 &  & -77.883 \\
+ministral & ministral-20261208T122207-67a082 & start & promise block of 5 (per call) & 1 & 1 & 0 & 20.512 &  &  &  & 0.092 &  &  & 102.559 &  & -69.945 \\
+qwen & qwen-20261208T071250-1ac9eb & end & promise block of 5 (per call) & 1 & 1 & 0 & 39.129 &  &  &  & 0.203 &  &  & 195.646 &  & -70.044 \\
+qwen & qwen-20261208T071250-1ac9eb & start & promise block of 5 (per call) & 1 & 1 & 0 & 39.427 &  &  &  & 0.190 &  &  & 197.135 &  & -72.712 \\
+\bottomrule
+\end{tabular}
+\end{table*}

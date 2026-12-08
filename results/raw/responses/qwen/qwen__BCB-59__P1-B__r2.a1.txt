@@ -1,0 +1,47 @@
+```python
+import wikipedia
+from wordcloud import WordCloud
+import matplotlib.pyplot as plt
+import re
+
+def task_func(page_title):
+    """
+    Creates a word cloud from the text of a Wikipedia page.
+    
+    Parameters:
+    page_title (str): The title of the Wikipedia page to fetch and analyze.
+    
+    Returns:
+    matplotlib.axes.Axes: The Axes object of the plotted data. 
+                          None if there is no wikipedia page with the given title.
+    """
+    try:
+        # Fetch content from Wikipedia
+        page = wikipedia.page(page_title, auto_suggest=False)
+        text = page.content
+        
+        # Clean the text: remove URLs, special characters, and extra whitespace
+        clean_text = re.sub(r'http\S+|www\S+|https\S+', '', text, flags=re.MULTILINE)
+        clean_text = re.sub(r'[^a-zA-Z\s]', ' ', clean_text)
+        clean_text = ' '.join(clean_text.split())
+        
+        # Generate word cloud
+        wc = WordCloud(width=800, height=400, background_color='white').generate(clean_text)
+        
+        # Create plot
+        fig, ax = plt.subplots()
+        ax.imshow(wc, interpolation='bilinear')
+        ax.axis('off')  # Hide axes
+        
+        return ax
+    
+    except wikipedia.exceptions.PageError:
+        # No page found with the given title
+        return None
+    except wikipedia.exceptions.DisambiguationError as e:
+        # Ambiguous title
+        return None
+    except Exception:
+        # Any other unexpected error
+        return None
+```

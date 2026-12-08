@@ -1,0 +1,3 @@
+NF
+
+This requirement describes a specific capability or function of the system, which is to retrieve a map showing property locations for a specified area. It does not describe a quality characteristic or constraint, such as performance, security, or usability.

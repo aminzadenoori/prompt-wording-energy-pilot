@@ -1,0 +1,3 @@
+The requirement "The product shall assign the organizers contact information to each meeting they create" specifies a specific action or behavior that the system should perform, which is a characteristic of a functional requirement.
+
+Therefore, the label is: F

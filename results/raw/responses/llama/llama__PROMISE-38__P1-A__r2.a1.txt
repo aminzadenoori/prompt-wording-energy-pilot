@@ -1,0 +1,3 @@
+The requirement "The product shall produce search results in an acceptable time" specifies a quality attribute or constraint, which is related to the performance of the system. Therefore, it is a non-functional requirement.
+
+Label: NF

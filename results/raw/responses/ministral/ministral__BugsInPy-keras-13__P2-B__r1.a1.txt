@@ -1,0 +1,75 @@
+```python
+                if steps_done >= steps_per_epoch and do_validation:
+                    if val_gen:
+                        val_outs = model.evaluate_generator(
+                            val_enqueuer_gen,
+                            validation_steps,
+                            workers=0)
+                    else:
+                        # No need for try/except because
+                        # data has already been validated.
+                        val_outs = model.evaluate(
+                            val_x, val_y,
+                            batch_size=batch_size,
+                            sample_weight=val_sample_weights,
+                            verbose=0)
+                    val_outs = to_list(val_outs)
+                    # Same labels assumed.
+                    for l, o in zip(out_labels, val_outs):
+                        epoch_logs['val_' + l] = o
+                        # Reset epoch_logs for next validation if needed
+                        if 'val_' + l in epoch_logs and epoch_logs['val_' + l] is not None:
+                            pass  # Keep the value
+                        else:
+                            epoch_logs['val_' + l] = o
+``` is not the fix - here's the actual issue and fix:
+
+The main bug is in the validation logic where `val_x`, `val_y`, and `val_sample_weights` are only defined in the `else` branch (when not using generators), but then used in the validation step without proper initialization when using generators. Here's the corrected version:
+
+```python
+        if do_validation:
+            if val_gen and workers > 0:
+                # Create an Enqueuer that can be reused
+                val_data = validation_data
+                if isinstance(val_data, Sequence):
+                    val_enqueuer = OrderedEnqueuer(
+                        val_data,
+                        use_multiprocessing=use_multiprocessing)
+                    validation_steps = validation_steps or len(val_data)
+                else:
+                    val_enqueuer = GeneratorEnqueuer(
+                        val_data,
+                        use_multiprocessing=use_multiprocessing)
+                val_enqueuer.start(workers=workers,
+                                   max_queue_size=max_queue_size)
+                val_enqueuer_gen = val_enqueuer.get()
+                val_x, val_y, val_sample_weights = None, None, None  # Initialize for generator case
+            elif val_gen:
+                val_data = validation_data
+                if isinstance(val_data, Sequence):
+                    val_enqueuer_gen = iter_sequence_infinite(generator)
+                else:
+                    val_enqueuer_gen = val_data
+                val_x, val_y, val_sample_weights = None, None, None  # Initialize for generator case
+            else:
+                # Prepare data for validation
+                if len(validation_data) == 2:
+                    val_x, val_y = validation_data
+                    val_sample_weight = None
+                elif len(validation_data) == 3:
+                    val_x, val_y, val_sample_weight = validation_data
+                else:
+                    raise ValueError('`validation_data` should be a tuple '
+                                     '`(val_x, val_y, val_sample_weight)` '
+                                     'or `(val_x, val_y)`. Found: ' +
+                                     str(validation_data))
+                val_x, val_y, val_sample_weights = model._standardize_user_data(
+                    val_x, val_y, val_sample_weight)
+                if model.uses_learning_phase and not isinstance(K.learning_phase(),
+                                                                int):
+                    val_data = val_x + val_y + val_sample_weights + [0.]
+                else:
+                    val_data = val_x + val_y + val_sample_weights
+                for cbk in callbacks:
+                    cbk.validation_data = val_data
+```

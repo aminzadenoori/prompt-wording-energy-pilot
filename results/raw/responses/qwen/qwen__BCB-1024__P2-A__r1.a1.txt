@@ -1,0 +1,55 @@
+```python
+import numpy as np
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Constants
+PLOT_TITLE = "Value Distribution"
+
+def task_func(data_dict):
+    """
+    Processes a dictionary of numerical data to create a pandas DataFrame, removes None values,
+    and generates a histogram of the data values using seaborn.
+    
+    Parameters:
+    data_dict (dict): Dictionary containing numerical data
+    
+    Returns:
+    tuple: (DataFrame, Axes or None)
+        - DataFrame: A pandas DataFrame created from the input dictionary, excluding None values.
+        - Axes or None: A seaborn histogram plot object if the DataFrame contains variable data;
+          None if the DataFrame is empty or if all values are identical.
+    """
+    # Create DataFrame and remove rows with None values
+    df = pd.DataFrame(data_dict)
+    df = df.dropna()
+    
+    # Check if DataFrame is empty
+    if df.empty:
+        return df, None
+    
+    # Flatten the DataFrame to get all numerical values
+    values = df.values.flatten()
+    
+    # Check if all values are identical (no variability)
+    if len(np.unique(values)) == 1:
+        return df, None
+    
+    # Calculate min and max values
+    min_val = np.min(values)
+    max_val = np.max(values)
+    
+    # Dynamically calculate number of bins
+    n_bins = min(11, max(2, len(values) // 2))
+    
+    # Create evenly spaced bin edges
+    bin_edges = np.linspace(min_val, max_val, n_bins + 1)
+    
+    # Create the plot
+    fig, ax = plt.subplots()
+    sns.histplot(values, bins=bin_edges, kde=False, ax=ax)
+    ax.set_title(PLOT_TITLE)
+    
+    return df, ax
+```

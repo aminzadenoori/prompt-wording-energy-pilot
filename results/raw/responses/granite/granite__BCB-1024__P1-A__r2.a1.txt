@@ -1,0 +1,66 @@
+```python
+import numpy as np
+import pandas as pd
+import seaborn as sns
+# Constants
+PLOT_TITLE = "Value Distribution"
+
+def task_func(data_dict):
+    # Create DataFrame from the dictionary
+    df = pd.DataFrame([data_dict]) if isinstance(data_dict, dict) else pd.DataFrame(data_dict)
+    # If input is a dict with one row, convert properly; otherwise handle as list of dicts or dict of series
+    # Simpler: directly create DataFrame from dict assuming it's a single row dict or dict of values
+    # Clarify: data_dict is a dictionary of numerical data (likely one row), so:
+    df = pd.DataFrame([data_dict]) if not isinstance(data_dict, pd.DataFrame) else data_dict
+    # But spec says "dictionary of numerical data", so assume dict like {'a': 1, 'b': 2, ...}
+    # So create DataFrame with one row:
+    if isinstance(data_dict, dict):
+        df = pd.DataFrame([data_dict])
+    else:
+        df = pd.DataFrame(data_dict)
+    
+    # Remove None values (drop rows where any value is None)
+    df_clean = df.dropna()
+    
+    # If DataFrame is empty after cleaning, return df_clean and None
+    if df_clean.empty:
+        return df_clean, None
+    
+    # Extract the numerical values (all columns should be numeric; drop non-numeric if any, but spec says numerical)
+    # Get all values from the cleaned DataFrame
+    values = df_clean.values.flatten()
+    
+    # Check if all values are the same (no variability)
+    if np.all(values == values[0]):
+        return df_clean, None
+    
+    # Calculate min and max
+    min_val = np.min(values)
+    max_val = np.max(values)
+    
+    # Dynamically calculate number of bins: min(11, floor(n/2)), but at least 2
+    n = len(values)
+    num_bins = min(11, max(2, n // 2))  # n//2 is floor division; ensure at least 2
+    
+    # Create histogram using seaborn with KDE off
+    # Use the cleaned DataFrame's values; seaborn histplot works on data
+    # We'll plot the values from the DataFrame (all columns combined? spec says "data values", likely all numeric values)
+    # Since it's a single row typically, but could be multiple rows, we plot all values in the DataFrame
+    # Use histplot on the flattened values or on the DataFrame column-wise? Spec says "data values", so all values
+    # Use sns.histplot(data=df_clean, x='all', bins=num_bins) is not direct; better to pass data and use x='all' not possible
+    # Instead, pass the values via data=df_clean and use x='all' not valid; simpler: use sns.histplot(data=df_clean, x=None) no
+    # Correct: use sns.histplot(data=df_clean, x='value') but no single column. Instead, extract all values and plot with histplot using data=df_clean and specify x as a column? 
+    # Better: use plt.hist or sns.histplot with data=df_clean and x='all' not possible. Simpler: use sns.histplot(data=df_clean, x='index') no.
+    # Actually, seaborn histplot can take data and x as a column name; but if we want all values, we can use df_clean.values.flatten() and use plt.hist or sns.histplot with data=None and x=values
+    # But spec says "using seaborn", so use sns.histplot
+    # Option: sns.histplot(values, bins=num_bins, kde=False)
+    # Yes, that works: sns.histplot(x=values, bins=num_bins, kde=False) but x expects a 1d array or column
+    # Correct call: sns.histplot(data=df_clean, x='all') no; use sns.histplot(x=values, bins=num_bins, kde=False)
+    # Since values is 1d, use:
+    ax = sns.histplot(x=values, bins=num_bins, kde=False, color='steelblue', edgecolor='black')
+    
+    # Set title
+    ax.set_title(PLOT_TITLE)
+    
+    return df_clean, ax
+```

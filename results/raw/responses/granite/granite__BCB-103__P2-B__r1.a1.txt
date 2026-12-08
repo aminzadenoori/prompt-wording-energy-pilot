@@ -1,0 +1,79 @@
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+def task_func(temperatures):
+    # Validate input: must be a non-empty pandas DataFrame with expected columns
+    if not isinstance(temperatures, pd.DataFrame):
+        raise ValueError("Input must be a pandas DataFrame")
+    if temperatures.empty:
+        raise ValueError("DataFrame is empty")
+    
+    # Expected format: must have a datetime index or a 'Date' column, and a 'Temperature' column (or similar)
+    # We'll check for common column names or index type
+    if 'Date' in temperatures.columns or temperatures.index.name == 'Date':
+        # Use Date column or index as datetime
+        if 'Date' in temperatures.columns:
+            # Ensure Date column is datetime
+            try:
+                temperatures['Date'] = pd.to_datetime(temperatures['Date'])
+            except Exception:
+                raise ValueError("Date column must be convertible to datetime")
+            # Set Date as index for plotting
+            df = temperatures.set_index('Date')
+        else:
+            # Assume index is Date and is datetime
+            try:
+                temperatures.index = pd.to_datetime(temperatures.index)
+            except Exception:
+                raise ValueError("Index must be convertible to datetime")
+            df = temperatures
+    else:
+        # Try to infer if index is datetime
+        try:
+            temperatures.index = pd.to_datetime(temperatures.index)
+            df = temperatures
+        except Exception:
+            raise ValueError("DataFrame must have a datetime index or a 'Date' column")
+    
+    # Check for temperature column
+    temp_cols = [col for col in df.columns if 'temp' in col.lower() or 'temperature' in col.lower()]
+    if not temp_cols:
+        # Look for common temperature column names
+        if 'Temperature' in df.columns:
+            temp_cols = ['Temperature']
+        elif 'temp' in df.columns[0].lower():  # fallback if only one column
+            temp_cols = [df.columns[0]]
+        else:
+            raise ValueError("DataFrame must contain a temperature column (e.g., 'Temperature' or 'temp')")
+    
+    # Use the first matching temperature column
+    temp_col = temp_cols[0] if temp_cols else 'Temperature'
+    if temp_col not in df.columns:
+        raise ValueError(f"Temperature column '{temp_col}' not found in DataFrame")
+    
+    # Extract temperature series
+    temp_series = df[temp_col]
+    
+    # Check if temperature series is numeric
+    if not pd.api.types.is_numeric_dtype(temp_series):
+        raise ValueError("Temperature column must contain numeric values")
+    
+    # Plot using Arial font
+    plt.rcParams['font.family'] = 'Arial'
+    
+    # Create plot
+    ax = plt.gca()
+    ax.plot(df.index, temp_series, marker='o', linestyle='-', color='steelblue')
+    
+    # Set labels and title
+    ax.set_xlabel('Date', fontsize=10)
+    ax.set_ylabel('Temperature (°C)', fontsize=10)
+    ax.set_title('Daily Temperatures in New York', fontsize=12, fontfamily='Arial')
+    
+    # Format x-axis as dates
+    plt.gcf().autofmt_xdate()  # Auto-rotate date labels
+    
+    # Return the Axes object
+    return ax
+```

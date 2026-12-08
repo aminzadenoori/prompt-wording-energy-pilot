@@ -1,0 +1,29 @@
+```python
+import re
+import pandas as pd
+STOPWORDS = ["Those", "are", "the", "words", "to", "ignore"]
+
+def task_func(text):
+    # Split text into sentences using period, exclamation, or question mark as delimiters
+    # Keep the delimiter with the sentence for proper punctuation handling
+    sentences = re.split(r'(?<=[.!?])\s+', text.strip())
+    
+    # Filter out empty sentences
+    sentences = [s.strip() for s in sentences if s.strip()]
+    
+    # Build dictionary: key = "Sentence i", value = word count excluding stopwords
+    word_counts = {}
+    for idx, sent in enumerate(sentences, 1):
+        # Split sentence into words (alphanumeric + apostrophe handling)
+        words = re.findall(r"\b\w+(?:'\w+)?\b", sent.lower())
+        # Count words not in STOPWORDS (case-insensitive match)
+        count = sum(1 for w in words if w not in [sw.lower() for sw in STOPWORDS])
+        # Only include non-empty counts (i.e., at least one non-stopword word)
+        if count > 0:
+            key = f"Sentence {idx}"
+            word_counts[key] = count
+    
+    # Create pandas Series from the dictionary
+    series = pd.Series(word_counts)
+    return series
+```

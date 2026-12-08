@@ -1,0 +1,20 @@
+```python
+async def get(self, path: str, include_body: bool = True) -> None:
+    # ... (rest of the code remains the same)
+
+    if start is not None and end is not None:
+        content_length = end - start
+    elif end is not None:
+        content_length = end
+    elif start is not None:
+        content_length = size - start
+    else:
+        content_length = size
+
+    # Fix: Ensure content_length is an integer
+    content_length = int(content_length)
+
+    self.set_header("Content-Length", content_length)
+
+    # ... (rest of the code remains the same)
+```

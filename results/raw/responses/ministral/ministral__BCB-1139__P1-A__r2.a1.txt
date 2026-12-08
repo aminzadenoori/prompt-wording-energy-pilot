@@ -1,0 +1,36 @@
+```python
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+import numpy as np
+
+def task_func(data):
+    # Convert data to DataFrame if it isn't already
+    if not isinstance(data, pd.DataFrame):
+        data = pd.DataFrame(data)
+
+    # Ensure required columns exist
+    if 'Hours' not in data.columns or 'Scores' not in data.columns:
+        raise ValueError("Data must contain 'Hours' and 'Scores' columns")
+
+    # Split data into features (X) and target (y)
+    X = data[['Hours']]
+    y = data['Scores']
+
+    # Split data into training and test sets with random_state=42 and test_size=0.2
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, random_state=42, test_size=0.2
+    )
+
+    # Create and train the linear regression model
+    model = LinearRegression()
+    model.fit(X_train, y_train)
+
+    # Make predictions on the test set
+    y_pred = model.predict(X_test)
+
+    # Calculate Mean Squared Error
+    mse = np.mean((y_test - y_pred) ** 2)
+
+    return float(mse)
+```

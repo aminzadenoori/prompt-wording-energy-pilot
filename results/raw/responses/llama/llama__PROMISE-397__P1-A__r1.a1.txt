@@ -1,0 +1,3 @@
+The requirement "The website will use standard Internet conventions when interacting with the user" specifies how the system should behave in terms of user interaction, which is a characteristic of the system's functionality.
+
+Therefore, the label is: F

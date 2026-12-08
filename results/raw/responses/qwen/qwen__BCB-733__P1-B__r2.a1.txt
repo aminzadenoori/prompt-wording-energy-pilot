@@ -1,0 +1,64 @@
+```python
+import re
+import string
+
+def task_func(content):
+    """
+    Count the non-stop words in a sentence without the last word.
+    
+    Parameters:
+        content (str): The input sentence.
+        
+    Returns:
+        int: The count of non-stopwords excluding the last word.
+        
+    Raises:
+        TypeError: If content is not a string.
+        ValueError: If content is empty or contains only whitespace.
+    """
+    
+    if not isinstance(content, str):
+        raise TypeError("Input content must be a string.")
+    
+    stripped_content = content.strip()
+    if not stripped_content:
+        raise ValueError("Input content cannot be empty or contain only whitespace.")
+    
+    # Split the sentence into words
+    words = re.findall(r'\b\w+\b', stripped_content)
+    
+    if len(words) == 0:
+        raise ValueError("No valid words found in the input.")
+    
+    # Exclude the last word
+    words_to_check = words[:-1]
+    
+    # Define common stopwords (case-insensitive)
+    stopwords = {
+        'i', 'me', 'my', 'myself', 'we', 'our', 'ours', 'ourselves', 
+        'you', 'your', 'yours', 'yourself', 'yourselves', 'he', 'him', 
+        'his', 'himself', 'she', 'her', 'hers', 'herself', 'it', 'its', 
+        'itself', 'they', 'them', 'their', 'theirs', 'themselves', 
+        'what', 'which', 'who', 'whom', 'this', 'that', 'these', 'those', 
+        'am', 'is', 'are', 'was', 'were', 'be', 'been', 'being', 
+        'have', 'has', 'had', 'having', 'do', 'does', 'did', 'doing', 
+        'a', 'an', 'the', 'and', 'but', 'if', 'or', 'because', 'as', 
+        'until', 'while', 'of', 'at', 'by', 'for', 'with', 'about', 
+        'against', 'between', 'into', 'through', 'during', 'before', 
+        'after', 'above', 'below', 'to', 'from', 'up', 'down', 'in', 
+        'out', 'on', 'off', 'over', 'under', 'again', 'further', 
+        'then', 'once', 'here', 'there', 'when', 'where', 'why', 'how',
+        'all', 'any', 'both', 'each', 'few', 'more', 'most', 'other',
+        'some', 'such', 'no', 'nor', 'not', 'only', 'own', 'same',
+        'so', 'than', 'too', 'very', 's', 't', 'can', 'will', 'just',
+        'don', 'should', 'now'
+    }
+    
+    # Count non-stopwords
+    count = 0
+    for word in words_to_check:
+        if word.lower() not in stopwords:
+            count += 1
+            
+    return count
+```

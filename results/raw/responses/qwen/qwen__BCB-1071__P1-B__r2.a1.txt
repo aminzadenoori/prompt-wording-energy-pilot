@@ -1,0 +1,64 @@
+```python
+import matplotlib.pyplot as plt
+from itertools import cycle
+import numpy as np
+from random import shuffle
+
+COLORS = ["b", "g", "r", "c", "m", "y", "k"]
+
+def task_func(list_of_lists):
+    """
+    Plots a series of lines for each list in `list_of_lists`. Each line is plotted with 
+    shuffled y-values and sequential x-values starting from 1. The function shuffles the 
+    y-values of each inner list before plotting. Each line is plotted with a different 
+    color from a predetermined set of colors. The function cycles through these colors 
+    for each inner list.
+    
+    Parameters:
+    list_of_lists (list of lists): Input data where each inner list contains y-values to be plotted.
+    
+    Returns:
+    tuple: A tuple containing the figure and axes objects of the plotted graph.
+    
+    Raises:
+    ValueError: If any inner list is not a list or if any element in an inner list is not numeric.
+    """
+    # Validate input
+    if not isinstance(list_of_lists, list):
+        raise ValueError("Input must be a list.")
+    
+    color_cycle = cycle(COLORS)
+    fig, ax = plt.subplots()
+    
+    for y_list in list_of_lists:
+        if not isinstance(y_list, list):
+            raise ValueError("Each element in the input list must be a list.")
+        
+        # Skip empty lists
+        if len(y_list) == 0:
+            continue
+        
+        # Validate numeric elements
+        for item in y_list:
+            if not isinstance(item, (int, float, np.number)):
+                raise ValueError("All elements in inner lists must be numeric.")
+        
+        # Shuffle y-values
+        shuffle(y_list)
+        
+        # Create sequential x-values starting from 1
+        x_values = list(range(1, len(y_list) + 1))
+        
+        # Get next color from cycle
+        color = next(color_cycle)
+        
+        # Plot the line
+        ax.plot(x_values, y_list, color=color, label=f'Line {len(list_of_lists)}')
+    
+    ax.set_xlabel('X values')
+    ax.set_ylabel('Y values')
+    ax.set_title('Shuffled Y-values Plots')
+    ax.legend()
+    
+    return fig, ax
+```

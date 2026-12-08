@@ -1,0 +1,37 @@
+```python
+from collections import Counter
+import random
+import itertools
+
+def task_func(length, count, seed=0):
+    """
+    Generates a specified number of random strings with a given length from a fixed set of letters,
+    and returns the frequency of each letter across all generated strings.
+    
+    Parameters:
+    length (int): Length of each random string to generate.
+    count (int): Number of random strings to generate.
+    seed (int): Random seed for reproducibility.
+    
+    Returns:
+    Counter: A Counter object containing the frequency of each letter in the generated strings.
+    
+    Raises:
+    ValueError: If length or count is not a positive integer.
+    """
+    if not isinstance(length, int) or length <= 0:
+        raise ValueError("Length must be a positive integer.")
+    if not isinstance(count, int) or count <= 0:
+        raise ValueError("Count must be a positive integer.")
+    
+    random.seed(seed)
+    letters = ['a', 'b', 'c', 'd', 'e']
+    
+    # Generate all strings and flatten them into a single list of characters
+    all_chars = []
+    for _ in range(count):
+        string = ''.join(random.choice(letters) for _ in range(length))
+        all_chars.extend(string)
+    
+    return Counter(all_chars)
+```

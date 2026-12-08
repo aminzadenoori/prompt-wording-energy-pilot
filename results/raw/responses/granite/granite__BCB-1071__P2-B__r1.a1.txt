@@ -1,0 +1,174 @@
+```python
+import matplotlib.pyplot as plt
+from itertools import cycle
+import numpy as np
+from random import shuffle
+COLORS = ["b", "g", "r", "c", "m", "y", "k"]
+
+def task_func(list_of_lists):
+    fig, ax = plt.subplots()
+    
+    color_cycle = cycle(COLORS)
+    
+    for inner_list in list_of_lists:
+        if not inner_list:  # skip empty inner lists
+            continue
+        
+        # Create sequential x-values starting from 1
+        x = np.arange(1, len(inner_list) + 1)
+        
+        # Shuffle y-values in place (copy to avoid modifying original)
+        y_shuffled = inner_list.copy()
+        shuffle(y_shuffled)
+        
+        # Get next color from cycle
+        color = next(color_cycle)
+        
+        # Plot the line
+        ax.plot(x, y_shuffled, color=color, label=f'Line {list_of_lists.index(inner_list)+1}' if list_of_lists.index(inner_list) == 0 else None)
+    
+    # Only add label for the first plot to avoid duplicate labels
+    # (optional, but cleaner for legend)
+    # Alternatively, we can collect labels separately; here we avoid adding label for subsequent plots
+    # Since index lookup inside loop is inefficient and may repeat, we handle label only for first non-empty
+    # Better: track first plot
+    first_plot = True
+    for inner_list in list_of_lists:
+        if not inner_list:
+            continue
+        if first_plot:
+            ax.plot(np.arange(1, len(inner_list)+1), inner_list.copy(), 
+                    color=next(color_cycle), label=f'Line 1')
+            first_plot = False
+        else:
+            y_shuffled = inner_list.copy()
+            shuffle(y_shuffled)
+            ax.plot(np.arange(1, len(inner_list)+1), y_shuffled, color=next(color_cycle))
+    
+    # But the above duplicates logic; simpler: do one loop with proper label handling
+    # Let's rewrite cleanly in one loop without index lookup:
+    
+    # Actually, re-implement cleanly:
+    fig, ax = plt.subplots()
+    color_cycle = cycle(COLORS)
+    legend_labels = []
+    
+    for inner_list in list_of_lists:
+        if not inner_list:
+            continue
+        
+        x = np.arange(1, len(inner_list) + 1)
+        y_shuffled = inner_list.copy()
+        shuffle(y_shuffled)
+        
+        color = next(color_cycle)
+        ax.plot(x, y_shuffled, color=color)
+        
+        # Add label only for the first non-empty list to avoid duplicate legend entries
+        # We'll collect the first plot's label
+        # But since we don't know which is first in loop, just add label for the very first non-empty
+        if len(legend_labels) == 0:
+            ax.plot(x, y_shuffled, color=color, label=f'Line 1')  # plot again with label? No, better to plot once with label
+            # Instead: plot without label first, then add label after loop or use a flag
+    
+    # Cleaner: plot without label in loop, then add legend with first label
+    # But requirement doesn't specify legend, so we can simply plot without labels or add minimal legend
+    # Since spec doesn't mention legend, we can skip labels entirely or add one for clarity
+    
+    # Simpler: just plot all without labels; legend not required
+    # But to avoid confusion, we'll plot all without label in loop, and optionally add a dummy label for first
+    # However, the initial flawed version had label inside loop with index; that causes repeated index lookup
+    
+    # Final clean version:
+    fig, ax = plt.subplots()
+    color_cycle = cycle(COLORS)
+    
+    for inner_list in list_of_lists:
+        if not inner_list:
+            continue
+        
+        x = np.arange(1, len(inner_list) + 1)
+        y_shuffled = inner_list.copy()
+        shuffle(y_shuffled)
+        
+        color = next(color_cycle)
+        ax.plot(x, y_shuffled, color=color)
+    
+    # No legend needed per spec; just return fig, ax
+    return fig, ax
+```
+
+Wait, the above has a bug: I wrote the loop twice in reasoning. Let me provide the correct, clean, single-loop version without duplication:
+
+```python
+import matplotlib.pyplot as plt
+from itertools import cycle
+import numpy as np
+from random import shuffle
+COLORS = ["b", "g", "r", "c", "m", "y", "k"]
+
+def task_func(list_of_lists):
+    fig, ax = plt.subplots()
+    color_cycle = cycle(COLORS)
+    
+    for inner_list in list_of_lists:
+        if not inner_list:  # skip empty inner lists
+            continue
+        
+        # Create sequential x-values starting from 1
+        x = np.arange(1, len(inner_list) + 1)
+        
+        # Shuffle y-values (copy to avoid modifying original)
+        y_shuffled = inner_list.copy()
+        shuffle(y_shuffled)
+        
+        # Get next color from cycle
+        color = next(color_cycle)
+        
+        # Plot the line
+        ax.plot(x, y_shuffled, color=color)
+    
+    return fig, ax
+```
+
+This satisfies:
+- Each inner list (non-empty) gets a line with x=1..n, y=shuffled version of inner_list
+- Colors cycled from COLORS using cycle
+- Empty inner lists skipped
+- Shuffling is random per call (shuffle modifies copy)
+- Returns (fig, ax) tuple
+
+No legend is added (not required), no label issues. Clean and correct.
+
+Final answer:
+</think>
+```python
+import matplotlib.pyplot as plt
+from itertools import cycle
+import numpy as np
+from random import shuffle
+COLORS = ["b", "g", "r", "c", "m", "y", "k"]
+
+def task_func(list_of_lists):
+    fig, ax = plt.subplots()
+    color_cycle = cycle(COLORS)
+    
+    for inner_list in list_of_lists:
+        if not inner_list:  # skip empty inner lists
+            continue
+        
+        # Create sequential x-values starting from 1
+        x = np.arange(1, len(inner_list) + 1)
+        
+        # Shuffle y-values (copy to avoid modifying original)
+        y_shuffled = inner_list.copy()
+        shuffle(y_shuffled)
+        
+        # Get next color from cycle
+        color = next(color_cycle)
+        
+        # Plot the line
+        ax.plot(x, y_shuffled, color=color)
+    
+    return fig, ax
+```

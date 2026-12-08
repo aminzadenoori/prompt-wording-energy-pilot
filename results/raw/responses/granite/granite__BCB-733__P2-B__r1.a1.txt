@@ -1,0 +1,40 @@
+```python
+import re
+import string
+
+def task_func(content):
+    # Define a simple set of common English stop words
+    stop_words = {
+        'a', 'an', 'the', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of',
+        'with', 'by', 'is', 'are', 'was', 'were', 'be', 'been', 'being', 'have',
+        'has', 'had', 'having', 'do', 'does', 'did', 'doing', 'i', 'you', 'he',
+        'she', 'it', 'we', 'they', 'me', 'him', 'her', 'us', 'them', 'my', 'your',
+        'his', 'its', 'our', 'their', 'mine', 'yours', 'hers', 'ours', 'theirs',
+        'no', 'not', 'only', 'very', 'just', 'so', 'also', 'then', 'when', 'where',
+        'why', 'how', 'all', 'any', 'both', 'each', 'few', 'more', 'most', 'other',
+        'some', 'such', 'only', 'own', 'same', 'too', 'above', 'below', 'between',
+        'through', 'during', 'before', 'after', 'above', 'below', 'inside', 'outside',
+        'over', 'under', 'again', 'further', 'once', 'here', 'there', 'up', 'down',
+        'in', 'out', 'on', 'off', 'over', 'under', 'again', 'still', 'already', 'yet',
+        'still', 'already', 'ever', 'never', 'often', 'rarely', 'always', 'sometimes'
+    }
+    
+    # Remove punctuation and split into words
+    # Keep words as lowercase for consistent matching
+    words = re.findall(r'\b\w+\b', content.lower())
+    
+    # Exclude the last word from consideration
+    if not words:
+        return 0
+    
+    # Consider all words except the last one
+    words_except_last = words[:-1]
+    
+    # Count non-stopwords among those
+    count = 0
+    for word in words_except_last:
+        if word not in stop_words:
+            count += 1
+    
+    return count
+```

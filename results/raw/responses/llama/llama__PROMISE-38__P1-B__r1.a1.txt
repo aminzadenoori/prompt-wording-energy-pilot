@@ -1,0 +1,3 @@
+NF
+
+Explanation: The requirement is stating a performance constraint (acceptable time) rather than a functional requirement (what the system must do).

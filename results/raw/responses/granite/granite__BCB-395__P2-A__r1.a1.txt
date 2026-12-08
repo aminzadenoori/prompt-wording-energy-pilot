@@ -1,0 +1,51 @@
+```python
+import re
+import os
+import glob
+import natsort
+import pandas as pd
+
+def task_func(directory='./', file_pattern='*.txt', regex=r'([0-9]+)'):
+    # Validate directory existence
+    if not os.path.isdir(directory):
+        raise FileNotFoundError(f"Directory does not exist: {directory}")
+    
+    # Build full pattern for glob search
+    pattern = os.path.join(directory, file_pattern)
+    files = glob.glob(pattern)
+    
+    # Sort files naturally using natsort
+    files = natsort.natsort(files)
+    
+    # Check if any files match the pattern
+    if not files:
+        raise ValueError(f"No files matching pattern '{file_pattern}' found in directory '{directory}'")
+    
+    # Compile regex pattern for numeric extraction
+    try:
+        compiled_regex = re.compile(regex)
+    except re.error as e:
+        raise ValueError(f"Invalid regex pattern: {regex}. Error: {e}")
+    
+    # Extract numeric data from each file
+    results = []
+    for file_path in files:
+        try:
+            with open(file_path, 'r', encoding='utf-8') as f:
+                content = f.read()
+            # Find all matches of the regex
+            matches = compiled_regex.findall(content)
+            # Join matches as string (if multiple numbers) or take first if empty
+            numeric_data = ''.join(matches) if matches else ''
+            # Store filename (relative to directory or basename) and numeric data
+            # Use basename for cleaner output
+            filename = os.path.basename(file_path)
+            results.append((filename, numeric_data))
+        except Exception as e:
+            # Re-raise any file reading errors as they indicate data issues (not pattern matching)
+            raise FileNotFoundError(f"Error reading file {file_path}: {e}")
+    
+    # Create DataFrame
+    df = pd.DataFrame(results, columns=['Filename', 'Numeric Data'])
+    return df
+```

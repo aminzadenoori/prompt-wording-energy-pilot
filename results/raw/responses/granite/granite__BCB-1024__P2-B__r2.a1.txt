@@ -1,0 +1,117 @@
+```python
+import numpy as np
+import pandas as pd
+import seaborn as sns
+# Constants
+PLOT_TITLE = "Value Distribution"
+
+def task_func(data_dict):
+    # Create DataFrame from the dictionary
+    df = pd.DataFrame([data_dict])  # Assumes data_dict is a single-row dict of values
+    # Alternatively, if data_dict is meant to be a dict of column names to values (e.g., {'x': [1,2,None]}),
+    # but spec says "dictionary of numerical data", and typical usage in such tasks is a dict of values for one column.
+    # However, to be safe and consistent: the spec says "create a pandas DataFrame from the input dictionary",
+    # and "removes None values". So we interpret data_dict as a dict mapping column names to lists/arrays or single values?
+    # But the simplest and most common interpretation in such tasks is that data_dict is a dict of values for one variable (e.g., {'a': 1, 'b': 2, ...}),
+    # but that would create a single-row DataFrame. However, the spec says "numerical data" (plural), so likely a dict of lists or a single dict of values for multiple points.
+    # Clarification from spec: "Processes a dictionary of numerical data" — typically in pandas, you'd pass a dict of lists for columns.
+    # But the function signature is task_func(data_dict), and we need to create a DataFrame.
+    # Example: data_dict = {'x': [1, 2, None, 3]} -> df = pd.DataFrame(data_dict)
+    # So we do: df = pd.DataFrame(data_dict)
+    df = pd.DataFrame(data_dict)
+    
+    # Remove None values: pandas treats None as NaN, but to be explicit, replace None with NaN and dropna
+    df = df.replace(None, np.nan).dropna()
+    
+    # If DataFrame is empty after dropping None, return df and None
+    if df.empty:
+        return df, None
+    
+    # Get the data (all non-null values in the DataFrame; typically we take the first column if multiple, but spec says "data values", so flatten? 
+    # However, the histogram is of "the data values", and if multiple columns, it's ambiguous. 
+    # But the spec says "the range of the data", and "data points", so likely one variable. 
+    # Since the input is a dictionary of numerical data (could be multiple columns), but the histogram is for the data, we assume we take all numeric values in the DataFrame? 
+    # But the spec says "the data values", and "number of data points", so probably one column. 
+    # However, the safest and most common in such tasks is that the dictionary represents one variable (e.g., {'values': [1,2,3]}), but the dict might have multiple keys.
+    # But the function should work for any dict of numerical data (columns). The histogram should be of the data — if multiple columns, it's unclear. 
+    # Re-read: "generates a histogram of the data values" — singular "the data", so likely one column. But the spec doesn't specify which column.
+    # However, the typical interpretation in such utility functions is that the dictionary represents a single set of values (e.g., {'x': [1,2,3]}), and we take the values from the first column or the only column.
+    # But to avoid ambiguity, and since the spec says "the range of the data", we take all non-null values in the DataFrame (i.e., flatten), but that would mix columns.
+    # But the problem says "numerical data" (plural) and "data points", so it's natural to have one variable. 
+    # Given the ambiguity, and the fact that the example in the note says "Calculates the minimum and maximum values in the DataFrame", we take the minimum and maximum over all values in the DataFrame (i.e., the entire data).
+    # However, for a histogram of "the data", it's standard to plot one variable. But the spec doesn't specify a column, so we'll take the first column that has data (or all data if multiple columns? but histogram of multiple columns doesn't make sense).
+    # Clarification from note: "Creates evenly spaced bin edges between the minimum and maximum values." — "the minimum and maximum values" of the data, so we need a 1D array of data.
+    # Therefore, we extract the first non-empty column (or the only column) after droppingna. Since df might have multiple columns, but the histogram is for the data, we'll take the values of the first column that is not all NaN (but after dropna, all columns should have no NaN, but might be empty if all rows were dropped for that column? no, dropna drops rows, so all remaining rows have no NaN in any column).
+    # Actually, after df.dropna(), the DataFrame has no NaN, so we can take the first column's values.
+    # But if the DataFrame has multiple columns, plotting a histogram of all values (flattened) might not be intended. However, the spec says "the data values", and doesn't specify column, so we'll take the first column's values.
+    # Alternatively, the dict might be intended as a single-value dict (e.g., {'a': 1, 'b': 2} for one row), but then it's one data point per column. 
+    # Given the typical use in such tasks (e.g., "process a dictionary of numerical data" meaning a dict of lists for features), but histogram of the data usually refers to one feature, the safest is to take the first column.
+    # However, the spec says "the range of the data", and "number of data points", so we'll use the values of the first column (since it's the most straightforward).
+    # But to be precise: after dropna, if the DataFrame has multiple columns, we need to pick one. The problem doesn't specify, so we pick the first column.
+    # Let col = df.columns[0]
+    col = df.columns[0]
+    data = df[col].values  # 1D array of numbers
+    
+    # Check if all values are the same (no variability)
+    if np.allclose(data, data[0], equal_nan=False):  # equal_nan=False because no NaN left
+        # all values identical
+        return df, None
+    
+    # Calculate number of bins: min(11, floor(n/2)), but with minimum 2
+    n = len(data)
+    num_bins = min(11, max(2, n // 2))  # n//2 is floor division; min(11, max(2, n//2)) ensures at least 2 and at most 11
+    # Note: spec says "half the number of data points", so n/2, but bins should be integer, so floor(n/2) is typical. 
+    # Example: n=3 -> n/2=1.5, floor=1, but min bins=2, so use max(2, floor(n/2))? but spec says "minimum of 11 and half the number of data points, with a minimum of 2 bins".
+    # So: bins = min(11, n/2) but then ceil? no, "half the number of data points" — typically in histograms, bins are integer, and common rule is ~n/10 or n/√n, but here it's min(11, n/2) with min 2.
+    # To be precise: "the number of bins is set to the minimum of 11 and half the number of data points, with a minimum of 2 bins".
+    # So: candidate = n / 2.0, then bins = min(11, candidate), but bins must be integer? the spec says "number of bins", which is integer.
+    # Usually, bin count is integer. So we take floor or round? The spec says "half the number of data points", so if n=3, half=1.5, and min(11,1.5)=1.5, but bins must be integer -> likely floor or ceil? 
+    # However, the note says: "Dynamically sets the number of bins for the histogram based on the number of data points, with a minimum of 2 and a maximum of 11 bins."
+    # And "Create evenly spaced bin edges", so bins must be integer.
+    # Common practice: use integer bin count. The spec says "half the number of data points", so we can use floor(n/2) but then min(2, floor(n/2)) might be <2 for n<4.
+    # Example: n=3 -> floor(3/2)=1, but min bins=2, so use 2.
+    # n=4 -> floor(4/2)=2, min(11,2)=2 -> ok.
+    # n=5 -> floor(5/2)=2, min(11,2)=2 -> but 5/2=2.5, min(11,2.5)=2.5 -> but we need integer, so floor(n/2)=2 is safe and matches "half" approximately.
+    # However, the spec says "half the number of data points", not "floor(half)", but in implementation, bin count is integer, so we take integer part (floor) or round? 
+    # The note says: "the number of bins is set to the minimum of 11 and half the number of data points", which suggests using the real number half, but then taking min with 11 and then rounding? 
+    # But typically, bin count is integer, so we interpret as: bins = min(11, max(2, floor(n/2))) or bins = min(11, max(2, round(n/2)))? 
+    # The spec says "with a minimum of 2 bins", so we enforce min 2.
+    # Let's use: bins = min(11, max(2, n // 2))  # n//2 is floor division, integer
+    # Because n//2 for n=3 is 1, but max(2,1)=2 -> correct.
+    # n=1: n//2=0, max(2,0)=2 -> but n=1, after dropna, if n=1, then all values same (trivially), so we would have returned None earlier. So n>=2 when we get to bin calculation (since if n=1, all same -> no plot).
+    # So n>=2 when we check variability (if n=1, all same -> no plot), so n//2 for n=2 is 1, max(2,1)=2 -> bins=2 (min(11,2)=2), which is fine.
+    # n=2: bins = min(11, max(2,1)) = min(11,2)=2.
+    # n=3: max(2,1)=2 -> bins=2.
+    # n=4: max(2,2)=2 -> bins=2? but 4/2=2, so 2 bins is fine.
+    # n=5: max(2,2)=2 -> bins=2 (since 5//2=2), but 5/2=2.5, min(11,2.5)=2.5 -> but we use integer 2, which is acceptable.
+    # n=6: 6//2=3, max(2,3)=3 -> bins=3.
+    # n=20: 20//2=10, max(2,10)=10, min(11,10)=10.
+    # n=22: 22//2=11, min(11,11)=11.
+    # n=23: 23//2=11, min(11,11)=11 (since 23/2=11.5, min(11,11.5)=11), so 11 bins.
+    # This matches "minimum of 11 and half the number of data points" (using floor for half) and min 2.
+    # So we use: num_bins = min(11, max(2, n // 2))
+    
+    # But note: n//2 for even n is n/2, for odd n is (n-1)/2, which is floor(n/2). This is standard for "half" in integer bin count.
+    num_bins = min(11, max(2, n // 2))
+    
+    # Calculate min and max of the data
+    data_min = float(data.min())
+    data_max = float(data.max())
+    
+    # Create histogram using seaborn, KDE off, with bins=num_bins, and title PLOT_TITLE
+    # Use plt.figure() or rely on seaborn's default; but we need to return the axes object.
+    # We'll create a figure and axes, or use sns.histplot with return_kde=False (default) and get the axes.
+    # sns.histplot returns the axes object.
+    # Set title via plt.title or ax.set_title? The spec says "Sets the plot title to the predefined constant PLOT_TITLE".
+    # We'll use ax.set_title(PLOT_TITLE) after creating the plot, or set title in histplot via label? But histplot doesn't have title parameter, so use ax.
+    # Steps:
+    #   ax = sns.histplot(data=data, bins=num_bins, kde=False)
+    #   ax.set_title(PLOT_TITLE)
+    # But note: data should be passed as the 1D array or the column? sns.histplot can take data as a 1D array or DataFrame column.
+    # We'll pass data (the 1D array) or df[col]. 
+    # Using data=data (the array) is fine.
+    ax = sns.histplot(data=data, bins=num_bins, kde=False)
+    ax.set_title(PLOT_TITLE)
+    
+    return df, ax
+```

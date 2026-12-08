@@ -1,0 +1,74 @@
+```python
+import re
+import os
+import glob
+import natsort
+import pandas as pd
+
+def task_func(directory='./', file_pattern='*.txt', regex=r'([0-9]+)'):
+    """
+    Extract numeric data from all text files matching a given pattern in a directory 
+    and compile it into a Pandas DataFrame.
+    
+    Parameters:
+    directory (str): Path to the directory containing the text files.
+    file_pattern (str): Pattern to match filenames (e.g., '*.txt').
+    regex (str): Regular expression pattern to extract numeric data from file contents.
+    
+    Returns:
+    pd.DataFrame: A DataFrame with two columns: 'Filename' and 'Numeric Data'.
+    
+    Raises:
+    FileNotFoundError: If the specified directory does not exist.
+    ValueError: If no files matching the pattern are found.
+    """
+    # Check if directory exists
+    if not os.path.exists(directory):
+        raise FileNotFoundError(f"The directory {directory} does not exist.")
+    
+    # Get all matching files
+    full_pattern = os.path.join(directory, file_pattern)
+    matching_files = glob.glob(full_pattern)
+    
+    if not matching_files:
+        raise ValueError("No files matching the pattern were found.")
+    
+    # Sort filenames naturally
+    sorted_files = natsort.natsorted(matching_files)
+    
+    data = []
+    
+    for file_path in sorted_files:
+        filename = os.path.basename(file_path)
+        try:
+            with open(file_path, 'r', encoding='utf-8') as f:
+                content = f.read()
+            
+            # Extract numeric data using regex
+            matches = re.findall(regex, content)
+            
+            # Convert matches to integers or floats if possible
+            numeric_data = []
+            for match in matches:
+                try:
+                    num = int(match)
+                    numeric_data.append(num)
+                except ValueError:
+                    try:
+                        num = float(match)
+                        numeric_data.append(num)
+                    except ValueError:
+                        # If conversion fails, keep as string
+                        numeric_data.append(match)
+            
+            data.append({
+                'Filename': filename,
+                'Numeric Data': numeric_data
+            })
+        except Exception as e:
+            raise RuntimeError(f"Error reading file {filename}: {str(e)}")
+    
+    # Create DataFrame
+    df = pd.DataFrame(data)
+    return df
+```

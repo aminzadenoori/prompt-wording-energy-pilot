@@ -1,0 +1,33 @@
+```python
+from collections import Counter
+import itertools
+import string
+
+def task_func(word: str) -> dict:
+    """
+    This function generates a dictionary containing all possible two-letter combinations 
+    of the lowercase English alphabets and their frequency in the given word.
+
+    Args:
+        word (str): The input word.
+
+    Returns:
+        dict: A dictionary with keys as two-letter alphabet combinations and values as their counts in the word.
+    """
+
+    # Convert the word to lowercase to ensure the function is case-insensitive
+    word = word.lower()
+
+    # Generate all possible two-letter combinations of the lowercase English alphabets
+    two_letter_combinations = [''.join(p) for p in itertools.product(string.ascii_lowercase, repeat=2)]
+
+    # Use the Counter class from the collections module to count the frequency of each combination in the word
+    combination_counts = Counter(''.join(p) for p in zip(word, word[1:]))
+
+    # Update the combination_counts dictionary with the combinations that are not in the word
+    for combination in two_letter_combinations:
+        if combination not in combination_counts:
+            combination_counts[combination] = 0
+
+    return dict(combination_counts)
+```

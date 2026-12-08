@@ -1,0 +1,72 @@
+```python
+import xml.etree.ElementTree as ET
+import csv
+import os
+
+def task_func(xml_content, output_csv_path):
+    """
+    Parses XML content from a string and converts it into a CSV format.
+    
+    Parameters:
+    xml_content (str): A well-formed XML string.
+    output_csv_path (str): The file path where the CSV will be written.
+    
+    Raises:
+    ET.ParseError: If the input XML content is malformed.
+    IOError: If there is an issue writing to the specified CSV file path.
+    
+    Returns:
+    None
+    """
+    try:
+        root = ET.fromstring(xml_content)
+    except ET.ParseError as e:
+        raise ET.ParseError(f"XML parsing error: {e}") from e
+    
+    # Extract all unique tag names to use as CSV headers
+    namespaces = {}
+    for elem in root.iter():
+        if '}' in elem.tag:
+            prefix, local_name = elem.tag.split('}', 1)
+            namespace_uri = prefix + '}'
+            if namespace_uri not in namespaces:
+                namespaces[namespace_uri] = None
+    
+    # Get all unique tags (including namespaced ones) for headers
+    all_tags = set()
+    for elem in root.iter():
+        all_tags.add(elem.tag)
+    
+    headers = sorted(all_tags)
+    
+    try:
+        with open(output_csv_path, 'w', newline='', encoding='utf-8') as csvfile:
+            writer = csv.writer(csvfile)
+            
+            # Write header row
+            writer.writerow(headers)
+            
+            # Write data rows
+            for elem in root.iter():
+                row = []
+                for tag in headers:
+                    if elem.tag == tag:
+                        row.append(elem.text if elem.text is not None else '')
+                    elif '}' in tag and '}' in elem.tag:
+                        # Handle namespaced tags that might be children
+                        prefix_tag, local_name = tag.split('}', 1)
+                        prefix_elem, local_elem = elem.tag.split('}', 1)
+                        if prefix_tag == prefix_elem and local_name == local_elem:
+                            row.append(elem.text if elem.text is not None else '')
+                    elif '}' in elem.tag:
+                        # If current element is namespaced but header isn't, skip or handle as needed
+                        continue
+                    else:
+                        # For non-matching tags, we might need to look at children
+                        # This is a simplified approach; for complex XML, more logic would be needed
+                        row.append('')
+                writer.writerow(row)
+                
+    except IOError as e:
+        raise IOError(f"Failed to write CSV file: {e}") from e
+```

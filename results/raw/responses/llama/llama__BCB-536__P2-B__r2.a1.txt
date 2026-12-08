@@ -1,0 +1,33 @@
+```python
+import sqlite3
+import pandas as pd
+import os
+
+def task_func(db_name, table_name, csv_path="data.csv"):
+    """
+    This function reads a SQLite3 table via pandas and exports it to a CSV file.
+
+    Args:
+        db_name (str): The name of the SQLite3 database file.
+        table_name (str): The name of the table to be read from the database.
+        csv_path (str, optional): The path where the CSV file will be saved. Defaults to "data.csv".
+
+    Returns:
+        str: The absolute path of the exported CSV file.
+    """
+
+    # Connect to the SQLite3 database
+    conn = sqlite3.connect(db_name)
+
+    # Read the table from the database into a pandas DataFrame
+    df = pd.read_sql_query(f"SELECT * FROM {table_name}", conn)
+
+    # Close the connection to the database
+    conn.close()
+
+    # Export the DataFrame to a CSV file
+    df.to_csv(csv_path, index=False)
+
+    # Return the absolute path of the exported CSV file
+    return os.path.abspath(csv_path)
+```

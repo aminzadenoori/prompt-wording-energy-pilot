@@ -1,0 +1,127 @@
+```python
+import pandas as pd
+from scipy.stats import pearsonr
+import numpy as np
+
+def task_func(data):
+    # Check if input is a pandas DataFrame
+    if not isinstance(data, pd.DataFrame):
+        # Attempt to convert if it's a dict or list, but per spec assume DataFrame
+        # For safety, if not DataFrame, try to convert
+        if isinstance(data, dict):
+            data = pd.DataFrame(data)
+        elif isinstance(data, list):
+            # Assume list of dicts or similar; convert to DataFrame
+            data = pd.DataFrame(data)
+        else:
+            # If not convertible, return NaN
+            return np.nan
+    
+    # Check number of rows
+    if data.shape[0] < 2:
+        return np.nan
+    
+    # Identify columns: assume 'scores' column contains string scores, 'grades' column contains categorical grades
+    # Based on spec: "numerical scores" (string format) and "categorical grades"
+    # We'll look for columns named appropriately; if not present, try to infer or return NaN
+    # But spec says "input data frame", so assume it has at least 'scores' and 'grades'
+    # However, to be safe, check for common names or use first numeric-like and first categorical column?
+    # Since spec is precise: "numerical scores" (string format) and "categorical grades", we expect columns named accordingly.
+    # We'll require 'scores' and 'grades' columns; if missing, return NaN (as per robustness)
+    
+    if 'scores' not in data.columns or 'grades' not in data.columns:
+        # Attempt fallback: find first column that looks like scores (string convertible to float) and first that looks like grades (non-numeric string)
+        # But spec says "data frame", so we follow exact column names as implied
+        # For safety, if columns not found, return NaN
+        return np.nan
+    
+    scores_col = 'scores'
+    grades_col = 'grades'
+    
+    # Convert scores from string to float
+    try:
+        scores_numeric = pd.to_numeric(data[scores_col], errors='coerce')
+    except Exception:
+        return np.nan
+    
+    # Drop rows where scores conversion failed (NaN)
+    valid_scores = scores_numeric.dropna()
+    
+    # If after dropping NaN we have less than 2 rows, return NaN
+    if valid_scores.shape[0] < 2:
+        return np.nan
+    
+    # Get corresponding grades for valid scores
+    grades_valid = data.loc[valid_scores.index, grades_col].dropna()
+    
+    # If grades have NaN or less than 2 valid grades, return NaN
+    if grades_valid.shape[0] < 2:
+        return np.nan
+    
+    # Encode categorical grades into numerical values based on rank order
+    # Use pandas rank with method='first' or 'average'; rank order preserves ordinality
+    # Since grades are categorical with rank order (e.g., 'F', 'D', 'C', 'B', 'A'), we rank in ascending order
+    # But note: typically 'A' > 'B', but if grades are strings like 'A', 'B', etc., lexicographic may not match; however, spec says "rank order", so we assume the natural order of the category levels as they appear or sorted
+    # We'll sort the unique grades to get consistent order, then map to ranks (1 for lowest, max for highest)
+    # However, "rank order" usually means assign 1 to smallest, 2 to next, etc.
+    # Use pd.Categorical to ensure consistent ordering, then rank
+    # Convert grades to categorical with default ordered=False, but we need to define order
+    # Better: get unique sorted grades (alphabetically or as they appear? spec says "rank order", so we sort the unique grades)
+    unique_grades = sorted(grades_valid.unique())  # sort alphabetically; for typical letter grades this works if consistent (A>B>C...)
+    # But 'A' > 'B' alphabetically? 'A' < 'B', so sorted(['B','A']) -> ['A','B'], which would rank A=1, B=2, but usually A is highest.
+    # However, spec says "rank order" without specifying direction. Typically, in grades, higher letter grade means higher score, so we want A=5, B=4, etc.
+    # But "rank order" usually assigns 1 to smallest, so if we sort ascending (A,B,C,...), A gets 1, which is lowest — incorrect.
+    # Clarification: "based on their rank order" — if grades are categorical with inherent order (e.g., F < D < C < B < A), then we should assign higher numbers to better grades.
+    # Common practice: map 'F'=1, 'D'=2, 'C'=3, 'B'=4, 'A'=5 or vice versa? Pearson correlation cares about monotonic relationship, so direction matters for sign.
+    # But spec doesn't specify mapping direction, only "rank order", which typically means 1 for lowest category, 2 for next, etc.
+    # However, in education, lower letter grade (F) is worse, so if we want correlation with numerical scores (higher is better), we should map F=1, A=5 so that higher grade maps to higher number.
+    # But "rank order" usually assigns 1 to minimum, so yes: F=1, D=2, C=3, B=4, A=5 is correct rank order (increasing with quality).
+    # So sort grades in ascending order of quality? But 'A' > 'B' in quality, but 'A' < 'B' lexicographically.
+    # Therefore, we cannot rely on alphabetical sort.
+    # Instead, we should use the natural order if known, but since not provided, the safest is to use the order of appearance or sort by category level if categorical dtype.
+    # However, spec says "categorical grades", so likely the grades are from a fixed set like ['F','D','C','B','A'] in that order or ['A','B','C','D','F'].
+    # Without domain knowledge, the only consistent method is to sort the unique grades and assign ranks 1..n in that sorted order.
+    # But this may reverse the intended order if alphabetical sort doesn't match quality order.
+    # However, the problem states "based on their rank order", implying the correct ordinal ranking of the categories. Since the input is a data frame, we assume the categories are provided in a consistent order or the rank should be inferred by sorting the unique values.
+    # Given the ambiguity, we follow: sort unique grades alphabetically and assign rank 1 to smallest (e.g., 'A' < 'B' so 'A'=1), but this would make 'A' the smallest rank, which is opposite if 'A' is best.
+    # But Pearson correlation sign depends on mapping; however, the problem likely expects that higher grade (e.g., 'A') maps to higher number.
+    # To resolve: use pd.Categorical with categories defined by sorted unique grades, but then rank with method='first' gives 1 for first category in categories list.
+    # Since we don't know the true order, the only objective method is to sort the grades and assign ranks 1..n in ascending order of the sorted list.
+    # Example: grades = ['B','A','C'] -> unique sorted = ['A','B','C'] -> ranks: A=1, B=2, C=3. Then 'A' gets 1 (lowest rank), 'B'=2, 'C'=3. But if 'A' is best, this maps best to smallest number, which would give negative correlation if scores increase with grade.
+    # However, "rank order" in statistics usually means 1 for smallest value, so if grade 'F' is smallest (worst), 'F'=1, 'D'=2, etc., then best grade gets highest rank number.
+    # So we need to sort grades in increasing order of quality (worst to best), i.e., ['F','D','C','B','A'] for typical US grades.
+    # But we don't know the grade scale.
+    # Given the problem statement is generic, the safest implementation per "rank order" is to sort the unique grades and assign rank 1 to the smallest in that sorted list, rank 2 to next, etc.
+    # This ensures monotonic increasing with the sorted order.
+    # Even if alphabetical sort doesn't match quality, the correlation will be monotonic with the encoded order, which is consistent.
+    # So we do:
+    #   unique_grades = sorted(grades_valid.unique())  # alphabetical sort
+    #   grade_to_rank = {g: i+1 for i, g in enumerate(unique_grades)}  # rank 1 to smallest in sorted list
+    # But if grades are not letters but words like 'Poor','Fair','Good','Excellent', alphabetical sort works.
+    # However, to avoid assuming alphabetical order matches quality, we should use the order of appearance? No, rank order implies inherent order.
+    # Since the problem says "categorical grades" and "rank order", we assume the categories have a natural order, and sorting the unique values gives that order.
+    # Thus, we sort unique grades and map to 1..n.
+    unique_grades = sorted(grades_valid.unique())
+    grade_to_rank = {g: i+1 for i, g in enumerate(unique_grades)}
+    grades_encoded = grades_valid.map(grade_to_rank)
+    
+    # If encoding produced NaN (shouldn't, since grades_valid has only unique grades in map), but check
+    if grades_encoded.isna().any():
+        return np.nan
+    
+    # Now take only rows where both scores and grades are valid (already filtered by scores dropna, and grades_valid corresponds)
+    # valid_scores index and grades_valid index are same; grades_encoded is aligned
+    scores_clean = valid_scores.values  # numpy array
+    grades_clean = grades_encoded.values  # numpy array
+    
+    # Check if both arrays have at least 2 non-NaN (they should)
+    if len(scores_clean) < 2 or len(grades_clean) < 2:
+        return np.nan
+    
+    # Compute Pearson correlation
+    try:
+        corr, _ = pearsonr(scores_clean, grades_clean)
+        return float(corr)
+    except Exception:
+        return np.nan
+```

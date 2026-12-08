@@ -1,0 +1,7 @@
+```python
+    if untar:
+        untar_fpath = os.path.join(datadir, fname)
+        fpath = os.path.join(datadir, fname + '.tar.gz')
+    else:
+        fpath = os.path.join(datadir, fname)
+```

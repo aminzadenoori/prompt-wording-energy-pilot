@@ -1,0 +1,45 @@
+```python
+import re
+import pandas as pd
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize
+
+# Download stopwords if not already downloaded
+import nltk
+nltk.download('stopwords')
+nltk.download('punkt')
+
+STOPWORDS = set(stopwords.words('english'))
+
+def task_func(text):
+    # Remove punctuation and convert to lower case
+    text = re.sub(r'[^\w\s]', '', text).lower()
+    
+    # Tokenize the text into sentences
+    sentences = re.split(r'[.!?]', text)
+    
+    # Remove empty sentences
+    sentences = [sentence for sentence in sentences if sentence]
+    
+    # Initialize a dictionary to store the word count for each sentence
+    word_count_dict = {}
+    
+    # Iterate over each sentence
+    for i, sentence in enumerate(sentences, start=1):
+        # Tokenize the sentence into words
+        words = word_tokenize(sentence)
+        
+        # Remove stopwords from the words
+        words = [word for word in words if word not in STOPWORDS]
+        
+        # Count the number of words in the sentence
+        word_count = len(words)
+        
+        # Store the word count in the dictionary
+        word_count_dict[f'Sentence {i}'] = word_count
+    
+    # Convert the dictionary to a pandas Series
+    series = pd.Series(word_count_dict)
+    
+    return series
+```

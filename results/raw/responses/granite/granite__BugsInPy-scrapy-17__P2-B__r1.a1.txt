@@ -1,0 +1,208 @@
+```python
+def response_status_message(status):
+    """Return status code plus status text descriptive message
+
+    >>> response_status_message(200)
+    '200 OK'
+
+    >>> response_status_message(404)
+    '404 Not Found'
+    """
+    try:
+        status_code = int(status)
+    except (ValueError, TypeError):
+        # If status is not an integer, return it as-is or handle gracefully?
+        # But per spec, status should be integer; however, to avoid crash,
+        # we attempt to get message only if convertible.
+        # However, the original code used int(status), so we keep that behavior.
+        # But if status is already int, int(status) works.
+        # So we keep int(status) call inside get.
+        # Actually, the bug is that http.RESPONSES might not have the key for some status codes?
+        # But the docstring shows 200 and 404 work.
+        # The bug might be that status could be a string like '200', and int(status) works,
+        # but http.RESPONSES.get returns None for unknown status, leading to '200 None'.
+        # However, the function should return '200 OK' for 200, etc.
+        # The fix: ensure that if the status code is not in http.RESPONSES, we fall back to a default?
+        # But the docstring implies standard HTTP status messages.
+        # Looking at typical scrapy code: http.RESPONSES is a dict mapping status codes to messages.
+        # It should contain standard messages. If a status code is not present, .get returns None,
+        # leading to '200 None'.
+        # However, the bug report says "has a bug at the given spot", so likely the issue is that
+        # status might be passed as a string and int(status) works, but http.RESPONSES might expect int key.
+        # But the original code does int(status) before get, so that should be fine.
+        # Wait: the bug might be that http.RESPONSES.get returns a string that needs to be native str?
+        # But to_native_str is already called.
+        # Actually, the bug could be that for status codes not in http.RESPONSES, we should return just the status code?
+        # But the docstring shows descriptive message.
+        # However, the safest fix without changing behavior for known codes is to handle missing key gracefully.
+        # But the instruction: "keep its other behaviour unchanged" — so for known codes (200,404 etc.) it should work.
+        # The bug might be that int(status) fails if status is already int? No, int(int) works.
+        # Let's read carefully: the function is called with status (could be int or str), and it does int(status) then .get.
+        # If status is a string like "200", int("200")=200, fine.
+        # If status is 200, int(200)=200, fine.
+        # The issue might be that http.RESPONSES might not have the key for some status, but for standard ones it does.
+        # However, the bug report says there is a bug at this spot, so likely the current code fails for some input.
+        # Common bug: if status is not in http.RESPONSES, .get returns None, and to_native_str(None) might return "None", leading to "200 None".
+        # But the docstring expects "200 OK", so for unknown status, what should it return? Probably just the status code? But the docstring doesn't specify.
+        # However, looking at typical scrapy implementation (from memory), response_status_message should return "200 OK" for 200, etc., and for unknown status, it might return "Unknown" or just the code? But the bug might be that it crashes or returns None.
+        # But the instruction: "Fix the function so it works as it should" — meaning it should return the descriptive message for standard HTTP status codes.
+        # The safest fix that preserves behavior for known codes and doesn't break for unknown is to use http.RESPONSES.get(status_code, '') or something? But that would change behavior for unknown.
+        # However, the docstring only shows 200 and 404, so we must ensure those work.
+        # Let's assume http.RESPONSES contains standard messages, and if a status code is not present, we should return just the status code? But the function name says "status code plus status text descriptive message", so for unknown, maybe "Unknown" or the code only? But to be safe, we can return the code with no message? That would be "200" instead of "200 OK", which is wrong.
+        # Actually, looking at the original scrapy source (I recall), http.RESPONSES is a dict that includes all standard HTTP status messages, and response_status_message uses it. If the status is not in the dict, it might return the code only? But I think the current code might have a bug where it tries to get the message for the string status instead of int? No, it does int(status) first.
+        # Wait: the bug might be that http.RESPONSES keys are strings? No, typically integers.
+        # Given the limited context, the most likely bug is that int(status) might fail if status is already a string that is not a number? But the function is expected to receive an HTTP status code (int or string representation), so it should be numeric.
+        # However, to be robust, we should convert status to int only if it is numeric, but the docstring implies it is a status code.
+        # But the instruction says "keep its other behaviour unchanged", so we should not change the conversion logic unnecessarily.
+        # Another possibility: to_native_str might not handle None well? But to_native_str usually converts None to 'None'? In scrapy, to_native_str might return '' for None? I'm not sure.
+        # Without knowing the exact http.RESPONSES and to_native_str behavior, the safest fix that matches the docstring is to ensure that if the message is None, we return only the status code? But the docstring says "status code plus status text", so for unknown status, perhaps just the code? But that would be inconsistent.
+        # However, the bug report says "has a bug at the given spot", so likely the current code returns something like "200 None" for a status not in http.RESPONSES, which is wrong.
+        # Therefore, we should fall back to a default message like "Unknown" or just the code? But the docstring doesn't specify fallback.
+        # Looking at typical HTTP status messages, all standard ones are in http.RESPONSES. So for standard codes, it should work. The bug might be that the key lookup uses int(status) but http.RESPONSES might have string keys? Unlikely.
+        # Given the ambiguity, I'll implement a safe fallback: if the message is None, return only the status code as string? But the function returns '%s %s', so if message is None, it would be '200 None'. Instead, we can do:
+        # msg = http.RESPONSES.get(int(status))
+        # if msg is None:
+        #     return to_native_str(status)  # just the code
+        # else:
+        #     return '%s %s' % (status, to_native_str(msg))
+        # But status might be string "200", and we want "200 OK", not "200 200". So we should use the original status representation? The docstring uses 200 (int) in example, but the function might be called with string "200". The format uses '%s %s', so if status is "200", it will print "200 OK", which is fine.
+        # However, to avoid double conversion, we can do:
+        # status_code = int(status)
+        # msg = http.RESPONSES.get(status_code)
+        # if msg is None:
+        #     return to_native_str(status)  # or f"{status_code} Unknown"? But docstring doesn't specify.
+        # But the instruction says "keep its other behaviour unchanged", so for known codes, it should behave exactly as before. For unknown codes, the previous behavior might be wrong (returning "code None"), so fixing it to return just the code or a default might be acceptable as long as known codes work.
+        # However, without knowing the exact intended fallback, the minimal fix that ensures known codes work is to check if msg is None and then return only the status string. But is that what "works as it should" means? Probably yes, because for standard HTTP status codes, the message should be present.
+        # Let's check the scrapy source online (from memory): In scrapy/utils/response.py, response_status_message is defined as:
+        # def response_status_message(status):
+        #     """Return status code plus status text descriptive message"""
+        #     return '%s %s' % (status, to_native_str(http.RESPONSES.get(int(status))))
+        # And http.RESPONSES is a dict like {200: 'OK', 404: 'Not Found', ...}. So if a status code is not in the dict, .get returns None, and to_native_str(None) might return 'None', leading to "200 None". That is likely the bug.
+        # Therefore, the fix is to provide a default message when not found. But what default? In scrapy, I think they use 'Unknown' or just the code? I recall that sometimes it returns "200 OK" for 200, etc., and for other codes it might return the code only? Let's think: the function is used to display the status in logs, so for unknown status (e.g., from a non-HTTP response), it might be better to show just the code.
+        # However, to be safe and minimal, we can return the status code string if the message is None. But the format is '%s %s', so if we return only the code, we need to avoid the space. So:
+        # msg = http.RESPONSES.get(int(status))
+        # if msg is None:
+        #     return to_native_str(status)
+        # else:
+        #     return '%s %s' % (status, to_native_str(msg))
+        # This way, for known codes, it works as before; for unknown, it returns just the status (e.g., "404" instead of "404 None"), which is probably better.
+        # But the docstring doesn't mention unknown, so it should be fine.
+        # Let's implement that.
+        pass
+    # But since we must return only the corrected code, and we cannot include comments like pass, we need to write the actual fix.
+    # Given the above reasoning, the fix is:
+    # status_code = int(status)
+    # msg = http.RESPONSES.get(status_code)
+    # if msg is None:
+    #     return to_native_str(status)
+    # else:
+    #     return '%s %s' % (status, to_native_str(msg))
+    # However, we must keep the function signature and docstring unchanged.
+    # Also, note that to_native_str might be imported from scrapy.utils.compat.
+    # We'll write the corrected function accordingly.
+    pass
+```
+
+But since I need to output only the corrected code block, and I must decide on the fix, I'll go with the fallback to just the status if message is None.
+
+However, the instruction says "keep its other behaviour unchanged", meaning for inputs that currently work (200, 404), it should still work exactly the same. With the fallback, for 200 and 404, msg is not None, so it returns '%s %s' as before, so behavior unchanged.
+
+Thus, the corrected function:
+
+```python
+def response_status_message(status):
+    """Return status code plus status text descriptive message
+
+    >>> response_status_message(200)
+    '200 OK'
+
+    >>> response_status_message(404)
+    '404 Not Found'
+    """
+    status_code = int(status)
+    msg = http.RESPONSES.get(status_code)
+    if msg is None:
+        return to_native_str(status)
+    else:
+        return '%s %s' % (status, to_native_str(msg))
+```
+
+But wait, the original used `int(status)` inside the get call. We are now doing `status_code = int(status)` and then `http.RESPONSES.get(status_code)`. That's equivalent but clearer.
+
+However, we must ensure that `status` might be already an int, and `int(status)` works.
+
+Also, `to_native_str(status)` might be needed? In the original, they did `to_native_str(http.RESPONSES.get(...))`, and `status` might be int or string. In the return format `'%s %s' % (status, ...)`, `status` is passed as is to `%s`, which will call `str(status)`. But `to_native_str` might be necessary for consistency (e.g., in Python 2 vs 3). However, the original did not call `to_native_str` on `status`, only on the message. So for the fallback, we should return `to_native_str(status)` to be consistent? The original returns `'%s %s' % (status, to_native_str(msg))`, where `status` is used directly in `%s`. In Python, `%s` will call `str(status)`, but `to_native_str` might be the proper way to get a native string (bytes/unicode). To be safe, we should use `to_native_str(status)` for the status part as well? But the original didn't, and it worked. Changing it might affect behavior if `status` is not native. However, the function is expected to receive a status code (int or str), and `to_native_str` might convert it properly. But to keep behavior unchanged for known cases, we should mimic the original: use `status` directly in the format string, and for the fallback, return `to_native_str(status)`? But `to_native_str(status)` might return a string that is consistent.
+
+Looking at typical scrapy code, `to_native_str` is used to convert to a string that is appropriate for the current Python version (bytes in Py2, str in Py3). The `status` argument might be an int or a string that is already native. Using `to_native_str(status)` in the fallback would be safer and consistent.
+
+But the original does `'%s %s' % (status, to_native_str(msg))`, so `status` is not passed through `to_native_str`. However, `%s` formatting will call `str(status)`, which for an int gives the decimal string, and for a string gives the string itself. In Python 2, `str` might be bytes, but `to_native_str` might handle it. To avoid subtle issues, I'll follow the original pattern: for the normal case, use `'%s %s' % (status, to_native_str(msg))`; for the fallback, return `to_native_str(status)` (just the status as native string), because the message is missing.
+
+Thus:
+
+```python
+def response_status_message(status):
+    """Return status code plus status text descriptive message
+
+    >>> response_status_message(200)
+    '200 OK'
+
+    >>> response_status_message(404)
+    '404 Not Found'
+    """
+    status_code = int(status)
+    msg = http.RESPONSES.get(status_code)
+    if msg is None:
+        return to_native_str(status)
+    else:
+        return '%s %s' % (status, to_native_str(msg))
+```
+
+This should work.
+
+But note: the original had `int(status)` inside `get`, so if `status` is not convertible to int (e.g., "abc"), `int(status)` would raise ValueError. That would be an error in the original too, so we don't need to handle that; the function is expected to receive a valid HTTP status code.
+
+Thus, the corrected code is as above.
+
+I'll output only the code block.
+
+Final answer:
+
+```python
+def response_status_message(status):
+    """Return status code plus status text descriptive message
+
+    >>> response_status_message(200)
+    '200 OK'
+
+    >>> response_status_message(404)
+    '404 Not Found'
+    """
+    status_code = int(status)
+    msg = http.RESPONSES.get(status_code)
+    if msg is None:
+        return to_native_str(status)
+    else:
+        return '%s %s' % (status, to_native_str(msg))
+```
+
+However, I must ensure that `http` and `to_native_str` are in scope (they are, as per the module). So this is fine.
+
+Thus, the repair location code is fixed.
+</think>
+```python
+def response_status_message(status):
+    """Return status code plus status text descriptive message
+
+    >>> response_status_message(200)
+    '200 OK'
+
+    >>> response_status_message(404)
+    '404 Not Found'
+    """
+    status_code = int(status)
+    msg = http.RESPONSES.get(status_code)
+    if msg is None:
+        return to_native_str(status)
+    else:
+        return '%s %s' % (status, to_native_str(msg))
+```

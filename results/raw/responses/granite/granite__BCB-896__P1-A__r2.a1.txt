@@ -1,0 +1,25 @@
+```python
+from collections import Counter
+import random
+import itertools
+def task_func(length, count, seed=0):
+    # Set seed for reproducibility
+    random.seed(seed)
+    
+    # Fixed set of letters
+    letters = ['a', 'b', 'c', 'd', 'e']
+    
+    # Generate 'count' random strings, each of specified 'length'
+    strings = []
+    for _ in range(count):
+        # Randomly select 'length' letters from the fixed set (with replacement)
+        random_string = ''.join(random.choice(letters) for _ in range(length))
+        strings.append(random_string)
+    
+    # Flatten all characters from all strings and count frequencies
+    all_chars = ''.join(strings)
+    freq_counter = Counter(all_chars)
+    
+    # Return the Counter object
+    return freq_counter
+```

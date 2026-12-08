@@ -1,0 +1,3 @@
+The requirement describes how the system's display should be organized, which is a specific function or behavior of the system. Therefore, it is a functional requirement.
+
+Answer: F

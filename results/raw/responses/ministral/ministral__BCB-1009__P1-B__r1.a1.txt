@@ -1,0 +1,64 @@
+```python
+import xml.etree.ElementTree as ET
+import csv
+
+def task_func(xml_content, output_csv_path):
+    """
+    Parses XML content from a string and converts it into a CSV format.
+
+    Args:
+        xml_content (str): Well-formed XML content as a string.
+        output_csv_path (str): Path to the output CSV file.
+
+    Raises:
+        ET.ParseError: If the input XML content is malformed.
+        IOError: If there is an issue writing to the specified CSV file path.
+    """
+    try:
+        # Parse the XML content
+        root = ET.fromstring(xml_content)
+
+        # Extract headers from the first element's tags (assuming all elements have the same structure)
+        headers = []
+        for elem in root.iter():
+            if elem.tag not in headers:
+                headers.append(elem.tag)
+        headers = sorted(headers)  # Sort headers for consistent CSV output
+
+        # Prepare data rows
+        rows = []
+        for elem in root.iter():
+            row = {}
+            for tag in headers:
+                # Handle nested elements by joining paths (e.g., 'parent/child')
+                path_parts = tag.split('/')
+                current = elem
+                found = True
+                for part in path_parts:
+                    if part not in current.attrib and not any(child.tag == part for child in current):
+                        found = False
+                        break
+                    # Move to child if exists
+                    children = [child for child in current if child.tag == part]
+                    if children:
+                        current = children[0]
+                    else:
+                        found = False
+                        break
+                if found:
+                    row[tag] = current.text if current.text is not None else ''
+                else:
+                    row[tag] = ''
+            rows.append(row)
+
+        # Write to CSV
+        with open(output_csv_path, mode='w', newline='', encoding='utf-8') as csv_file:
+            writer = csv.DictWriter(csv_file, fieldnames=headers)
+            writer.writeheader()
+            writer.writerows(rows)
+
+    except ET.ParseError as e:
+        raise ET.ParseError(f"Malformed XML: {str(e)}")
+    except IOError as e:
+        raise IOError(f"Failed to write CSV file: {str(e)}")
+```

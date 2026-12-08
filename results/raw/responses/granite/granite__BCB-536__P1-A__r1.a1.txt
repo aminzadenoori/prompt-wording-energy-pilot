@@ -1,0 +1,24 @@
+```python
+import sqlite3
+import pandas as pd
+import os
+
+def task_func(db_name, table_name, csv_path="data.csv"):
+    # Connect to the SQLite database
+    conn = sqlite3.connect(db_name)
+    
+    # Read the specified table into a pandas DataFrame
+    df = pd.read_sql_query(f"SELECT * FROM {table_name}", conn)
+    
+    # Ensure the csv_path is an absolute path
+    abs_csv_path = os.path.abspath(csv_path)
+    
+    # Export the DataFrame to CSV
+    df.to_csv(abs_csv_path, index=False)
+    
+    # Close the database connection
+    conn.close()
+    
+    # Return the absolute path of the exported CSV file
+    return abs_csv_path
+```

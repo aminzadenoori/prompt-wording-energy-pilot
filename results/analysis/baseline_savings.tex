@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering\scriptsize
+\caption{Mean energy of A and ILLUSTRATIVE 5/10/20\% savings at 100 calls/day (not observed savings; not a validated practical threshold)}
+\label{tab:baseline_savings}
+\begin{tabular}{llllllll}
+\toprule
+dataset & model\_key & n\_A\_readings & mean\_energy\_A\_j & daily\_energy\_A\_wh\_100\_calls & illustrative\_saving\_5pct\_wh\_per\_day & illustrative\_saving\_10pct\_wh\_per\_day & illustrative\_saving\_20pct\_wh\_per\_day \\
+\midrule
+bigcodebench & granite & 120 & 2405.238 & 66.812 & 3.341 & 6.681 & 13.362 \\
+bigcodebench & llama & 120 & 1182.018 & 32.834 & 1.642 & 3.283 & 6.567 \\
+bigcodebench & ministral & 120 & 1257.690 & 34.936 & 1.747 & 3.494 & 6.987 \\
+bigcodebench & qwen & 120 & 1495.015 & 41.528 & 2.076 & 4.153 & 8.306 \\
+bugsinpy & granite & 120 & 4476.257 & 124.340 & 6.217 & 12.434 & 24.868 \\
+bugsinpy & llama & 120 & 1953.444 & 54.262 & 2.713 & 5.426 & 10.852 \\
+bugsinpy & ministral & 120 & 2868.048 & 79.668 & 3.983 & 7.967 & 15.934 \\
+bugsinpy & qwen & 120 & 2945.207 & 81.811 & 4.091 & 8.181 & 16.362 \\
+promise & granite & 120 & 69.181 & 1.922 & 0.096 & 0.192 & 0.384 \\
+promise & llama & 120 & 154.353 & 4.288 & 0.214 & 0.429 & 0.858 \\
+promise & ministral & 120 & 61.375 & 1.705 & 0.085 & 0.170 & 0.341 \\
+promise & qwen & 120 & 135.785 & 3.772 & 0.189 & 0.377 & 0.754 \\
+\bottomrule
+\end{tabular}
+\end{table*}

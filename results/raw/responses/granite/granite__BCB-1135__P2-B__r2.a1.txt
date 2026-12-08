@@ -1,0 +1,21 @@
+```python
+import collections
+import json
+import requests
+
+def task_func(user, API_URL = 'https://api.github.com/users/'):
+    url = API_URL + user
+    response = requests.get(url)
+    response.raise_for_status()
+    data = response.json()
+    
+    repos = []
+    for repo in data:
+        name = repo.get('name')
+        created_at = repo.get('created_at')
+        if name and created_at:
+            repos.append((created_at, name))
+    
+    repos.sort(key=lambda x: x[0])  # Sort by creation date ascending
+    return [name for _, name in repos]
+```

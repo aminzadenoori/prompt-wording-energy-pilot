@@ -1,0 +1,38 @@
+```python
+import numpy as np
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Constants
+PLOT_TITLE = "Value Distribution"
+
+def task_func(data_dict):
+    # Create DataFrame from dictionary, excluding None values
+    df = pd.DataFrame.from_dict(data_dict, orient='index', columns=['values'])
+    df = df.dropna()
+
+    if df.empty:
+        return df, None
+
+    # Check if all values are identical
+    if df['values'].nunique() == 1:
+        return df, None
+
+    # Calculate number of bins
+    num_points = len(df)
+    num_bins = min(11, max(2, int(num_points / 2)))
+
+    # Create histogram
+    ax = sns.histplot(
+        data=df,
+        x='values',
+        bins=num_bins,
+        kde=False,
+        stat='density'
+    )
+
+    ax.set_title(PLOT_TITLE)
+
+    return df, ax
+```

@@ -1,0 +1,45 @@
+```python
+from datetime import datetime
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Constants
+DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
+
+def task_func(timestamps):
+    """
+    Converts a list of Unix timestamps to a DataFrame with original timestamps and converted datetimes,
+    then plots a histogram of the datetime objects.
+    
+    Parameters:
+    timestamps (list): List of Unix timestamps (integers or floats)
+    
+    Returns:
+    tuple: (DataFrame, Axes) where DataFrame contains 'Timestamp' and 'Datetime' columns,
+           and Axes is the matplotlib Axes object of the histogram plot.
+    
+    Raises:
+    ValueError: If the input list is empty.
+    """
+    if not timestamps:
+        raise ValueError("Input list of timestamps is empty.")
+    
+    # Convert Unix timestamps to datetime objects
+    datetime_objects = [datetime.utcfromtimestamp(ts) for ts in timestamps]
+    
+    # Create DataFrame with specified column names
+    df = pd.DataFrame({
+        'Timestamp': timestamps,
+        'Datetime': datetime_objects
+    })
+    
+    # Create histogram of the Datetime column (using the numeric representation for plotting)
+    fig, ax = plt.subplots()
+    # Convert datetime objects to numeric values (e.g., days since epoch) for histogram
+    ax.hist(df['Datetime'].view('int64'), bins=10)
+    ax.set_xlabel('Datetime (numeric representation)')
+    ax.set_ylabel('Frequency')
+    ax.set_title('Histogram of Datetime Objects')
+    
+    return df, ax
+```

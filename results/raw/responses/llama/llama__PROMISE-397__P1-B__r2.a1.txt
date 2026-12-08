@@ -1,0 +1,3 @@
+NF
+
+Explanation: The requirement is non-functional because it specifies a constraint on the system's behavior (using standard Internet conventions) rather than a specific action or function it must perform.

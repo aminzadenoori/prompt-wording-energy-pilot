@@ -1,0 +1,32 @@
+```python
+import numpy as np
+from sklearn.preprocessing import MinMaxScaler
+
+def task_func(rows=3, columns=2, seed=42):
+    """
+    Generates a matrix of random values with specified dimensions and scales it between 0 and 1.
+    
+    Parameters:
+    rows (int): Number of rows in the matrix.
+    columns (int): Number of columns in the matrix.
+    seed (int): Random seed for reproducibility.
+    
+    Returns:
+    ndarray: A numpy ndarray with scaled values between 0 and 1.
+    
+    Raises:
+    ValueError: If rows or columns are not positive integers.
+    """
+    if not isinstance(rows, int) or rows <= 0:
+        raise ValueError("rows must be a positive integer")
+    if not isinstance(columns, int) or columns <= 0:
+        raise ValueError("columns must be a positive integer")
+    
+    np.random.seed(seed)
+    random_matrix = np.random.rand(rows, columns)
+    
+    scaler = MinMaxScaler(feature_range=(0, 1))
+    scaled_matrix = scaler.fit_transform(random_matrix)
+    
+    return scaled_matrix
+```

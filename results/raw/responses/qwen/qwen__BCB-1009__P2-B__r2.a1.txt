@@ -1,0 +1,53 @@
+```python
+import xml.etree.ElementTree as ET
+import csv
+import os
+
+def task_func(xml_content, output_csv_path):
+    """
+    Parses XML content from a string and converts it into a CSV format.
+    
+    Parameters:
+    xml_content (str): A well-formed XML string.
+    output_csv_path (str): The file path where the CSV will be written.
+    
+    Raises:
+    ET.ParseError: If the input XML content is malformed.
+    IOError: If there is an issue writing to the specified CSV file path.
+    
+    Returns:
+    None
+    """
+    try:
+        root = ET.fromstring(xml_content)
+    except ET.ParseError as e:
+        raise ET.ParseError(f"XML parsing error: {e}") from e
+
+    # Extract all child elements of the root to form columns
+    if len(root) == 0:
+        # If root has no children, write an empty CSV with no headers or data
+        try:
+            with open(output_csv_path, 'w', newline='', encoding='utf-8') as csvfile:
+                pass  # Create an empty file
+        except IOError as e:
+            raise IOError(f"Failed to write CSV file: {e}") from e
+        return
+
+    # Get all unique tag names from the root's children to use as headers
+    headers = [child.tag for child in root]
+    
+    try:
+        with open(output_csv_path, 'w', newline='', encoding='utf-8') as csvfile:
+            writer = csv.writer(csvfile)
+            
+            # Write header row
+            writer.writerow(headers)
+            
+            # Iterate over all children of the root and write their text content
+            for child in root:
+                row = [child.text if child.text is not None else '' for child in child]
+                writer.writerow(row)
+                
+    except IOError as e:
+        raise IOError(f"Failed to write CSV file: {e}") from e
+```

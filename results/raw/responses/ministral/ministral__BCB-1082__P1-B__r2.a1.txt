@@ -1,0 +1,54 @@
+```python
+import pandas as pd
+from scipy.stats import pearsonr
+
+def task_func(data):
+    """
+    Calculate the Pearson correlation coefficient between numerical scores and categorical grades.
+
+    Parameters:
+    data (pd.DataFrame): DataFrame containing at least two columns:
+        - 'scores' (str): Column with scores in string format (e.g., "85.5", "92.0")
+        - 'grades' (str): Column with categorical grades (e.g., "A", "B+", "B")
+
+    Returns:
+    float: Pearson correlation coefficient between scores and encoded grades.
+          Returns NaN if the DataFrame has less than 2 rows.
+    """
+    if len(data) < 2:
+        return float('nan')
+
+    # Convert scores from string to float
+    try:
+        scores = pd.to_numeric(data['scores'], errors='coerce')
+    except KeyError:
+        return float('nan')
+
+    # Encode categorical grades into numerical values based on rank order
+    try:
+        # Sort grades by their typical order (e.g., A > B+ > B > ...)
+        grade_order = {
+            'A+': 5, 'A': 4, 'A-': 3,
+            'B+': 3, 'B': 2, 'B-': 1,
+            'C+': 2, 'C': 1, 'C-': 0,
+            'D+': 0, 'D': -1, 'D-': -2,
+            'F': -3
+        }
+        # Assign numerical values based on grade_order
+        encoded_grades = data['grades'].map(grade_order)
+        # If a grade is not in the predefined order, assign NaN
+        encoded_grades = encoded_grades.replace({pd.NA: float('nan')})
+    except KeyError:
+        return float('nan')
+
+    # Drop rows with NaN values in either scores or grades
+    valid_data = pd.concat([scores, encoded_grades], axis=1).dropna()
+
+    if len(valid_data) < 2:
+        return float('nan')
+
+    # Calculate Pearson correlation
+    correlation, _ = pearsonr(valid_data['scores'], valid_data['encoded_grades'])
+
+    return correlation
+```

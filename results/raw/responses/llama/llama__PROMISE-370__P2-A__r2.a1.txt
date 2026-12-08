@@ -1,0 +1,3 @@
+The provided requirement describes a system function, specifically the ability to organize and persist the order of submenus and products within a menu system. Therefore, it is classified as:
+
+F

@@ -1,0 +1,3 @@
+The requirement is labeled as: F
+
+Explanation: The requirement states what the system must do (cancel a clinical lab section under certain conditions), which is a functional requirement.

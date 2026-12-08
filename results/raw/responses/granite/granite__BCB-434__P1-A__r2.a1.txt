@@ -1,0 +1,59 @@
+```python
+import pandas as pd
+import random
+
+def task_func(s: str, seed: int = 0) -> pd.DataFrame:
+    # Set seed for reproducibility
+    random.seed(seed)
+    
+    # List of possible product names
+    product_names = ['Apple', 'Banana', 'Orange', 'Pear', 'Grape']
+    
+    # Parse the input string
+    lines = s.split('\n')
+    rows_data = []
+    
+    # Map code to product name (first occurrence of a code gets a random name, subsequent same code reuse same name)
+    code_to_product = {}
+    
+    for line in lines:
+        # Split by whitespace and strip each part
+        parts = [part.strip() for part in line.split()]
+        if len(parts) < 5:
+            # Skip malformed lines (though spec implies well-formed input)
+            continue
+        
+        id_str, qty_str, code_str, price_str, *desc_parts = parts
+        # Description is the rest of the parts joined back with space
+        description = ' '.join(desc_parts)
+        
+        # Convert ID, Quantity, Price to integers
+        try:
+            id_val = int(id_str)
+            qty_val = int(qty_str)
+            price_val = int(price_str)
+        except ValueError:
+            # If conversion fails, skip or handle as per spec (assume valid input)
+            continue
+        
+        # Assign product name to code if not already assigned
+        if code_str not in code_to_product:
+            # Randomly sample a product name from the list
+            code_to_product[code_str] = random.choice(product_names)
+        
+        product_name = code_to_product[code_str]
+        
+        rows_data.append({
+            'ID': id_val,
+            'Quantity': qty_val,
+            'Code': code_str,
+            'Price': price_val,
+            'Product': product_name,
+            'Description': description
+        })
+    
+    # Create DataFrame with specified column order
+    df = pd.DataFrame(rows_data, columns=['ID', 'Quantity', 'Code', 'Price', 'Product', 'Description'])
+    
+    return df
+```

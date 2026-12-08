@@ -1,0 +1,5 @@
+The requirement is: "System shall automatically update the main page of the website every Friday and show the 4 latest movies that have been added to the website."
+
+This requirement is labeled as: F (Functional)
+
+Explanation: This requirement describes what the system must do (update the main page and show the latest movies), which is a functional requirement.

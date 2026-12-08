@@ -1,0 +1,5 @@
+The requirement is: "The website will use standard Internet conventions when interacting with the user."
+
+This requirement is describing how the system must behave, which is a functional aspect of the system. It is specifying what the system must do, rather than how well it must do it or what limits it must meet.
+
+Label: F

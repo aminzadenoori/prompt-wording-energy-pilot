@@ -1,0 +1,34 @@
+```python
+import re
+import string
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize
+
+def task_func(content):
+    """
+    Count the non-stop words in a sentence without the last word.
+
+    Args:
+        content (str): The input sentence.
+
+    Returns:
+        int: The count of non-stopwords.
+    """
+    
+    # Tokenize the sentence into words
+    words = word_tokenize(content)
+    
+    # Remove the last word
+    words = words[:-1]
+    
+    # Get the list of English stopwords
+    stop_words = set(stopwords.words('english'))
+    
+    # Remove punctuation from the words
+    words = [re.sub('['+string.punctuation+']', '', word) for word in words]
+    
+    # Count the non-stop words
+    count = sum(1 for word in words if word.lower() not in stop_words)
+    
+    return count
+```

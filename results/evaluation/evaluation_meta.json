@@ -1,0 +1,28 @@
+{
+  "finished": "2026-12-08T17:42:14.337177+00:00",
+  "main_calls_sha256": "403b7d5734a53de547339d0697e6f2f31c32ffba0d3cdaac64b1163c41156d83",
+  "counts": {
+    "promise": {
+      "evaluated": 924,
+      "invalid_output": 36
+    },
+    "bigcodebench": {
+      "evaluated": 950,
+      "invalid_output": 10
+    },
+    "bugsinpy": {
+      "evaluated": 926,
+      "invalid_output": 34
+    }
+  },
+  "bcb": {
+    "image": "containers/bcb.sif (bigcodebench-evaluate v0.2.4)",
+    "network": "none",
+    "procedure": "sanitize(block, entry_point) + untrusted_check, limits as bigcodebench.evaluate; gt_time from data/eligibility/bcb_gt.jsonl pass 1 (default 20 s)"
+  },
+  "bugsinpy": {
+    "image": "containers/bugsinpy.sif",
+    "test_repeats": 1,
+    "procedure": "function span (decorators included) replaced, re-indented; plausible = all run_test.sh commands exit 0; identical patched files evaluated once"
+  }
+}

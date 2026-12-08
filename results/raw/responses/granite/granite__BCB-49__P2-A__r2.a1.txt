@@ -1,0 +1,32 @@
+```python
+from datetime import datetime
+import pandas as pd
+import matplotlib.pyplot as plt
+# Constants
+DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
+
+def task_func(timestamps):
+    if not timestamps:
+        raise ValueError("Input list of timestamps is empty.")
+    
+    # Convert Unix timestamps to datetime objects
+    datetime_objs = [datetime.fromtimestamp(ts) for ts in timestamps]
+    
+    # Create DataFrame with 'Timestamp' and 'Datetime' columns
+    df = pd.DataFrame({
+        'Timestamp': timestamps,
+        'Datetime': datetime_objs
+    })
+    
+    # Plot histogram of datetime objects (using the datetime values)
+    # Convert datetime objects to ordinal (days since epoch) for histogram binning
+    # This ensures proper distribution across time range
+    ax = df['Datetime'].apply(lambda dt: dt.toordinal()).plot(kind='hist', bins=10, edgecolor='black')
+    
+    # Set date format for x-axis if needed (optional for histogram)
+    plt.gca().set_xlabel('Date (ordinal)')
+    plt.gca().set_ylabel('Frequency')
+    plt.title('Distribution of Datetime Objects')
+    
+    return df, ax
+```

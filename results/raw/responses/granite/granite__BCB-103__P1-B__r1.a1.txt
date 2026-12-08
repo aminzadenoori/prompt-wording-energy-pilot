@@ -1,0 +1,74 @@
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+def task_func(temperatures):
+    # Check if input is a pandas DataFrame
+    if not isinstance(temperatures, pd.DataFrame):
+        raise ValueError("Input must be a pandas DataFrame")
+    
+    # Check if DataFrame is empty
+    if temperatures.empty:
+        raise ValueError("DataFrame is empty")
+    
+    # Check if required columns exist: 'Date' and 'Temperature' (or similar for temperature)
+    # Expecting a column for date (preferably datetime) and a column for temperature (numeric)
+    if 'Date' not in temperatures.columns:
+        raise ValueError("DataFrame must contain a 'Date' column")
+    
+    if 'Temperature' not in temperatures.columns:
+        # Try common alternative names
+        temp_cols = ['temp', 'temperature', 'Temp', 'temps']
+        if any(col in temperatures.columns for col in temp_cols):
+            # Use the first matching column
+            temp_col = next(col for col in temp_cols if col in temperatures.columns)
+        else:
+            raise ValueError("DataFrame must contain a temperature column (e.g., 'Temperature', 'temp', 'Temp')")
+    else:
+        temp_col = 'Temperature'
+    
+    # Ensure Date column is datetime
+    if not pd.api.types.is_datetime64_any_dtype(temperatures['Date']):
+        try:
+            temperatures['Date'] = pd.to_datetime(temperatures['Date'])
+        except Exception:
+            raise ValueError("Date column must be convertible to datetime")
+    
+    # Ensure temperature column is numeric
+    if not pd.api.types.is_numeric_dtype(temperatures[temp_col]):
+        try:
+            temperatures[temp_col] = pd.to_numeric(temperatures[temp_col], errors='coerce')
+        except Exception:
+            raise ValueError("Temperature column must be numeric")
+    
+    # Drop rows with NaN in Date or Temperature after conversion
+    temperatures = temperatures.dropna(subset=['Date', temp_col])
+    
+    # Check if still empty after cleaning
+    if temperatures.empty:
+        raise ValueError("DataFrame is empty after cleaning")
+    
+    # Sort by Date to ensure chronological order
+    temperatures = temperatures.sort_values('Date').reset_index(drop=True)
+    
+    # Create plot
+    fig, ax = plt.subplots(figsize=(10, 6))
+    
+    # Plot temperature vs date
+    ax.plot(temperatures['Date'], temperatures[temp_col], marker='o', linestyle='-', color='tab:blue')
+    
+    # Set font to Arial
+    plt.rcParams['font.family'] = 'Arial'
+    
+    # Set labels and title
+    ax.set_xlabel('Date', fontsize=12)
+    ax.set_ylabel('Temperature (°C)', fontsize=12)
+    ax.set_title('Daily Temperatures in New York', fontsize=14, fontweight='bold')
+    
+    # Improve date formatting on x-axis
+    ax.tick_params(axis='x', rotation=45)
+    plt.tight_layout()
+    
+    # Return the Axes object
+    return ax
+```

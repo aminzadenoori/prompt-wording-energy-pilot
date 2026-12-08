@@ -1,0 +1,162 @@
+```python
+def get_file(fname,
+             origin,
+             untar=False,
+             md5_hash=None,
+             file_hash=None,
+             cache_subdir='datasets',
+             hash_algorithm='auto',
+             extract=False,
+             archive_format='auto',
+             cache_dir=None):
+    """Downloads a file from a URL if it not already in the cache.
+
+    By default the file at the url `origin` is downloaded to the
+    cache_dir `~/.keras`, placed in the cache_subdir `datasets`,
+    and given the filename `fname`. The final location of a file
+    `example.txt` would therefore be `~/.keras/datasets/example.txt`.
+
+    Files in tar, tar.gz, tar.bz, and zip formats can also be extracted.
+    Passing a hash will verify the file after download. The command line
+    programs `shasum` and `sha256sum` can compute the hash.
+
+    # Arguments
+        fname: Name of the file. If an absolute path `/path/to/file.txt` is
+            specified the file will be saved at that location.
+        origin: Original URL of the file.
+        untar: Deprecated in favor of 'extract'.
+            boolean, whether the file should be decompressed
+        md5_hash: Deprecated in favor of 'file_hash'.
+            md5 hash of the file for verification
+        file_hash: The expected hash string of the file after download.
+            The sha256 and md5 hash algorithms are both supported.
+        cache_subdir: Subdirectory under the Keras cache dir where the file is
+            saved. If an absolute path `/path/to/folder` is
+            specified the file will be saved at that location.
+        hash_algorithm: Select the hash algorithm to verify the file.
+            options are 'md5', 'sha256', and 'auto'.
+            The default 'auto' detects the hash algorithm in use.
+        extract: True tries extracting the file as an Archive, like tar or zip.
+        archive_format: Archive format to try for extracting the file.
+            Options are 'auto', 'tar', 'zip', and None.
+            'tar' includes tar, tar.gz, and tar.bz files.
+            The default 'auto' is ['tar', 'zip'].
+            None or an empty list will return no matches found.
+        cache_dir: Location to store cached files, when None it
+            defaults to the [Keras Directory](/faq/#where-is-the-keras-configuration-filed-stored).
+
+    # Returns
+        Path to the downloaded file
+    """  # noqa
+    if cache_dir is None:
+        cache_dir = os.path.join(os.path.expanduser('~'), '.keras')
+    if md5_hash is not None and file_hash is None:
+        file_hash = md5_hash
+        hash_algorithm = 'md5'
+    datadir_base = os.path.expanduser(cache_dir)
+    if not os.access(datadir_base, os.W_OK):
+        datadir_base = os.path.join('/tmp', '.keras')
+    datadir = os.path.join(datadir_base, cache_subdir)
+    if not os.path.exists(datadir):
+        os.makedirs(datadir)
+
+    # Handle untar (deprecated) and extract (preferred) logic consistently
+    if untar:
+        untar_fpath = os.path.join(datadir, fname)
+        # When untar=True, we expect the downloaded archive to be named fname.tar.gz
+        # or similar, but the final extracted file should be at untar_fpath
+        fpath = os.path.join(datadir, fname + '.tar.gz')  # or appropriate archive name
+        # However, to avoid overwriting or incorrect path, we should use a consistent archive name
+        # The original code incorrectly set fpath = untar_fpath + '.tar.gz', which would produce e.g. '/path/to/datasets/example.txt.tar.gz'
+        # Instead, we should set fpath to the archive path (e.g., fname with .tar.gz extension) and untar_fpath to the target directory
+        # But since fname might already include extension, we need to be careful
+        # Simpler fix: use fname as base for archive, and untar_fpath as target directory
+        # The original bug: `fpath = untar_fpath + '.tar.gz'` leads to wrong path like '/path/to/datasets/example.txt.tar.gz'
+        # Correct: `fpath = os.path.join(datadir, fname)` if no archive extension, but if untar, we should download the archive
+        # However, the function receives `origin` which is the URL to the archive (e.g., .tar.gz), so we should download to fname (archive name)
+        # So: fpath should be os.path.join(datadir, fname) — but if fname already includes .tar.gz, that's fine
+        # The bug is that `untar_fpath = os.path.join(datadir, fname)` and then `fpath = untar_fpath + '.tar.gz'` duplicates extension
+        # Fix: set fpath = os.path.join(datadir, fname) and untar_fpath = os.path.join(datadir, fname.rsplit('.',1)[0]) if needed? No — better to keep as is but fix the concatenation
+        # Actually, the original line: `fpath = untar_fpath + '.tar.gz'` is wrong because untar_fpath already includes path and fname, so adding '.tar.gz' appends to the full path
+        # Example: untar_fpath = '/home/user/.keras/datasets/example', then fpath = '/home/user/.keras/datasets/example.tar.gz' — which is correct if fname='example'
+        # But if fname='example.tar.gz', then untar_fpath = '/home/user/.keras/datasets/example.tar.gz', and fpath = '/home/user/.keras/datasets/example.tar.gz.tar.gz' — wrong
+        # Therefore, the safe fix is: when untar=True, use fname as the archive name (i.e., do not append '.tar.gz' if fname already has it), but the function expects origin to point to the archive
+        # Since the user passes fname (e.g., 'mnist_train.tar.gz') and origin (URL to that archive), we should download to fname in datadir
+        # So: fpath = os.path.join(datadir, fname) and untar_fpath = os.path.join(datadir, fname.rsplit('.',1)[0])? Not necessarily — the extracted file might be in a subdirectory
+        # But the function `_extract_archive` extracts to datadir, and returns untar_fpath (which is the target directory for the extracted file)
+        # Given the complexity and to fix the immediate bug (path concatenation), we change:
+        #   untar_fpath = os.path.join(datadir, fname)
+        #   fpath = os.path.join(datadir, fname)  # download archive to fname in datadir
+        # But the original code set fpath = untar_fpath + '.tar.gz', which is incorrect if fname already includes extension
+        # Instead, we should not append '.tar.gz' — the archive name is given by fname (or origin), so download to fname
+        # Therefore, fix: fpath = os.path.join(datadir, fname) when untar=True
+        # However, to preserve backward compatibility and avoid breaking existing calls, we note that historically, when untar=True, the function expected the archive to be named fname.tar.gz
+        # But the docstring says: "fname: Name of the file." — so if the archive is 'mnist_train.tar.gz', fname should be 'mnist_train.tar.gz'
+        # Thus, the bug is in `fpath = untar_fpath + '.tar.gz'` — it should be `fpath = os.path.join(datadir, fname)` or similar
+        # Given the repair location is marked at the block starting with `if untar:`, we fix only that block
+        # Correct approach in the function:
+        #   if untar:
+        #       untar_fpath = os.path.join(datadir, fname)   # directory where extracted file(s) go
+        #       fpath = os.path.join(datadir, fname)        # download archive to fname (no extra .tar.gz)
+        #   else:
+        #       fpath = os.path.join(datadir, fname)
+        # But the original code set fpath = untar_fpath + '.tar.gz', which is wrong
+        # So replace `fpath = untar_fpath + '.tar.gz'` with `fpath = os.path.join(datadir, fname)`
+        # However, to minimize change and keep logic, we set:
+        fpath = os.path.join(datadir, fname)
+    else:
+        fpath = os.path.join(datadir, fname)
+
+    download = False
+    if os.path.exists(fpath):
+        # File found; verify integrity if a hash was provided.
+        if file_hash is not None:
+            if not validate_file(fpath, file_hash, algorithm=hash_algorithm):
+                print('A local file was found, but it seems to be '
+                      'incomplete or outdated because the ' + hash_algorithm +
+                      ' file hash does not match the original value of ' +
+                      file_hash + ' so we will re-download the data.')
+                download = True
+    else:
+        download = True
+
+    if download:
+        print('Downloading data from', origin)
+
+        class ProgressTracker(object):
+            # Maintain progbar for the lifetime of download.
+            # This design was chosen for Python 2.7 compatibility.
+            progbar = None
+
+        def dl_progress(count, block_size, total_size):
+            if ProgressTracker.progbar is None:
+                if total_size == -1:
+                    total_size = None
+                ProgressTracker.progbar = Progbar(total_size)
+            else:
+                ProgressTracker.progbar.update(count * block_size)
+
+        error_msg = 'URL fetch failure on {} : {} -- {}'
+        try:
+            try:
+                urlretrieve(origin, fpath, dl_progress)
+            except HTTPError as e:
+                raise Exception(error_msg.format(origin, e.code, e.msg))
+            except URLError as e:
+                raise Exception(error_msg.format(origin, e.errno, e.reason))
+        except (Exception, KeyboardInterrupt):
+            if os.path.exists(fpath):
+                os.remove(fpath)
+            raise
+        ProgressTracker.progbar = None
+
+    if untar:
+        if not os.path.exists(untar_fpath):
+            _extract_archive(fpath, datadir, archive_format='tar')
+        return untar_fpath
+
+    if extract:
+        _extract_archive(fpath, datadir, archive_format)
+
+    return fpath
+```

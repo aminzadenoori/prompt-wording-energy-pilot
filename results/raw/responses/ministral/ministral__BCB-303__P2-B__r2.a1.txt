@@ -1,0 +1,66 @@
+```python
+import pytz
+import numpy as np
+from dateutil.parser import parse
+import math
+
+MOON_PHASES_YEARS = np.array([1987, 1994, 2001, 2008, 2015, 2022])
+
+def task_func(date_str, from_tz, to_tz):
+    # Parse the input date string into a datetime object
+    dt = parse(date_str)
+
+    # Convert to UTC if source timezone is not UTC
+    if from_tz != 'UTC':
+        from_zone = pytz.timezone(from_tz)
+        dt = dt.astimezone(from_zone).astimezone(pytz.UTC)
+
+    # Convert to target timezone (though we only need UTC for calculations)
+    if to_tz != 'UTC':
+        to_zone = pytz.timezone(to_tz)
+        dt = dt.astimezone(to_zone)
+
+    # Reset to UTC for calculations
+    dt = dt.astimezone(pytz.UTC)
+
+    # Calculate Julian Date
+    year = dt.year
+    month = dt.month
+    day = dt.day
+    hour = dt.hour + dt.minute / 60 + dt.second / 3600
+
+    if month <= 2:
+        year -= 1
+        month += 12
+
+    a = year // 100
+    b = 2 - a + a // 4
+
+    julian_date = int(365.25 * (year + 4716)) + int(30.6001 * (month + 1)) + day + hour / 24 + b - 1524.5
+
+    # Calculate the number of days since the reference year (1987)
+    days_since_1987 = (julian_date - 244721.5)  # 1987-01-01 in Julian Date
+
+    # Find the closest reference year in MOON_PHASES_YEARS
+    ref_year = MOON_PHASES_YEARS[np.argmin(np.abs(MOON_PHASES_YEARS - year))]
+
+    # Calculate the number of years since the reference year
+    years_diff = year - ref_year
+
+    # Calculate the number of days in a lunar cycle (29.530588853 days)
+    lunar_cycle_days = 29.530588853
+
+    # Calculate the number of lunar cycles in 7 years
+    lunar_cycles_7_years = 7 * 365.2422 * 12 / lunar_cycle_days
+
+    # Calculate the phase offset due to the 7-year cycle
+    phase_offset = (years_diff * 365.2422) % lunar_cycle_days
+
+    # Calculate the total phase offset in days
+    total_phase_offset = (days_since_1987 + phase_offset) % lunar_cycle_days
+
+    # Calculate the moon phase (0 = new moon, 0.5 = first quarter, 1 = full moon)
+    moon_phase = total_phase_offset / lunar_cycle_days
+
+    return moon_phase
+```

@@ -1,0 +1,39 @@
+```python
+import pandas as pd
+import numpy as np
+from sklearn.cluster import KMeans
+
+def task_func(data, n_clusters=3, seed=None):
+    """
+    Perform K-Means clustering on the given DataFrame.
+
+    Parameters:
+    - data: pd.DataFrame with numerical values only
+    - n_clusters: int, number of clusters (default: 3)
+    - seed: int, random seed for reproducibility (default: None)
+
+    Returns:
+    - labels: numpy.ndarray of cluster labels
+    - model: fitted KMeans model
+
+    Raises:
+    - ValueError: If DataFrame contains non-numeric entries
+    """
+    # Check for non-numeric entries
+    if not data.select_dtypes(include=[np.number]).shape == data.shape:
+        raise ValueError("DataFrame contains non-numeric entries")
+
+    # Convert DataFrame to numpy array
+    X = data.values
+
+    # Initialize and fit KMeans
+    model = KMeans(
+        n_clusters=n_clusters,
+        n_init=10,
+        random_state=seed
+    )
+    model.fit(X)
+
+    # Return cluster labels and model
+    return model.labels_, model
+```

@@ -1,0 +1,3 @@
+NF
+
+The requirement specifies a performance constraint (response time) rather than a functional requirement (what the system must do).

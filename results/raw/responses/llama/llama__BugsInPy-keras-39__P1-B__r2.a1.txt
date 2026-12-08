@@ -1,0 +1,4 @@
+```python
+self.last_update = now
+self.seen_so_far = current
+```

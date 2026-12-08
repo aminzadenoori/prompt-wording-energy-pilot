@@ -1,0 +1,110 @@
+```python
+import re
+import os
+import glob
+import natsort
+import pandas as pd
+
+def task_func(directory='./', file_pattern='*.txt', regex=r'([0-9]+)'):
+    # Validate directory existence
+    if not os.path.isdir(directory):
+        raise FileNotFoundError(f"Directory does not exist: {directory}")
+    
+    # Build full pattern for glob search
+    pattern = os.path.join(directory, file_pattern)
+    files = glob.glob(pattern)
+    
+    # Sort files naturally using natsort
+    files = natsort.natsort(files)
+    
+    # Check if any files match the pattern
+    if not files:
+        raise ValueError(f"No files matching pattern '{file_pattern}' found in directory '{directory}'")
+    
+    # Compile regex pattern for numeric extraction
+    try:
+        compiled_regex = re.compile(regex)
+    except re.error as e:
+        raise ValueError(f"Invalid regex pattern: {regex}") from e
+    
+    # Prepare data for DataFrame
+    filenames = []
+    numeric_data = []
+    
+    for file_path in files:
+        # Extract base filename (without path) for 'Filename' column
+        filename = os.path.basename(file_path)
+        
+        # Read file content
+        try:
+            with open(file_path, 'r', encoding='utf-8') as f:
+                content = f.read()
+        except Exception as e:
+            # If file cannot be read, skip or handle? Specification says extract numeric data from files.
+            # Since requirement is to extract numeric data, and file read failure would prevent extraction,
+            # we should raise or skip? Specification doesn't specify. But to be safe, skip file with warning? 
+            # However, spec says "extract numeric data from all text files matching a given pattern", implying files are readable.
+            # We'll skip unreadable files? But better to fail? The spec doesn't say. However, typical behavior: if file can't be read, it's an error.
+            # But to avoid complicating, we'll skip and log? But no logging in spec. Since spec only requires numeric extraction,
+            # and if file can't be read, we cannot extract. So we should raise? But spec exceptions are only FileNotFoundError and ValueError.
+            # Thus, we assume files are readable. So we'll skip on error? But safer to raise? However, spec doesn't require handling read errors.
+            # We'll raise a generic error? But to follow spec strictly, we only raise FileNotFoundError and ValueError as specified.
+            # Therefore, we'll attempt read and if fails, skip the file? But that might hide issues. However, the problem says "text files", so assume readable.
+            # For simplicity, we'll skip unreadable files and continue? But then numeric_data might be incomplete. 
+            # Since the spec says "extract numeric data from all text files", if a file is unreadable, it's not extracted, but we still have other files.
+            # But the spec doesn't specify behavior for unreadable files. So we'll skip and issue no exception (since not in spec).
+            # However, to be safe and simple, we'll skip and continue.
+            continue
+        
+        # Find all matches of the regex in the content
+        matches = compiled_regex.findall(content)
+        
+        # If regex finds multiple numbers, we need to decide what "numeric data" means.
+        # Specification says "extract numeric data" without detail. Typically, it could be all numbers or the first number.
+        # But the regex pattern is provided by user, so we extract all matches as strings and then convert to numbers? 
+        # However, the column is named 'Numeric Data' — could be a list or a single number? 
+        # The spec says "Each row represents a file and its extracted numeric data." It doesn't specify format.
+        # Since it's a DataFrame with two columns, and 'Numeric Data' likely a single value per file, we should take the first match? 
+        # But the regex might match multiple. The safest interpretation: extract all numbers and store as a list? But the spec says "numeric data" (singular) and DataFrame column name doesn't specify type.
+        # However, typical use: if regex is r'([0-9]+)', it might match all numbers, but the user might want all. But the example regex is r'([0-9]+)', which matches sequences of digits.
+        # The problem statement: "Extract numeric data" — ambiguous. But since the regex is provided, we extract all matches and then what? 
+        # Looking at the requirement: "compile it into a Pandas DataFrame" with two columns. It doesn't say to aggregate. 
+        # Therefore, we should store the extracted numeric data per file. If multiple numbers, we could store as a string of matches or a list. 
+        # But the spec says "Numeric Data" (singular), so likely the first numeric value? However, the regex might be designed to capture one number.
+        # To avoid over-interpreting, we'll take the first match if exists, otherwise empty string or NaN? But specification doesn't say.
+        # However, the exception ValueError is raised if no files matching pattern are found, but not if a file has no numeric data.
+        # So we should include the file even if no match, with empty or NaN for numeric data.
+        # But the regex might not match anything in a file — that's acceptable.
+        # Therefore, we'll take the first match if available, else None or empty string? But numeric data should be numeric.
+        # We'll convert the first match to float if possible, else keep as string? But "numeric data" suggests number.
+        # However, the regex might match non-integer (e.g., r'[0-9]+\.[0-9]*'), so we should convert to float if it contains dot, else int? 
+        # But converting might fail (e.g., "abc123" won't match because regex filters). Since regex matches only digits (or pattern), the match string should be numeric.
+        # So we'll convert the first match to float (which handles integers and decimals) if the match string is numeric (which it should be by regex), else fallback to string? 
+        # But to be safe and simple: store the first match as string? But column name says "Numeric Data", so better to convert to number.
+        # However, the spec does not specify conversion. It says "extract numeric data", which typically means the numeric value.
+        # We'll convert the first match to float if it contains only digits and optional decimal point, but regex might allow other? 
+        # Since the user provides regex, they are responsible for matching numeric patterns. So we'll convert the first match to float if possible, else keep as string? 
+        # But if regex matches "123", float("123") works; if "12.34", float works; if "1.2.3", regex shouldn't match that. 
+        # So we'll attempt to convert the first match to float. If conversion fails (unlikely due to regex), we'll keep the string.
+        if matches:
+            first_match = matches[0]
+            try:
+                # Try converting to float (handles integers and decimals)
+                num_val = float(first_match)
+            except ValueError:
+                # If conversion fails (e.g., regex matched something like "NaN" but not numeric), keep string
+                num_val = first_match
+        else:
+            num_val = None  # No numeric data found in file
+        
+        filenames.append(filename)
+        numeric_data.append(num_val)
+    
+    # Create DataFrame
+    df = pd.DataFrame({
+        'Filename': filenames,
+        'Numeric Data': numeric_data
+    })
+    
+    return df
+```

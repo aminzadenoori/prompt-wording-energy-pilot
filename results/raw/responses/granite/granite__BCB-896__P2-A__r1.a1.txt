@@ -1,0 +1,53 @@
+```python
+from collections import Counter
+import random
+import itertools
+def task_func(length, count, seed=0):
+    """
+    Generate `count` random strings, each of specified `length`,
+    using only letters from the fixed set ('a', 'b', 'c', 'd', 'e').
+    Then compute and return a Counter object that counts the total
+    frequency of each letter across all generated strings.
+
+    Parameters
+    ----------
+    length : int
+        Length of each generated string.
+    count : int
+        Number of strings to generate.
+    seed : int, optional
+        Seed for the random number generator (default 0).
+
+    Returns
+    -------
+    Counter
+        A collections.Counter object with keys 'a','b','c','d','e'
+        and values equal to the total occurrences of each letter
+        in all generated strings.
+    """
+    letters = ['a', 'b', 'c', 'd', 'e']
+    
+    # Set the seed for reproducibility
+    random.seed(seed)
+    
+    # Generate `count` strings, each of `length` characters
+    all_strings = []
+    for _ in range(count):
+        # Choose `length` letters uniformly at random with replacement
+        s = ''.join(random.choice(letters) for _ in range(length))
+        all_strings.append(s)
+    
+    # Flatten all strings into a single sequence of letters
+    all_letters = ''.join(all_strings)
+    
+    # Count frequencies
+    freq_counter = Counter(all_letters)
+    
+    # Ensure all letters from the fixed set appear in the counter (even if zero)
+    # This matches the expectation that the counter should reflect the fixed set
+    for letter in letters:
+        if letter not in freq_counter:
+            freq_counter[letter] = 0
+    
+    return freq_counter
+```

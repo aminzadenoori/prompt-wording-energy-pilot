@@ -1,0 +1,3 @@
+NF
+
+The requirement states how well the product must work (be easy to learn) and what it must meet (two days onsite training), rather than what the system must do.

@@ -1,0 +1,60 @@
+```python
+import xml.etree.ElementTree as ET
+import csv
+
+def task_func(xml_content, output_csv_path):
+    """
+    This function parses XML content from a string and converts it into a CSV format.
+    
+    Args:
+        xml_content (str): The XML content to be parsed.
+        output_csv_path (str): The path where the CSV file will be written.
+        
+    Raises:
+        ET.ParseError: If the input XML content is malformed or cannot be successfully parsed.
+        IOError: If there is an issue with writing to the specified CSV file path.
+        
+    Returns:
+        None: The function does not return any value. Instead, it writes the output to a CSV file at the specified path.
+    """
+
+    # Try to parse the XML content
+    try:
+        # Use ET.fromstring to parse the XML content into an ElementTree object
+        root = ET.fromstring(xml_content)
+        
+        # Initialize an empty list to store the CSV rows
+        csv_rows = []
+        
+        # Iterate over all elements in the XML tree
+        for elem in root.iter():
+            # Create a dictionary to store the element's attributes and text
+            row = {}
+            for key, value in elem.attrib.items():
+                row[key] = value
+            row['text'] = elem.text
+            
+            # Add the row to the list of CSV rows
+            csv_rows.append(row)
+        
+        # Try to write the CSV rows to the specified file path
+        try:
+            # Open the CSV file in write mode
+            with open(output_csv_path, 'w', newline='') as csvfile:
+                # Create a CSV writer object
+                writer = csv.DictWriter(csvfile, fieldnames=row.keys())
+                
+                # Write the header row
+                writer.writeheader()
+                
+                # Write each CSV row
+                for row in csv_rows:
+                    writer.writerow(row)
+        except IOError as e:
+            # Raise an IOError exception if there is an issue with writing to the CSV file
+            raise IOError(f"Error writing to CSV file: {e}")
+    
+    except ET.ParseError as e:
+        # Raise an ET.ParseError exception if the input XML content is malformed or cannot be successfully parsed
+        raise ET.ParseError(f"Error parsing XML content: {e}")
+```

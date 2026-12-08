@@ -1,0 +1,5 @@
+The requirement is: "Program Administrators and Nursing Staff Members shall be able to specify the preferred sequence of classes for a given cohort."
+
+This requirement is functional because it describes what the system must do (allow administrators and nursing staff to specify a preferred sequence of classes), rather than how well it must work or what limits it must meet. 
+
+Label: F

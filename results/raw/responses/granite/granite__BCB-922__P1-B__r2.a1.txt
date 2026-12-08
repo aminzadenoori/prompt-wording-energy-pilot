@@ -1,0 +1,64 @@
+```python
+import pandas as pd
+import re
+
+# Constants
+STOPWORDS = set([
+    "i", "me", "my", "myself", "we", "our", "ours", "ourselves", "you", "your", "yours", "yourself",
+    "yourselves", "he", "him", "his", "himself", "she", "her", "hers", "herself", "it", "its", "itself",
+    "they", "them", "their", "theirs", "themselves", "what", "which", "who", "whom", "this", "that",
+    "these", "those", "am", "is", "are", "was", "were", "be", "been", "being", "have", "has", "had",
+    "having", "do", "does", "did", "doing", "a", "an", "the", "and", "but", "if", "or", "because",
+    "as", "until", "while", "of", "at", "by", "for", "with", "about", "against", "between", "into",
+    "through", "during", "before", "after", "above", "below", "to", "from", "up", "down", "in", "out",
+    "on", "off", "over", "under", "again", "further", "then", "once", "here", "there", "when", "where",
+    "why", "how", "all", "any", "both", "each", "few", "more", "most", "other", "some", "such", "no",
+    "nor", "not", "only", "own", "same", "so", "than", "too", "very", "s", "t", "can", "will", "just",
+    "don", "should", "now"
+])
+
+def task_func(data, column):
+    """
+    Removes English stopwords from a text column in a DataFrame and returns the modified DataFrame.
+    
+    Parameters:
+    data (pd.DataFrame): Input DataFrame.
+    column (str): Name of the column containing text to process.
+    
+    Returns:
+    pd.DataFrame: A DataFrame with stopwords removed from the specified column.
+    
+    Raises:
+    KeyError: If the specified column does not exist in the DataFrame.
+    TypeError: If the specified column is not of string type.
+    """
+    # Check if column exists
+    if column not in data.columns:
+        raise KeyError(f"Column '{column}' not found in DataFrame. Available columns: {list(data.columns)}")
+    
+    # Check if column is string type (or can be converted to string)
+    if not pd.api.types.is_string_dtype(data[column]):
+        # Attempt to convert to string if possible
+        try:
+            data[column] = data[column].astype(str)
+        except Exception:
+            raise TypeError(f"Column '{column}' cannot be converted to string type. Current dtype: {data[column].dtype}")
+    
+    # Create a copy to avoid modifying the original DataFrame
+    df = data.copy()
+    
+    # Define a function to remove stopwords from a single text string
+    def remove_stopwords(text):
+        # Convert to lowercase and split into words using regex to handle punctuation
+        # \b\w+\b matches words (alphanumeric sequences), ignoring punctuation
+        words = re.findall(r'\b\w+\b', str(text).lower())
+        # Filter out stopwords
+        filtered_words = [word for word in words if word not in STOPWORDS]
+        # Join back into a string (simple space separation; punctuation is removed)
+        return ' '.join(filtered_words)
+    
+    # Apply the function to the column
+    df[column] = df[column].apply(remove_stopwords)
+    
+    return df
+```

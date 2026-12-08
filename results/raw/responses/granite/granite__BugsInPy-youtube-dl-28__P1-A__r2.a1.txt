@@ -1,0 +1,61 @@
+```python
+def _htmlentity_transform(entity):
+    """Transforms an HTML entity to a character."""
+    # Known non-numeric HTML entity
+    if entity in compat_html_entities.name2codepoint:
+        return compat_chr(compat_html_entities.name2codepoint[entity])
+
+    mobj = re.match(r'#(x[0-9a-fA-F]+|[0-9]+)', entity)
+    if mobj is not None:
+        numstr = mobj.group(1)
+        if numstr.startswith('x'):
+            base = 16
+            # Remove the leading 'x' and ensure the hex string is valid
+            numstr = numstr[1:]  # e.g., 'x41' -> '41'
+            # Prepend '0' if needed? No — int() handles hex without leading 0
+        else:
+            base = 10
+        # numstr now is e.g., '41' for 'x41' or '123' for '123'
+        return compat_chr(int(numstr, base))
+
+    # Unknown entity in name, return its literal representation
+    return ('&%s;' % entity)
+```
+
+Note: The original code had a bug where for numeric hex entities like `&#x41;`, it set `numstr = '0%s' % numstr` (e.g., `'0x41'`), which would cause `int('0x41', 16)` to fail because `int()` does not accept the leading `0x` when the base is explicitly 16. The correct approach is to strip the `x` (or `X`) and pass the hex digits directly to `int(numstr[1:], 16)`.
+
+However, to preserve exact behavior for the numeric part and avoid breaking existing logic, the fix is to remove the leading `x` from `numstr` when it starts with `x`, then convert the remaining digits with base 16.
+
+Thus, the corrected line is:
+```python
+numstr = numstr[1:]  # remove the 'x'
+```
+instead of:
+```python
+numstr = '0%s' % numstr
+```
+
+This ensures `int(numstr, 16)` works correctly (e.g., `int('41', 16)` → 65).
+
+The final corrected function is as above.
+</think>
+```python
+def _htmlentity_transform(entity):
+    """Transforms an HTML entity to a character."""
+    # Known non-numeric HTML entity
+    if entity in compat_html_entities.name2codepoint:
+        return compat_chr(compat_html_entities.name2codepoint[entity])
+
+    mobj = re.match(r'#(x[0-9a-fA-F]+|[0-9]+)', entity)
+    if mobj is not None:
+        numstr = mobj.group(1)
+        if numstr.startswith('x'):
+            base = 16
+            numstr = numstr[1:]  # Remove the leading 'x'/'X'
+        else:
+            base = 10
+        return compat_chr(int(numstr, base))
+
+    # Unknown entity in name, return its literal representation
+    return ('&%s;' % entity)
+```

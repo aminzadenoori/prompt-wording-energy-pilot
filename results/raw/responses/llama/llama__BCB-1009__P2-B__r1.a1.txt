@@ -1,0 +1,55 @@
+```python
+import xml.etree.ElementTree as ET
+import csv
+
+def task_func(xml_content, output_csv_path):
+    """
+    This function takes XML content as a string and converts it into a CSV format.
+    
+    Args:
+        xml_content (str): The XML content to be parsed.
+        output_csv_path (str): The path where the CSV file will be written.
+        
+    Raises:
+        ET.ParseError: If the input XML content is malformed or cannot be successfully parsed.
+        IOError: If there is an issue with writing to the specified CSV file path.
+    """
+    
+    # Try to parse the XML content
+    try:
+        # Parse the XML content into an ElementTree object
+        root = ET.fromstring(xml_content)
+        
+        # Initialize an empty list to store the CSV rows
+        csv_rows = []
+        
+        # Iterate over all elements in the XML tree
+        for elem in root.iter():
+            # Create a list to store the current row
+            row = []
+            
+            # Iterate over all attributes of the current element
+            for attr in elem.attrib:
+                # Add the attribute value to the current row
+                row.append(elem.attrib[attr])
+            
+            # Add the current row to the list of CSV rows
+            csv_rows.append(row)
+        
+        # Try to write the CSV rows to the specified file path
+        try:
+            # Open the CSV file in write mode
+            with open(output_csv_path, 'w', newline='') as csvfile:
+                # Create a CSV writer object
+                writer = csv.writer(csvfile)
+                
+                # Write the CSV rows to the file
+                writer.writerows(csv_rows)
+        except IOError as e:
+            # Raise an IOError exception if there is an issue with writing to the file
+            raise IOError(f"Error writing to CSV file: {e}")
+    
+    except ET.ParseError as e:
+        # Raise an ET.ParseError exception if the input XML content is malformed
+        raise ET.ParseError(f"Error parsing XML content: {e}")
+```

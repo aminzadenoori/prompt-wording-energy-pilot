@@ -1,0 +1,32 @@
+```python
+import collections
+import json
+import requests
+from datetime import datetime
+
+def task_func(user, API_URL='https://api.github.com/users/'):
+    # Construct the URL to fetch user's repositories
+    repos_url = f"{API_URL}{user}/repos"
+
+    # Fetch repositories from GitHub API
+    response = requests.get(repos_url)
+    response.raise_for_status()  # Raise an error for bad status codes
+
+    # Parse the JSON response
+    repos_data = response.json()
+
+    # Extract repository names and creation dates
+    repo_items = []
+    for repo in repos_data:
+        repo_name = repo['name']
+        created_at = repo['created_at']
+        repo_items.append((repo_name, created_at))
+
+    # Sort repositories by creation date (oldest to newest)
+    repo_items.sort(key=lambda x: x[1])
+
+    # Extract and return only the repository names in order
+    sorted_repo_names = [repo[0] for repo in repo_items]
+
+    return sorted_repo_names
+```

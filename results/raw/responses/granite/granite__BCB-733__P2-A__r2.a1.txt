@@ -1,0 +1,47 @@
+```python
+import re
+import string
+
+def task_func(content):
+    """
+    Count the non-stop words in a sentence without the last word.
+    
+    Args:
+        content (str): Input sentence string.
+        
+    Returns:
+        int: The count of non-stopwords excluding the last word.
+    """
+    # Define a simple set of common English stop words
+    stop_words = {
+        'a', 'an', 'the', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for',
+        'of', 'by', 'with', 'is', 'are', 'was', 'were', 'be', 'been', 'being',
+        'have', 'has', 'had', 'having', 'do', 'does', 'did', 'doing', 'i', 'you',
+        'he', 'she', 'it', 'we', 'they', 'me', 'him', 'her', 'us', 'them', 'my',
+        'your', 'his', 'its', 'our', 'their', 'mine', 'yours', 'hers', 'ours',
+        'theirs', 'as', 'if', 'when', 'where', 'why', 'how', 'all', 'any', 'both',
+        'each', 'few', 'more', 'most', 'other', 'some', 'such', 'no', 'nor', 'not',
+        'only', 'own', 'same', 'so', 'than', 'too', 'very', 'just', 'also', 'then',
+        'once', 'here', 'there', 'up', 'down', 'in', 'out', 'on', 'off', 'over',
+        'under', 'again', 'further', 'still', 'already', 'yet', 'still', 'already'
+    }
+    
+    # Remove punctuation from the content and split into words
+    # Keep words as lowercase for consistent matching
+    words = re.findall(r'\b\w+\b', content.lower())
+    
+    # If there are no words or only one word, return 0 (no words after removing last)
+    if len(words) <= 1:
+        return 0
+    
+    # Exclude the last word
+    words_without_last = words[:-1]
+    
+    # Count non-stopwords among the remaining words
+    count = 0
+    for word in words_without_last:
+        if word not in stop_words:
+            count += 1
+    
+    return count
+```

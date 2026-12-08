@@ -1,0 +1,56 @@
+```python
+import pandas as pd
+import re
+import random
+
+def task_func(s: str, seed: int = 0) -> pd.DataFrame:
+    # Set random seed for reproducibility
+    random.seed(seed)
+
+    # Define possible product names
+    product_names = ['Apple', 'Banana', 'Orange', 'Pear', 'Grape']
+
+    # Split the input string into lines
+    lines = s.split('\n')
+
+    # Process each line
+    data = []
+    code_to_product = {}  # To maintain consistent product names per code
+
+    for line in lines:
+        # Split line into parts, stripping whitespace
+        parts = [part.strip() for part in line.split()]
+
+        if len(parts) != 5:
+            continue  # Skip malformed lines
+
+        # Extract fields
+        try:
+            ID = int(parts[0])
+            quantity = int(parts[1])
+            code = parts[2]
+            price = int(parts[3])
+            description = ' '.join(parts[4:])  # Handle descriptions with spaces
+
+            # Assign product name based on code (consistent per code)
+            if code not in code_to_product:
+                code_to_product[code] = random.choice(product_names)
+
+            product = code_to_product[code]
+
+            data.append({
+                'ID': ID,
+                'Quantity': quantity,
+                'Code': code,
+                'Price': price,
+                'Product': product,
+                'Description': description
+            })
+        except ValueError:
+            continue  # Skip lines with invalid numeric values
+
+    # Create DataFrame
+    df = pd.DataFrame(data)
+
+    return df
+```

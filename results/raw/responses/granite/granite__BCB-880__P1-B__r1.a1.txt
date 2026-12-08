@@ -1,0 +1,27 @@
+```python
+import pandas as pd
+import numpy as np
+from sklearn.cluster import KMeans
+
+def task_func(data, n_clusters=3, seed=None):
+    # Check if DataFrame contains only numeric columns
+    if not all(data.dtypes.apply(lambda x: np.issubdtype(x, np.number))):
+        raise ValueError("DataFrame contains non-numeric entries.")
+    
+    # Convert to numpy array for sklearn
+    X = data.values
+    
+    # Set random state if seed is provided
+    if seed is not None:
+        model = KMeans(n_clusters=n_clusters, n_init=10, random_state=seed)
+    else:
+        model = KMeans(n_clusters=n_clusters, n_init=10)
+    
+    # Fit the model
+    model.fit(X)
+    
+    # Get cluster labels
+    labels = model.labels_.astype(int)
+    
+    return labels, model
+```

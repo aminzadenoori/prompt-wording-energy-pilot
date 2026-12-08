@@ -1,0 +1,29 @@
+```python
+import wikipedia
+from wordcloud import WordCloud
+import matplotlib.pyplot as plt
+
+def task_func(page_title):
+    try:
+        # Search for the page to get the raw text (handles potential redirects or exact matches)
+        pages = wikipedia.search(page_title)
+        if not pages:
+            return None
+        
+        # Try to get the first matching page's content
+        page = wikipedia.page(pages[0], auto_suggest=False)
+        text = page.content
+        
+        # Generate word cloud
+        wc = WordCloud(width=800, height=400, background_color='white').generate(text)
+        
+        # Create plot
+        fig, ax = plt.subplots()
+        ax.imshow(wc, interpolation='bilinear')
+        ax.axis('off')  # Hide axes
+        
+        return ax
+    except Exception:
+        # If any error occurs (e.g., page not found, network issue), return None
+        return None
+```

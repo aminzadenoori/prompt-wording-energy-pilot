@@ -1,0 +1,62 @@
+```python
+import pytz
+import numpy as np
+from dateutil.parser import parse
+import math
+
+MOON_PHASES_YEARS = np.array([1987, 1994, 2001, 2008, 2015, 2022])
+
+def task_func(date_str, from_tz, to_tz):
+    """
+    Calculate the moon phase between 0 (new moon) and 1 (full moon) for a given date and time,
+    accounting for the lunar phase cycle of 7 years.
+
+    Args:
+        date_str (str): Date and time string in any format parsable by dateutil.parser.parse.
+        from_tz (str): Source timezone (e.g., 'UTC', 'America/New_York').
+        to_tz (str): Target timezone (ez., 'UTC', 'Europe/Paris').
+
+    Returns:
+        float: Moon phase between 0 (new moon) and 1 (full moon).
+    """
+    # Parse the input date string into a datetime object
+    dt = parse(date_str)
+
+    # Convert to UTC and then to target timezone for consistency
+    dt_utc = dt.astimezone(pytz.timezone(from_tz)).astimezone(pytz.utc)
+    dt_target = dt_utc.astimezone(pytz.timezone(to_tz))
+
+    # Calculate Julian Date (JD) for the given datetime
+    year = dt_target.year
+    month = dt_target.month
+    day = dt_target.day
+    hour = dt_target.hour + dt_target.minute / 60 + dt_target.second / 3600
+
+    # Julian Date calculation (simplified)
+    a = int((14 - month) / 12)
+    y = year + 4800 - a
+    m = month + 12 * a - 3
+
+    JD = day + (153 * m + 2) / 5 + 365 * y + y // 4 - y // 100 + y // 400 - 32045 + hour / 24
+
+    # Find the closest reference year in MOON_PHASES_YEARS
+    ref_year = MOON_PHASES_YEARS[np.argmin(np.abs(MOON_PHASES_YEARS - year))]
+
+    # Calculate the number of years since the reference year
+    years_diff = year - ref_year
+
+    # Calculate the number of days since the reference year (approximate)
+    # This is a simplified approach; a more precise method would involve synodic month calculations
+    days_since_ref = (JD - 2448320) + (years_diff * 365.2425)  # Approximate JD for 1987-01-01
+
+    # Synodic month length in days (29.530588853 days)
+    synodic_month = 29.530588853
+
+    # Calculate the phase within the lunar cycle (0 to 1)
+    phase = (days_since_ref % synodic_month) / synodic_month
+
+    # Adjust for the reference year's phase (assuming new moon at JD 2448320 for simplicity)
+    # This is a placeholder; a real implementation would need precise reference data
+    # Here, we assume the reference year starts at new moon (phase = 0)
+    return phase
+```

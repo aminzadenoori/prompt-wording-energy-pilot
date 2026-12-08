@@ -1,0 +1,20 @@
+```python
+from collections import Counter
+import itertools
+import string
+
+def task_func(word: str) -> dict:
+    # Generate all possible two-letter combinations from the lowercase English alphabet
+    all_combinations = [''.join(pair) for pair in itertools.product(string.ascii_lowercase, repeat=2)]
+
+    # Initialize the dictionary with all combinations set to 0
+    freq_dict = {combo: 0 for combo in all_combinations}
+
+    # Count the occurrences of each two-letter combination in the word
+    word_combinations = [word[i:i+2] for i in range(len(word)-1)]
+    for combo in word_combinations:
+        if combo in freq_dict:
+            freq_dict[combo] += 1
+
+    return freq_dict
+```

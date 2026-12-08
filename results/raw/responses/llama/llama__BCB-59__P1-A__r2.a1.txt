@@ -1,0 +1,52 @@
+```python
+import wikipedia
+from wordcloud import WordCloud
+import matplotlib.pyplot as plt
+
+def task_func(page_title):
+    """
+    This function generates a word cloud from the text of a Wikipedia page.
+    
+    Parameters:
+    page_title (str): The title of the Wikipedia page to generate the word cloud from.
+    
+    Returns:
+    matplotlib.axes.Axes: The Axes object of the plotted data. Is None if there is no wikipedia page with the title given as input.
+    """
+    
+    # Try to get the Wikipedia page content
+    try:
+        page = wikipedia.page(page_title)
+    except wikipedia.exceptions.DisambiguationError:
+        # If the page title is ambiguous, return None
+        return None
+    except wikipedia.exceptions.PageError:
+        # If the page does not exist, return None
+        return None
+    
+    # Get the text from the Wikipedia page
+    text = page.content
+    
+    # Create a WordCloud object
+    wordcloud = WordCloud().generate(text)
+    
+    # Create a figure and a set of subplots
+    fig, ax = plt.subplots()
+    
+    # Display the generated word cloud
+    ax.imshow(wordcloud, interpolation='bilinear')
+    ax.axis('off')
+    
+    # Return the Axes object
+    return ax
+
+# Example usage:
+page_title = "Python (programming language)"
+result = task_func(page_title)
+if result is not None:
+    plt.show()
+else:
+    print("No Wikipedia page found with the title:", page_title)
+```
+
+This code defines a function `task_func` that takes a Wikipedia page title as input and generates a word cloud from the text of the corresponding page. It uses the `wikipedia` library to retrieve the page content and the `wordcloud` library to generate the word cloud. The function returns the Axes object of the plotted data, or `None` if the page does not exist or the title is ambiguous. The example usage at the end demonstrates how to call the function and display the resulting word cloud.

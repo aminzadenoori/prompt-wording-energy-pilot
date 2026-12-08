@@ -1,0 +1,19 @@
+```python
+from collections import Counter
+import itertools
+import string
+
+def task_func(word: str) -> dict:
+    # Generate all possible two-letter combinations from lowercase English alphabets
+    all_pairs = [''.join(pair) for pair in itertools.product(string.ascii_lowercase, repeat=2)]
+    
+    # Count occurrences of each two-letter combination in the word
+    # Only consider pairs that appear consecutively in the word
+    word_pairs = [word[i:i+2] for i in range(len(word) - 1)] if len(word) >= 2 else []
+    pair_counts = Counter(word_pairs)
+    
+    # Create the result dictionary with all possible pairs, defaulting to 0 for missing pairs
+    result = {pair: pair_counts.get(pair, 0) for pair in all_pairs}
+    
+    return result
+```

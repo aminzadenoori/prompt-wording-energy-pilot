@@ -1,0 +1,71 @@
+```python
+import pytz
+import numpy as np
+from dateutil.parser import parse
+import math
+
+MOON_PHASES_YEARS = np.array([1987, 1994, 2001, 2008, 2015, 2022])
+
+def task_func(date_str, from_tz, to_tz):
+    """
+    Calculate the moon phase by date and time.
+    
+    Parameters:
+    date_str (str): Date string in any format recognizable by dateutil.parser
+    from_tz (str): Source timezone name (e.g., 'UTC', 'America/New_York')
+    to_tz (str): Target timezone name
+    
+    Returns:
+    float: Moon phase between 0 (new moon) and 1 (full moon)
+    
+    Note: This implementation uses a simplified model based on the provided 
+    reference years. The actual lunar cycle is approximately 29.53 days, 
+    but we use the 7-year pattern from MOON_PHASES_YEARS as specified.
+    """
+    # Parse the date string
+    dt = parse(date_str)
+    
+    # Convert to target timezone
+    source_tz = pytz.timezone(from_tz)
+    target_tz = pytz.timezone(to_tz)
+    
+    # Localize the datetime if naive
+    if dt.tzinfo is None:
+        dt = source_tz.localize(dt)
+    
+    # Convert to target timezone
+    dt_target = dt.astimezone(target_tz)
+    
+    # Get year from the target datetime
+    year = dt_target.year
+    
+    # Find the closest reference year in our cycle
+    diff = np.abs(MOON_PHASES_YEARS - year)
+    closest_idx = np.argmin(diff)
+    base_year = MOON_PHASES_YEARS[closest_idx]
+    
+    # Calculate days since the base year (January 1st of base year)
+    days_since_base = (dt_target.toordinal() - base_year).days
+    
+    # The lunar cycle is approximately 29.53 days
+    LUNAR_CYCLE = 29.53058867
+    
+    # Calculate the phase within the current lunar cycle
+    phase_in_cycle = days_since_base % LUNAR_CYCLE
+    
+    # Normalize to 0-1 range where 0 = new moon, 0.5 = full moon, 1 = next new moon
+    # But we need 0 = new moon, 1 = full moon as per specification
+    # So we map: 0 -> 0 (new), 0.25 -> 0.5 (first quarter), 0.5 -> 1.0 (full)
+    normalized_phase = phase_in_cycle / LUNAR_CYCLE
+    
+    # Adjust to get the desired output range [0, 1] where 0=new moon, 1=full moon
+    # This means we want half of the lunar cycle to map to [0, 1]
+    if normalized_phase <= 0.5:
+        return normalized_phase * 2.0
+    else:
+        return 1.0 - (normalized_phase - 0.5) * 2.0
+
+# Ensure the function returns a float between 0 and 1
+result = task_func("2023-06-15 12:00", "UTC", "America/New_York")
+print(f"Moon phase: {result}")
+```

@@ -1,0 +1,67 @@
+```python
+import re
+import os
+import glob
+import natsort
+import pandas as pd
+
+def task_func(directory='./', file_pattern='*.txt', regex=r'([0-9]+)'):
+    """
+    Extract numeric data from all text files matching a given pattern in a directory and compile it into a Pandas DataFrame.
+
+    Args:
+        directory (str): The directory to search for files. Defaults to the current directory.
+        file_pattern (str): The pattern to match files. Defaults to '*.txt'.
+        regex (str): The regular expression to extract numeric data. Defaults to '[0-9]+'.
+
+    Returns:
+        DataFrame: A pandas DataFrame with two columns: 'Filename' and 'Numeric Data'. Each row represents a file and its extracted numeric data.
+
+    Raises:
+        FileNotFoundError: If the specified directory does not exist.
+        ValueError: If no files matching the pattern are found.
+    """
+
+    # Check if the directory exists
+    if not os.path.exists(directory):
+        raise FileNotFoundError(f"The directory '{directory}' does not exist.")
+
+    # Get a list of files matching the pattern
+    files = glob.glob(os.path.join(directory, file_pattern))
+
+    # If no files are found, raise a ValueError
+    if not files:
+        raise ValueError(f"No files matching the pattern '{file_pattern}' were found in the directory '{directory}'.")
+
+    # Sort the files using natsort
+    files = natsort.natsorted(files)
+
+    # Initialize an empty list to store the extracted data
+    data = []
+
+    # Iterate over each file
+    for file in files:
+        # Open the file and read its contents
+        with open(file, 'r') as f:
+            contents = f.read()
+
+        # Use the regular expression to extract numeric data
+        matches = re.findall(regex, contents)
+
+        # If any numeric data was found, add it to the data list
+        if matches:
+            data.append({
+                'Filename': file,
+                'Numeric Data': matches
+            })
+
+    # If no numeric data was found in any files, raise a ValueError
+    if not data:
+        raise ValueError(f"No numeric data was found in any files matching the pattern '{file_pattern}' in the directory '{directory}'.")
+
+    # Create a pandas DataFrame from the data
+    df = pd.DataFrame(data)
+
+    # Return the DataFrame
+    return df
+```

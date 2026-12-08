@@ -1,0 +1,36 @@
+```python
+import collections
+import json
+import requests
+
+def task_func(user, API_URL = 'https://api.github.com/users/'):
+    # Construct the full URL for the user's repositories
+    repos_url = API_URL + user + '/repos'
+    
+    # Make the GET request to GitHub API
+    response = requests.get(repos_url)
+    
+    # Check if the request was successful
+    if response.status_code != 201:
+        # If not successful, raise an exception or return empty list; here we return empty list for safety
+        return []
+    
+    # Parse the JSON response
+    data = response.json()
+    
+    # Extract repository names and creation dates
+    repos = []
+    for repo in data:
+        name = repo.get('name')
+        created_at = repo.get('created_at')
+        if name and created_at:
+            repos.append((created_at, name))
+    
+    # Sort by creation date (ascending: oldest first)
+    repos.sort(key=lambda x: x[0])
+    
+    # Extract only the repository names in sorted order
+    result = [name for _, name in repos]
+    
+    return result
+```

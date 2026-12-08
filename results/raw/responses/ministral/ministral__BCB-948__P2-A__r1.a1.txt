@@ -1,0 +1,18 @@
+```python
+import numpy as np
+from sklearn.preprocessing import MinMaxScaler
+
+def task_func(rows=3, columns=2, seed=42):
+    # Set the seed for reproducibility
+    np.random.seed(seed)
+
+    # Generate random values with specified dimensions
+    random_matrix = np.random.rand(rows, columns)
+
+    # Scale the values between 0 and 1 (MinMaxScaler is redundant here since rand() already outputs [0,1),
+    # but included to match the specification's intent of scaling)
+    scaler = MinMaxScaler()
+    scaled_matrix = scaler.fit_transform(random_matrix)
+
+    return scaled_matrix
+```

@@ -1,0 +1,5 @@
+The requirement is: "The table side of the display shall be split into 2 regions: sequential and temporal."
+
+This requirement describes what the system must do, specifically how the display should be organized. Therefore, it is a functional requirement.
+
+Label: F

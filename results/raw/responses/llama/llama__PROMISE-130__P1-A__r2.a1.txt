@@ -1,0 +1,3 @@
+This requirement specifies a condition under which a certain action (cancelling a clinical lab section) can be performed, rather than describing a specific function or behavior of the system. Therefore, it is a non-functional requirement, as it constrains the behavior of the system rather than describing a specific function.
+
+The final answer is: NF

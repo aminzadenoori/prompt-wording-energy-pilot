@@ -1,0 +1,3 @@
+This requirement specifies a constraint on the system's behavior, rather than a specific function it must perform. It is related to the system's performance and responsiveness, which is a quality attribute or constraint.
+
+The answer is: NF

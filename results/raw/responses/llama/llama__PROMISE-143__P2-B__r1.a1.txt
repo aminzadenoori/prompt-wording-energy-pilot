@@ -1,0 +1,5 @@
+The requirement is: "The system will notify affected parties when changes occur affecting cohorts including but not limited to changes to the sequence for a cohort’s program of study and changes to a given week’s schedule (lab cancelled this week due to instructor illness)."
+
+This requirement is labeled as: F
+
+Explanation: This requirement states what the system must do (notify affected parties when changes occur), which is a functional requirement. It does not specify how well the system must work or what limits it must meet, which would be non-functional requirements.

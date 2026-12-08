@@ -1,0 +1,33 @@
+```python
+import pandas as pd
+from datetime import datetime
+import holidays
+
+def task_func(start_date=datetime(2023, 1, 1), end_date=datetime(2023, 12, 31), country='US'):
+    # Validate input types
+    if not isinstance(start_date, datetime):
+        raise ValueError("start_date must be a datetime object")
+    if not isinstance(end_date, datetime):
+        raise ValueError("end_date must be a datetime object")
+    
+    # Validate date order
+    if start_date > end_date:
+        raise ValueError("start_date cannot be after end_date")
+    
+    # Create holiday calendar for the specified country
+    holiday_calendar = holidays.CountryHoliday(country=country)
+    
+    # Generate all dates between start_date and end_date (inclusive)
+    all_dates = pd.date_range(start=start_date, end=end_date, freq='D').tolist()
+    
+    # Filter out weekends (Saturday=5, Sunday=6) and public holidays
+    business_days = []
+    for date in all_dates:
+        # Check if it's a weekend
+        if date.weekday() < 5:  # Monday=0, Sunday=6; weekday() < 5 means Mon-Fri
+            # Check if it's a public holiday
+            if date not in holiday_calendar:
+                business_days.append(date)
+    
+    return business_days
+```

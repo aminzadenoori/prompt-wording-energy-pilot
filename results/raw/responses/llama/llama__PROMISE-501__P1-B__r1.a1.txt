@@ -1,0 +1,3 @@
+NF
+
+This requirement is non-functional because it specifies a performance characteristic (response time) rather than a functional behavior (what the system must do).

@@ -1,0 +1,5 @@
+The requirement is: "The product shall be able to handle up to 1500 simultaneous users."
+
+This requirement states what the system must do, which is to handle a certain number of users. Therefore, it is a functional requirement.
+
+Label: F

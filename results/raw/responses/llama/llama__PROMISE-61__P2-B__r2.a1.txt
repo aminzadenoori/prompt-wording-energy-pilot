@@ -1,0 +1,5 @@
+The requirement is: "The user shall be able to download appointments and contact information for clients"
+
+This requirement is labeled as: F
+
+Explanation: This requirement describes a specific action that the system must perform (downloading appointments and contact information), which is a characteristic of a functional requirement.

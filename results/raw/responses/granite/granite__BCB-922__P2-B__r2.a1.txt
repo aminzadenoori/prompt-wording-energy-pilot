@@ -1,0 +1,42 @@
+```python
+import pandas as pd
+import re
+# Constants
+STOPWORDS = set([
+    "i", "me", "my", "myself", "we", "our", "ours", "ourselves", "you", "your", "yours", "yourself",
+    "yourselves", "he", "him", "his", "himself", "she", "her", "hers", "herself", "it", "its", "itself",
+    "they", "them", "their", "theirs", "themselves", "what", "which", "who", "whom", "this", "that",
+    "these", "those", "am", "is", "are", "was", "were", "be", "been", "being", "have", "has", "had",
+    "having", "do", "does", "did", "doing", "a", "an", "the", "and", "but", "if", "or", "because",
+    "as", "until", "while", "of", "at", "by", "for", "with", "about", "against", "between", "into",
+    "through", "during", "before", "after", "above", "below", "to", "from", "up", "down", "in", "out",
+    "on", "off", "over", "under", "again", "further", "then", "once", "here", "there", "when", "where",
+    "why", "how", "all", "any", "both", "each", "few", "more", "most", "other", "some", "such", "no",
+    "nor", "not", "only", "own", "same", "so", "than", "too", "very", "s", "t", "can", "will", "just",
+    "don", "should", "now"
+])
+
+def task_func(data, column):
+    # Create a copy to avoid modifying the original DataFrame
+    df = data.copy()
+    
+    # Ensure the column exists
+    if column not in df.columns:
+        raise ValueError(f"Column '{column}' not found in DataFrame.")
+    
+    # Process the text column: convert to string, tokenize via regex (words), filter stopwords, and join back
+    def remove_stopwords(text):
+        if pd.isna(text):
+            return text
+        # Convert to lowercase and extract words (alphanumeric sequences)
+        words = re.findall(r'\b\w+\b', str(text).lower())
+        # Filter out stopwords
+        filtered_words = [w for w in words if w not in STOPWORDS]
+        # Join back into a string (preserve original spacing? spec says remove stopwords, so simple join with space)
+        return ' '.join(filtered_words)
+    
+    # Apply the function to the column
+    df[column] = df[column].apply(remove_stopwords)
+    
+    return df
+```

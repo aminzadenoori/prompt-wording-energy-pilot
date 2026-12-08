@@ -1,0 +1,32 @@
+```python
+import re
+import string
+
+def task_func(content):
+    """
+    Count the non-stop words in a sentence without the last word.
+
+    Args:
+        content (str): The input sentence.
+
+    Returns:
+        int: The count of non-stopwords.
+    """
+    
+    # Remove punctuation from the content
+    content = re.sub('['+string.punctuation+']', '', content)
+    
+    # Split the content into words
+    words = content.split()
+    
+    # Remove the last word
+    words = words[:-1]
+    
+    # Define a set of stopwords
+    stopwords = set(['a', 'an', 'the', 'and', 'is', 'in', 'it', 'of', 'to', 'for', 'with', 'on', 'at', 'by', 'from'])
+    
+    # Count the non-stopwords
+    count = sum(1 for word in words if word.lower() not in stopwords)
+    
+    return count
+```

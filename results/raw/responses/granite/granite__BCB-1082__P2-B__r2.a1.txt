@@ -1,0 +1,68 @@
+```python
+import pandas as pd
+from scipy.stats import pearsonr
+import numpy as np
+
+def task_func(data):
+    # Check if input is a DataFrame
+    if not isinstance(data, pd.DataFrame):
+        # Attempt to convert to DataFrame if it's a dict or list
+        try:
+            data = pd.DataFrame(data)
+        except Exception:
+            return np.nan
+    
+    # Check if data has less than 2 rows
+    if data.shape[0] < 2:
+        return np.nan
+    
+    # Ensure we have the expected columns: 'scores' (string format) and 'grades' (categorical)
+    # Based on the description, we assume columns named 'scores' and 'grades'
+    # If columns have different names, the function may not work as expected;
+    # but per spec, we follow the described behavior with these column names.
+    
+    # Check if required columns exist
+    if 'scores' not in data.columns or 'grades' not in data.columns:
+        # If columns missing, cannot compute; return NaN
+        return np.nan
+    
+    # 1. Convert scores from string format to floats
+    try:
+        scores_float = pd.to_numeric(data['scores'], errors='coerce')
+    except Exception:
+        return np.nan
+    
+    # Drop rows where scores conversion failed (NaN)
+    valid_scores_idx = scores_float.notna()
+    if not valid_scores_idx.any():
+        return np.nan
+    
+    # 2. Encode categorical grades into numerical values based on rank order
+    # Use pandas rank with method='first' to assign ranks without averaging ties
+    # This preserves rank order (lowest grade gets 0 or 1? We'll use min=0, but typically rank starts at 1;
+    # however, Pearson correlation is invariant to affine transformations, so rank order suffices.
+    # We'll use rank with method='first' and then subtract min to get 0-based or keep as rank;
+    # but since correlation is scale-invariant, we can use raw ranks.
+    grades_rank = data['grades'].rank(method='first', na_option='keep')
+    
+    # Drop rows where grades are NaN or rank failed
+    valid_grades_idx = grades_rank.notna()
+    
+    # Combine valid indices
+    valid_idx = valid_scores_idx & valid_grades_idx
+    
+    if valid_idx.sum() < 2:
+        return np.nan
+    
+    # Extract valid scores and ranks
+    valid_scores = scores_float[valid_idx].values
+    valid_ranks = grades_rank[valid_idx].values
+    
+    # 3. Compute Pearson correlation coefficient
+    try:
+        # pearsonr returns (r, p-value); we only need r
+        r, _ = pearsonr(valid_scores, valid_ranks)
+        return float(r)
+    except Exception:
+        return np.nan
+```

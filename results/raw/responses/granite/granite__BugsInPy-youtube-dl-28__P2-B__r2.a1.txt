@@ -1,0 +1,189 @@
+```python
+def _htmlentity_transform(entity):
+    """Transforms an HTML entity to a character."""
+    # Known non-numeric HTML entity
+    if entity in compat_html_entities.name2codepoint:
+        return compat_chr(compat_html_entities.name2codepoint[entity])
+
+    mobj = re.match(r'#(x[0-9a-fA-F]+|[0-9]+)', entity)
+    if mobj is not None:
+        numstr = mobj.group(1)
+        if numstr.startswith('x'):
+            base = 16
+            # Remove the leading 'x' and keep the hex digits
+            numstr = numstr[1:]  # e.g., 'x41' -> '41'
+            # Prepend '0' for proper int parsing with base 16? Actually, int('41', 16) works fine.
+            # But the original code did: numstr = '0%s' % numstr, which would produce 'x041' if numstr='x41'
+            # That's wrong. We should strip the 'x' and parse the hex digits.
+            # So correct: numstr = numstr[1:]  (remove 'x')
+            # Then int(numstr, 16) works.
+        else:
+            base = 10
+        # Parse the numeric part correctly
+        if numstr.startswith('x'):
+            # Already handled above: numstr should be like 'x41', we strip 'x'
+            numstr = numstr[1:]
+            return compat_chr(int(numstr, 16))
+        else:
+            return compat_chr(int(numstr, base))
+
+    # Unknown entity in name, return its literal representation
+    return ('&%s;' % entity)
+```
+
+Wait, the above is messy because I repeated logic. Let me restructure cleanly without duplication.
+
+Actually, the bug is in this line:
+```python
+        if numstr.startswith('x'):
+            base = 16
+            numstr = '0%s' % numstr   # This is wrong: e.g., numstr='x41' -> '0x41', which int('0x41',16) would fail or be wrong? Actually int('0x41',16) works but '0x41' is not standard; int('0x41',16) would interpret '0x' as hex prefix? No: int('0x41', 16) works because '0x' is allowed in Python's int with base 0 or base 16? Actually, int('0x41', 16) works because the string starts with '0x', but base 16 doesn't require '0x'; better to just parse the digits.
+
+But the original code did: numstr = '0%s' % numstr when numstr starts with 'x', so if numstr='x41', it becomes '0x41', which is not a valid integer string for base 16 without '0x'? Actually, int('0x41', 16) works in Python because '0x' is recognized as hex prefix even in base 16? Let's test mentally: int('0x41', 16) -> 65, yes it works because Python allows '0x' prefix in base 16. But it's redundant and confusing.
+
+However, the real bug might be that when numstr starts with 'x', they set base=16 but then do numstr = '0%s' % numstr, which prepends '0' to 'x41' -> '0x41', which is fine, but if numstr is 'x0', it becomes '0x0', still fine. But the issue is that they don't strip the 'x' from numstr before prepending '0', so numstr remains like 'x41', and then they do '0%s' -> '0x41', which has 'x' in it, and int('0x41',16) works, but int('0x41',10) would fail. But they use base=16, so it should work.
+
+But wait, the regex matches '#x[0-9a-fA-F]+' so numstr is like 'x41' (without the '#'), yes, because the pattern is '#(x[0-9a-fA-F]+|[0-9]+)', so group(1) is 'x41' or '123'.
+
+Then in the code:
+```python
+        if numstr.startswith('x'):
+            base = 16
+            numstr = '0%s' % numstr   # e.g., 'x41' -> '0x41'
+        else:
+            base = 10
+        return compat_chr(int(numstr, base))
+```
+
+Now int('0x41', 16) works, but int('0x41', 10) would fail, but base is set to 16, so it's okay. However, int('0x41', 16) is correct.
+
+But is '0x41' a valid string for int with base 16? Yes, Python accepts '0x' prefix in base 16. So that might not be the bug.
+
+However, the bug might be that when numstr starts with 'x', they set base=16 but then modify numstr to '0x...', but they should not prepend '0' because the hex digits might be 'x' followed by digits, and '0x...' is fine, but perhaps for consistency, but the real issue could be that they don't handle the case where numstr is just 'x' (no digits), but regex ensures at least one digit after x.
+
+But the problem says "has a bug", so let's look carefully.
+
+The function should transform HTML entities like `&#65;` to 'A', `&#x41;` to 'A', `&amp;` to '&', etc.
+
+The bug might be in the numeric part handling when it's hex: they do `numstr = '0%s' % numstr` when numstr starts with 'x', so for `&#x41;`, numstr='x41', then numstr becomes '0x41', then int('0x41',16)=65, correct.
+
+But for `&#41;` (decimal), numstr='41', base=10, int('41',10)=41, correct.
+
+But what about `&#x0;`? Regex `x[0-9a-fA-F]+` requires at least one digit, so 'x' alone won't match, so safe.
+
+However, the bug might be that when numstr starts with 'x', they set base=16 but then do `numstr = '0%s' % numstr`, which for `x41` gives `0x41`, but `int('0x41', 16)` works, but perhaps in some contexts `compat_chr` expects a codepoint integer, and it's fine.
+
+But the issue might be in the fallback: if the entity is not in name2codepoint and doesn't match the numeric pattern, it returns `&%s;` which is correct for unknown entities.
+
+But the bug might be that the numeric matching regex `r'#(x[0-9a-fA-F]+|[0-9]+)'` does not match entities like `&#65;` without the '#'? No, the entity passed to `_htmlentity_transform` should include the `&` and `;`? Let's see the context: typically, this function is called on the entity string without `&` and `;`? Or with?
+
+Looking at the function name: "Transforms an HTML entity to a character." Usually, the entity might be like `amp`, `&#65;`, etc., but the function is called with the entity name or numeric reference without `&` and `;`? The comment says "Known non-numeric HTML entity", so `entity` might be `amp`, `lt`, etc., or `&#65;` including `#`.
+
+The regex `r'#(x[0-9a-fA-F]+|[0-9]+)'` matches starting with `#`, so `entity` should start with `#` for numeric entities. So `entity` is like `#65` or `#x41`, not `&#65;` — probably the `&` and `;` are stripped before calling.
+
+Thus, `entity` is either a name like `amp`, or a numeric reference like `#65` or `#x41`.
+
+Now, the bug: in the numeric branch, after matching, they do:
+
+```python
+        if numstr.startswith('x'):
+            base = 16
+            numstr = '0%s' % numstr   # e.g., 'x41' -> '0x41'
+        else:
+            base = 10
+        return compat_chr(int(numstr, base))
+```
+
+But `numstr` is the group, e.g., `'x41'` for `#x41`, so `'0%s' % 'x41'` is `'0x41'`. Then `int('0x41', 16)` is 65, correct.
+
+But `int('0x41', 16)` works, but `int('x41', 16)` also works in Python? Let's check: `int('x41', 16)` raises ValueError because 'x' is not a digit in base 16. Yes! `int('x41', 16)` would fail because 'x' is not a valid hex digit in the string if not prefixed. `int('x41', 16)` is invalid; `int('0x41', 16)` is valid.
+
+So `int(numstr, base)` when `numstr='x41'` and `base=16` would fail because `int('x41', 16)` is not allowed; Python requires that for base 16, the string can have optional '0x' prefix, but 'x41' without '0' prefix is not standard; `int('x41', 16)` raises `ValueError: invalid literal for int() with base 16: 'x41'`.
+
+Ah! That's the bug.
+
+- `int('41', 10)` works.
+- `int('x41', 16)` fails because 'x' is not a digit; it should be '0x41' or just '41' with base 16, but `int('41', 16)` works (41 in decimal is 41 in hex? No: `int('41', 16)` is 4*16 + 1 = 65, which is correct for '41' as hex, but `int('41', 10)` is 41.
+
+But for `#x41`, the entity is `#x41`, so `numstr='x41'`, and we want to parse it as hex, so we need to either strip the 'x' or use `int(numstr[1:], 16)`.
+
+The original code does `numstr = '0%s' % numstr` when `numstr.startswith('x')`, so `'x41'` becomes `'0x41'`, and `int('0x41', 16)` works because `'0x'` prefix is recognized.
+
+But `int('0x41', 16)` works, yes: `int('0x41', 16)` returns 65.
+
+However, `int('0x41', 10)` would fail, but base is set to 16, so it's fine.
+
+But is `'0x41'` a valid string for `int` with base 16? Yes, Python accepts `'0x'` prefix in base 16.
+
+But the issue might be that they set `base=16` and then modify `numstr` to `'0x...'`, but they don't use `base` for the modified `numstr` consistently? Let's see:
+
+- If `numstr.startswith('x')`, set `base=16`, then `numstr = '0%s' % numstr` → e.g., `'x41'` → `'0x41'`, then `int(numstr, base)` → `int('0x41', 16)` = 65, correct.
+
+- If not, `base=10`, `numstr` unchanged, `int(numstr, 10)` correct.
+
+So why is there a bug?
+
+Perhaps the regex matches `#x` followed by digits, but `numstr` includes the `x`, and `'0%s' % numstr` prepends `0`, so `'x41'` → `'0x41'`, which has `x` after `0`, so `'0x41'` is fine.
+
+But maybe for `#x0`, it becomes `'0x0'`, `int('0x0',16)=0`, correct.
+
+However, the bug might be that they don't handle uppercase `X`, but regex allows `x` or `X`? The regex is `x[0-9a-fA-F]+`, so `x` is lowercase only? No: `x[0-9a-fA-F]+` — `x` is literal `x`, not `x` or `X`. It should be `[xX]` to allow `X`, but the regex has `x` only, so `#X41` would not match. But that might be intentional or not; the bug report says "keep its other behaviour unchanged", so we shouldn't change regex.
+
+The bug is likely in the numeric parsing: when `numstr` starts with `x`, they set `base=16` but then `numstr = '0%s' % numstr` which for `x41` gives `0x41`, but `int('0x41', 16)` works, but perhaps `compat_chr` expects a codepoint and it's fine.
+
+But the user says "has a bug", so let's think of a failing case.
+
+Suppose `entity = '#x41'` (without `&`), `numstr='x41'`, `base=16`, `numstr` becomes `'0x41'`, `int('0x41',16)=65`, `compat_chr(65)` should be 'A', correct.
+
+But `int('x41',16)` would fail, but they convert to `'0x41'`, so it avoids the failure.
+
+However, `'0x41'` has a leading `0`, which is fine.
+
+But what if `numstr` is `'x0'`? `'0x0'` → `int('0x0',16)=0`, correct.
+
+Now, the bug might be that they set `base=16` but then for `numstr` starting with `x`, they should not prepend `0`, because `int('x41', 16)` fails, but they prepend `0` to make it `'0x41'`, which works.
+
+But perhaps `compat_chr` or the environment doesn't like `'0x'` prefix? Unlikely.
+
+Another possibility: the regex `r'#(x[0-9a-fA-F]+|[0-9]+)'` might match `#x` with no digits? No, `+` requires at least one digit.
+
+But the bug might be in the fallback: if entity is `#x` (invalid), but regex won't match, so it goes to fallback, returns `&#x;` which is wrong, but that's edge.
+
+However, the most likely bug is that when `numstr` starts with `x`, they set `base=16` but then `numstr = '0%s' % numstr` which for `x41` is `0x41`, but `int('0x41', 16)` works, but they use `base` in `int(numstr, base)`, and `base` is 16, so it's consistent.
+
+But perhaps they should not prepend `0`, and instead parse `numstr[1:]` with base 16.
+
+Looking at the code again:
+
+```python
+        if numstr.startswith('x'):
+            base = 16
+            numstr = '0%s' % numstr
+        else:
+            base = 10
+        return compat_chr(int(numstr, base))
+```
+
+If `numstr='x41'`, `numstr` becomes `'0x41'`, `int('0x41',16)=65`, correct.
+
+But `int('0x41', 16)` is correct, but `int('x41', 16)` would be wrong, so prepending `0` makes it work.
+
+However, `'0x41'` has `x` after `0`, which is fine for `int` with base 16.
+
+But maybe `compat_chr` is not `chr` but something that expects a plain integer without prefix, but `int` returns the integer, so it's fine.
+
+I recall that in some versions, `int('0x41', 16)` works, but perhaps the bug is that they set `base=16` but then for `numstr` starting with `x`, they should use `int(numstr[1:], 16)` directly, and not modify `numstr`.
+
+But the current code modifies `numstr`, which might cause issues if `numstr` is like `x0f`, `numstr` becomes `0x0f`, `int('0x0f',16)=15`, correct.
+
+However, the bug might be that they do `numstr = '0%s' % numstr` which for `x41` gives `0x41`, but `int('0x41', 16)` is fine, but perhaps for consistency, they should not add the `0`, and just use `int(numstr[1:], 16)`.
+
+But the instruction is to fix the bug without changing other behavior.
+
+Let's read the code carefully:
+
+```python
+    mobj = re.match(r'#(x[0-9a-fA-F]+|[0-9]+)', entity)
+    if mobj is not None:
+        numstr = mobj.group(1)
+        if

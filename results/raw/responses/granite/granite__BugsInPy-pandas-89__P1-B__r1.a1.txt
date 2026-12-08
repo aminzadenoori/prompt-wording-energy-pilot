@@ -1,0 +1,136 @@
+```python
+def _unstack_multiple(data, clocs, fill_value=None):
+    if len(clocs) == 0:
+        return data
+
+    # NOTE: This doesn't deal with hierarchical columns yet
+
+    index = data.index
+
+    clocs = [index._get_level_number(i) for i in clocs]
+
+    rlocs = [i for i in range(index.nlevels) if i not in clocs]
+
+    clevels = [index.levels[i] for i in clocs]
+    ccodes = [index.codes[i] for i in clocs]
+    cnames = [index.names[i] for i in clocs]
+    rlevels = [index.levels[i] for i in rlocs]
+    rcodes = [index.codes[i] for i in rlocs]
+    rnames = [index.names[i] for i in rlocs]
+
+    shape = [len(x) for x in clevels]
+    group_index = get_group_index(ccodes, shape, sort=False, xnull=False)
+
+    comp_ids, obs_ids = compress_group_index(group_index, sort=False)
+    recons_codes = decons_obs_group_ids(comp_ids, obs_ids, shape, ccodes, xnull=False)
+
+    if rlocs == []:
+        # Everything is in clocs, so the dummy df has a regular index
+        dummy_index = Index(obs_ids, name="__placeholder__")
+    else:
+        dummy_index = MultiIndex(
+            levels=rlevels + [obs_ids],
+            codes=rcodes + [comp_ids],
+            names=rnames + ["__placeholder__"],
+            verify_integrity=False,
+        )
+
+    if isinstance(data, Series):
+        dummy = data.copy()
+        dummy.index = dummy_index
+
+        unstacked = dummy.unstack("__placeholder__", fill_value=fill_value)
+        new_levels = clevels
+        new_names = cnames
+        new_codes = recons_codes
+    else:
+        if isinstance(data.columns, MultiIndex):
+            result = data
+            for i in range(len(clocs)):
+                val = clocs[i]
+                result = result.unstack(val)
+                clocs = [v if i > v else v - 1 for v in clocs]
+
+            return result
+
+        dummy = data.copy()
+        dummy.index = dummy_index
+
+        unstacked = dummy.unstack("__placeholder__", fill_value=fill_value)
+        if isinstance(unstacked, Series):
+            unstcols = unstacked.index
+        else:
+            unstcols = unstacked.columns
+        new_levels = [unstcols.levels[0]] + clevels
+        new_names = [data.columns.name] + cnames
+
+        new_codes = [unstcols.codes[0]]
+        for rec in recons_codes:
+            # Fix: use the correct level from unstcols (the unstacked column level)
+            # rec is a tuple/list of codes for the clocs levels; we need to take the code from the last level of unstcols (i.e., the unstacked level)
+            # unstcols.codes[-1] corresponds to the level that was unstacked from the index
+            # rec is aligned with clevels; we need to map rec using the code from the unstacked level
+            # So: take the code from the unstacked level (unstcols.codes[-1]) and use it to index into rec
+            # But rec is a list/array of codes for the clevels; we need to select the appropriate element based on the unstacked level code
+            # Actually, recons_codes is a list of tuples/lists of codes for the clevels, one per obs_id group
+            # unstcols.codes[-1] gives the code for the unstacked level (i.e., the level that was created by unstacking the placeholder)
+            # So for each rec in recons_codes, we need to pick the element corresponding to the unstacked level code
+            # However, rec is already the reconstructed codes for clevels for that obs_id group; we need to align it with the unstacked level
+            # The correct way: for each rec (which corresponds to a particular obs_id), we use the unstacked level code (from comp_ids or from the unstacked index/columns) to select the appropriate value from rec?
+            # Actually, the bug is in constructing new_codes: we are appending rec.take(unstcols.codes[-1]), but rec is a list/array of codes for clevels, and unstcols.codes[-1] is a scalar code for the unstacked level.
+            # We should instead use the comp_ids or the group index to map rec to the correct position in the unstacked level.
+            # However, the intended logic seems to be:
+            #   - unstacked has columns that include the unstacked level (from the placeholder) and the original column levels
+            #   - new_levels should be [unstcols.levels[0]] + clevels
+            #   - new_codes should be [unstcols.codes[0]] + [rec for each rec in recons_codes], but rec must be taken with respect to the unstacked level code?
+            # Looking at the original code: new_codes = [unstcols.codes[0]] and then for each rec in recons_codes: new_codes.append(rec.take(unstcols.codes[-1]))
+            # This suggests that rec is a list/array of codes for clevels, and we need to select the element of rec corresponding to the unstacked level code (unstcols.codes[-1]).
+            # But rec is for a fixed obs_id group, and the unstacked level code varies per row/column.
+            # Actually, the unstacked operation on dummy (with index dummy_index) produces a DataFrame/Series with index/columns that include the unstacked level (the placeholder level), and the codes for that level are comp_ids (or derived from it).
+            # The variable unstcols (either index or columns) has levels and codes; the last level (index -1) corresponds to the unstacked placeholder level.
+            # The recons_codes list contains, for each obs_id group, the codes for the clevels (i.e., the original column levels that were stacked).
+            # When forming the new MultiIndex for columns, we need to combine:
+            #   - the unstacked level (from unstcols)
+            #   - the clevels
+            # and for each position (i.e., for each combination of unstacked level and obs_id), we need the clevel codes from recons_codes corresponding to the obs_id group.
+            # However, recons_codes is indexed by obs_id (via obs_ids), and comp_ids is the code for the obs_id group in the dummy index.
+            # The unstacked result already has the correct alignment: the index/columns of unstacked include the unstacked level and the other levels (including rlevels and the obs_id level).
+            # Therefore, when building new_columns, we should not try to recompute the clevel codes per unstacked level using take; instead, we should use recons_codes directly for the clevels, and the unstacked level codes are already in unstcols.codes[0].
+            # But the bug is that rec.take(unstcols.codes[-1]) is incorrect because rec is for a fixed obs_id group, and unstcols.codes[-1] varies per row/column.
+            # Instead, we should use the comp_ids or the obs_id group to select the correct rec.
+            # However, the loop `for rec in recons_codes` iterates over recons_codes in order of obs_ids, and the unstacked result already has the correct grouping.
+            # The intended behavior is that new_codes should be:
+            #   [unstcols.codes[0]] + [rec for rec in recons_codes]
+            # because the unstacked level codes are already in unstcols.codes[0] (or unstcols.codes[-1] for columns), and the clevel codes are in recons_codes.
+            # But note: in the Series branch, we use new_codes = recons_codes directly (without the unstacked level), which is correct because the Series has no columns.
+            # In the DataFrame branch, we want the new column MultiIndex to have levels [unstcols.levels[0]] + clevels, and codes [unstcols.codes[0]] + [rec for rec in recons_codes].
+            # However, recons_codes is a list of codes for clevels for each obs_id group, and the unstacked result already has the obs_id group encoded in the index/columns (via comp_ids), so we should not take any further action on rec.
+            # Therefore, the fix is to remove the `.take(unstcols.codes[-1])` and simply append rec.
+            # But wait: the original code had `new_codes.append(rec.take(unstcols.codes[-1]))`, which suggests that rec might be a list of codes for all clevels plus the unstacked level? No, rec is from recons_codes, which is from decons_obs_group_ids and should be only for clevels.
+            # Let's reexamine: decons_obs_group_ids returns a list of codes for clevels for each obs_id group. So rec is a list/array of length len(clevels).
+            # The unstacked result has columns that include the unstacked level (from the placeholder) and the original column levels (including clevels and rlevels). But we are only interested in the clevels for the new column MultiIndex.
+            # The new column MultiIndex should have levels [unstcols.levels[0]] + clevels, and codes [unstcols.codes[0]] + [rec for rec in recons_codes].
+            # There is no need to take any element from rec based on unstcols.codes[-1], because rec is already the correct clevel codes for that obs_id group.
+            # The bug is that `.take(unstcols.codes[-1])` is applied to rec, which would select one element from rec (if rec is a list), which is wrong.
+            # Instead, we should just append rec.
+            # However, note that in the Series branch, we do not have this issue because there are no columns.
+            # Therefore, the fix is to change:
+            #   new_codes.append(rec.take(unstcols.codes[-1]))
+            # to:
+            #   new_codes.append(rec)
+            # But we must ensure that rec is in the correct format (list/array of integers for clevels).
+            # Given the context, this is the most straightforward fix.
+            new_codes.append(rec)
+        # End of for loop
+
+    new_columns = MultiIndex(
+        levels=new_levels, codes=new_codes, names=new_names, verify_integrity=False
+    )
+
+    if isinstance(unstacked, Series):
+        unstacked.index = new_columns
+    else:
+        unstacked.columns = new_columns
+
+    return unstacked
+```

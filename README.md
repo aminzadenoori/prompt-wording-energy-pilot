@@ -49,6 +49,22 @@ The full procedure is in [docs/PROTOCOL.md](docs/PROTOCOL.md).
 Every table is saved as CSV and LaTeX, and every figure as PDF. Table layouts and an example
 measured call are shown in [docs/OUTPUTS.md](docs/OUTPUTS.md).
 
+## Results
+
+The pilot was run in full on 8 December 2026: all 2,880 calls completed with valid energy readings.
+A compact summary of the findings (completeness, energy and carbon, measurement stability, B-vs-A energy changes
+and answer quality) is in **[docs/RESULTS.md](docs/RESULTS.md)**.
+
+## Where the data is
+
+| Folder | Contents |
+|---|---|
+| [`results/raw/`](results/raw/) | raw run traces: every call with its prompt, response, tokens, timings and energy readings (`main_calls.jsonl`), full answers (`responses/`), reference measurements and smoke checks |
+| [`results/sessions/`](results/sessions/) | one folder per model session: run settings and the Ollama server log (gzipped) |
+| [`results/evaluation/`](results/evaluation/) | scoring: `outcomes.csv` (one row per call) plus the BigCodeBench and BugsInPy test results and patched files |
+| [`results/analysis/`](results/analysis/) | Tables 1–4 (CSV and LaTeX), Figures 1–3 (PDF) and `summary.json` |
+| [`data/`](data/) | the sampled items, prompts, eligibility checks and provenance notes |
+
 ## Quick start
 
 ```bash

@@ -1,0 +1,31 @@
+```python
+import matplotlib.pyplot as plt
+from itertools import cycle
+import numpy as np
+from random import shuffle
+
+COLORS = ["b", "g", "r", "c", "m", "y", "k"]
+
+def task_func(list_of_lists):
+    fig, ax = plt.subplots()
+    color_cycle = cycle(COLORS)
+
+    for inner_list in list_of_lists:
+        if not inner_list:  # Skip empty lists
+            continue
+
+        # Create sequential x-values
+        x_values = np.arange(1, len(inner_list) + 1)
+
+        # Shuffle y-values
+        y_values = inner_list.copy()
+        shuffle(y_values)
+
+        # Get next color from cycle
+        color = next(color_cycle)
+
+        # Plot the line
+        ax.plot(x_values, y_values, color=color, marker='o')
+
+    return (fig, ax)
+```

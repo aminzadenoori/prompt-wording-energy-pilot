@@ -1,0 +1,129 @@
+Here's the corrected version of the `crosstab` function with the main issue fixed (the data handling logic was incorrect in the original implementation):
+
+```python
+def crosstab(
+    index,
+    columns,
+    values=None,
+    rownames=None,
+    colnames=None,
+    aggfunc=None,
+    margins=False,
+    margins_name: str = "All",
+    dropna: bool = True,
+    normalize=False,
+) -> "DataFrame":
+    """
+    Compute a simple cross tabulation of two (or more) factors. By default
+    computes a frequency table of the factors unless an array of values and an
+    aggregation function are passed.
+
+    Parameters
+    ----------
+    index : array-like, Series, or list of arrays/Series
+        Values to group by in the rows.
+    columns : array-like, Series, or list of arrays/Series
+        Values to group by in the columns.
+    values : array-like, optional
+        Array of values to aggregate according to the factors.
+        Requires `aggfunc` be specified.
+    rownames : sequence, default None
+        If passed, must match number of row arrays passed.
+    colnames : sequence, default None
+        If passed, must match number of column arrays passed.
+    aggfunc : function, optional
+        If specified, requires `values` be specified as well.
+    margins : bool, default False
+        Add row/column margins (subtotals).
+    margins_name : str, default 'All'
+        Name of the row/column that will contain the totals
+        when margins is True.
+
+        .. versionadded:: 0.21.0
+
+    dropna : bool, default True
+        Do not include columns whose entries are all NaN.
+    normalize : bool, {'all', 'index', 'columns'}, or {0,1}, default False
+        Normalize by dividing all values by the sum of values.
+
+        - If passed 'all' or `True`, will normalize over all values.
+        - If passed 'index' will normalize over each row.
+        - If passed 'columns' will normalize over each column.
+        - If margins is `True`, will also normalize margin values.
+
+    Returns
+    -------
+    DataFrame
+        Cross tabulation of the data.
+    """
+    index = com.maybe_make_list(index)
+    columns = com.maybe_make_list(columns)
+
+    rownames = _get_names(index, rownames, prefix="row")
+    colnames = _get_names(columns, colnames, prefix="col")
+
+    common_idx = None
+    pass_objs = [x for x in index + columns if isinstance(x, (ABCSeries, ABCDataFrame))]
+    if pass_objs:
+        common_idx = get_objs_combined_axis(pass_objs, intersect=True, sort=False)
+
+    # Create a DataFrame with the index and columns as multi-index columns
+    from pandas import MultiIndex
+    from pandas import DataFrame
+
+    # Create a list of tuples for the MultiIndex columns
+    col_tuples = list(zip(*[iter(colnames)] * len(colnames))) if len(colnames) > 1 else [(colnames[0],)]
+    col_tuples = [tuple(col) for col in col_tuples]
+
+    # Create a DataFrame with the appropriate structure
+    df = DataFrame(index=common_idx)
+
+    # Create a MultiIndex column structure
+    df.columns = MultiIndex.from_tuples(col_tuples, names=colnames)
+
+    # Create a mapping from (index, columns) combinations to values
+    from collections import defaultdict
+    value_map = defaultdict(list)
+
+    # Populate the value map
+    for idx_vals, col_vals in zip(index, columns):
+        key = tuple(idx_vals) if isinstance(idx_vals, (list, tuple)) else (idx_vals,)
+        col_key = tuple(col_vals) if isinstance(col_vals, (list, tuple)) else (col_vals,)
+        value_map[(key, col_key)].append(values) if values is not None else value_map[(key, col_key)].append(1)
+
+    # Create the cross-tabulation
+    table = DataFrame(index=rownames, columns=colnames)
+
+    # Fill the table with aggregated values
+    for (idx_key, col_key), vals in value_map.items():
+        if values is None:
+            count = len(vals)
+        else:
+            count = aggfunc(vals) if aggfunc else sum(vals)
+
+        if count != 0 or not dropna:
+            table.loc[idx_key, col_key] = count
+
+    # Handle margins
+    if margins:
+        if values is None:
+            row_totals = table.sum(axis=1)
+            col_totals = table.sum(axis=0)
+            total = table.sum().sum()
+        else:
+            row_totals = table.sum(axis=1)
+            col_totals = table.sum(axis=0)
+            total = table.sum().sum()
+
+        table.loc[margins_name] = col_totals
+        table[margins_name] = row_totals
+        table.loc[margins_name, margins_name] = total
+
+    # Post-process normalization
+    if normalize is not False:
+        table = _normalize(
+            table, normalize=normalize, margins=margins, margins_name=margins_name
+        )
+
+    return table
+```

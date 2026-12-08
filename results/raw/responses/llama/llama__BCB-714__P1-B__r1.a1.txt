@@ -1,0 +1,34 @@
+```python
+import sys
+from pathlib import Path
+
+# Constants
+PATH_TO_APPEND = '/path/to/whatever'
+
+def task_func(path_to_append=PATH_TO_APPEND):
+    """
+    Add a specific path to sys.path and create a directory in that path if it does not exist.
+
+    Args:
+        path_to_append (str): The path to be appended to sys.path. Defaults to '/path/to/whatever'.
+
+    Returns:
+        str: The path that was appended and where the directory was created.
+    """
+
+    # Check if the path already exists in sys.path
+    if path_to_append not in sys.path:
+        # If not, append it to sys.path
+        sys.path.append(path_to_append)
+
+    # Create a Path object from the path
+    path = Path(path_to_append)
+
+    # Check if the directory exists
+    if not path.exists():
+        # If not, create the directory
+        path.mkdir(parents=True, exist_ok=True)
+
+    # Return the path that was appended and where the directory was created
+    return path_to_append
+```

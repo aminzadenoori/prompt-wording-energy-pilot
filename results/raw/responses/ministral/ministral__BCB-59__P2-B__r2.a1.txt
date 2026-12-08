@@ -1,0 +1,62 @@
+```python
+import wikipedia
+from wordcloud import WordCloud
+import matplotlib.pyplot as plt
+from collections import Counter
+import re
+from matplotlib.axes import Axes
+
+def task_func(page_title: str) -> Axes | None:
+    """
+    Fetches the text of a Wikipedia page and generates a word cloud from it.
+
+    Args:
+        page_title: The title of the Wikipedia page to fetch.
+
+    Returns:
+        matplotlib.axes.Axes: The Axes object of the plotted word cloud, or None if the page doesn't exist.
+    """
+    try:
+        # Fetch the Wikipedia page
+        page = wikipedia.page(title=page_title, auto_suggest=False)
+        text = page.content
+
+        # Clean the text: remove headers, footers, references, and keep only the main content
+        # This is a simplified approach - a more robust solution would use Wikipedia's API or parsing
+        lines = text.split('\n')
+        content_lines = []
+        in_content = False
+
+        for line in lines:
+            if '==' in line and len(line.split('==')[0].strip()) == 0:
+                continue  # Skip empty headers
+            if line.strip() == '':
+                continue  # Skip empty lines
+            if line.startswith('==') and not in_content:
+                in_content = True
+            if in_content:
+                content_lines.append(line)
+
+        # Join lines and clean further (remove references, templates, etc.)
+        cleaned_text = ' '.join(content_lines)
+        cleaned_text = re.sub(r'\[\[.*?\]\]', ' ', cleaned_text)  # Remove wiki links
+        cleaned_text = re.sub(r'\{\{.*?\}\}', ' ', cleaned_text)  # Remove templates
+        cleaned_text = re.sub(r'\[.*?\]', ' ', cleaned_text)     # Remove footnotes
+        cleaned_text = re.sub(r'==.*?==', ' ', cleaned_text)     # Remove headers
+        cleaned_text = re.sub(r'[^\w\s]', '', cleaned_text)      # Remove punctuation
+        cleaned_text = re.sub(r'\s+', ' ', cleaned_text).strip() # Normalize whitespace
+
+        # Generate word cloud
+        wordcloud = WordCloud(width=800, height=400, background_color='white').generate(cleaned_text)
+
+        # Plot the word cloud
+        fig, ax = plt.subplots(figsize=(10, 5))
+        ax.imshow(wordcloud, interpolation='bilinear')
+        ax.axis('off')
+        plt.tight_layout()
+
+        return ax
+
+    except wikipedia.exceptions.PageError:
+        return None
+```

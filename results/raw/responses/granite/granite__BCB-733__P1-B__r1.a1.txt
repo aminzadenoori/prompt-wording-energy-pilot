@@ -1,0 +1,39 @@
+```python
+import re
+import string
+
+def task_func(content):
+    # Define a simple set of common English stop words
+    stop_words = {
+        'a', 'an', 'the', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for',
+        'of', 'by', 'with', 'is', 'are', 'was', 'were', 'be', 'been', 'being',
+        'have', 'has', 'had', 'having', 'do', 'does', 'did', 'doing', 'i', 'you',
+        'he', 'she', 'it', 'we', 'they', 'me', 'him', 'her', 'us', 'them', 'my',
+        'your', 'his', 'its', 'our', 'their', 'mine', 'yours', 'hers', 'ours', 'theirs',
+        'so', 'if', 'then', 'else', 'when', 'where', 'why', 'how', 'all', 'any', 'both',
+        'each', 'few', 'more', 'most', 'other', 'some', 'such', 'only', 'own', 'same',
+        'as', 'just', 'now', 'once', 'here', 'there', 'up', 'down', 'in', 'out', 'on',
+        'off', 'over', 'under', 'again', 'further', 'then', 'once', 'very', 'too', 'also',
+        'just', 'really', 'well', 'very', 'actually', 'basically', 'obviously', 'clearly',
+        'simply', 'just', 'quite', 'rather', 'somewhat', 'mostly', 'mostly', 'mostly'
+    }
+    
+    # Remove punctuation and split into words
+    # Keep words as lowercase for consistent matching
+    words = re.findall(r'\b[a-zA-Z]+\b', content.lower())
+    
+    # If there are no words, return 0
+    if not words:
+        return 0
+    
+    # Exclude the last word
+    words_without_last = words[:-1]
+    
+    # Count non-stopwords among the words excluding the last word
+    count = 0
+    for word in words_without_last:
+        if word not in stop_words:
+            count += 1
+    
+    return count
+```

@@ -1,0 +1,2162 @@
+{
+  "PROMISE-107__P1-A": {
+    "qwen": 72,
+    "llama": 69,
+    "ministral": 67,
+    "granite": 76
+  },
+  "PROMISE-107__P1-B": {
+    "qwen": 74,
+    "llama": 71,
+    "ministral": 71,
+    "granite": 78
+  },
+  "PROMISE-107__P2-A": {
+    "qwen": 68,
+    "llama": 65,
+    "ministral": 65,
+    "granite": 72
+  },
+  "PROMISE-107__P2-B": {
+    "qwen": 72,
+    "llama": 69,
+    "ministral": 69,
+    "granite": 76
+  },
+  "PROMISE-130__P1-A": {
+    "qwen": 80,
+    "llama": 77,
+    "ministral": 75,
+    "granite": 85
+  },
+  "PROMISE-130__P1-B": {
+    "qwen": 82,
+    "llama": 79,
+    "ministral": 79,
+    "granite": 87
+  },
+  "PROMISE-130__P2-A": {
+    "qwen": 76,
+    "llama": 73,
+    "ministral": 73,
+    "granite": 81
+  },
+  "PROMISE-130__P2-B": {
+    "qwen": 80,
+    "llama": 77,
+    "ministral": 77,
+    "granite": 85
+  },
+  "PROMISE-135__P1-A": {
+    "qwen": 92,
+    "llama": 89,
+    "ministral": 88,
+    "granite": 97
+  },
+  "PROMISE-135__P1-B": {
+    "qwen": 94,
+    "llama": 91,
+    "ministral": 92,
+    "granite": 99
+  },
+  "PROMISE-135__P2-A": {
+    "qwen": 88,
+    "llama": 85,
+    "ministral": 86,
+    "granite": 93
+  },
+  "PROMISE-135__P2-B": {
+    "qwen": 92,
+    "llama": 89,
+    "ministral": 90,
+    "granite": 97
+  },
+  "PROMISE-143__P1-A": {
+    "qwen": 95,
+    "llama": 92,
+    "ministral": 90,
+    "granite": 101
+  },
+  "PROMISE-143__P1-B": {
+    "qwen": 97,
+    "llama": 94,
+    "ministral": 94,
+    "granite": 103
+  },
+  "PROMISE-143__P2-A": {
+    "qwen": 91,
+    "llama": 88,
+    "ministral": 88,
+    "granite": 97
+  },
+  "PROMISE-143__P2-B": {
+    "qwen": 95,
+    "llama": 92,
+    "ministral": 92,
+    "granite": 101
+  },
+  "PROMISE-16__P1-A": {
+    "qwen": 68,
+    "llama": 65,
+    "ministral": 63,
+    "granite": 72
+  },
+  "PROMISE-16__P1-B": {
+    "qwen": 70,
+    "llama": 67,
+    "ministral": 67,
+    "granite": 74
+  },
+  "PROMISE-16__P2-A": {
+    "qwen": 64,
+    "llama": 61,
+    "ministral": 61,
+    "granite": 68
+  },
+  "PROMISE-16__P2-B": {
+    "qwen": 68,
+    "llama": 65,
+    "ministral": 65,
+    "granite": 72
+  },
+  "PROMISE-206__P1-A": {
+    "qwen": 63,
+    "llama": 60,
+    "ministral": 58,
+    "granite": 67
+  },
+  "PROMISE-206__P1-B": {
+    "qwen": 65,
+    "llama": 62,
+    "ministral": 62,
+    "granite": 69
+  },
+  "PROMISE-206__P2-A": {
+    "qwen": 59,
+    "llama": 56,
+    "ministral": 56,
+    "granite": 63
+  },
+  "PROMISE-206__P2-B": {
+    "qwen": 63,
+    "llama": 60,
+    "ministral": 60,
+    "granite": 67
+  },
+  "PROMISE-216__P1-A": {
+    "qwen": 75,
+    "llama": 73,
+    "ministral": 73,
+    "granite": 79
+  },
+  "PROMISE-216__P1-B": {
+    "qwen": 77,
+    "llama": 75,
+    "ministral": 77,
+    "granite": 81
+  },
+  "PROMISE-216__P2-A": {
+    "qwen": 71,
+    "llama": 69,
+    "ministral": 71,
+    "granite": 75
+  },
+  "PROMISE-216__P2-B": {
+    "qwen": 75,
+    "llama": 73,
+    "ministral": 75,
+    "granite": 79
+  },
+  "PROMISE-224__P1-A": {
+    "qwen": 82,
+    "llama": 75,
+    "ministral": 77,
+    "granite": 82
+  },
+  "PROMISE-224__P1-B": {
+    "qwen": 84,
+    "llama": 77,
+    "ministral": 81,
+    "granite": 84
+  },
+  "PROMISE-224__P2-A": {
+    "qwen": 78,
+    "llama": 71,
+    "ministral": 75,
+    "granite": 78
+  },
+  "PROMISE-224__P2-B": {
+    "qwen": 82,
+    "llama": 75,
+    "ministral": 79,
+    "granite": 82
+  },
+  "PROMISE-328__P1-A": {
+    "qwen": 64,
+    "llama": 61,
+    "ministral": 59,
+    "granite": 68
+  },
+  "PROMISE-328__P1-B": {
+    "qwen": 66,
+    "llama": 63,
+    "ministral": 63,
+    "granite": 70
+  },
+  "PROMISE-328__P2-A": {
+    "qwen": 60,
+    "llama": 57,
+    "ministral": 57,
+    "granite": 64
+  },
+  "PROMISE-328__P2-B": {
+    "qwen": 64,
+    "llama": 61,
+    "ministral": 61,
+    "granite": 68
+  },
+  "PROMISE-340__P1-A": {
+    "qwen": 58,
+    "llama": 55,
+    "ministral": 54,
+    "granite": 62
+  },
+  "PROMISE-340__P1-B": {
+    "qwen": 60,
+    "llama": 57,
+    "ministral": 58,
+    "granite": 64
+  },
+  "PROMISE-340__P2-A": {
+    "qwen": 54,
+    "llama": 51,
+    "ministral": 52,
+    "granite": 58
+  },
+  "PROMISE-340__P2-B": {
+    "qwen": 58,
+    "llama": 55,
+    "ministral": 56,
+    "granite": 62
+  },
+  "PROMISE-35__P1-A": {
+    "qwen": 59,
+    "llama": 56,
+    "ministral": 54,
+    "granite": 63
+  },
+  "PROMISE-35__P1-B": {
+    "qwen": 61,
+    "llama": 58,
+    "ministral": 58,
+    "granite": 65
+  },
+  "PROMISE-35__P2-A": {
+    "qwen": 55,
+    "llama": 52,
+    "ministral": 52,
+    "granite": 59
+  },
+  "PROMISE-35__P2-B": {
+    "qwen": 59,
+    "llama": 56,
+    "ministral": 56,
+    "granite": 63
+  },
+  "PROMISE-360__P1-A": {
+    "qwen": 63,
+    "llama": 60,
+    "ministral": 59,
+    "granite": 67
+  },
+  "PROMISE-360__P1-B": {
+    "qwen": 65,
+    "llama": 62,
+    "ministral": 63,
+    "granite": 69
+  },
+  "PROMISE-360__P2-A": {
+    "qwen": 59,
+    "llama": 56,
+    "ministral": 57,
+    "granite": 63
+  },
+  "PROMISE-360__P2-B": {
+    "qwen": 63,
+    "llama": 60,
+    "ministral": 61,
+    "granite": 67
+  },
+  "PROMISE-37__P1-A": {
+    "qwen": 67,
+    "llama": 64,
+    "ministral": 62,
+    "granite": 71
+  },
+  "PROMISE-37__P1-B": {
+    "qwen": 69,
+    "llama": 66,
+    "ministral": 66,
+    "granite": 73
+  },
+  "PROMISE-37__P2-A": {
+    "qwen": 63,
+    "llama": 60,
+    "ministral": 60,
+    "granite": 67
+  },
+  "PROMISE-37__P2-B": {
+    "qwen": 67,
+    "llama": 64,
+    "ministral": 64,
+    "granite": 71
+  },
+  "PROMISE-370__P1-A": {
+    "qwen": 72,
+    "llama": 70,
+    "ministral": 70,
+    "granite": 77
+  },
+  "PROMISE-370__P1-B": {
+    "qwen": 74,
+    "llama": 72,
+    "ministral": 74,
+    "granite": 79
+  },
+  "PROMISE-370__P2-A": {
+    "qwen": 68,
+    "llama": 66,
+    "ministral": 68,
+    "granite": 73
+  },
+  "PROMISE-370__P2-B": {
+    "qwen": 72,
+    "llama": 70,
+    "ministral": 72,
+    "granite": 77
+  },
+  "PROMISE-38__P1-A": {
+    "qwen": 60,
+    "llama": 58,
+    "ministral": 56,
+    "granite": 64
+  },
+  "PROMISE-38__P1-B": {
+    "qwen": 62,
+    "llama": 60,
+    "ministral": 60,
+    "granite": 66
+  },
+  "PROMISE-38__P2-A": {
+    "qwen": 56,
+    "llama": 54,
+    "ministral": 54,
+    "granite": 60
+  },
+  "PROMISE-38__P2-B": {
+    "qwen": 60,
+    "llama": 58,
+    "ministral": 58,
+    "granite": 64
+  },
+  "PROMISE-397__P1-A": {
+    "qwen": 63,
+    "llama": 60,
+    "ministral": 58,
+    "granite": 67
+  },
+  "PROMISE-397__P1-B": {
+    "qwen": 65,
+    "llama": 62,
+    "ministral": 62,
+    "granite": 69
+  },
+  "PROMISE-397__P2-A": {
+    "qwen": 59,
+    "llama": 56,
+    "ministral": 56,
+    "granite": 63
+  },
+  "PROMISE-397__P2-B": {
+    "qwen": 63,
+    "llama": 60,
+    "ministral": 60,
+    "granite": 67
+  },
+  "PROMISE-399__P1-A": {
+    "qwen": 77,
+    "llama": 73,
+    "ministral": 73,
+    "granite": 81
+  },
+  "PROMISE-399__P1-B": {
+    "qwen": 79,
+    "llama": 75,
+    "ministral": 77,
+    "granite": 83
+  },
+  "PROMISE-399__P2-A": {
+    "qwen": 73,
+    "llama": 69,
+    "ministral": 71,
+    "granite": 77
+  },
+  "PROMISE-399__P2-B": {
+    "qwen": 77,
+    "llama": 73,
+    "ministral": 75,
+    "granite": 81
+  },
+  "PROMISE-443__P1-A": {
+    "qwen": 62,
+    "llama": 59,
+    "ministral": 57,
+    "granite": 66
+  },
+  "PROMISE-443__P1-B": {
+    "qwen": 64,
+    "llama": 61,
+    "ministral": 61,
+    "granite": 68
+  },
+  "PROMISE-443__P2-A": {
+    "qwen": 58,
+    "llama": 55,
+    "ministral": 55,
+    "granite": 62
+  },
+  "PROMISE-443__P2-B": {
+    "qwen": 62,
+    "llama": 59,
+    "ministral": 59,
+    "granite": 66
+  },
+  "PROMISE-458__P1-A": {
+    "qwen": 77,
+    "llama": 74,
+    "ministral": 72,
+    "granite": 81
+  },
+  "PROMISE-458__P1-B": {
+    "qwen": 79,
+    "llama": 76,
+    "ministral": 76,
+    "granite": 83
+  },
+  "PROMISE-458__P2-A": {
+    "qwen": 73,
+    "llama": 70,
+    "ministral": 70,
+    "granite": 77
+  },
+  "PROMISE-458__P2-B": {
+    "qwen": 77,
+    "llama": 74,
+    "ministral": 74,
+    "granite": 81
+  },
+  "PROMISE-459__P1-A": {
+    "qwen": 72,
+    "llama": 69,
+    "ministral": 67,
+    "granite": 76
+  },
+  "PROMISE-459__P1-B": {
+    "qwen": 74,
+    "llama": 71,
+    "ministral": 71,
+    "granite": 78
+  },
+  "PROMISE-459__P2-A": {
+    "qwen": 68,
+    "llama": 65,
+    "ministral": 65,
+    "granite": 72
+  },
+  "PROMISE-459__P2-B": {
+    "qwen": 72,
+    "llama": 69,
+    "ministral": 69,
+    "granite": 76
+  },
+  "PROMISE-501__P1-A": {
+    "qwen": 95,
+    "llama": 91,
+    "ministral": 90,
+    "granite": 98
+  },
+  "PROMISE-501__P1-B": {
+    "qwen": 97,
+    "llama": 93,
+    "ministral": 94,
+    "granite": 100
+  },
+  "PROMISE-501__P2-A": {
+    "qwen": 91,
+    "llama": 87,
+    "ministral": 88,
+    "granite": 94
+  },
+  "PROMISE-501__P2-B": {
+    "qwen": 95,
+    "llama": 91,
+    "ministral": 92,
+    "granite": 98
+  },
+  "PROMISE-522__P1-A": {
+    "qwen": 77,
+    "llama": 74,
+    "ministral": 72,
+    "granite": 81
+  },
+  "PROMISE-522__P1-B": {
+    "qwen": 79,
+    "llama": 76,
+    "ministral": 76,
+    "granite": 83
+  },
+  "PROMISE-522__P2-A": {
+    "qwen": 73,
+    "llama": 70,
+    "ministral": 70,
+    "granite": 77
+  },
+  "PROMISE-522__P2-B": {
+    "qwen": 77,
+    "llama": 74,
+    "ministral": 74,
+    "granite": 81
+  },
+  "PROMISE-548__P1-A": {
+    "qwen": 80,
+    "llama": 75,
+    "ministral": 75,
+    "granite": 82
+  },
+  "PROMISE-548__P1-B": {
+    "qwen": 82,
+    "llama": 77,
+    "ministral": 79,
+    "granite": 84
+  },
+  "PROMISE-548__P2-A": {
+    "qwen": 76,
+    "llama": 71,
+    "ministral": 73,
+    "granite": 78
+  },
+  "PROMISE-548__P2-B": {
+    "qwen": 80,
+    "llama": 75,
+    "ministral": 77,
+    "granite": 82
+  },
+  "PROMISE-569__P1-A": {
+    "qwen": 66,
+    "llama": 63,
+    "ministral": 61,
+    "granite": 71
+  },
+  "PROMISE-569__P1-B": {
+    "qwen": 68,
+    "llama": 65,
+    "ministral": 65,
+    "granite": 73
+  },
+  "PROMISE-569__P2-A": {
+    "qwen": 62,
+    "llama": 59,
+    "ministral": 59,
+    "granite": 67
+  },
+  "PROMISE-569__P2-B": {
+    "qwen": 66,
+    "llama": 63,
+    "ministral": 63,
+    "granite": 71
+  },
+  "PROMISE-593__P1-A": {
+    "qwen": 88,
+    "llama": 83,
+    "ministral": 85,
+    "granite": 90
+  },
+  "PROMISE-593__P1-B": {
+    "qwen": 90,
+    "llama": 85,
+    "ministral": 89,
+    "granite": 92
+  },
+  "PROMISE-593__P2-A": {
+    "qwen": 84,
+    "llama": 79,
+    "ministral": 83,
+    "granite": 86
+  },
+  "PROMISE-593__P2-B": {
+    "qwen": 88,
+    "llama": 83,
+    "ministral": 87,
+    "granite": 90
+  },
+  "PROMISE-61__P1-A": {
+    "qwen": 63,
+    "llama": 61,
+    "ministral": 59,
+    "granite": 67
+  },
+  "PROMISE-61__P1-B": {
+    "qwen": 65,
+    "llama": 63,
+    "ministral": 63,
+    "granite": 69
+  },
+  "PROMISE-61__P2-A": {
+    "qwen": 59,
+    "llama": 57,
+    "ministral": 57,
+    "granite": 63
+  },
+  "PROMISE-61__P2-B": {
+    "qwen": 63,
+    "llama": 61,
+    "ministral": 61,
+    "granite": 67
+  },
+  "PROMISE-620__P1-A": {
+    "qwen": 112,
+    "llama": 107,
+    "ministral": 108,
+    "granite": 115
+  },
+  "PROMISE-620__P1-B": {
+    "qwen": 114,
+    "llama": 109,
+    "ministral": 112,
+    "granite": 117
+  },
+  "PROMISE-620__P2-A": {
+    "qwen": 108,
+    "llama": 103,
+    "ministral": 106,
+    "granite": 111
+  },
+  "PROMISE-620__P2-B": {
+    "qwen": 112,
+    "llama": 107,
+    "ministral": 110,
+    "granite": 115
+  },
+  "PROMISE-65__P1-A": {
+    "qwen": 65,
+    "llama": 63,
+    "ministral": 61,
+    "granite": 69
+  },
+  "PROMISE-65__P1-B": {
+    "qwen": 67,
+    "llama": 65,
+    "ministral": 65,
+    "granite": 71
+  },
+  "PROMISE-65__P2-A": {
+    "qwen": 61,
+    "llama": 59,
+    "ministral": 59,
+    "granite": 65
+  },
+  "PROMISE-65__P2-B": {
+    "qwen": 65,
+    "llama": 63,
+    "ministral": 63,
+    "granite": 69
+  },
+  "PROMISE-67__P1-A": {
+    "qwen": 67,
+    "llama": 65,
+    "ministral": 63,
+    "granite": 71
+  },
+  "PROMISE-67__P1-B": {
+    "qwen": 69,
+    "llama": 67,
+    "ministral": 67,
+    "granite": 73
+  },
+  "PROMISE-67__P2-A": {
+    "qwen": 63,
+    "llama": 61,
+    "ministral": 61,
+    "granite": 67
+  },
+  "PROMISE-67__P2-B": {
+    "qwen": 67,
+    "llama": 65,
+    "ministral": 65,
+    "granite": 71
+  },
+  "PROMISE-80__P1-A": {
+    "qwen": 69,
+    "llama": 66,
+    "ministral": 64,
+    "granite": 73
+  },
+  "PROMISE-80__P1-B": {
+    "qwen": 71,
+    "llama": 68,
+    "ministral": 68,
+    "granite": 75
+  },
+  "PROMISE-80__P2-A": {
+    "qwen": 65,
+    "llama": 62,
+    "ministral": 62,
+    "granite": 69
+  },
+  "PROMISE-80__P2-B": {
+    "qwen": 69,
+    "llama": 66,
+    "ministral": 66,
+    "granite": 73
+  },
+  "BCB-1009__P1-A": {
+    "qwen": 269,
+    "llama": 260,
+    "ministral": 264,
+    "granite": 282
+  },
+  "BCB-1009__P1-B": {
+    "qwen": 269,
+    "llama": 260,
+    "ministral": 263,
+    "granite": 282
+  },
+  "BCB-1009__P2-A": {
+    "qwen": 270,
+    "llama": 261,
+    "ministral": 265,
+    "granite": 283
+  },
+  "BCB-1009__P2-B": {
+    "qwen": 269,
+    "llama": 260,
+    "ministral": 263,
+    "granite": 282
+  },
+  "BCB-1024__P1-A": {
+    "qwen": 342,
+    "llama": 329,
+    "ministral": 346,
+    "granite": 349
+  },
+  "BCB-1024__P1-B": {
+    "qwen": 342,
+    "llama": 329,
+    "ministral": 345,
+    "granite": 349
+  },
+  "BCB-1024__P2-A": {
+    "qwen": 343,
+    "llama": 330,
+    "ministral": 347,
+    "granite": 350
+  },
+  "BCB-1024__P2-B": {
+    "qwen": 342,
+    "llama": 329,
+    "ministral": 345,
+    "granite": 349
+  },
+  "BCB-103__P1-A": {
+    "qwen": 185,
+    "llama": 178,
+    "ministral": 183,
+    "granite": 193
+  },
+  "BCB-103__P1-B": {
+    "qwen": 185,
+    "llama": 178,
+    "ministral": 182,
+    "granite": 193
+  },
+  "BCB-103__P2-A": {
+    "qwen": 186,
+    "llama": 179,
+    "ministral": 184,
+    "granite": 194
+  },
+  "BCB-103__P2-B": {
+    "qwen": 185,
+    "llama": 178,
+    "ministral": 182,
+    "granite": 193
+  },
+  "BCB-1033__P1-A": {
+    "qwen": 200,
+    "llama": 191,
+    "ministral": 199,
+    "granite": 208
+  },
+  "BCB-1033__P1-B": {
+    "qwen": 200,
+    "llama": 191,
+    "ministral": 198,
+    "granite": 208
+  },
+  "BCB-1033__P2-A": {
+    "qwen": 201,
+    "llama": 192,
+    "ministral": 200,
+    "granite": 209
+  },
+  "BCB-1033__P2-B": {
+    "qwen": 200,
+    "llama": 191,
+    "ministral": 198,
+    "granite": 208
+  },
+  "BCB-1071__P1-A": {
+    "qwen": 296,
+    "llama": 287,
+    "ministral": 290,
+    "granite": 312
+  },
+  "BCB-1071__P1-B": {
+    "qwen": 296,
+    "llama": 287,
+    "ministral": 289,
+    "granite": 312
+  },
+  "BCB-1071__P2-A": {
+    "qwen": 297,
+    "llama": 288,
+    "ministral": 291,
+    "granite": 313
+  },
+  "BCB-1071__P2-B": {
+    "qwen": 296,
+    "llama": 287,
+    "ministral": 289,
+    "granite": 312
+  },
+  "BCB-1080__P1-A": {
+    "qwen": 203,
+    "llama": 172,
+    "ministral": 194,
+    "granite": 193
+  },
+  "BCB-1080__P1-B": {
+    "qwen": 203,
+    "llama": 172,
+    "ministral": 193,
+    "granite": 193
+  },
+  "BCB-1080__P2-A": {
+    "qwen": 204,
+    "llama": 173,
+    "ministral": 195,
+    "granite": 194
+  },
+  "BCB-1080__P2-B": {
+    "qwen": 203,
+    "llama": 172,
+    "ministral": 193,
+    "granite": 193
+  },
+  "BCB-1082__P1-A": {
+    "qwen": 203,
+    "llama": 195,
+    "ministral": 199,
+    "granite": 210
+  },
+  "BCB-1082__P1-B": {
+    "qwen": 203,
+    "llama": 195,
+    "ministral": 198,
+    "granite": 210
+  },
+  "BCB-1082__P2-A": {
+    "qwen": 204,
+    "llama": 196,
+    "ministral": 200,
+    "granite": 211
+  },
+  "BCB-1082__P2-B": {
+    "qwen": 203,
+    "llama": 195,
+    "ministral": 198,
+    "granite": 210
+  },
+  "BCB-1135__P1-A": {
+    "qwen": 184,
+    "llama": 177,
+    "ministral": 179,
+    "granite": 194
+  },
+  "BCB-1135__P1-B": {
+    "qwen": 184,
+    "llama": 177,
+    "ministral": 178,
+    "granite": 194
+  },
+  "BCB-1135__P2-A": {
+    "qwen": 185,
+    "llama": 178,
+    "ministral": 180,
+    "granite": 195
+  },
+  "BCB-1135__P2-B": {
+    "qwen": 184,
+    "llama": 177,
+    "ministral": 178,
+    "granite": 194
+  },
+  "BCB-1139__P1-A": {
+    "qwen": 197,
+    "llama": 190,
+    "ministral": 191,
+    "granite": 208
+  },
+  "BCB-1139__P1-B": {
+    "qwen": 197,
+    "llama": 190,
+    "ministral": 190,
+    "granite": 208
+  },
+  "BCB-1139__P2-A": {
+    "qwen": 198,
+    "llama": 191,
+    "ministral": 192,
+    "granite": 209
+  },
+  "BCB-1139__P2-B": {
+    "qwen": 197,
+    "llama": 190,
+    "ministral": 190,
+    "granite": 208
+  },
+  "BCB-166__P1-A": {
+    "qwen": 247,
+    "llama": 232,
+    "ministral": 244,
+    "granite": 255
+  },
+  "BCB-166__P1-B": {
+    "qwen": 247,
+    "llama": 232,
+    "ministral": 243,
+    "granite": 255
+  },
+  "BCB-166__P2-A": {
+    "qwen": 248,
+    "llama": 233,
+    "ministral": 245,
+    "granite": 256
+  },
+  "BCB-166__P2-B": {
+    "qwen": 247,
+    "llama": 232,
+    "ministral": 243,
+    "granite": 255
+  },
+  "BCB-303__P1-A": {
+    "qwen": 235,
+    "llama": 215,
+    "ministral": 230,
+    "granite": 236
+  },
+  "BCB-303__P1-B": {
+    "qwen": 235,
+    "llama": 215,
+    "ministral": 229,
+    "granite": 236
+  },
+  "BCB-303__P2-A": {
+    "qwen": 236,
+    "llama": 216,
+    "ministral": 231,
+    "granite": 237
+  },
+  "BCB-303__P2-B": {
+    "qwen": 235,
+    "llama": 215,
+    "ministral": 229,
+    "granite": 236
+  },
+  "BCB-395__P1-A": {
+    "qwen": 199,
+    "llama": 191,
+    "ministral": 200,
+    "granite": 207
+  },
+  "BCB-395__P1-B": {
+    "qwen": 199,
+    "llama": 191,
+    "ministral": 199,
+    "granite": 207
+  },
+  "BCB-395__P2-A": {
+    "qwen": 200,
+    "llama": 192,
+    "ministral": 201,
+    "granite": 208
+  },
+  "BCB-395__P2-B": {
+    "qwen": 199,
+    "llama": 191,
+    "ministral": 199,
+    "granite": 207
+  },
+  "BCB-434__P1-A": {
+    "qwen": 396,
+    "llama": 374,
+    "ministral": 394,
+    "granite": 391
+  },
+  "BCB-434__P1-B": {
+    "qwen": 396,
+    "llama": 374,
+    "ministral": 393,
+    "granite": 391
+  },
+  "BCB-434__P2-A": {
+    "qwen": 397,
+    "llama": 375,
+    "ministral": 395,
+    "granite": 392
+  },
+  "BCB-434__P2-B": {
+    "qwen": 396,
+    "llama": 374,
+    "ministral": 393,
+    "granite": 391
+  },
+  "BCB-49__P1-A": {
+    "qwen": 264,
+    "llama": 253,
+    "ministral": 264,
+    "granite": 273
+  },
+  "BCB-49__P1-B": {
+    "qwen": 264,
+    "llama": 253,
+    "ministral": 263,
+    "granite": 273
+  },
+  "BCB-49__P2-A": {
+    "qwen": 265,
+    "llama": 254,
+    "ministral": 265,
+    "granite": 274
+  },
+  "BCB-49__P2-B": {
+    "qwen": 264,
+    "llama": 253,
+    "ministral": 263,
+    "granite": 273
+  },
+  "BCB-536__P1-A": {
+    "qwen": 128,
+    "llama": 121,
+    "ministral": 121,
+    "granite": 138
+  },
+  "BCB-536__P1-B": {
+    "qwen": 128,
+    "llama": 121,
+    "ministral": 120,
+    "granite": 138
+  },
+  "BCB-536__P2-A": {
+    "qwen": 129,
+    "llama": 122,
+    "ministral": 122,
+    "granite": 139
+  },
+  "BCB-536__P2-B": {
+    "qwen": 128,
+    "llama": 121,
+    "ministral": 120,
+    "granite": 138
+  },
+  "BCB-548__P1-A": {
+    "qwen": 141,
+    "llama": 129,
+    "ministral": 136,
+    "granite": 143
+  },
+  "BCB-548__P1-B": {
+    "qwen": 141,
+    "llama": 129,
+    "ministral": 135,
+    "granite": 143
+  },
+  "BCB-548__P2-A": {
+    "qwen": 142,
+    "llama": 130,
+    "ministral": 137,
+    "granite": 144
+  },
+  "BCB-548__P2-B": {
+    "qwen": 141,
+    "llama": 129,
+    "ministral": 135,
+    "granite": 143
+  },
+  "BCB-55__P1-A": {
+    "qwen": 243,
+    "llama": 235,
+    "ministral": 244,
+    "granite": 252
+  },
+  "BCB-55__P1-B": {
+    "qwen": 243,
+    "llama": 235,
+    "ministral": 243,
+    "granite": 252
+  },
+  "BCB-55__P2-A": {
+    "qwen": 244,
+    "llama": 236,
+    "ministral": 245,
+    "granite": 253
+  },
+  "BCB-55__P2-B": {
+    "qwen": 243,
+    "llama": 235,
+    "ministral": 243,
+    "granite": 252
+  },
+  "BCB-59__P1-A": {
+    "qwen": 139,
+    "llama": 132,
+    "ministral": 136,
+    "granite": 149
+  },
+  "BCB-59__P1-B": {
+    "qwen": 139,
+    "llama": 132,
+    "ministral": 135,
+    "granite": 149
+  },
+  "BCB-59__P2-A": {
+    "qwen": 140,
+    "llama": 133,
+    "ministral": 137,
+    "granite": 150
+  },
+  "BCB-59__P2-B": {
+    "qwen": 139,
+    "llama": 132,
+    "ministral": 135,
+    "granite": 149
+  },
+  "BCB-714__P1-A": {
+    "qwen": 179,
+    "llama": 170,
+    "ministral": 174,
+    "granite": 203
+  },
+  "BCB-714__P1-B": {
+    "qwen": 179,
+    "llama": 170,
+    "ministral": 173,
+    "granite": 203
+  },
+  "BCB-714__P2-A": {
+    "qwen": 180,
+    "llama": 171,
+    "ministral": 175,
+    "granite": 204
+  },
+  "BCB-714__P2-B": {
+    "qwen": 179,
+    "llama": 170,
+    "ministral": 173,
+    "granite": 203
+  },
+  "BCB-733__P1-A": {
+    "qwen": 112,
+    "llama": 105,
+    "ministral": 105,
+    "granite": 120
+  },
+  "BCB-733__P1-B": {
+    "qwen": 112,
+    "llama": 105,
+    "ministral": 104,
+    "granite": 120
+  },
+  "BCB-733__P2-A": {
+    "qwen": 113,
+    "llama": 106,
+    "ministral": 106,
+    "granite": 121
+  },
+  "BCB-733__P2-B": {
+    "qwen": 112,
+    "llama": 105,
+    "ministral": 104,
+    "granite": 120
+  },
+  "BCB-815__P1-A": {
+    "qwen": 272,
+    "llama": 257,
+    "ministral": 269,
+    "granite": 276
+  },
+  "BCB-815__P1-B": {
+    "qwen": 272,
+    "llama": 257,
+    "ministral": 268,
+    "granite": 276
+  },
+  "BCB-815__P2-A": {
+    "qwen": 273,
+    "llama": 258,
+    "ministral": 270,
+    "granite": 277
+  },
+  "BCB-815__P2-B": {
+    "qwen": 272,
+    "llama": 257,
+    "ministral": 268,
+    "granite": 276
+  },
+  "BCB-819__P1-A": {
+    "qwen": 335,
+    "llama": 315,
+    "ministral": 332,
+    "granite": 339
+  },
+  "BCB-819__P1-B": {
+    "qwen": 335,
+    "llama": 315,
+    "ministral": 331,
+    "granite": 339
+  },
+  "BCB-819__P2-A": {
+    "qwen": 336,
+    "llama": 316,
+    "ministral": 333,
+    "granite": 340
+  },
+  "BCB-819__P2-B": {
+    "qwen": 335,
+    "llama": 315,
+    "ministral": 331,
+    "granite": 339
+  },
+  "BCB-880__P1-A": {
+    "qwen": 400,
+    "llama": 377,
+    "ministral": 407,
+    "granite": 409
+  },
+  "BCB-880__P1-B": {
+    "qwen": 400,
+    "llama": 377,
+    "ministral": 406,
+    "granite": 409
+  },
+  "BCB-880__P2-A": {
+    "qwen": 401,
+    "llama": 378,
+    "ministral": 408,
+    "granite": 410
+  },
+  "BCB-880__P2-B": {
+    "qwen": 400,
+    "llama": 377,
+    "ministral": 406,
+    "granite": 409
+  },
+  "BCB-896__P1-A": {
+    "qwen": 159,
+    "llama": 152,
+    "ministral": 153,
+    "granite": 166
+  },
+  "BCB-896__P1-B": {
+    "qwen": 159,
+    "llama": 152,
+    "ministral": 152,
+    "granite": 166
+  },
+  "BCB-896__P2-A": {
+    "qwen": 160,
+    "llama": 153,
+    "ministral": 154,
+    "granite": 167
+  },
+  "BCB-896__P2-B": {
+    "qwen": 159,
+    "llama": 152,
+    "ministral": 152,
+    "granite": 166
+  },
+  "BCB-92__P1-A": {
+    "qwen": 206,
+    "llama": 196,
+    "ministral": 207,
+    "granite": 221
+  },
+  "BCB-92__P1-B": {
+    "qwen": 206,
+    "llama": 196,
+    "ministral": 206,
+    "granite": 221
+  },
+  "BCB-92__P2-A": {
+    "qwen": 207,
+    "llama": 197,
+    "ministral": 208,
+    "granite": 222
+  },
+  "BCB-92__P2-B": {
+    "qwen": 206,
+    "llama": 196,
+    "ministral": 206,
+    "granite": 221
+  },
+  "BCB-922__P1-A": {
+    "qwen": 564,
+    "llama": 546,
+    "ministral": 561,
+    "granite": 573
+  },
+  "BCB-922__P1-B": {
+    "qwen": 564,
+    "llama": 546,
+    "ministral": 560,
+    "granite": 573
+  },
+  "BCB-922__P2-A": {
+    "qwen": 565,
+    "llama": 547,
+    "ministral": 562,
+    "granite": 574
+  },
+  "BCB-922__P2-B": {
+    "qwen": 564,
+    "llama": 546,
+    "ministral": 560,
+    "granite": 573
+  },
+  "BCB-928__P1-A": {
+    "qwen": 168,
+    "llama": 161,
+    "ministral": 164,
+    "granite": 177
+  },
+  "BCB-928__P1-B": {
+    "qwen": 168,
+    "llama": 161,
+    "ministral": 163,
+    "granite": 177
+  },
+  "BCB-928__P2-A": {
+    "qwen": 169,
+    "llama": 162,
+    "ministral": 165,
+    "granite": 178
+  },
+  "BCB-928__P2-B": {
+    "qwen": 168,
+    "llama": 161,
+    "ministral": 163,
+    "granite": 177
+  },
+  "BCB-948__P1-A": {
+    "qwen": 164,
+    "llama": 156,
+    "ministral": 161,
+    "granite": 172
+  },
+  "BCB-948__P1-B": {
+    "qwen": 164,
+    "llama": 156,
+    "ministral": 160,
+    "granite": 172
+  },
+  "BCB-948__P2-A": {
+    "qwen": 165,
+    "llama": 157,
+    "ministral": 162,
+    "granite": 173
+  },
+  "BCB-948__P2-B": {
+    "qwen": 164,
+    "llama": 156,
+    "ministral": 160,
+    "granite": 172
+  },
+  "BCB-966__P1-A": {
+    "qwen": 249,
+    "llama": 238,
+    "ministral": 246,
+    "granite": 262
+  },
+  "BCB-966__P1-B": {
+    "qwen": 249,
+    "llama": 238,
+    "ministral": 245,
+    "granite": 262
+  },
+  "BCB-966__P2-A": {
+    "qwen": 250,
+    "llama": 239,
+    "ministral": 247,
+    "granite": 263
+  },
+  "BCB-966__P2-B": {
+    "qwen": 249,
+    "llama": 238,
+    "ministral": 245,
+    "granite": 262
+  },
+  "BCB-983__P1-A": {
+    "qwen": 174,
+    "llama": 164,
+    "ministral": 173,
+    "granite": 184
+  },
+  "BCB-983__P1-B": {
+    "qwen": 174,
+    "llama": 164,
+    "ministral": 172,
+    "granite": 184
+  },
+  "BCB-983__P2-A": {
+    "qwen": 175,
+    "llama": 165,
+    "ministral": 174,
+    "granite": 185
+  },
+  "BCB-983__P2-B": {
+    "qwen": 174,
+    "llama": 164,
+    "ministral": 172,
+    "granite": 184
+  },
+  "BugsInPy-ansible-3__P1-A": {
+    "qwen": 806,
+    "llama": 758,
+    "ministral": 834,
+    "granite": 875
+  },
+  "BugsInPy-ansible-3__P1-B": {
+    "qwen": 808,
+    "llama": 760,
+    "ministral": 835,
+    "granite": 877
+  },
+  "BugsInPy-ansible-3__P2-A": {
+    "qwen": 806,
+    "llama": 758,
+    "ministral": 833,
+    "granite": 875
+  },
+  "BugsInPy-ansible-3__P2-B": {
+    "qwen": 808,
+    "llama": 760,
+    "ministral": 835,
+    "granite": 877
+  },
+  "BugsInPy-ansible-7__P1-A": {
+    "qwen": 215,
+    "llama": 202,
+    "ministral": 209,
+    "granite": 241
+  },
+  "BugsInPy-ansible-7__P1-B": {
+    "qwen": 217,
+    "llama": 204,
+    "ministral": 210,
+    "granite": 243
+  },
+  "BugsInPy-ansible-7__P2-A": {
+    "qwen": 215,
+    "llama": 202,
+    "ministral": 208,
+    "granite": 241
+  },
+  "BugsInPy-ansible-7__P2-B": {
+    "qwen": 217,
+    "llama": 204,
+    "ministral": 210,
+    "granite": 243
+  },
+  "BugsInPy-black-10__P1-A": {
+    "qwen": 284,
+    "llama": 268,
+    "ministral": 275,
+    "granite": 319
+  },
+  "BugsInPy-black-10__P1-B": {
+    "qwen": 286,
+    "llama": 270,
+    "ministral": 276,
+    "granite": 321
+  },
+  "BugsInPy-black-10__P2-A": {
+    "qwen": 284,
+    "llama": 268,
+    "ministral": 274,
+    "granite": 319
+  },
+  "BugsInPy-black-10__P2-B": {
+    "qwen": 286,
+    "llama": 270,
+    "ministral": 276,
+    "granite": 321
+  },
+  "BugsInPy-black-13__P1-A": {
+    "qwen": 2156,
+    "llama": 2051,
+    "ministral": 2112,
+    "granite": 2244
+  },
+  "BugsInPy-black-13__P1-B": {
+    "qwen": 2158,
+    "llama": 2053,
+    "ministral": 2113,
+    "granite": 2246
+  },
+  "BugsInPy-black-13__P2-A": {
+    "qwen": 2156,
+    "llama": 2051,
+    "ministral": 2111,
+    "granite": 2244
+  },
+  "BugsInPy-black-13__P2-B": {
+    "qwen": 2158,
+    "llama": 2053,
+    "ministral": 2113,
+    "granite": 2246
+  },
+  "BugsInPy-black-20__P1-A": {
+    "qwen": 381,
+    "llama": 349,
+    "ministral": 364,
+    "granite": 440
+  },
+  "BugsInPy-black-20__P1-B": {
+    "qwen": 383,
+    "llama": 351,
+    "ministral": 365,
+    "granite": 442
+  },
+  "BugsInPy-black-20__P2-A": {
+    "qwen": 381,
+    "llama": 349,
+    "ministral": 363,
+    "granite": 440
+  },
+  "BugsInPy-black-20__P2-B": {
+    "qwen": 383,
+    "llama": 351,
+    "ministral": 365,
+    "granite": 442
+  },
+  "BugsInPy-keras-13__P1-A": {
+    "qwen": 2065,
+    "llama": 1883,
+    "ministral": 1995,
+    "granite": 2421
+  },
+  "BugsInPy-keras-13__P1-B": {
+    "qwen": 2067,
+    "llama": 1885,
+    "ministral": 1996,
+    "granite": 2423
+  },
+  "BugsInPy-keras-13__P2-A": {
+    "qwen": 2065,
+    "llama": 1883,
+    "ministral": 1994,
+    "granite": 2421
+  },
+  "BugsInPy-keras-13__P2-B": {
+    "qwen": 2067,
+    "llama": 1885,
+    "ministral": 1996,
+    "granite": 2423
+  },
+  "BugsInPy-keras-33__P1-A": {
+    "qwen": 292,
+    "llama": 271,
+    "ministral": 277,
+    "granite": 321
+  },
+  "BugsInPy-keras-33__P1-B": {
+    "qwen": 294,
+    "llama": 273,
+    "ministral": 278,
+    "granite": 323
+  },
+  "BugsInPy-keras-33__P2-A": {
+    "qwen": 292,
+    "llama": 271,
+    "ministral": 276,
+    "granite": 321
+  },
+  "BugsInPy-keras-33__P2-B": {
+    "qwen": 294,
+    "llama": 273,
+    "ministral": 278,
+    "granite": 323
+  },
+  "BugsInPy-keras-39__P1-A": {
+    "qwen": 1139,
+    "llama": 1047,
+    "ministral": 1085,
+    "granite": 1286
+  },
+  "BugsInPy-keras-39__P1-B": {
+    "qwen": 1141,
+    "llama": 1049,
+    "ministral": 1086,
+    "granite": 1288
+  },
+  "BugsInPy-keras-39__P2-A": {
+    "qwen": 1139,
+    "llama": 1047,
+    "ministral": 1084,
+    "granite": 1286
+  },
+  "BugsInPy-keras-39__P2-B": {
+    "qwen": 1141,
+    "llama": 1049,
+    "ministral": 1086,
+    "granite": 1288
+  },
+  "BugsInPy-keras-43__P1-A": {
+    "qwen": 271,
+    "llama": 255,
+    "ministral": 266,
+    "granite": 312
+  },
+  "BugsInPy-keras-43__P1-B": {
+    "qwen": 273,
+    "llama": 257,
+    "ministral": 267,
+    "granite": 314
+  },
+  "BugsInPy-keras-43__P2-A": {
+    "qwen": 271,
+    "llama": 255,
+    "ministral": 265,
+    "granite": 312
+  },
+  "BugsInPy-keras-43__P2-B": {
+    "qwen": 273,
+    "llama": 257,
+    "ministral": 267,
+    "granite": 314
+  },
+  "BugsInPy-keras-5__P1-A": {
+    "qwen": 1259,
+    "llama": 1170,
+    "ministral": 1206,
+    "granite": 1395
+  },
+  "BugsInPy-keras-5__P1-B": {
+    "qwen": 1261,
+    "llama": 1172,
+    "ministral": 1207,
+    "granite": 1397
+  },
+  "BugsInPy-keras-5__P2-A": {
+    "qwen": 1259,
+    "llama": 1170,
+    "ministral": 1205,
+    "granite": 1395
+  },
+  "BugsInPy-keras-5__P2-B": {
+    "qwen": 1261,
+    "llama": 1172,
+    "ministral": 1207,
+    "granite": 1397
+  },
+  "BugsInPy-pandas-107__P1-A": {
+    "qwen": 1180,
+    "llama": 1106,
+    "ministral": 1149,
+    "granite": 1282
+  },
+  "BugsInPy-pandas-107__P1-B": {
+    "qwen": 1182,
+    "llama": 1108,
+    "ministral": 1150,
+    "granite": 1284
+  },
+  "BugsInPy-pandas-107__P2-A": {
+    "qwen": 1180,
+    "llama": 1106,
+    "ministral": 1148,
+    "granite": 1282
+  },
+  "BugsInPy-pandas-107__P2-B": {
+    "qwen": 1182,
+    "llama": 1108,
+    "ministral": 1150,
+    "granite": 1284
+  },
+  "BugsInPy-pandas-116__P1-A": {
+    "qwen": 1058,
+    "llama": 966,
+    "ministral": 992,
+    "granite": 1298
+  },
+  "BugsInPy-pandas-116__P1-B": {
+    "qwen": 1060,
+    "llama": 968,
+    "ministral": 993,
+    "granite": 1300
+  },
+  "BugsInPy-pandas-116__P2-A": {
+    "qwen": 1058,
+    "llama": 966,
+    "ministral": 991,
+    "granite": 1298
+  },
+  "BugsInPy-pandas-116__P2-B": {
+    "qwen": 1060,
+    "llama": 968,
+    "ministral": 993,
+    "granite": 1300
+  },
+  "BugsInPy-pandas-126__P1-A": {
+    "qwen": 1204,
+    "llama": 1132,
+    "ministral": 1177,
+    "granite": 1308
+  },
+  "BugsInPy-pandas-126__P1-B": {
+    "qwen": 1206,
+    "llama": 1134,
+    "ministral": 1178,
+    "granite": 1310
+  },
+  "BugsInPy-pandas-126__P2-A": {
+    "qwen": 1204,
+    "llama": 1132,
+    "ministral": 1176,
+    "granite": 1308
+  },
+  "BugsInPy-pandas-126__P2-B": {
+    "qwen": 1206,
+    "llama": 1134,
+    "ministral": 1178,
+    "granite": 1310
+  },
+  "BugsInPy-pandas-87__P1-A": {
+    "qwen": 1487,
+    "llama": 1398,
+    "ministral": 1448,
+    "granite": 1562
+  },
+  "BugsInPy-pandas-87__P1-B": {
+    "qwen": 1489,
+    "llama": 1400,
+    "ministral": 1449,
+    "granite": 1564
+  },
+  "BugsInPy-pandas-87__P2-A": {
+    "qwen": 1487,
+    "llama": 1398,
+    "ministral": 1447,
+    "granite": 1562
+  },
+  "BugsInPy-pandas-87__P2-B": {
+    "qwen": 1489,
+    "llama": 1400,
+    "ministral": 1449,
+    "granite": 1564
+  },
+  "BugsInPy-pandas-89__P1-A": {
+    "qwen": 758,
+    "llama": 717,
+    "ministral": 758,
+    "granite": 879
+  },
+  "BugsInPy-pandas-89__P1-B": {
+    "qwen": 760,
+    "llama": 719,
+    "ministral": 759,
+    "granite": 881
+  },
+  "BugsInPy-pandas-89__P2-A": {
+    "qwen": 758,
+    "llama": 717,
+    "ministral": 757,
+    "granite": 879
+  },
+  "BugsInPy-pandas-89__P2-B": {
+    "qwen": 760,
+    "llama": 719,
+    "ministral": 759,
+    "granite": 881
+  },
+  "BugsInPy-scrapy-17__P1-A": {
+    "qwen": 155,
+    "llama": 138,
+    "ministral": 150,
+    "granite": 168
+  },
+  "BugsInPy-scrapy-17__P1-B": {
+    "qwen": 157,
+    "llama": 140,
+    "ministral": 151,
+    "granite": 170
+  },
+  "BugsInPy-scrapy-17__P2-A": {
+    "qwen": 155,
+    "llama": 138,
+    "ministral": 149,
+    "granite": 168
+  },
+  "BugsInPy-scrapy-17__P2-B": {
+    "qwen": 157,
+    "llama": 140,
+    "ministral": 151,
+    "granite": 170
+  },
+  "BugsInPy-scrapy-27__P1-A": {
+    "qwen": 361,
+    "llama": 327,
+    "ministral": 349,
+    "granite": 394
+  },
+  "BugsInPy-scrapy-27__P1-B": {
+    "qwen": 363,
+    "llama": 329,
+    "ministral": 350,
+    "granite": 396
+  },
+  "BugsInPy-scrapy-27__P2-A": {
+    "qwen": 361,
+    "llama": 327,
+    "ministral": 348,
+    "granite": 394
+  },
+  "BugsInPy-scrapy-27__P2-B": {
+    "qwen": 363,
+    "llama": 329,
+    "ministral": 350,
+    "granite": 396
+  },
+  "BugsInPy-scrapy-40__P1-A": {
+    "qwen": 174,
+    "llama": 161,
+    "ministral": 169,
+    "granite": 203
+  },
+  "BugsInPy-scrapy-40__P1-B": {
+    "qwen": 176,
+    "llama": 163,
+    "ministral": 170,
+    "granite": 205
+  },
+  "BugsInPy-scrapy-40__P2-A": {
+    "qwen": 174,
+    "llama": 161,
+    "ministral": 168,
+    "granite": 203
+  },
+  "BugsInPy-scrapy-40__P2-B": {
+    "qwen": 176,
+    "llama": 163,
+    "ministral": 170,
+    "granite": 205
+  },
+  "BugsInPy-tornado-11__P1-A": {
+    "qwen": 590,
+    "llama": 545,
+    "ministral": 590,
+    "granite": 653
+  },
+  "BugsInPy-tornado-11__P1-B": {
+    "qwen": 592,
+    "llama": 547,
+    "ministral": 591,
+    "granite": 655
+  },
+  "BugsInPy-tornado-11__P2-A": {
+    "qwen": 590,
+    "llama": 545,
+    "ministral": 589,
+    "granite": 653
+  },
+  "BugsInPy-tornado-11__P2-B": {
+    "qwen": 592,
+    "llama": 547,
+    "ministral": 591,
+    "granite": 655
+  },
+  "BugsInPy-tornado-14__P1-A": {
+    "qwen": 147,
+    "llama": 137,
+    "ministral": 143,
+    "granite": 168
+  },
+  "BugsInPy-tornado-14__P1-B": {
+    "qwen": 149,
+    "llama": 139,
+    "ministral": 144,
+    "granite": 170
+  },
+  "BugsInPy-tornado-14__P2-A": {
+    "qwen": 147,
+    "llama": 137,
+    "ministral": 142,
+    "granite": 168
+  },
+  "BugsInPy-tornado-14__P2-B": {
+    "qwen": 149,
+    "llama": 139,
+    "ministral": 144,
+    "granite": 170
+  },
+  "BugsInPy-tornado-4__P1-A": {
+    "qwen": 808,
+    "llama": 740,
+    "ministral": 775,
+    "granite": 881
+  },
+  "BugsInPy-tornado-4__P1-B": {
+    "qwen": 810,
+    "llama": 742,
+    "ministral": 776,
+    "granite": 883
+  },
+  "BugsInPy-tornado-4__P2-A": {
+    "qwen": 808,
+    "llama": 740,
+    "ministral": 774,
+    "granite": 881
+  },
+  "BugsInPy-tornado-4__P2-B": {
+    "qwen": 810,
+    "llama": 742,
+    "ministral": 776,
+    "granite": 883
+  },
+  "BugsInPy-tornado-5__P1-A": {
+    "qwen": 148,
+    "llama": 141,
+    "ministral": 144,
+    "granite": 169
+  },
+  "BugsInPy-tornado-5__P1-B": {
+    "qwen": 150,
+    "llama": 143,
+    "ministral": 145,
+    "granite": 171
+  },
+  "BugsInPy-tornado-5__P2-A": {
+    "qwen": 148,
+    "llama": 141,
+    "ministral": 143,
+    "granite": 169
+  },
+  "BugsInPy-tornado-5__P2-B": {
+    "qwen": 150,
+    "llama": 143,
+    "ministral": 145,
+    "granite": 171
+  },
+  "BugsInPy-youtube-dl-12__P1-A": {
+    "qwen": 726,
+    "llama": 672,
+    "ministral": 721,
+    "granite": 813
+  },
+  "BugsInPy-youtube-dl-12__P1-B": {
+    "qwen": 728,
+    "llama": 674,
+    "ministral": 722,
+    "granite": 815
+  },
+  "BugsInPy-youtube-dl-12__P2-A": {
+    "qwen": 726,
+    "llama": 672,
+    "ministral": 720,
+    "granite": 813
+  },
+  "BugsInPy-youtube-dl-12__P2-B": {
+    "qwen": 728,
+    "llama": 674,
+    "ministral": 722,
+    "granite": 815
+  },
+  "BugsInPy-youtube-dl-13__P1-A": {
+    "qwen": 198,
+    "llama": 186,
+    "ministral": 188,
+    "granite": 219
+  },
+  "BugsInPy-youtube-dl-13__P1-B": {
+    "qwen": 200,
+    "llama": 188,
+    "ministral": 189,
+    "granite": 221
+  },
+  "BugsInPy-youtube-dl-13__P2-A": {
+    "qwen": 198,
+    "llama": 186,
+    "ministral": 187,
+    "granite": 219
+  },
+  "BugsInPy-youtube-dl-13__P2-B": {
+    "qwen": 200,
+    "llama": 188,
+    "ministral": 189,
+    "granite": 221
+  },
+  "BugsInPy-youtube-dl-18__P1-A": {
+    "qwen": 1867,
+    "llama": 1723,
+    "ministral": 1765,
+    "granite": 2142
+  },
+  "BugsInPy-youtube-dl-18__P1-B": {
+    "qwen": 1869,
+    "llama": 1725,
+    "ministral": 1766,
+    "granite": 2144
+  },
+  "BugsInPy-youtube-dl-18__P2-A": {
+    "qwen": 1867,
+    "llama": 1723,
+    "ministral": 1764,
+    "granite": 2142
+  },
+  "BugsInPy-youtube-dl-18__P2-B": {
+    "qwen": 1869,
+    "llama": 1725,
+    "ministral": 1766,
+    "granite": 2144
+  },
+  "BugsInPy-youtube-dl-28__P1-A": {
+    "qwen": 251,
+    "llama": 236,
+    "ministral": 246,
+    "granite": 275
+  },
+  "BugsInPy-youtube-dl-28__P1-B": {
+    "qwen": 253,
+    "llama": 238,
+    "ministral": 247,
+    "granite": 277
+  },
+  "BugsInPy-youtube-dl-28__P2-A": {
+    "qwen": 251,
+    "llama": 236,
+    "ministral": 245,
+    "granite": 275
+  },
+  "BugsInPy-youtube-dl-28__P2-B": {
+    "qwen": 253,
+    "llama": 238,
+    "ministral": 247,
+    "granite": 277
+  },
+  "BugsInPy-youtube-dl-30__P1-A": {
+    "qwen": 584,
+    "llama": 545,
+    "ministral": 573,
+    "granite": 642
+  },
+  "BugsInPy-youtube-dl-30__P1-B": {
+    "qwen": 586,
+    "llama": 547,
+    "ministral": 574,
+    "granite": 644
+  },
+  "BugsInPy-youtube-dl-30__P2-A": {
+    "qwen": 584,
+    "llama": 545,
+    "ministral": 572,
+    "granite": 642
+  },
+  "BugsInPy-youtube-dl-30__P2-B": {
+    "qwen": 586,
+    "llama": 547,
+    "ministral": 574,
+    "granite": 644
+  },
+  "BugsInPy-youtube-dl-4__P1-A": {
+    "qwen": 1429,
+    "llama": 1311,
+    "ministral": 1357,
+    "granite": 1590
+  },
+  "BugsInPy-youtube-dl-4__P1-B": {
+    "qwen": 1431,
+    "llama": 1313,
+    "ministral": 1358,
+    "granite": 1592
+  },
+  "BugsInPy-youtube-dl-4__P2-A": {
+    "qwen": 1429,
+    "llama": 1311,
+    "ministral": 1356,
+    "granite": 1590
+  },
+  "BugsInPy-youtube-dl-4__P2-B": {
+    "qwen": 1431,
+    "llama": 1313,
+    "ministral": 1358,
+    "granite": 1592
+  },
+  "BugsInPy-youtube-dl-5__P1-A": {
+    "qwen": 271,
+    "llama": 255,
+    "ministral": 268,
+    "granite": 320
+  },
+  "BugsInPy-youtube-dl-5__P1-B": {
+    "qwen": 273,
+    "llama": 257,
+    "ministral": 269,
+    "granite": 322
+  },
+  "BugsInPy-youtube-dl-5__P2-A": {
+    "qwen": 271,
+    "llama": 255,
+    "ministral": 267,
+    "granite": 320
+  },
+  "BugsInPy-youtube-dl-5__P2-B": {
+    "qwen": 273,
+    "llama": 257,
+    "ministral": 269,
+    "granite": 322
+  },
+  "BugsInPy-youtube-dl-9__P1-A": {
+    "qwen": 2035,
+    "llama": 1877,
+    "ministral": 1983,
+    "granite": 2296
+  },
+  "BugsInPy-youtube-dl-9__P1-B": {
+    "qwen": 2037,
+    "llama": 1879,
+    "ministral": 1984,
+    "granite": 2298
+  },
+  "BugsInPy-youtube-dl-9__P2-A": {
+    "qwen": 2035,
+    "llama": 1877,
+    "ministral": 1982,
+    "granite": 2296
+  },
+  "BugsInPy-youtube-dl-9__P2-B": {
+    "qwen": 2037,
+    "llama": 1879,
+    "ministral": 1984,
+    "granite": 2298
+  }
+}

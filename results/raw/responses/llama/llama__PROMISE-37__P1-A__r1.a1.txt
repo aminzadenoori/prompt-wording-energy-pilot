@@ -1,0 +1,3 @@
+The requirement specifies a characteristic of the product's user interface, which is related to how the product communicates with its users (in this case, the realtor community). This is a non-functional requirement, as it describes a quality attribute of the system rather than a specific function it performs.
+
+Label: NF

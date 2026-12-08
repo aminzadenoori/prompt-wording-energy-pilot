@@ -1,0 +1,21 @@
+```python
+import random
+import string
+import base64
+import zlib
+def task_func(string_length=100):
+    if not isinstance(string_length, int) or string_length < 0:
+        raise ValueError("string_length must be a non-negative integer")
+    if string_length == 0:
+        # Generate empty string, compress, and encode
+        random_str = ""
+    else:
+        # Generate random string of uppercase letters and digits
+        chars = string.ascii_uppercase + string.digits
+        random_str = ''.join(random.choice(chars) for _ in range(string_length))
+    # Compress using zlib
+    compressed = zlib.compress(random_str.encode('utf-8'))
+    # Encode compressed data in base64
+    b64_compressed = base64.b64encode(compressed).decode('ascii')
+    return b64_compressed
+```

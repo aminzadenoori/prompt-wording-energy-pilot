@@ -1,0 +1,3 @@
+NF
+
+The requirement is non-functional, as it specifies a characteristic of the system (usability by the realtor community) rather than a specific function or behavior.

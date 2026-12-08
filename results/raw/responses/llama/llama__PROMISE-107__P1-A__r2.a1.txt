@@ -1,0 +1,3 @@
+Based on the requirement, the software requirement specifies a system function, constituting a functional requirement.
+
+The answer is: F

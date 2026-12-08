@@ -1,0 +1,45 @@
+```python
+import wikipedia
+from wordcloud import WordCloud
+import matplotlib.pyplot as plt
+from collections import Counter
+import re
+from matplotlib.axes import Axes
+
+def task_func(page_title: str) -> Axes | None:
+    """
+    Creates a word cloud from the text of a Wikipedia page.
+
+    Args:
+        page_title: The title of the Wikipedia page to fetch.
+
+    Returns:
+        matplotlib.axes.Axes: The Axes object of the plotted word cloud.
+                             Returns None if the Wikipedia page does not exist.
+    """
+    try:
+        # Fetch the Wikipedia page
+        page = wikipedia.page(title=page_title, auto_suggest=False)
+        text = page.content
+
+        # Clean the text: remove special characters, numbers, and extra whitespace
+        cleaned_text = re.sub(r'[^\w\s]', '', text.lower())
+        words = re.findall(r'\b\w{3,}\b', cleaned_text)  # Filter out short words
+
+        # Count word frequencies
+        word_freq = Counter(words)
+
+        # Generate word cloud
+        wordcloud = WordCloud(width=800, height=400, background_color='white').generate_from_frequencies(word_freq)
+
+        # Plot the word cloud
+        fig, ax = plt.subplots(figsize=(10, 5))
+        ax.imshow(wordcloud, interpolation='bilinear')
+        ax.axis('off')
+
+        return ax
+
+    except wikipedia.exceptions.PageError:
+        # Handle case where the page does not exist
+        return None
+```

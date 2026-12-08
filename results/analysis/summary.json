@@ -1,0 +1,29 @@
+{
+ "generated": "2026-12-08T17:42:38.708695+00:00",
+ "planned_main_calls": 2880,
+ "completed_main_calls": 2880,
+ "main_calls_not_run": 0,
+ "main_calls_final_technical_failure": 0,
+ "main_attempts_total": 2895,
+ "main_retries": 15,
+ "failed_attempt_reasons": {
+  "energy reading non-positive/nonfinite: gpu_energy_j": 15
+ },
+ "reference_individual_attempts": 80,
+ "reference_individual_ok": 80,
+ "reference_block_attempts": 8,
+ "reference_block_ok": 8,
+ "paired_items_complete": 720,
+ "paired_items_excluded": 0,
+ "effectiveness_available": true,
+ "energy_metric": "total_energy_j",
+ "bootstrap": {
+  "B": 2000,
+  "seed": 42
+ },
+ "figures": [
+  "figure1_cv_vs_duration.pdf",
+  "figure2_adjusted_vs_unadjusted.pdf",
+  "figure3_contrast_distributions.pdf"
+ ]
+}

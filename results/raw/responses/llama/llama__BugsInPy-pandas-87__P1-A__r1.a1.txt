@@ -1,0 +1,33 @@
+```python
+def crosstab(
+    index,
+    columns,
+    values=None,
+    rownames=None,
+    colnames=None,
+    aggfunc=None,
+    margins=False,
+    margins_name: str = "All",
+    dropna: bool = True,
+    normalize=False,
+) -> "DataFrame":
+    ...
+    # Post-process
+    if normalize is not False:
+        table = _normalize(
+            table, normalize=normalize, margins=margins, margins_name=margins_name
+        )
+    # Corrected implementation
+    if normalize is not False:
+        if normalize == 'all' or normalize is True:
+            table = table.div(table.sum(axis=0), axis=0)
+        elif normalize == 'index':
+            table = table.div(table.sum(axis=1), axis=0)
+        elif normalize == 'columns':
+            table = table.div(table.sum(axis=0), axis=1)
+        elif normalize in [0, 1]:
+            table = table.div(table.sum(axis=normalize), axis=normalize)
+        if margins:
+            table = table.div(table.sum(axis=0), axis=0)
+    return table
+```

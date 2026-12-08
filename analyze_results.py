@@ -18,6 +18,7 @@ Descriptive only: no hypothesis tests, no selection by p-value.
 from __future__ import annotations
 
 import argparse
+import gzip
 import csv
 import datetime as dt
 import getpass
@@ -605,8 +606,13 @@ def anonymize_copy(dest: Path, extra: list[str]) -> None:
             continue
         out.parent.mkdir(parents=True, exist_ok=True)
         raw = src.read_bytes()
+        is_gz = rel.endswith(".gz")
+        if is_gz:  # gzipped logs are cleaned like text and re-compressed
+            raw = gzip.decompress(raw)
+        # logs may contain stray non-UTF-8 bytes: keep them byte-exact (surrogateescape) but still clean the text
+        errs = "surrogateescape" if (is_gz or rel.endswith(".log")) else "strict"
         try:
-            text = raw.decode("utf-8")
+            text = raw.decode("utf-8", errs)
         except UnicodeDecodeError:
             shutil.copy2(src, out)
             report["binary_copied"].append(rel)
@@ -621,12 +627,16 @@ def anonymize_copy(dest: Path, extra: list[str]) -> None:
             text, n = pat.subn(v, text)
             if n:
                 report["replacements"][v] = report["replacements"].get(v, 0) + n
-        out.write_text(text, encoding="utf-8")
+        if is_gz:
+            out.write_bytes(gzip.compress(text.encode("utf-8", errs), mtime=0))
+        else:
+            out.write_bytes(text.encode("utf-8", errs))
         report["files"] += 1
     # verification pass
     for p in dest.rglob("*"):
         if p.is_file() and str(p.relative_to(dest)) not in report["binary_copied"]:
-            t = p.read_text(encoding="utf-8")
+            b = p.read_bytes()
+            t = (gzip.decompress(b) if p.suffix == ".gz" else b).decode("utf-8", "replace")
             for k in subs:
                 if k in t:
                     report["remaining_hits"].append(f"{p.relative_to(dest)}: {subs[k]}")

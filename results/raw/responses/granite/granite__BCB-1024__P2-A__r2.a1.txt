@@ -1,0 +1,355 @@
+```python
+import numpy as np
+import pandas as pd
+import seaborn as sns
+# Constants
+PLOT_TITLE = "Value Distribution"
+
+def task_func(data_dict):
+    # Create DataFrame from the dictionary
+    df = pd.DataFrame([data_dict]) if isinstance(data_dict, dict) else pd.DataFrame(data_dict)
+    # If input is a dict with one row, convert properly; otherwise handle as list of dicts or dict of series
+    # Simpler: directly create DataFrame from dict assuming it maps column names to values
+    # But spec says "dictionary of numerical data", likely one row of data
+    # We'll assume data_dict is a dict of column->value for a single record
+    # Create DataFrame with one row
+    df = pd.DataFrame([data_dict]) if not isinstance(data_dict, pd.DataFrame) else data_dict
+    
+    # Remove None values: drop rows where any value is None
+    df_clean = df.dropna()
+    
+    # If DataFrame is empty after cleaning, return empty df and None
+    if df_clean.empty:
+        return df_clean, None
+    
+    # Extract the numerical column(s); assume all values are numerical after cleaning
+    # Get all values from the cleaned DataFrame (flatten)
+    values = df_clean.values.flatten()
+    
+    # Check if all values are the same (no variability)
+    if np.all(values == values[0]):
+        return df_clean, None
+    
+    # Calculate number of bins: min(11, floor(n/2)), but at least 2
+    n = len(values)
+    max_bins = 11
+    min_bins = 2
+    num_bins = min(max_bins, max(min_bins, n // 2))  # n//2 floors; ensure at least 2
+    # Actually: min(11, n//2) but at least 2 -> use max(2, min(11, n//2))
+    num_bins = max(min_bins, min(max_bins, n // 2))
+    
+    # Get min and max
+    data_min = values.min()
+    data_max = values.max()
+    
+    # Create histogram using seaborn with dynamically set bins
+    # Use plt or seaborn histplot; return axes object
+    # Use sns.histplot with bins=num_bins, kde=False
+    # We'll use plt.figure to ensure proper backend, but seaborn histplot returns axes
+    # Since we need to return the axes object, use histplot and get the axes
+    # Create plot
+    plt = __import__('matplotlib.pyplot')  # safe import
+    plt.figure()
+    ax = sns.histplot(values, bins=num_bins, kde=False, color='steelblue', edgecolor='black')
+    ax.set_title(PLOT_TITLE)
+    
+    return df_clean, ax
+```
+
+Wait, the above has an issue: `plt = __import__('matplotlib.pyplot')` is not standard; better import matplotlib.pyplot at top. But the instruction says "starting with:" and includes imports for numpy, pandas, seaborn. We should include matplotlib.pyplot import as well since seaborn uses it.
+
+But the spec says "using seaborn" and "create histogram", so we need matplotlib for figure creation or seaborn's histplot returns axes. Actually, `sns.histplot` returns a matplotlib axes object if no figure is passed, but it may create a figure internally. To ensure we return the axes, we can call `sns.histplot` and capture the returned axes.
+
+Simpler: use `sns.histplot` directly without explicit plt.figure, and return the axes it returns.
+
+But to avoid figure creation issues in some environments, it's safer to create a figure first. However, the function should be self-contained and return the axes.
+
+Let's revise: import matplotlib.pyplot as plt at top.
+
+But the initial code block must start exactly as:
+
+```
+import numpy as np
+import pandas as pd
+import seaborn as sns
+# Constants
+PLOT_TITLE = "Value Distribution"
+def task_func(data_dict):
+```
+
+So we must include only those imports? The instruction says "including any required imports", so we can add `import matplotlib.pyplot as plt` after seaborn.
+
+Yes, we need matplotlib for figure creation or to get axes. Seaborn's histplot returns an axes object, but it may not be directly usable if no figure is passed? Actually, `sns.histplot` returns the matplotlib axes object by default. So we can do:
+
+```python
+ax = sns.histplot(values, bins=num_bins, kde=False)
+ax.set_title(PLOT_TITLE)
+```
+
+and return ax.
+
+But to ensure the plot is created without showing, it's fine.
+
+Also, when data_dict is a dict, we should create a DataFrame with one row. If data_dict is already a DataFrame, we should use it directly. But spec says "dictionary of numerical data", so assume dict.
+
+Better: `df = pd.DataFrame([data_dict])` if data_dict is dict, else if it's already DataFrame, use it. But to be safe:
+
+```python
+if isinstance(data_dict, dict):
+    df = pd.DataFrame([data_dict])
+elif isinstance(data_dict, pd.DataFrame):
+    df = data_dict
+else:
+    # fallback
+    df = pd.DataFrame(data_dict)
+```
+
+But spec says "dictionary", so we can assume dict.
+
+Simplify: `df = pd.DataFrame([data_dict])` — this works if data_dict is dict.
+
+Now, remove None: `df_clean = df.dropna()` — dropna removes NaN and None? In pandas, None is treated as NaN in numeric columns? Actually, `dropna` removes rows with NaN; None in object columns will be considered NaN? Yes, `None` is converted to `NaN` in object columns? No: if a column is object type containing None, `dropna` will not drop by default because None is not NaN. But `pd.isna(None)` is True, and `df.dropna()` by default drops rows where any value is NaN or None? Let's check: `df.dropna()` drops rows with any NaN; `None` is considered NaN in pandas for `isna`, so yes, `dropna()` will drop rows containing None if the column is object? Actually, `df.dropna()` uses `pd.isna`, which returns True for None, so it will drop rows with None. So `df.dropna()` is sufficient.
+
+But to be precise, use `df.dropna()` — it removes rows with any NA (including None).
+
+Now, after cleaning, get values: `values = df_clean.values.flatten()` — this works even if multi-column.
+
+Check variability: `np.all(values == values[0])` — works if all equal.
+
+Bin calculation: `num_bins = max(2, min(11, n // 2))` — since n//2 floors, e.g., n=3 -> 1, but min(11,1)=1, max(2,1)=2 → correct. n=4 -> 2, min(11,2)=2, max(2,2)=2. n=5 -> 2 (5//2=2), min(11,2)=2, max(2,2)=2. n=6 -> 3, etc. n=20 -> 10, n=22 -> 11 (22//2=11), n=23 -> 11 (23//2=11), n=24 -> 12 but min(11,12)=11, so max(2,11)=11. Good.
+
+Now, if all values same, return df_clean, None.
+
+If empty, return df_clean, None.
+
+Otherwise, plot.
+
+We must import matplotlib.pyplot as plt to use plt.figure or to ensure axes? Actually, `sns.histplot` returns axes without needing plt.figure, but to avoid potential issues with multiple calls, we can create a figure. However, the function should not rely on global state.
+
+Simplest: use `sns.histplot` and return its axes.
+
+But `sns.histplot` may reuse the current figure; but since we don't control the caller, it's acceptable.
+
+However, to set title, we do `ax.set_title(PLOT_TITLE)`.
+
+Now, write final code:
+
+```python
+import numpy as np
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+# Constants
+PLOT_TITLE = "Value Distribution"
+
+def task_func(data_dict):
+    # Create DataFrame from dictionary (assume single row dict)
+    if isinstance(data_dict, dict):
+        df = pd.DataFrame([data_dict])
+    elif isinstance(data_dict, pd.DataFrame):
+        df = data_dict
+    else:
+        # fallback: treat as list of dicts or dict-like
+        df = pd.DataFrame(data_dict)
+    
+    # Remove None/NaN values
+    df_clean = df.dropna()
+    
+    # If empty after cleaning, return clean df and None
+    if df_clean.empty:
+        return df_clean, None
+    
+    # Extract all values
+    values = df_clean.values.flatten()
+    
+    # Check for variability
+    if np.all(values == values[0]):
+        return df_clean, None
+    
+    # Calculate number of bins
+    n = len(values)
+    num_bins = max(2, min(11, n // 2))
+    
+    # Get min and max (though seaborn will use data range automatically with bins)
+    # But we don't need to manually set bin edges since bins=num_bins uses equal spacing in data range
+    # Create histogram
+    ax = sns.histplot(values, bins=num_bins, kde=False, color='steelblue', edgecolor='black')
+    ax.set_title(PLOT_TITLE)
+    
+    return df_clean, ax
+```
+
+But note: the spec says "Create evenly spaced bin edges between the minimum and maximum values." Using `sns.histplot` with `bins=num_bins` does exactly that by default (equal width bins). So it's fine.
+
+Also, "KDE is turned off" — we set `kde=False`.
+
+"Sets the plot title to the predefined constant `PLOT_TITLE`" — we do `ax.set_title(PLOT_TITLE)`.
+
+Now, should we close the figure? Not necessary; the function just returns the axes.
+
+But to avoid too many figures in interactive environments, it's fine.
+
+Now, check edge cases:
+
+- data_dict = {'a': None, 'b': 1} → df = [[None,1]], dropna → row dropped? `dropna()` will drop row because None is NA → df_clean empty → return empty df, None.
+
+- data_dict = {'x': 5} → df = [[5]], dropna → [5], values=[5], all same → return df_clean, None.
+
+- data_dict = {'y': [1,2,3]} — but spec says dictionary of numerical data, likely scalar per column. But if dict has list? Probably not. Assume dict maps column name to scalar.
+
+But if data_dict is {'col': [1,2,3]}, that would be a list, not scalar. But spec says "dictionary of numerical data", ambiguous. However, typical use is one observation per dict key.
+
+To be safe, if data_dict values are lists, `pd.DataFrame([data_dict])` would make a row with list, which is not ideal. But the spec likely means a dict of numbers.
+
+Given the instruction, we'll assume data_dict is a dict of numbers (scalars).
+
+Thus, the code is acceptable.
+
+Now, output only the code block.
+
+Final code:
+
+```python
+import numpy as np
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+# Constants
+PLOT_TITLE = "Value Distribution"
+
+def task_func(data_dict):
+    # Create DataFrame from dictionary (assume single row dict)
+    if isinstance(data_dict, dict):
+        df = pd.DataFrame([data_dict])
+    elif isinstance(data_dict, pd.DataFrame):
+        df = data_dict
+    else:
+        # fallback: treat as list of dicts or dict-like
+        df = pd.DataFrame(data_dict)
+    
+    # Remove None/NaN values
+    df_clean = df.dropna()
+    
+    # If empty after cleaning, return clean df and None
+    if df_clean.empty:
+        return df_clean, None
+    
+    # Extract all values
+    values = df_clean.values.flatten()
+    
+    # Check for variability
+    if np.all(values == values[0]):
+        return df_clean, None
+    
+    # Calculate number of bins
+    n = len(values)
+    num_bins = max(2, min(11, n // 2))
+    
+    # Create histogram
+    ax = sns.histplot(values, bins=num_bins, kde=False, color='steelblue', edgecolor='black')
+    ax.set_title(PLOT_TITLE)
+    
+    return df_clean, ax
+```
+
+But we imported plt but didn't use it. We can remove `import matplotlib.pyplot as plt` if not used. However, seaborn may require matplotlib backend, but it's already imported by seaborn. But to be safe, matplotlib is usually imported by seaborn internally. However, to explicitly set title via ax.set_title, we don't need plt. But seaborn uses matplotlib, so matplotlib must be available. Since seaborn depends on matplotlib, it's fine. But to avoid extra import if not needed, we can omit plt import. However, `ax.set_title` works without explicit plt import because ax is a matplotlib axes.
+
+But to be safe and minimal, we can keep only numpy, pandas, seaborn. However, `sns.histplot` returns a matplotlib axes, and `ax.set_title` works without importing plt. So we don't need to import plt.
+
+But the instruction says "including any required imports", and matplotlib is required indirectly. But since seaborn uses it, it's already imported. However, to call `ax.set_title`, we don't need to import plt; it's part of matplotlib.axes.
+
+But to avoid potential NameError if matplotlib not imported? Seaborn imports matplotlib, so it's fine.
+
+Thus, we can remove `import matplotlib.pyplot as plt` to keep imports minimal.
+
+But `plt` is not used, so remove it.
+
+Final code without plt:
+
+```python
+import numpy as np
+import pandas as pd
+import seaborn as sns
+# Constants
+PLOT_TITLE = "Value Distribution"
+
+def task_func(data_dict):
+    # Create DataFrame from dictionary (assume single row dict)
+    if isinstance(data_dict, dict):
+        df = pd.DataFrame([data_dict])
+    elif isinstance(data_dict, pd.DataFrame):
+        df = data_dict
+    else:
+        # fallback: treat as list of dicts or dict-like
+        df = pd.DataFrame(data_dict)
+    
+    # Remove None/NaN values
+    df_clean = df.dropna()
+    
+    # If empty after cleaning, return clean df and None
+    if df_clean.empty:
+        return df_clean, None
+    
+    # Extract all values
+    values = df_clean.values.flatten()
+    
+    # Check for variability
+    if np.all(values == values[0]):
+        return df_clean, None
+    
+    # Calculate number of bins
+    n = len(values)
+    num_bins = max(2, min(11, n // 2))
+    
+    # Create histogram
+    ax = sns.histplot(values, bins=num_bins, kde=False, color='steelblue', edgecolor='black')
+    ax.set_title(PLOT_TITLE)
+    
+    return df_clean, ax
+```
+
+Yes.
+
+Now, return only this code block.
+</think>
+```python
+import numpy as np
+import pandas as pd
+import seaborn as sns
+# Constants
+PLOT_TITLE = "Value Distribution"
+
+def task_func(data_dict):
+    # Create DataFrame from dictionary (assume single row dict)
+    if isinstance(data_dict, dict):
+        df = pd.DataFrame([data_dict])
+    elif isinstance(data_dict, pd.DataFrame):
+        df = data_dict
+    else:
+        # fallback: treat as list of dicts or dict-like
+        df = pd.DataFrame(data_dict)
+    
+    # Remove None/NaN values
+    df_clean = df.dropna()
+    
+    # If empty after cleaning, return clean df and None
+    if df_clean.empty:
+        return df_clean, None
+    
+    # Extract all values
+    values = df_clean.values.flatten()
+    
+    # Check for variability
+    if np.all(values == values[0]):
+        return df_clean, None
+    
+    # Calculate number of bins
+    n = len(values)
+    num_bins = max(2, min(11, n // 2))
+    
+    # Create histogram
+    ax = sns.histplot(values, bins=num_bins, kde=False, color='steelblue', edgecolor='black')
+    ax.set_title(PLOT_TITLE)
+    
+    return df_clean, ax
+```

@@ -1,0 +1,61 @@
+```python
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+import numpy as np
+
+def task_func(data):
+    """
+    Train a simple linear regression model on the provided data and evaluate it
+    using mean squared error on a test split.
+    
+    Parameters:
+        data (pd.DataFrame): DataFrame containing 'Hours' (independent) and 'Scores' (dependent) columns.
+    
+    Returns:
+        float: Mean squared error of the model on the test set.
+    
+    Raises:
+        ValueError: If data is not a DataFrame or missing required columns.
+        Exception: For any other unexpected errors.
+    """
+    # Validate input
+    if not isinstance(data, pd.DataFrame):
+        raise ValueError("Input data must be a pandas DataFrame.")
+    
+    if 'Hours' not in data.columns or 'Scores' not in data.columns:
+        raise ValueError("DataFrame must contain 'Hours' and 'Scores' columns.")
+    
+    # Ensure numeric types
+    try:
+        data['Hours'] = pd.to_numeric(data['Hours'], errors='coerce')
+        data['Scores'] = pd.to_numeric(data['Scores'], errors='coerce')
+    except Exception as e:
+        raise ValueError("Failed to convert Hours or Scores to numeric.") from e
+    
+    # Drop rows with NaN values
+    data = data.dropna(subset=['Hours', 'Scores'])
+    
+    if len(data) < 2:
+        raise ValueError("Insufficient data after cleaning; need at least 2 non-NaN rows.")
+    
+    # Split data with random_state=42 and test_size=0.2
+    X = data['Hours'].values.reshape(-1, 1)
+    y = data['Scores'].values
+    
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.2, random_state=42
+    )
+    
+    # Train linear regression model
+    model = LinearRegression()
+    model.fit(X_train, y_train)
+    
+    # Predict on test set
+    y_pred = model.predict(X_test)
+    
+    # Calculate mean squared error
+    mse = np.mean((y_test - y_pred) ** 2)
+    
+    return float(mse)
+```

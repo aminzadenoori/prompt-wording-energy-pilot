@@ -1,0 +1,39 @@
+```python
+import itertools
+import string
+import pandas as pd
+import matplotlib.pyplot as plt
+
+def task_func():
+    """
+    Generates all possible 3-letter combinations of the alphabet, saves them in a pandas DataFrame,
+    and draws a histogram of the frequency of the first letters in these combinations.
+    
+    Returns:
+        tuple: (df, ax) where:
+            df (pd.DataFrame): DataFrame containing all 3-letter combinations with columns ['letter1', 'letter2', 'letter3']
+            ax (matplotlib.axes.Axes): Axes object representing the histogram plot of first letter frequencies
+    """
+    # Generate all possible 3-letter combinations
+    letters = string.ascii_uppercase
+    combinations = itertools.product(letters, repeat=3)
+    
+    # Create DataFrame from combinations
+    data = {
+        'letter1': [combo[0] for combo in combinations],
+        'letter2': [combo[1] for combo in combinations],
+        'letter3': [combo[2] for combo in combinations]
+    }
+    df = pd.DataFrame(data)
+    
+    # Create histogram of first letter frequencies
+    fig, ax = plt.subplots()
+    ax.hist(df['letter1'], bins=range(27), edgecolor='black', alpha=0.7)
+    ax.set_xlabel('First Letter')
+    ax.set_ylabel('Frequency')
+    ax.set_title('Frequency of First Letters in 3-Letter Combinations')
+    ax.set_xticks(range(ord('A'), ord('Z')+1))
+    ax.set_xticklabels([chr(i) for i in range(ord('A'), ord('Z')+1)])
+    
+    return df, ax
+```

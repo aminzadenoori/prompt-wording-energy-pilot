@@ -1,0 +1,25 @@
+```python
+import itertools
+import string
+import pandas as pd
+import matplotlib.pyplot as plt
+
+def task_func():
+    # Generate all possible 3-letter combinations
+    letters = string.ascii_lowercase
+    combinations = [''.join(p) for p in itertools.product(letters, repeat=3)]
+
+    # Create DataFrame
+    df = pd.DataFrame(combinations, columns=['combination'])
+
+    # Plot histogram of first letters
+    first_letters = [combination[0] for combination in combinations]
+    plt.figure(figsize=(10, 6))
+    ax = plt.hist(first_letters, bins=26, edgecolor='black', alpha=0.7)
+    plt.xticks(range(26), letters)
+    plt.xlabel('First Letter')
+    plt.ylabel('Frequency')
+    plt.title('Frequency of First Letters in All 3-Letter Combinations')
+
+    return df, ax
+```

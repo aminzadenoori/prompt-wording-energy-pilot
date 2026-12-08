@@ -1,0 +1,37 @@
+```python
+import seaborn as sns
+import numpy as np
+import pandas as pd
+
+def task_func(df):
+    """
+    Generates a pair plot from a numeric DataFrame and calculates its covariance matrix.
+    
+    Parameters:
+    df (pandas.DataFrame): Input DataFrame containing numeric data
+    
+    Returns:
+    tuple: (covariance_df, pair_plot) where:
+        - covariance_df is the covariance matrix as a pandas DataFrame
+        - pair_plot is the PairGrid object from seaborn
+    
+    Raises:
+    ValueError: If the DataFrame is empty
+    TypeError: If the DataFrame contains non-numeric data types
+    """
+    # Check if DataFrame is empty
+    if df.empty:
+        raise ValueError("The DataFrame is empty.")
+    
+    # Check if all columns are numeric
+    if not all(pd.api.types.is_numeric_dtype(df[col]) for col in df.columns):
+        raise TypeError("The DataFrame contains non-numeric data types.")
+    
+    # Calculate covariance matrix
+    covariance_df = df.cov()
+    
+    # Create pair plot
+    pair_plot = sns.pairplot(df)
+    
+    return covariance_df, pair_plot
+```

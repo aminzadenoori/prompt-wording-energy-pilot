@@ -1,0 +1,3 @@
+NF
+
+This requirement is non-functional because it specifies a constraint on how the system must work (i.e., it must allow administrators and nursing staff members to specify a preferred sequence of classes), rather than what the system must do (i.e., it must perform a specific task or function).

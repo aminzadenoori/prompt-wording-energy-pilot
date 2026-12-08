@@ -1,0 +1,3 @@
+NF
+
+The requirement is non-functional because it describes a characteristic of the system (appealing to all Africans, not only Nigerians) rather than what the system must do.

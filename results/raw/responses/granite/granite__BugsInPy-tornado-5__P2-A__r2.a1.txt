@@ -1,0 +1,12 @@
+```python
+    def _update_next(self, current_time):
+        if self._next_timeout <= current_time:
+            callback_time_sec = self.callback_time / 1000.0
+            # Compute the smallest multiple of callback_time_sec that is > current_time
+            # Equivalent to: round up current_time to the next interval
+            delta = current_time - self._next_timeout
+            # Number of full intervals that have passed since self._next_timeout
+            intervals_passed = math.floor(delta / callback_time_sec)
+            # Next timeout should be at the start of the next interval after current_time
+            self._next_timeout = self._next_timeout + (intervals_passed + 1) * callback_time_sec
+```

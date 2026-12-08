@@ -1,0 +1,22 @@
+```python
+import pandas as pd
+import numpy as np
+
+def task_func(test_scores, student):
+    # Convert dictionary to DataFrame
+    df = pd.DataFrame(test_scores)
+    
+    # Check if student ID exists in the 'Student' column
+    if student not in df['Student'].values:
+        raise ValueError("student is not present in the test_scores dataframe")
+    
+    # Filter scores for the specified student
+    student_scores = df.loc[df['Student'] == student, 'Score'].values
+    
+    # Calculate average and standard deviation
+    avg = np.mean(student_scores)
+    std = np.std(student_scores, ddof=0)  # Population std deviation
+    
+    # Return numpy array [average, std] and the DataFrame
+    return np.array([avg, std]), df
+```

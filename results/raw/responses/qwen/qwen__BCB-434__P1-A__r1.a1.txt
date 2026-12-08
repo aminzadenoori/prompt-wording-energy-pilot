@@ -1,0 +1,72 @@
+```python
+import pandas as pd
+import re
+import random
+
+def task_func(s: str, seed: int = 0) -> pd.DataFrame:
+    """
+    Parses a string of product data into a DataFrame.
+    
+    Parameters:
+    s (str): Input string with product data separated by newlines.
+    seed (int): Random seed for reproducibility.
+    
+    Returns:
+    pd.DataFrame: DataFrame with columns ['ID', 'Quantity', 'Code', 'Price', 'Product', 'Description']
+    """
+    # Set random seed for reproducibility
+    random.seed(seed)
+    
+    # Define possible product names
+    product_names = ['Apple', 'Banana', 'Orange', 'Pear', 'Grape']
+    
+    # Split input string by newlines to get each product segment
+    segments = s.strip().split('\n')
+    
+    data = []
+    code_to_product = {}  # Map codes to product names
+    
+    for segment in segments:
+        if not segment.strip():
+            continue
+            
+        parts = segment.split()
+        
+        # Validate we have enough parts (at least 5)
+        if len(parts) < 5:
+            raise ValueError(f"Invalid segment format: {segment}")
+        
+        id_val = parts[0].strip()
+        quantity_str = parts[1].strip()
+        code = parts[2].strip()
+        price_str = parts[3].strip()
+        description = ' '.join(parts[4:]).strip()  # Join remaining parts as description
+        
+        # Convert ID and Quantity to integers
+        try:
+            id_int = int(id_val)
+            quantity_int = int(quantity_str)
+            price_int = int(price_str)
+        except ValueError as e:
+            raise ValueError(f"Invalid numeric value in segment: {segment}") from e
+        
+        # Assign product name based on code (or randomly if not seen before)
+        if code not in code_to_product:
+            code_to_product[code] = random.choice(product_names)
+        
+        product_name = code_to_product[code]
+        
+        data.append({
+            'ID': id_int,
+            'Quantity': quantity_int,
+            'Code': code,
+            'Price': price_int,
+            'Product': product_name,
+            'Description': description
+        })
+    
+    # Create DataFrame
+    df = pd.DataFrame(data, columns=['ID', 'Quantity', 'Code', 'Price', 'Product', 'Description'])
+    
+    return df
+```

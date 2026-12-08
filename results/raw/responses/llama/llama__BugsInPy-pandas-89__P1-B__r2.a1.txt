@@ -1,0 +1,39 @@
+```python
+def _unstack_multiple(data, clocs, fill_value=None):
+    # ... (rest of the code remains the same)
+
+    if isinstance(data.columns, MultiIndex):
+        result = data
+        for i in range(len(clocs)):
+            val = clocs[i]
+            result = result.unstack(val)
+            clocs = [v if i > v else v - 1 for v in clocs]
+
+        return result
+
+    # ... (rest of the code remains the same)
+
+    if isinstance(unstacked, Series):
+        unstcols = unstacked.index
+    else:
+        unstcols = unstacked.columns
+    new_levels = [unstcols.levels[0]] + clevels
+    new_names = [data.columns.name] + cnames
+
+    # BUG FIX: Ensure that the new_codes list has the correct length
+    new_codes = [unstcols.codes[0]]
+    for rec in recons_codes:
+        new_codes.append(rec.take(unstcols.codes[-1]))
+    new_codes += [None] * (len(new_levels) - len(new_codes))  # Add missing codes
+
+    new_columns = MultiIndex(
+        levels=new_levels, codes=new_codes, names=new_names, verify_integrity=False
+    )
+
+    if isinstance(unstacked, Series):
+        unstacked.index = new_columns
+    else:
+        unstacked.columns = new_columns
+
+    return unstacked
+```

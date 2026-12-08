@@ -1,0 +1,51 @@
+```python
+import pytz
+import numpy as np
+from dateutil.parser import parse
+import math
+
+MOON_PHASES_YEARS = np.array([1987, 1994, 2001, 2008, 2015, 2022])
+
+def task_func(date_str, from_tz, to_tz):
+    """
+    Calculate the moon phase by the date and time taking into account the lunar phase cycle of 7 years.
+
+    Args:
+        date_str (str): The date string in the format 'YYYY-MM-DD HH:MM:SS'.
+        from_tz (str): The timezone of the input date string.
+        to_tz (str): The timezone to convert the output date to.
+
+    Returns:
+        float: The moon phase between 0 and 1. A value of 0 indicates a new moon and a value of 1 indicates a full moon.
+    """
+
+    # Parse the input date string into a datetime object
+    date = parse(date_str)
+
+    # Convert the datetime object to the 'UTC' timezone
+    date_utc = date.astimezone(pytz.UTC)
+
+    # Calculate the number of days since the start of the year
+    days_since_start_of_year = (date_utc - date_utc.replace(year=date_utc.year, month=1, day=1)).days
+
+    # Calculate the number of days since the start of the lunar cycle
+    days_since_lunar_cycle_start = days_since_start_of_year % 365.24
+
+    # Calculate the index of the current lunar cycle in the MOON_PHASES_YEARS array
+    lunar_cycle_index = np.searchsorted(MOON_PHASES_YEARS, date_utc.year) % len(MOON_PHASES_YEARS)
+
+    # Calculate the number of days since the start of the lunar cycle in the current lunar cycle
+    days_since_lunar_cycle_start_in_current_cycle = days_since_lunar_cycle_start - (MOON_PHASES_YEARS[lunar_cycle_index] - date_utc.year) * 365.24
+
+    # Calculate the moon phase
+    moon_phase = days_since_lunar_cycle_start_in_current_cycle / 29.53
+
+    # Ensure the moon phase is between 0 and 1
+    moon_phase = math.fmod(moon_phase, 1)
+
+    # If the moon phase is less than 0, add 1 to it
+    if moon_phase < 0:
+        moon_phase += 1
+
+    return moon_phase
+```

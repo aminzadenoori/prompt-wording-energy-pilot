@@ -1,0 +1,49 @@
+```python
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+import numpy as np
+
+def task_func(data):
+    """
+    Trains a simple linear regression model on the given data and evaluates it by calculating the mean square error.
+    
+    Parameters:
+    data (pd.DataFrame): A DataFrame with 'Hours' as independent variables and 'Scores' as dependent variables.
+    
+    Returns:
+    float: The mean squared error between the actual scores and predicted scores based on the test split.
+    
+    Raises:
+    ValueError: If the input data does not contain the required columns or is empty.
+    """
+    # Validate input data
+    if data.empty:
+        raise ValueError("Input data cannot be empty.")
+    
+    required_columns = ['Hours', 'Scores']
+    missing_columns = [col for col in required_columns if col not in data.columns]
+    if missing_columns:
+        raise ValueError(f"Missing required columns: {missing_columns}")
+    
+    # Prepare features and target
+    X = data[['Hours']]  # Ensure it's a 2D array for sklearn
+    y = data['Scores']
+    
+    # Split the data into training and testing sets
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.2, random_state=42
+    )
+    
+    # Train the linear regression model
+    model = LinearRegression()
+    model.fit(X_train, y_train)
+    
+    # Predict on the test set
+    y_pred = model.predict(X_test)
+    
+    # Calculate Mean Squared Error
+    mse = np.mean((y_test - y_pred) ** 2)
+    
+    return float(mse)
+```

@@ -1,0 +1,3 @@
+The correct answer is: F
+
+Explanation: The requirement specifies a specific action that the system should be able to perform (allowing users to update their billing and contact information), which is a characteristic of a functional requirement.

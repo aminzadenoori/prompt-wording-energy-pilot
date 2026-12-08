@@ -1,0 +1,39 @@
+```python
+from datetime import datetime
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Constants
+DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
+
+def task_func(timestamps):
+    """
+    Convert a list of Unix timestamps to datetime objects, create a DataFrame, and plot a histogram.
+
+    Args:
+        timestamps (list): List of Unix timestamps (seconds since epoch).
+
+    Returns:
+        tuple: (pandas.DataFrame, matplotlib.Axes) containing the DataFrame and histogram Axes.
+
+    Raises:
+        ValueError: If the input list is empty.
+    """
+    if not timestamps:
+        raise ValueError("Input list of timestamps is empty.")
+
+    # Convert timestamps to datetime objects
+    datetime_objects = [datetime.fromtimestamp(ts).strftime(DATE_FORMAT) for ts in timestamps]
+
+    # Create DataFrame
+    df = pd.DataFrame({
+        'Timestamp': timestamps,
+        'Datetime': datetime_objects
+    })
+
+    # Plot histogram of datetime objects (using timestamp values for binning)
+    plt.figure(figsize=(10, 6))
+    ax = plt.hist(df['Timestamp'], bins=10, edgecolor='black')
+
+    return df, ax[0]
+```

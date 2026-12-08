@@ -1,0 +1,18 @@
+```python
+import numpy as np
+from sklearn.preprocessing import MinMaxScaler
+
+def task_func(rows=3, columns=2, seed=42):
+    # Set random seed for reproducibility
+    np.random.seed(seed)
+    
+    # Generate random values (default uniform distribution in [0, 1])
+    data = np.random.rand(rows, columns)
+    
+    # Scale to [0, 1] using MinMaxScaler (though data is already in [0,1], this ensures correct behavior)
+    scaler = MinMaxScaler(feature_range=(0, 1))
+    scaled_data = scaler.fit_transform(data)
+    
+    # Return as numpy ndarray (already is)
+    return scaled_data
+```

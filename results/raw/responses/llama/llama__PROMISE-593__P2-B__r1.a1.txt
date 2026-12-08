@@ -1,0 +1,3 @@
+NF
+
+Explanation: The requirement states the environment and platform where the WCS system shall be run, which is a non-functional requirement as it describes the system's operational context rather than its functional capabilities.

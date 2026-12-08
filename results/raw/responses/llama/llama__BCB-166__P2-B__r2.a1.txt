@@ -1,0 +1,47 @@
+```python
+import pandas as pd
+from datetime import datetime
+import holidays
+
+def task_func(start_date=datetime(2023, 1, 1), end_date=datetime(2023, 12, 31), country='US'):
+    """
+    This function generates a list of business days between two dates, excluding weekends and specified country's public holidays.
+
+    Args:
+        start_date (datetime): The start date of the period. Defaults to 2023-01-01.
+        end_date (datetime): The end date of the period. Defaults to 2023-12-31.
+        country (str): The country for which public holidays are to be fetched. Defaults to 'US'.
+
+    Returns:
+        list[datetime]: A list of business days (as datetime objects) between start_date and end_date, inclusive.
+
+    Raises:
+        ValueError: If start_date is not a datetime object or is after end_date.
+        ValueError: If end_date is not a datetime object or is before start_date.
+    """
+
+    # Check if start_date and end_date are datetime objects
+    if not isinstance(start_date, datetime) or not isinstance(end_date, datetime):
+        raise ValueError("Both start_date and end_date must be datetime objects.")
+
+    # Check if start_date is not after end_date
+    if start_date > end_date:
+        raise ValueError("start_date cannot be after end_date.")
+
+    # Check if end_date is not before start_date
+    if end_date < start_date:
+        raise ValueError("end_date cannot be before start_date.")
+
+    # Create a list of all dates between start_date and end_date
+    all_dates = pd.date_range(start=start_date, end=end_date)
+
+    # Create a holidays object for the specified country
+    country_holidays = holidays.CountryHoliday(country)
+
+    # Filter out weekends and public holidays from the list of all dates
+    business_days = [date for date in all_dates if date.weekday() < 5 and date not in country_holidays]
+
+    return business_days
+```
+
+This function first checks if the input dates are valid datetime objects and if start_date is not after end_date. It then creates a list of all dates between start_date and end_date using the `pd.date_range` function. It creates a `holidays` object for the specified country and filters out weekends and public holidays from the list of all dates using a list comprehension. Finally, it returns the list of business days.

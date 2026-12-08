@@ -1,0 +1,5 @@
+The provided requirement is: "The user shall be able to download appointments and contact information for clients"
+
+This requirement describes a specific action that the system should be able to perform, which is to download appointments and contact information for clients. This is a clear example of a system function.
+
+Therefore, the label is: F

@@ -1,0 +1,46 @@
+```python
+import matplotlib.pyplot as plt
+from itertools import cycle
+import numpy as np
+from random import shuffle
+COLORS = ["b", "g", "r", "c", "m", "y", "k"]
+
+def task_func(list_of_lists):
+    """
+    Plots a series of lines for each non-empty inner list in list_of_lists.
+    Each line uses shuffled y-values (randomized per call) and sequential x-values starting from 1.
+    Colors are cycled through using COLORS in a cycle.
+    Empty inner lists are skipped.
+    Returns (figure, axes) tuple.
+    """
+    # Create a cycle iterator over COLORS for color assignment
+    color_cycle = cycle(COLORS)
+    
+    # Prepare figure and axes
+    fig, ax = plt.subplots()
+    
+    # Iterate over each inner list
+    for inner_list in list_of_lists:
+        # Skip empty lists
+        if not inner_list:
+            continue
+        
+        # Create sequential x-values starting from 1 (length = len(inner_list))
+        x_vals = np.arange(1, len(inner_list) + 1)
+        
+        # Shuffle y-values in place (copy to avoid modifying original)
+        y_vals = list(inner_list)
+        shuffle(y_vals)
+        
+        # Get next color from cycle
+        color = next(color_cycle)
+        
+        # Plot the line
+        ax.plot(x_vals, y_vals, color=color, label=f'Line {list_of_lists.index(inner_list)+1}' if list_of_lists.index(inner_list) < len([l for l in list_of_lists if l]) else None)
+    
+    # Optional: add legend if at least one line was plotted (avoid empty legend)
+    if any(inner_list for inner_list in list_of_lists):
+        ax.legend()
+    
+    return fig, ax
+```

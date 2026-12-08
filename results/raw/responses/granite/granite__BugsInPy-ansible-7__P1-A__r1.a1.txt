@@ -1,0 +1,31 @@
+```python
+def generate_commands(vlan_id, to_set, to_remove):
+    commands = []
+    if "vlan_id" in to_remove:
+        return ["no vlan {0}".format(vlan_id)]
+
+    # Handle setting vlan_id separately
+    if "vlan_id" in to_set and to_set["vlan_id"] is not None:
+        commands.append("vlan {0}".format(to_set["vlan_id"]))
+    # If vlan_id is in to_set but value is None, skip (consistent with original behavior)
+
+    for key, value in to_set.items():
+        if key == "vlan_id" or value is None:
+            continue
+
+        commands.append("{0} {1}".format(key, value))
+
+    for key in to_remove:
+        commands.append("no {0}".format(key))
+
+    # Only insert "vlan X" at the beginning if we haven't already added it via to_set["vlan_id"]
+    # and if vlan_id is not being removed
+    if "vlan_id" not in to_remove and ("vlan_id" not in to_set or to_set["vlan_id"] is None):
+        # Only add the base "vlan" command if we didn't already add it via to_set["vlan_id"]
+        # But if vlan_id is in to_set with a valid value, we already added it above
+        # So we only add here if vlan_id was not explicitly set via to_set
+        if "vlan_id" not in to_set or to_set["vlan_id"] is None:
+            commands.insert(0, "vlan {0}".format(vlan_id))
+
+    return commands
+```

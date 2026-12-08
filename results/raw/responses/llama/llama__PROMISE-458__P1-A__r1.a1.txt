@@ -1,0 +1,5 @@
+After analyzing the requirement, I would classify it as:
+
+F
+
+Explanation: The requirement specifies a specific behavior of the system (automatically updating the main page every Friday and showing the 4 latest movies), which is a characteristic of a functional requirement. It describes what the system should do, rather than a quality attribute or constraint (e.g. performance, security, usability).

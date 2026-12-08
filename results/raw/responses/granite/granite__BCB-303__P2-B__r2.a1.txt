@@ -1,0 +1,90 @@
+```python
+import pytz
+import numpy as np
+from dateutil.parser import parse
+import math
+
+MOON_PHASES_YEARS = np.array([1987, 1994, 2001, 2008, 2015, 2022])
+
+def task_func(date_str, from_tz, to_tz):
+    # Parse the input date string
+    date_obj = parse(date_str)
+    
+    # Localize the date to the from_tz timezone
+    from_tz_obj = pytz.timezone(from_tz)
+    date_localized = from_tz_obj.localize(date_obj, is_dst=None)
+    
+    # Convert to UTC
+    utc_date = date_localized.astimezone(pytz.UTC)
+    
+    # Extract year, month, day, hour, minute, second as floats for precise calculation
+    year = utc_date.year
+    month = utc_date.month
+    day = utc_date.day
+    hour = utc_date.hour + utc_date.minute / 60.0 + utc_date.second / 3600.0
+    
+    # Find the closest reference year in MOON_PHASES_YEARS
+    # Use the nearest year (simple approach; could also use interpolation over 7-year cycle)
+    ref_year = MOON_PHASES_YEARS[np.argmin(np.abs(MOON_PHASES_YEARS - year))]
+    
+    # Calculate days since start of lunar cycle for the reference year
+    # Approximate lunar cycle length: 29.5 days (synodic month)
+    # We'll compute the phase for the reference year using a known reference point
+    # For simplicity and consistency, use the known approximate new moon date for the reference year
+    # This is a simplified model: assume new moon occurs around the first day of the reference year
+    # In reality, new moons vary; but per spec, we use MOON_PHASES_YEARS as reference years
+    
+    # Find the approximate new moon date for the reference year (simplified: use first day of ref year)
+    # This is a placeholder approximation; for a more accurate model, one would use actual new moon times
+    # Since no exact new moon times are provided, we use a continuous cycle starting at new moon on Jan 1 of ref year
+    # Compute days since Jan 1 of ref year (including fractional day from time)
+    days_since_ref_start = (year - ref_year) * 365.25 + (month - 1) * 30.6 + day - 1 + hour / 24.0
+    
+    # Normalize over the 7-year cycle: map year to position in cycle
+    # Find index of ref_year in MOON_PHASES_YEARS
+    ref_idx = np.argmin(np.abs(MOON_PHASES_YEARS - ref_year))
+    
+    # Compute cycle position: (year - first_ref_year) / (last_ref_year - first_ref_year)
+    first_ref = MOON_PHASES_YEARS[0]
+    last_ref = MOON_PHASES_YEARS[-1]
+    cycle_pos = (year - first_ref) / (last_ref - first_ref) if last_ref != first_ref else 0.0
+    
+    # Normalize cycle_pos to [0,1] within 7-year cycle
+    # But we want to use the reference year's phase cycle
+    # Instead, use the reference year's cycle starting at new moon on Jan 1 of ref_year
+    # Compute days since new moon of ref_year (approx Jan 1 of ref_year)
+    # Use synodic month ~29.5 days
+    days_in_cycle = 29.5
+    
+    # Days since start of lunar cycle for the date (relative to ref_year start)
+    # days_since_ref_start is days since Jan 1 of ref_year
+    # Phase = (days_since_ref_start mod days_in_cycle) / days_in_cycle
+    # But account for cycle repetition every 7 years? The spec says "lunar phase cycle of 7 years"
+    # Interpretation: the pattern repeats every 7 years approximately, so we use cycle_pos to adjust base phase
+    # Simplest interpretation: use reference year's cycle, and cycle_pos indicates which reference year's pattern to use
+    # Since MOON_PHASES_YEARS are spaced ~7 years, we pick the closest reference year and use its cycle
+    
+    # Use ref_year's cycle: new moon at day 0 of ref_year
+    # Compute phase within synodic month for ref_year
+    phase_in_month = (days_since_ref_start % days_in_cycle) / days_in_cycle
+    
+    # Map phase: 0 = new moon, 0.5 = first quarter, 1 = full moon, 0.5 = last quarter, 0 = new moon again
+    # Standard: new moon = 0, full moon = 1, waxing crescent to waning crescent over 0 to 1
+    # phase_in_month = 0 at new moon, 0.5 at first quarter, 1 at full moon, 0.5 at last quarter, 0 at new moon
+    # But we want continuous 0 to 1 cycle: 0 = new, 1 = full, 0.5 = quarter
+    # So use: phase = (days mod 29.5) / 29.5
+    
+    # However, to respect the 7-year cycle reference, we use the closest reference year's cycle
+    # No additional adjustment needed beyond using ref_year as base
+    
+    # Ensure phase is in [0,1]
+    phase = phase_in_month
+    
+    # Clamp to [0,1] (in case of floating error near 1.0)
+    if phase < 0:
+        phase = 0.0
+    elif phase > 1:
+        phase = 1.0
+    
+    return phase
+```

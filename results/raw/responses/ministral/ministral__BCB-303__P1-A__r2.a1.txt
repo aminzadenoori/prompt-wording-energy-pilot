@@ -1,0 +1,76 @@
+```python
+import pytz
+import numpy as np
+from dateutil.parser import parse
+import math
+
+MOON_PHASES_YEARS = np.array([1987, 1994, 2001, 2008, 2015, 2022])
+
+def task_func(date_str, from_tz, to_tz):
+    """
+    Calculate the moon phase between 0 (new moon) and 1 (full moon) for a given date and time,
+    accounting for the lunar phase cycle over 7 years.
+
+    Args:
+        date_str (str): Date and time string in any format.
+        from_tz (str): Source timezone (e.g., 'UTC', 'America/New_York').
+        to_tz (str): Target timezone (ez., 'UTC', 'Europe/Paris').
+
+    Returns:
+        float: Moon phase between 0 (new moon) and 1 (full moon).
+    """
+    # Parse the input date string into a datetime object
+    dt = parse(date_str)
+
+    # Convert to target timezone
+    from_zone = pytz.timezone(from_tz)
+    to_zone = pytz.timezone(to_tz)
+    dt = dt.astimezone(from_zone).astimezone(to_zone)
+
+    # Calculate Julian Date (JD) for the given datetime
+    year = dt.year
+    month = dt.month
+    day = dt.day
+    hour = dt.hour + dt.minute / 60 + dt.second / 3600
+
+    # Adjust year if month/day is before March 1 (Julian Date calculation)
+    if month < 3:
+        year -= 1
+        month += 12
+
+    a = year // 100
+    b = 2 - a + (a // 4)
+
+    jd = int(365.25 * (year + 4716)) + int(30.6001 * (month + 1)) + day + b - 1524.5 + hour / 24
+
+    # Calculate the number of days since the reference year (1987)
+    days_since_1987 = (jd - 2447215)  # JD for 1987-01-01
+
+    # Calculate the number of days since the nearest reference year in MOON_PHASES_YEARS
+    nearest_year = np.argmin(np.abs(MOON_PHASES_YEARS - year))
+    reference_year = MOON_PHASES_YEARS[nearest_year]
+
+    # Calculate the number of days since the reference year
+    days_since_ref_year = (jd - 2447892) if reference_year == 1987 else (
+        (jd - 2448028) if reference_year == 1994 else (
+            (jd - 2449118) if reference_year == 2001 else (
+                (jd - 2451800) if reference_year == 2008 else (
+                    (jd - 2456995) if reference_year == 2015 else (
+                        (jd - 2459836) if reference_year == 2022 else 0
+                    )
+                )
+            )
+        )
+    )
+
+    # Calculate the synodic month length (29.530588853 days)
+    synodic_month = 29.530588853
+
+    # Calculate the phase of the moon (0 = new moon, 0.5 = full moon)
+    phase = (days_since_ref_year / synodic_month) % 1
+
+    # Ensure the phase is between 0 and 1
+    phase = phase % 1
+
+    return phase
+```

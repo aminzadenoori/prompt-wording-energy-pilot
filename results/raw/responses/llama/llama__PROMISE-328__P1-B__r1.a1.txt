@@ -1,0 +1,3 @@
+F
+
+The requirement is stating what the system must do (assign contact information to meetings), which is a functional requirement.

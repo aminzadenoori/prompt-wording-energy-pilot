@@ -1,0 +1,60 @@
+```python
+import xml.etree.ElementTree as ET
+import csv
+
+def task_func(xml_content, output_csv_path):
+    """
+    Parses XML content from a string and writes it to a CSV file.
+    
+    Args:
+        xml_content (str): Well-formed XML content as a string.
+        output_csv_path (str): Valid file path where CSV output should be written.
+        
+    Raises:
+        ET.ParseError: If the XML content is malformed or cannot be parsed.
+        IOError: If there is an issue writing to the specified CSV file path.
+        
+    Returns:
+        None: The function writes the output to a CSV file and does not return a value.
+    """
+    # Attempt to parse the XML content
+    try:
+        root = ET.fromstring(xml_content)
+    except ET.ParseError as e:
+        # Re-raise the ET.ParseError with the original message
+        raise ET.ParseError(f"XML parsing failed: {e}") from e
+    
+    # Prepare data for CSV writing
+    # We'll extract all text content from elements in a structured way
+    # Simple approach: collect all text from elements in order, handling nested structure
+    # For simplicity and robustness, we'll flatten the XML tree into rows of element names and text
+    
+    # Collect all element paths and their text values
+    # We'll traverse the tree and collect (element_path, text) pairs
+    def collect_data(elem, path=""):
+        # path is like "root/child/grandchild"
+        current_path = f"{path}/{elem.tag}" if path else elem.tag
+        # Get text content (strip whitespace if needed, but keep as is for accuracy)
+        text = elem.text.strip() if elem.text else ""
+        # Yield current path and text
+        yield (current_path, text)
+        # Recurse into children
+        for child in elem:
+            yield from collect_data(child, current_path)
+    
+    # Collect all (path, text) pairs
+    data_rows = list(collect_data(root))
+    
+    # Write to CSV
+    try:
+        with open(output_csv_path, 'w', newline='', encoding='utf-8') as csvfile:
+            writer = csv.writer(csvfile)
+            # Write header: path
+            writer.writerow(["element_path"])
+            # Write each row: path and text
+            for path, text in data_rows:
+                writer.writerow([path, text])
+    except IOError as e:
+        # Re-raise IOError with descriptive message
+        raise IOError(f"Failed to write CSV to '{output_csv_path}': {e}") from e
+```

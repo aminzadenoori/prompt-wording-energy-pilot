@@ -1,0 +1,119 @@
+```python
+def selector_function(formats):
+    if format_spec == 'all':
+        for f in formats:
+            yield f
+    elif format_spec in ['best', 'worst', None]:
+        format_idx = 0 if format_spec == 'worst' else -1
+        audiovideo_formats = [
+            f for f in formats
+            if f.get('vcodec') != 'none' and f.get('acodec') != 'none']
+        if audiovideo_formats:
+            yield audiovideo_formats[format_idx]
+        # for audio only (soundcloud) or video only (imgur) urls, select the best/worst audio format
+        elif (all(f.get('acodec') != 'none' for f in formats) or
+              all(f.get('vcodec') != 'none' for f in formats)):
+            yield formats[format_idx]
+    elif format_spec == 'bestaudio':
+        audio_formats = [
+            f for f in formats
+            if f.get('vcodec') == 'none']
+        if audio_formats:
+            yield audio_formats[-1]
+    elif format_spec == 'worstaudio':
+        audio_formats = [
+            f for f in formats
+            if f.get('vcodec') == 'none']
+        if audio_formats:
+            yield audio_formats[0]
+    elif format_spec == 'bestvideo':
+        video_formats = [
+            f for f in formats
+            if f.get('acodec') == 'none']
+        if video_formats:
+            yield video_formats[-1]
+    elif format_spec == 'worstvideo':
+        video_formats = [
+            f for f in formats
+            if f.get('acodec') == 'none']
+        if video_formats:
+            yield video_formats[0]
+    else:
+        extensions = ['mp4', 'flv', 'webm', '3gp', 'm4a', 'mp3', 'ogg', 'aac', 'wav']
+        if format_spec in extensions:
+            filter_f = lambda f: f['ext'] == format_spec
+        else:
+            filter_f = lambda f: f['format_id'] == format_spec
+        matches = list(filter(filter_f, formats))
+        if matches:
+            yield matches[-1]
+```
+
+The code provided seems to be correct and does not contain any obvious defects. However, if there are any issues, they might be related to the usage of the `format_spec` variable, which is not defined in the provided code snippet. 
+
+If `format_spec` is not defined, it will raise a `NameError` when trying to access it. To fix this, you would need to define `format_spec` before using it. 
+
+Here is an example of how you might define `format_spec`:
+
+```python
+format_spec = 'best'
+```
+
+You would need to replace `'best'` with the actual value you want to use. 
+
+If you are trying to select the best format based on the available formats, you might want to consider using a more robust method, such as sorting the formats based on their quality or resolution. 
+
+Here is an example of how you might do this:
+
+```python
+def selector_function(formats):
+    if format_spec == 'all':
+        for f in formats:
+            yield f
+    elif format_spec in ['best', 'worst', None]:
+        format_idx = 0 if format_spec == 'worst' else -1
+        audiovideo_formats = [
+            f for f in formats
+            if f.get('vcodec') != 'none' and f.get('acodec') != 'none']
+        if audiovideo_formats:
+            yield audiovideo_formats[format_idx]
+        # for audio only (soundcloud) or video only (imgur) urls, select the best/worst audio format
+        elif (all(f.get('acodec') != 'none' for f in formats) or
+              all(f.get('vcodec') != 'none' for f in formats)):
+            yield formats[format_idx]
+    elif format_spec == 'bestaudio':
+        audio_formats = [
+            f for f in formats
+            if f.get('vcodec') == 'none']
+        if audio_formats:
+            yield max(audio_formats, key=lambda f: f.get('abr', 0))
+    elif format_spec == 'worstaudio':
+        audio_formats = [
+            f for f in formats
+            if f.get('vcodec') == 'none']
+        if audio_formats:
+            yield min(audio_formats, key=lambda f: f.get('abr', 0))
+    elif format_spec == 'bestvideo':
+        video_formats = [
+            f for f in formats
+            if f.get('acodec') == 'none']
+        if video_formats:
+            yield max(video_formats, key=lambda f: f.get('res', (0, 0)))
+    elif format_spec == 'worstvideo':
+        video_formats = [
+            f for f in formats
+            if f.get('acodec') == 'none']
+        if video_formats:
+            yield min(video_formats, key=lambda f: f.get('res', (0, 0)))
+    else:
+        extensions = ['mp4', 'flv', 'webm', '3gp', 'm4a', 'mp3', 'ogg', 'aac', 'wav']
+        if format_spec in extensions:
+            filter_f = lambda f: f['ext'] == format_spec
+        else:
+            filter_f = lambda f: f['format_id'] == format_spec
+        matches = list(filter(filter_f, formats))
+        if matches:
+            yield max(matches, key=lambda f: f.get('format_id', ''))
+```
+
+This code will select the best format based on the available formats, and it will handle cases where the format is not available.

@@ -1,0 +1,31 @@
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+def task_func(df: pd.DataFrame) -> pd.DataFrame:
+    # Check if DataFrame is empty
+    if df.empty:
+        raise ValueError("DataFrame is empty")
+    
+    # Check if all columns are numeric
+    if not all(df.dtypes.apply(lambda x: pd.api.types.is_numeric_dtype(x))):
+        raise ValueError("DataFrame contains non-numeric data")
+    
+    # Compute cumulative sum per column, ignoring NaN (treat as zero for calculation)
+    # Using skipna=True (default) ensures NaN are skipped in cumulative sum
+    cum_sum_df = df.cumsum(skipna=True)
+    
+    # Create bar chart
+    fig, ax = plt.subplots()
+    for col in df.columns:
+        ax.bar(df.index, cum_sum_df[col], label=col, alpha=0.7)
+    
+    ax.set_title('Cumulative Sum per Column')
+    ax.set_xlabel('Index')
+    ax.set_ylabel('Cumulative Sum')
+    ax.legend()
+    plt.tight_layout()
+    
+    # Return the cumulative sum DataFrame and the figure
+    return cum_sum_df, fig
+```

@@ -27,6 +27,10 @@
   retries; `summary.json` → `failed_attempt_reasons`).
 * **Answer format.** Llama 3.1 adds explanations to its PROMISE labels, which adds output tokens and energy
   to its calls. This is reported, not corrected.
+* **BugsInPy harness errors.** A patch is scored only if its checkout succeeds. In the main scoring, three patches
+  could not be tested because cloning the project from GitHub failed (network error under about 95 parallel clones).
+  They were re-scored once, independent of any outcome, and were then tested normally. The first results are kept
+  in `results/evaluation/bugsinpy_results_before_retry.jsonl`.
 * **Benchmark tests.** Some BigCodeBench tests contain no assertions (e.g. BigCodeBench/59). The sample was
   fixed in advance and is not changed.
 * **Other.** BigCodeBench inputs include the benchmark's own short instruction (identical for A and B).

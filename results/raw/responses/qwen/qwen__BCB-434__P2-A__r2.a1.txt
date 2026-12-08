@@ -1,0 +1,61 @@
+```python
+import pandas as pd
+import re
+import random
+
+def task_func(s: str, seed: int = 0) -> pd.DataFrame:
+    """
+    Parses a string of product data into a DataFrame.
+    
+    Parameters:
+    s (str): Input string with product data separated by newlines.
+    seed (int): Random seed for reproducibility.
+    
+    Returns:
+    pd.DataFrame: DataFrame with columns ['ID', 'Quantity', 'Code', 'Price', 'Product', 'Description']
+    """
+    random.seed(seed)
+    
+    # Define possible product names
+    product_names = ['Apple', 'Banana', 'Orange', 'Pear', 'Grape']
+    
+    # Split input string by newlines to get each product entry
+    lines = s.strip().split('\n')
+    
+    data = []
+    code_to_product = {}  # Map codes to product names
+    
+    for line in lines:
+        if not line.strip():
+            continue
+            
+        # Split line by whitespace, but handle descriptions carefully
+        parts = line.split()
+        
+        if len(parts) < 5:
+            continue
+            
+        id_val = parts[0].strip()
+        quantity = int(parts[1].strip())
+        code = parts[2].strip()
+        price = int(parts[3].strip())
+        
+        # Extract description (everything after the first 4 fields)
+        description = ' '.join(parts[4:])
+        
+        # Assign product name based on code
+        if code not in code_to_product:
+            code_to_product[code] = random.choice(product_names)
+        
+        data.append({
+            'ID': id_val,
+            'Quantity': quantity,
+            'Code': code,
+            'Price': price,
+            'Product': code_to_product[code],
+            'Description': description
+        })
+    
+    df = pd.DataFrame(data, columns=['ID', 'Quantity', 'Code', 'Price', 'Product', 'Description'])
+    return df
+```

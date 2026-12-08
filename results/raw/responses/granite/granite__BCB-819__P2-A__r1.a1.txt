@@ -1,0 +1,35 @@
+```python
+import time
+import random
+
+def task_func(iterations=5, min_delay=1.0, max_delay=2.0, seed=None):
+    # Validate inputs
+    if not isinstance(iterations, int) or iterations <= 0:
+        raise ValueError("iterations must be a positive integer")
+    if not (isinstance(min_delay, (int, float)) and min_delay > 0):
+        raise ValueError("min_delay must be a positive floating point value")
+    if not (isinstance(max_delay, (int, float)) and max_delay > 0):
+        raise ValueError("max_delay must be a positive floating point value")
+    if min_delay >= max_delay:
+        raise ValueError("min_delay must be less than max_delay")
+    
+    # Set seed if provided
+    if seed is not None:
+        random.seed(seed)
+    
+    messages = []
+    total_delay = 0.0
+    
+    for _ in range(iterations):
+        # Sample delay uniformly from [min_delay, max_delay)
+        delay = random.uniform(min_delay, max_delay)
+        # Simulate the delay
+        time.sleep(delay)
+        # Format delay with 2 decimal places
+        delay_str = f"{delay:.2f}"
+        message = f"{delay_str} seconds have passed"
+        messages.append(message)
+        total_delay += delay
+    
+    return messages, total_delay
+```

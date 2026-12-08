@@ -1,0 +1,3 @@
+NF
+
+The requirement "The system shall be intuitive and self explanatory" describes how well the system must work, rather than what it must do.

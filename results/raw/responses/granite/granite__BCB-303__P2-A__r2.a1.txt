@@ -1,0 +1,156 @@
+```python
+import pytz
+import numpy as np
+from dateutil.parser import parse
+import math
+
+MOON_PHASES_YEARS = np.array([1987, 1994, 2001, 2008, 2015, 2022])
+
+def task_func(date_str, from_tz, to_tz):
+    """
+    Calculate the moon phase (0 = new moon, 1 = full moon) for a given date and time,
+    using a 7-year lunar phase cycle reference years.
+    
+    Args:
+        date_str (str): Date and time string (e.g., "2023-10-05 14:30:00")
+        from_tz (str): Source timezone (e.g., "UTC")
+        to_tz (str): Target timezone (e.g., "UTC")
+    
+    Returns:
+        float: Moon phase between 0 and 1 (0 = new moon, 1 = full moon)
+    """
+    # Parse the input date string
+    dt = parse(date_str)
+    
+    # Localize to from_tz if not already timezone-aware
+    if dt.tzinfo is None:
+        dt = pytz.timezone(from_tz).localize(dt)
+    else:
+        dt = dt.astimezone(pytz.timezone(from_tz))
+    
+    # Convert to UTC for consistent calculation
+    utc_dt = dt.astimezone(pytz.utc)
+    
+    # Extract year, month, day, hour, minute, second as floats
+    year = utc_dt.year
+    month = utc_dt.month
+    day = utc_dt.day
+    hour = utc_dt.hour + utc_dt.minute / 60.0 + utc_dt.second / 3600.0
+    
+    # Find the closest reference year in MOON_PHASES_YEARS
+    # Use the nearest year (simple approach; could use interpolation but spec implies cycle)
+    ref_year = np.argmin(np.abs(MOON_PHASES_YEARS - year))
+    
+    # Get the reference year value
+    ref_year_val = MOON_PHASES_YEARS[ref_year]
+    
+    # Calculate days since start of reference year (approximate)
+    # Simple day-of-year calculation (ignoring leap year complexity for brevity)
+    def day_of_year(y, m, d):
+        months_days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+        if y % 4 == 0 and (y % 100 != 0 or y % 400 == 0):
+            months_days[1] = 29
+        else:
+            months_days[1] = 28
+        total = 0
+        for i in range(m - 1):
+            total += months_days[i]
+        total += d
+        return total
+    
+    # Only use reference year's day-of-year for phase calculation relative to reference
+    # Find day-of-year for the reference year at same month/day (ignoring actual year difference)
+    # Since we're using a 7-year cycle, we assume phase repeats approximately every 7 years
+    # Use the reference year's day-of-year for the same month/day
+    ref_doY = day_of_year(ref_year_val, month, day)
+    
+    # Normalize day-of-year to [0, 1) for the year
+    # Find max day-of-year for reference year (approx 365.24)
+    max_doY = 365.24  # average tropical year
+    
+    # Phase fraction within the year: (day_of_year - 1) / (max_doY - 1)  [0 at start, ~1 at end]
+    # But moon phase cycle is ~29.53 days, not 365 days. So we need to map day-of-year to moon phase cycle.
+    
+    # Instead, use a simplified approach: use the reference year's known phase pattern
+    # Since we don't have actual phase data, use a continuous approximation:
+    # Assume moon phase progresses linearly over ~29.53 days per cycle, and the 7-year cycle
+    # is used to select the base phase offset.
+    
+    # Calculate approximate days since start of lunar cycle for the reference year
+    # Use average lunar month: 29.530588 days
+    lunar_month = 29.530588
+    
+    # Find the nearest reference year and use its phase offset from start of year
+    # We'll compute a normalized phase for the reference year based on day-of-year
+    # Phase = (day_of_year - 1) / lunar_month  mod 1, but normalized to 0-1 cycle
+    
+    # Better: use day-of-year modulo lunar_month to get position in cycle
+    # Phase fraction = (day_of_year - 1) % lunar_month / lunar_month
+    # But new moon typically occurs around day 0 of cycle
+    
+    # Simplified linear approximation within the year:
+    # Phase = ((ref_doY - 1) % lunar_month) / lunar_month
+    # However, to align with reference years, we use the reference year's phase offset
+    # Since no phase data is provided, assume phase starts at 0 (new moon) at the beginning
+    # of the reference year for simplicity (as per typical approximation)
+    
+    # Use reference year's day-of-year relative to lunar cycle
+    phase_in_year = (ref_doY - 1) % lunar_month / lunar_month
+    
+    # Adjust for time of day: fraction of day
+    day_fraction = hour / 24.0
+    
+    # Total phase fraction within lunar cycle: (phase_in_year + day_fraction / lunar_month) mod 1
+    # But simpler: use day-of-year + time as continuous days since start of year
+    total_days_since_year_start = ref_doY - 1 + day_fraction  # 0 at Jan 1 00:00
+    
+    # Normalize to lunar cycle
+    phase = (total_days_since_year_start % lunar_month) / lunar_month
+    
+    # Ensure phase is in [0,1)
+    phase = phase % 1.0
+    
+    # Map to 0=new moon, 1=full moon: new moon at phase ~0, full moon at phase ~0.5
+    # But standard: new moon = 0, full moon = 0.5, next new moon = 1
+    # However spec says: 0 = new moon, 1 = full moon → so phase value should go from 0 to 1
+    # with full moon at 1? But physically full moon is at ~0.5 in cycle.
+    # Clarification: "value of 1 indicates a full moon" → so we map cycle 0→1 to 0→1
+    # where 0 = new, 1 = full. So we need to map lunar cycle (0 to 1 in cycle) to 0 to 1
+    # with full moon at 0.5 in cycle → phase_value = 0.5 + 0.5 * (cycle_position - 0.5) = cycle_position
+    # Actually: if cycle_position = 0 (new), phase_value = 0; cycle_position = 0.5 (full), phase_value = 1?
+    # No: spec says 0 = new, 1 = full → so phase_value = 2 * cycle_position (if cycle_position in [0,0.5])
+    # But cycle is 1.0 (full cycle), so better: use standard moon phase fraction where 0=new, 0.5=full, 1=new again
+    # But spec says output between 0 and 1 with 1=full → so we map [0,1) cycle to [0,1] with full at 1?
+    # Re-read: "value of 0 indicates a new moon and a value of 1 indicates a full moon"
+    # This suggests phase=0 → new, phase=1 → full, and phase=0.5 → crescent/quarter
+    # So we should output phase = 2 * (cycle_position - 0) if cycle_position in [0,0.5], but cycle repeats
+    # Instead, use: phase_value = (cycle_position * 2) % 1, but that gives full at 0.5→1.0
+    # Simpler interpretation: use cycle_position in [0,1) where 0=new, 0.5=full, 1=new again
+    # But output should be 0=new, 1=full → so map cycle_position to output as:
+    # if cycle_position <= 0.5: output = 2 * cycle_position
+    # else: output = 2 * (1 - cycle_position)  → but then full at 0.5→1, new at 0 and 1
+    # However spec says "between 0 and 1", and 1=full, so likely they want 0=new, 0.5=full, 1=new again?
+    # But "value of 1 indicates a full moon" → so at full moon output should be 1, not 0.5
+    # Thus: output = 2 * min(cycle_position, 1 - cycle_position) would give 0=new, 1=full at 0.5
+    # But 2*0.5=1 → yes! So output = 2 * cycle_position for cycle_position in [0,0.5], and 2*(1-cycle_position) for [0.5,1)
+    # But that gives full moon at 0.5→1, and new at 0 and 1
+    # However spec says "between 0 and 1", and 1=full, so output=1 at full moon
+    # So use: phase_output = 2 * min(cycle_position, 1 - cycle_position)
+    # But cycle_position = (total_days_since_year_start % lunar_month) / lunar_month ∈ [0,1)
+    # Let pos = cycle_position
+    # output = 2 * pos if pos <= 0.5 else 2 * (1 - pos)
+    # This gives 0 at pos=0, 1 at pos=0.5, 0 at pos=1
+    # But spec says "value of 1 indicates a full moon" — at full moon pos≈0.5, output=1 — correct
+    # At new moon pos≈0 or 1, output=0 — correct
+    
+    pos = phase  # cycle_position in [0,1)
+    if pos <= 0.5:
+        phase_output = 2.0 * pos
+    else:
+        phase_output = 2.0 * (1.0 - pos)
+    
+    # Ensure within [0,1]
+    phase_output = max(0.0, min(1.0, phase_output))
+    
+    return phase_output
+```

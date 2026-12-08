@@ -1,0 +1,45 @@
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+def task_func(df: pd.DataFrame) -> tuple:
+    """
+    Calculate the cumulative sum for each column in a given DataFrame and plot the results in a bar chart.
+    
+    Parameters:
+    df (pd.DataFrame): Input DataFrame with numeric data
+    
+    Returns:
+    tuple: (cumulative_sum_df, fig) where:
+        - cumulative_sum_df is a DataFrame with cumulative sums for each column
+        - fig is a matplotlib Figure object containing the bar chart
+    
+    Raises:
+    ValueError: If the DataFrame is empty or contains non-numeric data
+    """
+    # Check if DataFrame is empty
+    if df.empty:
+        raise ValueError("DataFrame is empty")
+    
+    # Check if all columns contain numeric data
+    if not all(pd.api.types.is_numeric_dtype(df[col]) for col in df.columns):
+        raise ValueError("DataFrame contains non-numeric data")
+    
+    # Calculate cumulative sum, treating NaN as 0
+    cumulative_sum_df = df.fillna(0).cumsum()
+    
+    # Create the bar chart
+    fig, ax = plt.subplots()
+    
+    # Plot each column as a separate bar series
+    for col in cumulative_sum_df.columns:
+        ax.bar(cumulative_sum_df.index, cumulative_sum_df[col], label=col)
+    
+    # Set labels and title
+    ax.set_title('Cumulative Sum per Column')
+    ax.set_xlabel('Index')
+    ax.set_ylabel('Cumulative Sum')
+    ax.legend()
+    
+    return cumulative_sum_df, fig
+```

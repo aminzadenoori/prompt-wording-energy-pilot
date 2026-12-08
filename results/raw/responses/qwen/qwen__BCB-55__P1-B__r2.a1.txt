@@ -1,0 +1,48 @@
+```python
+import re
+import pandas as pd
+from collections import Counter
+
+STOPWORDS = ["Those", "are", "the", "words", "to", "ignore"]
+
+def task_func(text):
+    """
+    Splits the input text into sentences, counts words not in STOPWORDS for each sentence,
+    and returns a pandas Series with sentences as index (named "Sentence 1", "Sentence 2", etc.)
+    and word counts as values. Empty sentences are ignored.
+    
+    Parameters:
+    text (str): Input text to process
+    
+    Returns:
+    pandas.Series: Series with sentence indices as keys and word counts as values
+    """
+    if not isinstance(text, str) or not text.strip():
+        return pd.Series(dtype=int)
+    
+    # Split text into sentences using regex that handles common abbreviations
+    # This pattern matches periods followed by space and capital letter, or end of string
+    sentences = re.split(r'(?<=[.!?])\s+', text)
+    
+    result_dict = {}
+    sentence_counter = 1
+    
+    for sentence in sentences:
+        sentence = sentence.strip()
+        
+        # Skip empty sentences
+        if not sentence:
+            continue
+        
+        # Count words not in STOPWORDS
+        words = sentence.split()
+        filtered_words = [word for word in words if word.upper() not in [sw.upper() for sw in STOPWORDS]]
+        count = len(filtered_words)
+        
+        if count > 0:
+            result_dict[f"Sentence {sentence_counter}"] = count
+            sentence_counter += 1
+    
+    # Create pandas Series from dictionary
+    return pd.Series(result_dict)
+```

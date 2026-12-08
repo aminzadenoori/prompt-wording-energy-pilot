@@ -1,0 +1,79 @@
+```python
+import pandas as pd
+import re
+import random
+
+def task_func(s: str, seed: int = 0) -> pd.DataFrame:
+    # Set seed for reproducibility
+    random.seed(seed)
+    
+    # List of possible product names
+    product_names = ['Apple', 'Banana', 'Orange', 'Pear', 'Grape']
+    
+    # Parse the input string
+    lines = s.split('\n')
+    records = []
+    
+    # Map code -> product name (assign once per code encountered)
+    code_to_product = {}
+    
+    for line in lines:
+        # Split by whitespace and clean trailing spaces (strip each field)
+        parts = line.split()
+        if len(parts) < 5:
+            # Skip malformed lines or handle gracefully; per spec, expect 5 fields
+            continue
+        
+        id_str, qty_str, code_str, price_str, desc_str = parts[0], parts[1], parts[2], parts[3], ' '.join(parts[4:])
+        
+        # Clean trailing whitespace (split already removes internal/leading/trailing? split() removes all whitespace and splits on any whitespace)
+        # But to be safe, strip each field
+        id_str = id_str.strip()
+        qty_str = qty_str.strip()
+        code_str = code_str.strip()
+        price_str = price_str.strip()
+        desc_str = desc_str.strip()
+        
+        # Convert ID (keep as string or int? spec says ID is in DataFrame, no type specified; but Quantity and Price are integers)
+        # We'll keep ID as string or int? In example, ID appears as integer in index but column ID likely string or int.
+        # Use int for ID? Example shows ID 1,2 — so int is fine.
+        try:
+            id_val = int(id_str)
+        except ValueError:
+            id_val = id_str  # fallback
+        
+        try:
+            qty_val = int(qty_str)
+        except ValueError:
+            qty_val = 0  # fallback
+        
+        try:
+            price_val = int(price_str)
+        except ValueError:
+            price_val = 0  # fallback
+        
+        # Assign product name for this code if not already assigned
+        if code_str not in code_to_product:
+            # Randomly sample one product name from the list
+            code_to_product[code_str] = random.choice(product_names)
+        
+        product_name = code_to_product[code_str]
+        
+        records.append({
+            'ID': id_val,
+            'Quantity': qty_val,
+            'Code': code_str,
+            'Price': price_val,
+            'Product': product_name,
+            'Description': desc_str
+        })
+    
+    # Create DataFrame
+    df = pd.DataFrame(records, columns=['ID', 'Quantity', 'Code', 'Price', 'Product', 'Description'])
+    
+    # Ensure Quantity and Price are integers (they should be from conversion)
+    df['Quantity'] = df['Quantity'].astype(int)
+    df['Price'] = df['Price'].astype(int)
+    
+    return df
+```

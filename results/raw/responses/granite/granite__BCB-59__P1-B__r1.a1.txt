@@ -1,0 +1,41 @@
+```python
+import wikipedia
+from wordcloud import WordCloud
+import matplotlib.pyplot as plt
+
+def task_func(page_title):
+    try:
+        # Attempt to retrieve the Wikipedia page
+        page = wikipedia.page(page_title)
+    except (wikipedia.DisambiguationError, wikipedia.PageError, wikipedia.WikipediaException, Exception):
+        # If any error occurs (e.g., page not found, disambiguation, etc.), return None
+        return None
+    
+    # Get the page content (text)
+    text = page.content
+    
+    # If text is empty or None, return None
+    if not text or text.strip() == "":
+        return None
+    
+    # Create a WordCloud instance
+    wc = WordCloud(width=800, height=400, background_color="white", max_words=200, stopwords=None)
+    
+    # Generate the word cloud
+    wordcloud = wc.generate(text)
+    
+    # Create a matplotlib figure and axis
+    fig, ax = plt.subplots(figsize=(10, 5))
+    
+    # Plot the word cloud on the axis
+    ax.imshow(wordcloud, interpolation='bilinear')
+    
+    # Remove axis labels and ticks for cleaner visualization
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_xlabel("")
+    ax.set_ylabel("")
+    
+    # Return the Axes object
+    return ax
+```

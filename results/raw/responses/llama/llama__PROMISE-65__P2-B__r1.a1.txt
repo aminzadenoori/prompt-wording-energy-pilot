@@ -1,0 +1,3 @@
+F
+
+The requirement states "The system shall be able to call the seller or buyer to schedule an appointment", which describes a specific action the system must perform, making it a functional requirement.

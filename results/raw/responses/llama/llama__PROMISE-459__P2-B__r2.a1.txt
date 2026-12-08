@@ -1,0 +1,5 @@
+The requirement is: "System shall allow users to update their billing and contact information via the “My Account” section of the website."
+
+This requirement is labeled as: F
+
+Explanation: This requirement is functional because it describes what the system must do (allow users to update their billing and contact information), rather than how well it must work or what limits it must meet.

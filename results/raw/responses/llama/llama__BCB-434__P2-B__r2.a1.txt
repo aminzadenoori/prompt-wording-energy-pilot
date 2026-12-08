@@ -1,0 +1,60 @@
+```python
+import pandas as pd
+import re
+import random
+
+def task_func(s: str, seed: int = 0) -> pd.DataFrame:
+    """
+    Generate a Pandas DataFrame of products with their ID, quantity, code, price, product, and description based on a specified string of product data.
+
+    Args:
+    s (str): A string of product data divided into segments by newlines. Each segment is further split into parts by whitespace: ID, quantity, code, price, and a product description.
+    seed (int, optional): A seed for the random number generator. Defaults to 0.
+
+    Returns:
+    pd.DataFrame: A DataFrame with columns: ['ID', 'Quantity', 'Code', 'Price', 'Product', 'Description']. Quantity and Price are expected to be integers.
+    """
+
+    # Set the seed for the random number generator
+    random.seed(seed)
+
+    # Split the input string into segments by newlines
+    segments = s.split('\n')
+
+    # Initialize an empty list to store the product data
+    product_data = []
+
+    # Initialize a dictionary to map product codes to product names
+    code_to_product = {}
+
+    # Iterate over each segment
+    for segment in segments:
+        # Split the segment into parts by whitespace
+        parts = segment.split()
+
+        # Remove trailing whitespaces in each field
+        id = parts[0].strip()
+        quantity = int(parts[1].strip())
+        code = parts[2].strip()
+        price = int(parts[3].strip())
+        description = ' '.join(parts[4:]).strip()
+
+        # Assign a product name per unique code
+        if code not in code_to_product:
+            code_to_product[code] = random.choice(['Apple', 'Banana', 'Orange', 'Pear', 'Grape'])
+
+        # Append the product data to the list
+        product_data.append({
+            'ID': id,
+            'Quantity': quantity,
+            'Code': code,
+            'Price': price,
+            'Product': code_to_product[code],
+            'Description': description
+        })
+
+    # Create a DataFrame from the product data
+    df = pd.DataFrame(product_data)
+
+    return df
+```

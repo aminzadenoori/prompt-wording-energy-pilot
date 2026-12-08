@@ -1,0 +1,3 @@
+NF
+
+Explanation: The requirement describes a specific output or report that the system should be able to produce, which is a characteristic of a functional requirement.

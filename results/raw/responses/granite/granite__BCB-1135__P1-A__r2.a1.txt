@@ -1,0 +1,35 @@
+```python
+import collections
+import json
+import requests
+
+def task_func(user, API_URL = 'https://api.github.com/users/'):
+    url = API_URL.rstrip('/') + '/' + user.rstrip('/')
+    try:
+        response = requests.get(url, headers={'Accept': 'application/vnd.github.v3+json'})
+        response.raise_for_status()
+    except requests.RequestException as e:
+        raise Exception(f"Failed to fetch user repositories: {e}")
+    
+    try:
+        data = response.json()
+    except json.JSONDecodeError:
+        raise Exception("Invalid JSON response from GitHub API")
+    
+    repos = data.get('repositories', [])
+    repo_info = []
+    
+    for repo in repos:
+        name = repo.get('name')
+        created_at = repo.get('created_at')
+        if name is None or created_at is None:
+            continue
+        repo_info.append((created_at, name))
+    
+    # Sort by creation date (oldest first)
+    repo_info.sort(key=lambda x: x[0])
+    
+    # Extract only the names in sorted order
+    result = [name for _, name in repo_info]
+    return result
+```

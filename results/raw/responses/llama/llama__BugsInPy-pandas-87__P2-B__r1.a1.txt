@@ -1,0 +1,12 @@
+```python
+if normalize is not False:
+    table = _normalize(
+        table, normalize=normalize, margins=margins, margins_name=margins_name
+    )
+    # Add this line to reset the index after normalization
+    table = table.reset_index()
+    # Add this line to drop the dummy column
+    table = table.drop(columns=['__dummy__'])
+```
+
+This corrected code will reset the index of the DataFrame after normalization and then drop the dummy column that was used for the pivot table.

@@ -1,0 +1,92 @@
+```python
+import pandas as pd
+from scipy.stats import pearsonr
+import numpy as np
+
+def task_func(data):
+    """
+    Calculates the Pearson correlation coefficient between numerical scores (converted from strings)
+    and categorical grades (encoded by rank order).
+    
+    Parameters:
+        data (pd.DataFrame): DataFrame containing at least two columns:
+            - 'scores': string-formatted numerical scores (e.g., "85.5", "90")
+            - 'grades': categorical grades (e.g., "A", "B+", "C-")
+    
+    Returns:
+        dict: Dictionary with key 'correlation' (float) containing the Pearson correlation coefficient.
+              Returns NaN for 'correlation' if the DataFrame has fewer than 2 rows.
+    """
+    # Check if input is a DataFrame and has at least 2 rows
+    if not isinstance(data, pd.DataFrame) or len(data) < 2:
+        return {'correlation': np.nan}
+    
+    # Ensure required columns exist
+    if 'scores' not in data.columns or 'grades' not in data.columns:
+        # If columns missing, cannot compute; return NaN
+        return {'correlation': np.nan}
+    
+    # 1. Convert scores from string format to floats
+    try:
+        scores_float = pd.to_numeric(data['scores'], errors='coerce')
+    except Exception:
+        return {'correlation': np.nan}
+    
+    # Drop rows where scores conversion failed (NaN)
+    valid_scores = scores_float.dropna()
+    
+    # 2. Encode categorical grades into numerical values based on rank order
+    # Use pandas' rank method with method='first' to assign ranks without ties issues
+    # First, ensure grades are strings/object type for consistent ranking
+    grades = data['grades'].astype(str).fillna('Unknown')
+    # Rank grades: lower rank number for better grades? 
+    # The spec says "based on their rank order" – typically "A" > "B" > "C", so we want higher grade -> higher rank value?
+    # But Pearson correlation cares about monotonic relationship; ranking by order (A highest, C lowest) is appropriate.
+    # We'll rank with default ascending=True (i.e., smallest rank = lowest grade), then invert if needed?
+    # Actually: "rank order" means assign numbers reflecting the order (e.g., A=3, B=2, C=1 if A best).
+    # Using rank(method='first') gives 1 for smallest (lexicographically first), which might not match grade quality.
+    # However, the spec does not define grade ordering semantics (e.g., A > B > C), so we must use the observed order in the data.
+    # Standard approach: rank the unique grade values by their appearance or natural order? 
+    # But safest: use pandas rank on the grade column as-is (string), which sorts lexicographically.
+    # This may not reflect typical grade quality (e.g., "A" < "B" lexicographically? "A" < "B" yes, but "A+" > "A"? lexicographically "A+" < "A"? no: "A" < "A+" because '+' > ' '? Actually "A" < "A+" since 'A' < 'A+'? In string compare, "A" < "A+" because "A" is shorter? No: "A" vs "A+": "A" is prefix, so "A" < "A+". So lexicographic order may not match grade quality.
+    # However, the spec says "based on their rank order" without specifying how to order categories. 
+    # Since it's categorical and we must encode numerically by rank order, the only consistent method is to rank the unique values as they appear or sort them naturally? 
+    # But without domain knowledge, the safest is to use pandas .rank() which sorts the values and assigns ranks 1..n (1 for smallest in sort order).
+    # This satisfies "rank order" (i.e., relative ordering).
+    # We'll use .rank(method='first', ascending=True) so that the smallest grade (lexicographically) gets 1, largest gets n.
+    # If the data has consistent grade notation (e.g., "A", "A-", "B", "B+", "C"), lexicographic order might roughly match quality (A > B > C), but "A-" < "A" lexicographically? "A-" < "A" because "-" < ""? Actually "A-" vs "A": "A" is shorter, so "A" < "A-"? In Python, "A" < "A-" because "A" is prefix and shorter strings are considered smaller? Yes: "A" < "A-" since "A" == "A" and then end-of-string < "-". So "A" < "A-". That would assign A a lower rank than A-, which might be wrong if A- is slightly worse than A.
+    # However, the spec does not specify how to handle such nuances, so we follow pandas rank default (lexicographic sort).
+    # Alternative: use `pd.Categorical` with predefined order, but order not provided.
+    # Thus, we use simple ranking on the string values.
+    grades_rank = grades.rank(method='first', ascending=True, na_option='drop')
+    
+    # Align grades_rank with valid_scores (i.e., drop rows where scores are NaN)
+    # Keep only rows where scores are not NaN
+    valid_idx = valid_scores.index
+    # Get corresponding grades for valid rows
+    valid_grades = grades.loc[valid_idx]
+    valid_grades_rank = valid_grades.rank(method='first', ascending=True, na_option='drop')
+    
+    # 3. Compute Pearson correlation between valid_scores and valid_grades_rank
+    # Drop any remaining NaN in either series (should not happen due to dropna on scores, but grades might have NaN)
+    valid_scores_clean = valid_scores.dropna()
+    valid_grades_clean = valid_grades_rank.dropna()
+    
+    # Find common indices (should be same as valid_idx since we filtered by scores)
+    common_idx = valid_scores_clean.index.intersection(valid_grades_clean.index)
+    if len(common_idx) < 2:
+        return {'correlation': np.nan}
+    
+    scores_vals = valid_scores_clean.loc[common_idx].values
+    grades_vals = valid_grades_clean.loc[common_idx].values
+    
+    # Check for constant values (pearsonr handles it but may return nan; scipy returns nan for constant series)
+    if len(set(scores_vals)) < 2 or len(set(grades_vals)) < 2:
+        return {'correlation': np.nan}
+    
+    try:
+        corr, _ = pearsonr(scores_vals, grades_vals)
+        return {'correlation': float(corr)}
+    except Exception:
+        return {'correlation': np.nan}
+```

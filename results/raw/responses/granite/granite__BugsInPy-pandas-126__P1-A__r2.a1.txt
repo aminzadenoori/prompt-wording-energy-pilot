@@ -1,0 +1,183 @@
+```python
+    def append(self, other, ignore_index=False, verify_integrity=False, sort=None):
+        """
+        Append rows of `other` to the end of caller, returning a new object.
+
+        Columns in `other` that are not in the caller are added as new columns.
+
+        Parameters
+        ----------
+        other : DataFrame or Series/dict-like object, or list of these
+            The data to append.
+        ignore_index : bool, default False
+            If True, do not use the index labels.
+        verify_integrity : bool, default False
+            If True, raise ValueError on creating index with duplicates.
+        sort : bool, default None
+            Sort columns if the columns of `self` and `other` are not aligned.
+            The default sorting is deprecated and will change to not-sorting
+            in a future version of pandas. Explicitly pass ``sort=True`` to
+            silence the warning and sort. Explicitly pass ``sort=False`` to
+            silence the warning and not sort.
+
+            .. versionadded:: 0.23.0
+
+        Returns
+        -------
+        DataFrame
+
+        See Also
+        --------
+        concat : General function to concatenate DataFrame or Series objects.
+
+        Notes
+        -----
+        If a list of dict/series is passed and the keys are all contained in
+        the DataFrame's index, the order of the columns in the resulting
+        DataFrame will be unchanged.
+
+        Iteratively appending rows to a DataFrame can be more computationally
+        intensive than a single concatenate. A better solution is to append
+        those rows to a list and then concatenate the list with the original
+        DataFrame all at once.
+
+        Examples
+        --------
+
+        >>> df = pd.DataFrame([[1, 2], [3, 4]], columns=list('AB'))
+        >>> df
+           A  B
+        0  1  2
+        1  3  4
+        >>> df2 = pd.DataFrame([[5, 6], [7, 8]], columns=list('AB'))
+        >>> df.append(df2)
+           A  B
+        0  1  2
+        1  3  4
+        0  5  6
+        1  7  8
+
+        With `ignore_index` set to True:
+
+        >>> df.append(df2, ignore_index=True)
+           A  B
+        0  1  2
+        1  3  4
+        2  5  6
+        3  7  8
+
+        The following, while not recommended methods for generating DataFrames,
+        show two ways to generate a DataFrame from multiple data sources.
+
+        Less efficient:
+
+        >>> df = pd.DataFrame(columns=['A'])
+        >>> for i in range(5):
+        ...     df = df.append({'A': i}, ignore_index=True)
+        >>> df
+           A
+        0  0
+        1  1
+        2  2
+        3  3
+        4  4
+
+        More efficient:
+
+        >>> pd.concat([pd.DataFrame([i], columns=['A']) for i in range(5)],
+        ...           ignore_index=True)
+           A
+        0  0
+        1  1
+        2  2
+        3  3
+        4  4
+        """
+        if isinstance(other, (Series, dict)):
+            if isinstance(other, dict):
+                other = Series(other)
+            if other.name is None and not ignore_index:
+                raise TypeError(
+                    "Can only append a Series if ignore_index=True"
+                    " or if the Series has a name"
+                )
+
+            if other.name is None:
+                index = None
+            else:
+                # other must have the same index name as self, otherwise
+                # index name will be reset
+                index = Index([other.name], name=self.index.name)
+
+            # Fix: other.index.difference(self.columns) is incorrect; should compare index with columns
+            # We want to find columns in other that are not in self
+            # other.index contains row labels, not column names
+            # So we need to get column names from other (other.index if other is Series, or other.columns if DataFrame)
+            # But here other is Series or dict (converted to Series), so other.index is the index of the Series (row labels), not column names
+            # The correct way: get column names from other (i.e., other.index if Series? No — Series has index for rows, and name for column)
+            # Actually, for a Series, the "columns" are just the name (if it's a Series with no index), but when appending, we treat the Series as a row
+            # So we need to get the column names that appear in other (i.e., the keys of the dict or the index of the Series if it's a Series with index as column names? No)
+            # Clarification: when appending a Series to a DataFrame, the Series is treated as a row. Its index (row labels) should align with the DataFrame's index if ignore_index=False, otherwise it's ignored.
+            # The columns of other are just the name of the Series (if it's a Series) — but actually, a Series has a name (which becomes the column name) and an index (row labels).
+            # So the only column that other contributes is other.name (if it's a Series), unless it's a dict (already converted to Series).
+            # Therefore, the only possible new column is other.name (if not already in self.columns).
+            # So we should compute: new_columns = [other.name] if other.name not in self.columns else []
+            # But the current code does: idx_diff = other.index.difference(self.columns) — which compares row index (other.index) with column names (self.columns), which is wrong.
+            # Fix: compute the set of column names from other (i.e., [other.name] for Series, or other.columns for DataFrame), then find those not in self.columns.
+            # However, in this branch, other is Series or dict (converted to Series), so we only have one column: other.name.
+            # So:
+            #   if other.name not in self.columns:
+            #       combined_columns = self.columns.append([other.name])
+            #   else:
+            #       combined_columns = self.columns
+            # But note: the Series might have an index that includes column names? No — Series index is row labels.
+            # So the correct logic is:
+            #   new_cols = [other.name] if other.name not in self.columns else []
+            #   combined_columns = self.columns.append(new_cols)
+            # However, the original code tried to use other.index.difference(self.columns), which is incorrect.
+            # Let's fix it properly.
+
+            # Get the column name(s) from other: for a Series, it's other.name; for a dict (converted to Series), it's the key(s)? No — dict is converted to Series with index as keys and values as values, so the Series name is None by default? Actually, when converting dict to Series, pandas sets the name to None unless specified.
+            # But in the code above, if other is a dict, we do `other = Series(other)`, which creates a Series with index = keys of dict, values = values, and name = None (unless dict has a special key? No).
+            # So other.name might be None.
+            # But we already checked: if other.name is None and not ignore_index, we raise TypeError.
+            # So in the branch below, either ignore_index=True or other.name is not None.
+            # Therefore, other.name is not None (or ignore_index=True, in which case we don't care about name for column alignment).
+            # So we can safely use other.name as the column name for the Series.
+
+            # Thus, the only possible new column is other.name.
+            # So:
+            if other.name not in self.columns:
+                # Add other.name as a new column
+                combined_columns = self.columns.append([other.name])
+            else:
+                combined_columns = self.columns
+
+            # Reindex other to combined_columns
+            other = other.reindex(combined_columns, copy=False)
+            other = DataFrame(
+                other.values.reshape((1, len(other))),
+                index=index,
+                columns=combined_columns,
+            )
+            other = other._convert(datetime=True, timedelta=True)
+            if not self.columns.equals(combined_columns):
+                self = self.reindex(columns=combined_columns)
+        elif isinstance(other, list) and not isinstance(other[0], DataFrame):
+            other = DataFrame(other)
+            if (self.columns.get_indexer(other.columns) >= 0).all():
+                other = other.reindex(columns=self.columns)
+
+        from pandas.core.reshape.concat import concat
+
+        if isinstance(other, (list, tuple)):
+            to_concat = [self] + other
+        else:
+            to_concat = [self, other]
+        return concat(
+            to_concat,
+            ignore_index=ignore_index,
+            verify_integrity=verify_integrity,
+            sort=sort,
+        )
+```

@@ -1,0 +1,8 @@
+```python
+if (val_gen and not isinstance(validation_data, Sequence) and
+        not validation_steps):
+    raise ValueError('`validation_steps=None` is only valid for a'
+                     ' generator based on the `keras.utils.Sequence`'
+                     ' class. Please specify `validation_steps` or use'
+                     ' the `keras.utils.Sequence` class.')
+```

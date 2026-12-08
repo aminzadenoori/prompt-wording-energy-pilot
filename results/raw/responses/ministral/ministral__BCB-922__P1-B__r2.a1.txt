@@ -1,0 +1,51 @@
+```python
+import pandas as pd
+import re
+
+# Constants
+STOPWORDS = set([
+    "i", "me", "my", "myself", "we", "our", "ours", "ourselves", "you", "your", "yours", "yourself",
+    "yourselves", "he", "him", "his", "himself", "she", "her", "hers", "herself", "it", "its", "itself",
+    "they", "them", "their", "theirs", "themselves", "what", "which", "who", "whom", "this", "that",
+    "these", "those", "am", "is", "are", "was", "were", "be", "been", "being", "have", "has", "had",
+    "having", "do", "does", "did", "doing", "a", "an", "the", "and", "but", "if", "or", "because",
+    "as", "until", "while", "of", "at", "by", "for", "with", "about", "against", "between", "into",
+    "through", "during", "before", "after", "above", "below", "to", "from", "up", "down", "in", "out",
+    "on", "off", "over", "under", "again", "further", "then", "once", "here", "there", "when", "where",
+    "why", "how", "all", "any", "both", "each", "few", "more", "most", "other", "some", "such", "no",
+    "nor", "not", "only", "own", "same", "so", "than", "too", "very", "s", "t", "can", "will", "just",
+    "don", "should", "now"
+])
+
+def task_func(data, column):
+    """
+    Removes English stopwords from a specified column in a DataFrame.
+
+    Parameters:
+    - data (pd.DataFrame): Input DataFrame containing the text column.
+    - column (str): Name of the column from which stopwords will be removed.
+
+    Returns:
+    - pd.DataFrame: DataFrame with stopwords removed from the specified column.
+    """
+    if not isinstance(data, pd.DataFrame):
+        raise ValueError("Input 'data' must be a pandas DataFrame.")
+    if column not in data.columns:
+        raise ValueError(f"Column '{column}' not found in DataFrame.")
+
+    # Create a copy of the DataFrame to avoid modifying the original
+    df = data.copy()
+
+    # Function to remove stopwords from a single string
+    def remove_stopwords(text):
+        if not isinstance(text, str):
+            return text
+        words = re.findall(r'\w+', text.lower())
+        filtered_words = [word for word in words if word not in STOPWORDS]
+        return ' '.join(filtered_words)
+
+    # Apply the function to the specified column
+    df[column] = df[column].apply(remove_stopwords)
+
+    return df
+```

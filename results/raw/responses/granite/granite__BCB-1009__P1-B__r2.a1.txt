@@ -1,0 +1,74 @@
+```python
+import xml.etree.ElementTree as ET
+import csv
+
+def task_func(xml_content, output_csv_path):
+    """
+    Parses XML content from a string and writes it to a CSV file.
+    
+    Args:
+        xml_content (str): Well-formed XML content as a string.
+        output_csv_path (str): Valid file path where CSV output should be written.
+        
+    Raises:
+        ET.ParseError: If the XML content is malformed or cannot be parsed.
+        IOError: If there is an issue writing to the specified CSV file path.
+        
+    Returns:
+        None: The function writes the output to a CSV file and does not return a value.
+    """
+    # Attempt to parse the XML content
+    try:
+        root = ET.fromstring(xml_content)
+    except ET.ParseError as e:
+        # Re-raise the ET.ParseError with the original message
+        raise ET.ParseError(f"XML parsing failed: {e}") from e
+    
+    # Prepare data for CSV writing
+    # We'll extract all text content from elements and attributes in a structured way
+    # Simple approach: collect all element text and attributes under each element's path
+    # We'll flatten the XML structure into rows where each row represents an element
+    # with its tag, text, and attributes
+    
+    # Collect all elements in a list of dicts
+    rows = []
+    
+    def collect_elements(elem, path=""):
+        # Create a dict for this element
+        row = {
+            "path": path,
+            "tag": elem.tag,
+            "text": elem.text.strip() if elem.text else "",
+        }
+        # Add attributes
+        if elem.attrib:
+            row.update(elem.attrib)
+        # Append to rows
+        rows.append(row)
+        # Recursively collect children
+        for child in elem:
+            child_path = f"{path}/{child.tag}" if path else child.tag
+            collect_elements(child, child_path)
+    
+    # Start collection from root
+    collect_elements(root)
+    
+    # Write to CSV
+    try:
+        with open(output_csv_path, 'w', newline='', encoding='utf-8') as csvfile:
+            # Get all unique fieldnames from all rows
+            fieldnames = set()
+            for row in rows:
+                fieldnames.add("path")
+                fieldnames.add("tag")
+                fieldnames.add("text")
+                fieldnames.update(row.keys() - {"path", "tag", "text"})
+            fieldnames = sorted(list(fieldnames))
+            
+            writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(rows)
+    except IOError as e:
+        # Re-raise IOError with descriptive message
+        raise IOError(f"Failed to write CSV to '{output_csv_path}': {e}") from e
+```

@@ -1,0 +1,49 @@
+```python
+import pandas as pd
+from scipy.stats import pearsonr
+
+def task_func(data):
+    """
+    Calculate the Pearson correlation coefficient between numerical scores and categorical grades.
+
+    Parameters:
+    data (pd.DataFrame): DataFrame containing at least two columns:
+        - 'scores' (str): Column with scores in string format
+        - 'grades' (str): Column with categorical grades
+
+    Returns:
+    float: Pearson correlation coefficient between scores and encoded grades.
+          Returns NaN if the input DataFrame has less than 2 rows.
+    """
+    # Check if DataFrame has less than 2 rows
+    if len(data) < 2:
+        return float('nan')
+
+    # Convert scores from string to float
+    try:
+        scores = pd.to_numeric(data['scores'], errors='coerce')
+    except KeyError:
+        return float('nan')
+
+    # Check for NaN values in scores after conversion
+    if scores.isna().any():
+        return float('nan')
+
+    # Encode categorical grades into numerical values based on rank order
+    try:
+        # Get unique grades and sort them (assuming higher grades have better rank)
+        unique_grades = sorted(data['grades'].unique(), key=lambda x: (x.lower() != 'f', -ord(x[0]) if x.isalpha() else 0))
+        grade_mapping = {grade: rank for rank, grade in enumerate(unique_grades, start=1)}
+        encoded_grades = data['grades'].map(grade_mapping)
+    except KeyError:
+        return float('nan')
+
+    # Check if all grades were encoded (no missing values)
+    if encoded_grades.isna().any():
+        return float('nan')
+
+    # Calculate Pearson correlation
+    correlation, _ = pearsonr(scores, encoded_grades)
+
+    return correlation
+```

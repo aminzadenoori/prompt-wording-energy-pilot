@@ -1,0 +1,35 @@
+```python
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+
+DATA = {
+    "Area_String": ["1,000", "2,000", "3,000", "4,000", "5,000"],
+    "Price": [100, 200, 300, 400, 500],
+}
+
+def task_func(area_string, data=DATA):
+    # Convert data to DataFrame
+    df = pd.DataFrame(data)
+
+    # Convert Area_String to numeric (removing commas)
+    df['Area'] = df['Area_String'].str.replace(',', '').astype(float)
+
+    # Prepare features (X) and target (y)
+    X = df[['Area']]
+    y = df['Price']
+
+    # Train the linear regression model
+    model = LinearRegression()
+    model.fit(X, y)
+
+    # Convert input area_string to numeric
+    try:
+        input_area = float(area_string.replace(',', ''))
+    except ValueError:
+        raise ValueError("Invalid area format. Expected format like '1,000' or '2000'.")
+
+    # Predict price
+    predicted_price = model.predict([[input_area]])[0]
+
+    return float(predicted_price)
+```

@@ -1,0 +1,69 @@
+```python
+import time
+import random
+
+def task_func(iterations=5, min_delay=1.0, max_delay=2.0, seed=None):
+    """
+    Simulates a delay and then returns a message indicating the elapsed time.
+    This is repeated for a specified number of iterations. For each iteration 
+    the delay is randomly sampled from a uniform distribution specified by 
+    min_delay and max_delay. After each iteration the message: '{delay} seconds 
+    have passed', where {delay} is replaces with the actual delay of the iteration 
+    with 2 positions after the decimal point, is saved to an array. The function 
+    returns a list of all messages, as well as the total delay.
+
+    Args:
+        iterations (int, optional): The number of iterations. Defaults to 5.
+        min_delay (float, optional): The minimum delay in seconds. Defaults to 1.0.
+        max_delay (float, optional): The maximum delay in seconds. Defaults to 2.0.
+        seed (int, optional): The seed for the random number generator. Defaults to None.
+
+    Returns:
+        list, float: A list of messages indicating the elapsed time for each iteration, 
+                     and the total amount of delay.
+
+    Raises:
+        ValueError: If iterations is not a positive integer or if min_delay/max_delay 
+                    is not a positive floating point value.
+    """
+
+    # Check if iterations is a positive integer
+    if not isinstance(iterations, int) or iterations <= 0:
+        raise ValueError("iterations must be a positive integer")
+
+    # Check if min_delay and max_delay are positive floating point values
+    if not isinstance(min_delay, (int, float)) or min_delay <= 0:
+        raise ValueError("min_delay must be a positive floating point value")
+    if not isinstance(max_delay, (int, float)) or max_delay <= 0:
+        raise ValueError("max_delay must be a positive floating point value")
+
+    # Set the seed for the random number generator
+    if seed is not None:
+        random.seed(seed)
+
+    # Initialize an empty list to store the messages
+    messages = []
+
+    # Initialize the total delay to 0
+    total_delay = 0
+
+    # Simulate the delay for the specified number of iterations
+    for _ in range(iterations):
+        # Randomly sample the delay from the uniform distribution
+        delay = random.uniform(min_delay, max_delay)
+
+        # Simulate the delay
+        time.sleep(delay)
+
+        # Update the total delay
+        total_delay += delay
+
+        # Create a message indicating the elapsed time
+        message = f"{delay:.2f} seconds have passed"
+
+        # Add the message to the list of messages
+        messages.append(message)
+
+    # Return the list of messages and the total delay
+    return messages, total_delay
+```

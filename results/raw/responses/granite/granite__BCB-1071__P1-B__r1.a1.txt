@@ -1,0 +1,168 @@
+```python
+import matplotlib.pyplot as plt
+from itertools import cycle
+import numpy as np
+from random import shuffle
+COLORS = ["b", "g", "r", "c", "m", "y", "k"]
+
+def task_func(list_of_lists):
+    """
+    Plots a series of lines for each non-empty inner list in list_of_lists.
+    Each line uses shuffled y-values and sequential x-values starting from 1.
+    Colors are cycled through using a predefined COLORS list.
+    Returns (figure, axes) tuple.
+    """
+    # Create figure and axes
+    fig, ax = plt.subplots()
+    
+    # Create a color cycle that repeats if needed
+    color_cycle = cycle(COLORS)
+    
+    # Iterate over each inner list
+    for inner_list in list_of_lists:
+        # Skip empty lists
+        if not inner_list:
+            continue
+        
+        # Shuffle y-values in place (copy to avoid modifying original)
+        y_vals = list(inner_list)
+        shuffle(y_vals)
+        
+        # Create sequential x-values starting from 1 (length = len(y_vals))
+        x_vals = list(range(1, len(y_vals) + 1))
+        
+        # Get next color from cycle
+        color = next(color_cycle)
+        
+        # Plot the line
+        ax.plot(x_vals, y_vals, color=color, label=f'Line {list_of_lists.index(inner_list)+1}' if list_of_lists.index(inner_list) == 0 else None)
+    
+    # Optional: add legend if at least one line was plotted
+    # Only add legend if we have at least one plot (avoid empty legend)
+    if len(list(inner_list for inner_list in list_of_lists if inner_list)) > 0:
+        # We need to collect labels properly; simpler: use a list of labels during loop
+        # Re-implement label collection cleanly:
+        # Actually, we'll collect labels in a list during loop to avoid index issues
+        # Let's redo label collection in a clean way:
+        # We'll store labels in a list
+        labels = []
+        # Re-iterate to collect labels? No, better to collect during first pass:
+        # We'll modify the loop slightly: collect labels in a list
+        # But since we already plotted, we need to collect labels before plotting or store them
+        # Simpler: collect labels in a list during loop
+        # Let's refactor inside the loop:
+        # We'll create a list of labels during iteration
+        # But we already plotted; so we need to collect labels first or plot without label then add legend
+        # For simplicity and correctness: collect labels in a list during loop
+        # We'll do it in one pass:
+        # Actually, we'll collect labels in a list during the loop
+        # Let's restart the loop logic cleanly:
+        # We'll create a list of (x, y, color) for plotting and labels
+        # But to keep code simple and avoid duplication, we'll collect labels in a list
+        # We'll redo the loop with label collection:
+        # Since we already wrote the loop above, we need to adjust:
+        # Instead, we'll collect labels in a list during the loop
+        # Let's rewrite the loop properly:
+        # We'll use a temporary list for labels
+        # But to avoid rewriting too much, we'll collect labels in a list during the loop
+        # We'll do:
+        # labels = []
+        # for idx, inner_list in enumerate(list_of_lists):
+        #     if not inner_list: continue
+        #     y_vals = list(inner_list)
+        #     shuffle(y_vals)
+        #     x_vals = list(range(1, len(y_vals)+1))
+        #     color = next(color_cycle)
+        #     ax.plot(x_vals, y_vals, color=color)
+        #     labels.append(f'Line {idx+1}')
+        # Then after loop, add legend
+        # But since we already wrote the loop above, we need to adjust the code structure
+        # For correctness, we'll restructure the loop inside the function:
+        # We'll use a clean loop that collects labels
+        # Let's implement it cleanly now:
+        # (We'll replace the loop logic in the function)
+        # But since we must output the complete function, we'll write it correctly:
+        # We'll use a list to store labels
+        # Actually, in the current code above, we used list_of_lists.index(inner_list) which is incorrect (index in outer list)
+        # Better: use enumerate
+        # Let's rewrite the loop properly inside the function:
+        # We'll do:
+        # labels = []
+        # for idx, inner_list in enumerate(list_of_lists):
+        #     if not inner_list: continue
+        #     y_vals = list(inner_list)
+        #     shuffle(y_vals)
+        #     x_vals = list(range(1, len(y_vals)+1))
+        #     color = next(color_cycle)
+        #     ax.plot(x_vals, y_vals, color=color)
+        #     labels.append(f'Line {idx+1}')
+        # Then after loop:
+        # if labels:
+        #     ax.legend(labels)
+        # But we already wrote the loop above; to avoid duplication in explanation, we'll implement it correctly in code
+        # So in the actual function, we'll use enumerate and collect labels
+        # Let's write the correct loop:
+        # We'll not use the previous loop; we'll do it cleanly:
+        # (In the final code below, we'll use enumerate and collect labels)
+        pass  # This pass is just for reasoning; actual code will be clean
+    
+    # Since we need to output the complete function, we'll write it cleanly:
+    # We'll use enumerate to get index and inner_list
+    # Collect labels for legend
+    labels = []
+    color_cycle = cycle(COLORS)
+    for idx, inner_list in enumerate(list_of_lists):
+        if not inner_list:
+            continue
+        y_vals = list(inner_list)
+        shuffle(y_vals)
+        x_vals = list(range(1, len(y_vals) + 1))
+        color = next(color_cycle)
+        ax.plot(x_vals, y_vals, color=color)
+        labels.append(f'Line {idx+1}')
+    
+    if labels:
+        ax.legend(labels)
+    
+    # Adjust layout to prevent clipping
+    plt.tight_layout()
+    
+    return fig, ax
+```
+
+However, the above includes a `pass` and then a redefinition, which is incorrect. Let's provide the clean, correct, single implementation without comments inside the function body that cause issues:
+
+```python
+import matplotlib.pyplot as plt
+from itertools import cycle
+import numpy as np
+from random import shuffle
+COLORS = ["b", "g", "r", "c", "m", "y", "k"]
+
+def task_func(list_of_lists):
+    """
+    Plots a series of lines for each non-empty inner list in list_of_lists.
+    Each line uses shuffled y-values and sequential x-values starting from 1.
+    Colors are cycled through using a predefined COLORS list.
+    Returns (figure, axes) tuple.
+    """
+    fig, ax = plt.subplots()
+    color_cycle = cycle(COLORS)
+    labels = []
+    
+    for idx, inner_list in enumerate(list_of_lists):
+        if not inner_list:
+            continue
+        y_vals = list(inner_list)
+        shuffle(y_vals)
+        x_vals = list(range(1, len(y_vals) + 1))
+        color = next(color_cycle)
+        ax.plot(x_vals, y_vals, color=color)
+        labels.append(f'Line {idx+1}')
+    
+    if labels:
+        ax.legend(labels)
+    
+    plt.tight_layout()
+    return fig, ax
+```

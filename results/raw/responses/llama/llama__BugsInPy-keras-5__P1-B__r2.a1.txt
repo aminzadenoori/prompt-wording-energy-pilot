@@ -1,0 +1,11 @@
+```python
+def validate_file(fpath, file_hash, algorithm='auto'):
+    if algorithm == 'auto':
+        algorithm = _get_hash_algorithm(fpath)
+    if algorithm == 'md5':
+        return _validate_md5(fpath, file_hash)
+    elif algorithm == 'sha256':
+        return _validate_sha256(fpath, file_hash)
+    else:
+        raise ValueError('Unsupported hash algorithm')
+```

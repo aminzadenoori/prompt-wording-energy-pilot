@@ -1,0 +1,12 @@
+```python
+            elif initial == '\\':                      # continued stmt
+                # This yield is new; needed for better idempotency:
+                if stashed:
+                    yield stashed
+                    stashed = None
+                if line[pos] in '\r\n':  # Check if backslash is followed by newline
+                    yield (NL, token, spos, (lnum, pos), line)
+                    continued = 1
+                else:
+                    yield (ERRORTOKEN, token, spos, (lnum, pos+1), line)
+```

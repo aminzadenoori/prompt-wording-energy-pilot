@@ -1,0 +1,5 @@
+The requirement is: "The System shall allow generation of Inventory Quantity Adjustment documents on demand."
+
+This requirement says what the system must do, which is to allow the generation of a specific type of document. Therefore, it is a functional requirement.
+
+Label: F

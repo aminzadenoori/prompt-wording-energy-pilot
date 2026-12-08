@@ -1,0 +1,38 @@
+```python
+        if isinstance(other, (Series, dict)):
+            if isinstance(other, dict):
+                other = Series(other)
+            if other.name is None and not ignore_index:
+                raise TypeError(
+                    "Can only append a Series if ignore_index=True"
+                    " or if the Series has a name"
+                )
+
+            if other.name is None:
+                index = None
+            else:
+                # other must have the same index name as self, otherwise
+                # index name will be reset
+                index = Index([other.name], name=self.index.name)
+
+            # Fix: Handle case where other is a Series with multiple rows
+            if len(other) == 1:
+                idx_diff = other.index.difference(self.columns)
+                try:
+                    combined_columns = self.columns.append(idx_diff)
+                except TypeError:
+                    combined_columns = self.columns.astype(object).append(idx_diff)
+                other = other.reindex(combined_columns, copy=False)
+                other = DataFrame(
+                    other.values.reshape((1, len(other))),
+                    index=index,
+                    columns=combined_columns,
+                )
+            else:
+                # For Series with multiple rows, convert to DataFrame directly
+                other = DataFrame(other, index=index)
+                if not self.columns.equals(other.columns):
+                    other = other.reindex(columns=self.columns, copy=False)
+
+            other = other._convert(datetime=True, timedelta=True)
+```

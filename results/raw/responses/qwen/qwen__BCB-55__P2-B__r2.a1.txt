@@ -1,0 +1,47 @@
+```python
+import re
+import pandas as pd
+from nltk.corpus import stopwords
+
+STOPWORDS = ["Those", "are", "the", "words", "to", "ignore"]
+
+def task_func(text):
+    """
+    Splits the input text into sentences, counts words not in STOPWORDS for each sentence,
+    and returns a pandas Series with sentences as index (named "Sentence 1", "Sentence 2", etc.)
+    and word counts as values. Empty sentences are ignored.
+    
+    Parameters:
+        text (str): Input text to process.
+        
+    Returns:
+        pd.Series: A Series where the index contains sentence labels ("Sentence 1", etc.) 
+                   and the values are the count of non-STOPWORD words in each sentence.
+    """
+    # Ensure stopwords set includes our custom STOPWORDS plus standard English stopwords (case-insensitive)
+    stop_set = set(STOPWORDS)
+    
+    # Split text into sentences using regex that handles common abbreviations and punctuation
+    sentence_pattern = r'[^\.!\?]+[\.!\?]+[^\.!\?]*'
+    sentences = re.findall(sentence_pattern, text)
+    
+    result_dict = {}
+    
+    for idx, sentence in enumerate(sentences, start=1):
+        # Clean the sentence: remove punctuation and convert to lowercase for comparison
+        words = re.findall(r'\b\w+\b', sentence.lower())
+        
+        # Filter out stopwords
+        filtered_words = [word for word in words if word not in stop_set]
+        
+        # Skip empty sentences (after filtering)
+        if len(filtered_words) == 0:
+            continue
+            
+        result_dict[f"Sentence {idx}"] = len(filtered_words)
+    
+    # Create pandas Series from dictionary
+    series = pd.Series(result_dict.values(), index=result_dict.keys())
+    
+    return series
+```

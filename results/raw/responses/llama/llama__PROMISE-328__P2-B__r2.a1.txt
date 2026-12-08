@@ -1,0 +1,5 @@
+The requirement is: "The product shall assign the organizers contact information to each meeting they create."
+
+This requirement is labeled as: F
+
+Explanation: This requirement is functional because it describes what the system must do (assign contact information to meetings), rather than how well it must do it or what limits it must meet.

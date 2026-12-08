@@ -1,0 +1,86 @@
+```python
+import pytz
+import numpy as np
+from dateutil.parser import parse
+import math
+
+MOON_PHASES_YEARS = np.array([1987, 1994, 2001, 2008, 2015, 2022])
+
+def task_func(date_str, from_tz, to_tz):
+    # Parse the input date string
+    try:
+        date_obj = parse(date_str)
+    except Exception:
+        raise ValueError("Invalid date string format")
+    
+    # Localize the date to the from_tz timezone
+    try:
+        from_tz_obj = pytz.timezone(from_tz)
+        localized_date = from_tz_obj.localize(date_obj, is_dst=None)
+    except Exception:
+        raise ValueError("Invalid timezone string for 'from_tz'")
+    
+    # Convert to UTC for consistent calculation
+    utc_date = localized_date.astimezone(pytz.UTC)
+    
+    # Extract year, month, day, hour, minute, second as floats for precise calculation
+    year = utc_date.year
+    month = utc_date.month
+    day = utc_date.day
+    hour = utc_date.hour + utc_date.minute / 60.0 + utc_date.second / 3600.0
+    
+    # Find the closest reference year in MOON_PHASES_YEARS
+    # Use the nearest year (simple approach; could use interpolation but spec doesn't specify)
+    year_diffs = np.abs(np.array(MOON_PHASES_YEARS) - year)
+    closest_idx = np.argmin(year_diffs)
+    closest_year = MOON_PHASES_YEARS[closest_idx]
+    
+    # Calculate days since start of lunar cycle for the closest reference year
+    # Approximate lunar cycle: 29.530588 days (synodic month)
+    # We'll compute the phase for the reference year's first new moon (approximate)
+    # For simplicity, assume the first new moon of the reference year occurs around Jan 1 of that year
+    # This is a simplified model; the actual phase depends on precise historical data, but spec uses constant array
+    
+    # Find the approximate day of the first new moon in the reference year (simplified)
+    # We'll use a rough offset: assume new moon around day 0 of the year
+    # Compute days into the year for the given date
+    days_into_year = (utc_date - pytz.datetime(utc_date.year, 1, 1, tzinfo=pytz.UTC)).days
+    
+    # For the reference year, we need the phase at day 0 (new moon = 0.0)
+    # Phase = (days_into_year - reference_offset) / cycle_length mod 1
+    # Since we don't have exact offset, use the closest year's approximate cycle start
+    # Simple approach: use the year difference to estimate phase offset
+    
+    # Calculate total days since the start of the lunar cycle for the reference year
+    # Assume the lunar cycle repeats every ~29.53 days, and we align the cycle such that
+    # the phase at the start of the reference year is approximately 0 (new moon)
+    # This is a simplified model; the spec says "taking into account the lunar phase cycle of 7 years",
+    # but doesn't specify exact method, so we use the closest reference year and compute phase within that year
+    
+    # Compute days since start of reference year
+    ref_year_start = pytz.datetime(closest_year, 1, 1, tzinfo=pytz.UTC)
+    days_since_ref_year_start = (utc_date - ref_year_start).days
+    
+    # Lunar cycle length in days
+    cycle_length = 29.530588  # synodic month
+    
+    # Phase within the cycle: (days_since_ref_year_start / cycle_length) mod 1
+    # But we need to account for the fact that the cycle doesn't necessarily start at Jan 1
+    # Since we don't have exact new moon dates, use the closest year as reference and assume
+    # the cycle starts at the beginning of the year for simplicity (as per spec's use of MOON_PHASES_YEARS)
+    
+    # Normalize phase to [0,1)
+    phase = (days_since_ref_year_start / cycle_length) % 1.0
+    
+    # Ensure phase is in [0,1)
+    if phase < 0:
+        phase += 1.0
+    if phase >= 1.0:
+        phase -= 1.0
+    
+    # Clamp to [0,1] (phase should be between 0 and 1)
+    phase = max(0.0, min(1.0, phase))
+    
+    # Convert to float in [0,1] as required
+    return float(phase)
+```

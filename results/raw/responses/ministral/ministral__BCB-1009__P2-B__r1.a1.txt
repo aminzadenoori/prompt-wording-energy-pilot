@@ -1,0 +1,63 @@
+```python
+import xml.etree.ElementTree as ET
+import csv
+
+def task_func(xml_content, output_csv_path):
+    """
+    Parses XML content from a string and converts it into a CSV format.
+
+    Args:
+        xml_content (str): Well-formed XML content as a string.
+        output_csv_path (str): Path to the output CSV file.
+
+    Raises:
+        ET.ParseError: If the input XML content is malformed.
+        IOError: If there is an issue writing to the specified CSV file path.
+    """
+    try:
+        # Parse the XML content
+        root = ET.fromstring(xml_content)
+
+        # Extract headers from the first element's tags
+        headers = []
+        for elem in root.iter():
+            headers.extend(elem.tag.split('}')[-1] for elem in root.iter() if elem.tag.split('}')[-1] not in headers)
+            break  # Only get headers from the first element's children
+
+        # Ensure headers are unique and sorted
+        headers = sorted(list(set(headers)))
+
+        # Prepare data rows
+        rows = []
+        for elem in root.iter():
+            row = {}
+            for header in headers:
+                # Handle nested elements (simplified approach)
+                current = elem
+                parts = header.split('/')
+                for part in parts:
+                    found = False
+                    for child in current:
+                        if child.tag.split('}')[-1] == part:
+                            current = child
+                            found = True
+                            break
+                    if not found:
+                        row[header] = None
+                        break
+                else:
+                    row[header] = current.text if current.text is not None else ''
+
+            rows.append(row)
+
+        # Write to CSV
+        with open(output_csv_path, mode='w', newline='', encoding='utf-8') as csv_file:
+            writer = csv.DictWriter(csv_file, fieldnames=headers)
+            writer.writeheader()
+            writer.writerows(rows)
+
+    except ET.ParseError as e:
+        raise ET.ParseError(f"Malformed XML: {str(e)}")
+    except IOError as e:
+        raise IOError(f"Failed to write CSV file: {str(e)}")
+```

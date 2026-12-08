@@ -1,0 +1,3 @@
+NF
+
+The requirement specifies a time constraint, which is a non-functional requirement that describes a limit or a constraint on the system's behavior, rather than a functional requirement that describes what the system must do.

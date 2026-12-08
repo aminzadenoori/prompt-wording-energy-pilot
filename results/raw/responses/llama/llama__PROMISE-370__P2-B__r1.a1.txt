@@ -1,0 +1,5 @@
+The requirement is: "PME Subsystem shall allow keeping submenus within menus and products within submenus in a managed and persisted order."
+
+This requirement says what the system must do, which is to allow keeping submenus and products in a specific order. Therefore, it is a functional requirement.
+
+Label: F

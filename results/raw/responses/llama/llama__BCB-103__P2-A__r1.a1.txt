@@ -1,0 +1,41 @@
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+def task_func(temperatures):
+    """
+    Calculate and plot the daytime temperatures for New York over a given period.
+
+    Args:
+        temperatures (pd.DataFrame): A DataFrame containing the temperature data.
+            The DataFrame should have a 'Date' column and a 'Temperature' column.
+
+    Returns:
+        matplotlib.axes.Axes: The Axes object containing the temperature plot.
+
+    Raises:
+        ValueError: If the input DataFrame is not in the expected format or empty.
+    """
+
+    # Check if the input DataFrame is empty
+    if temperatures.empty:
+        raise ValueError("Input DataFrame is empty")
+
+    # Check if the input DataFrame has the required columns
+    required_columns = ['Date', 'Temperature']
+    if not all(column in temperatures.columns for column in required_columns):
+        raise ValueError("Input DataFrame is not in the expected format")
+
+    # Convert the 'Date' column to datetime format
+    temperatures['Date'] = pd.to_datetime(temperatures['Date'])
+
+    # Plot the temperature data
+    plt.figure(figsize=(10, 6))
+    plt.plot(temperatures['Date'], temperatures['Temperature'], marker='o')
+    plt.xlabel('Date', fontname='Arial')
+    plt.ylabel('Temperature (°C)', fontname='Arial')
+    plt.title('Daily Temperatures in New York', fontname='Arial')
+
+    # Return the Axes object
+    return plt.gca()
+```

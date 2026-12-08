@@ -1,0 +1,5 @@
+The requirement specifies a specific behavior or capability of the PME Subsystem, which is to allow keeping submenus within menus and products within submenus in a managed and persisted order. This is a clear description of a system function or capability, which is a characteristic of a functional requirement.
+
+Therefore, the answer is:
+
+F

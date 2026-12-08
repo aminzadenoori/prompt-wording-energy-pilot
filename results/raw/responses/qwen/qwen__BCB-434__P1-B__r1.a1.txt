@@ -1,0 +1,66 @@
+```python
+import pandas as pd
+import re
+import random
+
+def task_func(s: str, seed: int = 0) -> pd.DataFrame:
+    """
+    Parses a string of product data into a DataFrame.
+    
+    Parameters:
+    s (str): Input string with product data separated by newlines.
+    seed (int): Random seed for reproducibility.
+    
+    Returns:
+    pd.DataFrame: DataFrame with columns ['ID', 'Quantity', 'Code', 'Price', 'Product', 'Description']
+    
+    Raises:
+    ValueError: If the input string is empty or malformed.
+    """
+    if not s or not s.strip():
+        raise ValueError("Input string cannot be empty.")
+    
+    random.seed(seed)
+    product_names = ['Apple', 'Banana', 'Orange', 'Pear', 'Grape']
+    
+    lines = s.split('\n')
+    data_rows = []
+    code_to_product = {}
+    
+    for line in lines:
+        line = line.strip()
+        if not line:
+            continue
+        
+        parts = line.split()
+        if len(parts) < 5:
+            raise ValueError(f"Malformed line: {line}. Expected at least 5 parts.")
+        
+        try:
+            id_val = int(parts[0].strip())
+            quantity = int(parts[1].strip())
+            code = parts[2].strip()
+            price = int(parts[3].strip())
+            description = ' '.join(parts[4:]).strip()
+        except ValueError as e:
+            raise ValueError(f"Invalid numeric value in line: {line}") from e
+        
+        if code not in code_to_product:
+            product_name = random.choice(product_names)
+            code_to_product[code] = product_name
+        
+        data_rows.append({
+            'ID': id_val,
+            'Quantity': quantity,
+            'Code': code,
+            'Price': price,
+            'Product': code_to_product[code],
+            'Description': description
+        })
+    
+    if not data_rows:
+        raise ValueError("No valid product data found in the input string.")
+    
+    df = pd.DataFrame(data_rows)
+    return df
+```

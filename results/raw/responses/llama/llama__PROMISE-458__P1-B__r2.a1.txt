@@ -1,0 +1,3 @@
+NF
+
+The system must update the main page every Friday, which implies a specific timing constraint. This is a non-functional requirement, as it specifies a performance or operational characteristic of the system.

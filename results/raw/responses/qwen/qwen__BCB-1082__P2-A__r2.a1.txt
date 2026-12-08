@@ -1,0 +1,52 @@
+```python
+import pandas as pd
+import numpy as np
+from scipy.stats import pearsonr
+
+def task_func(data):
+    """
+    Calculates the Pearson correlation coefficient between numerical scores and categorical grades.
+    
+    Parameters:
+    data (pd.DataFrame): DataFrame containing 'scores' (string format) and 'grades' (categorical) columns.
+    
+    Returns:
+    float: The Pearson correlation coefficient, or NaN if less than 2 rows exist.
+    """
+    # Check if there are at least 2 rows
+    if len(data) < 2:
+        return np.nan
+    
+    # Ensure required columns exist
+    if 'scores' not in data.columns or 'grades' not in data.columns:
+        raise ValueError("DataFrame must contain 'scores' and 'grades' columns.")
+    
+    # Convert scores from string to float
+    try:
+        scores = pd.to_numeric(data['scores'], errors='raise')
+    except (ValueError, TypeError):
+        raise ValueError("Scores column contains non-numeric values that cannot be converted to float.")
+    
+    # Encode grades based on rank order (unique grades sorted alphabetically or by appearance)
+    # We'll use the order of first appearance in the data to preserve potential logical ordering
+    unique_grades = data['grades'].dropna().unique()
+    grade_map = {grade: idx for idx, grade in enumerate(unique_grades)}
+    
+    encoded_grades = data['grades'].map(grade_map)
+    
+    # Drop rows where either scores or encoded grades are NaN
+    valid_mask = scores.notna() & encoded_grades.notna()
+    scores_clean = scores[valid_mask]
+    grades_clean = encoded_grades[valid_mask]
+    
+    # Check again after cleaning
+    if len(scores_clean) < 2:
+        return np.nan
+    
+    # Calculate Pearson correlation
+    try:
+        correlation, _ = pearsonr(scores_clean, grades_clean)
+        return correlation
+    except Exception:
+        return np.nan
+```

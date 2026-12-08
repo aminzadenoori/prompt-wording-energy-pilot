@@ -1,0 +1,3 @@
+The requirement specifies a constraint on the system's availability, which is a quality attribute or constraint, rather than a specific function it must perform. Therefore, it is a non-functional requirement.
+
+Label: NF

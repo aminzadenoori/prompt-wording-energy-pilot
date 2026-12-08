@@ -1,0 +1,80 @@
+```python
+import pandas as pd
+from scipy.stats import pearsonr
+import numpy as np
+
+def task_func(data):
+    # Check if input is a pandas DataFrame
+    if not isinstance(data, pd.DataFrame):
+        raise TypeError("Input must be a pandas DataFrame")
+    
+    # Check if data has less than 2 rows
+    if len(data) < 2:
+        return np.nan
+    
+    # Identify columns: assume first column is 'scores' (string format) and second column is 'grades' (categorical)
+    # Based on typical usage, we expect two columns: scores (string) and grades (categorical)
+    # If columns are not exactly named, we need to handle gracefully or follow spec implicitly
+    # The spec says "numerical scores" and "categorical grades", so we assume the DataFrame has these two columns
+    
+    # Get column names
+    cols = data.columns.tolist()
+    if len(cols) < 2:
+        return np.nan
+    
+    # Assume first column is scores (string format), second is grades (categorical)
+    # If the user passes a DataFrame with different column names, the spec doesn't specify naming,
+    # but for the function to work, we rely on order: first column = scores, second = grades
+    scores_col = cols[0]
+    grades_col = cols[1]
+    
+    # Convert scores from string to float
+    try:
+        scores = pd.to_numeric(data[scores_col], errors='coerce')
+    except Exception:
+        return np.nan
+    
+    # Check if conversion resulted in NaNs
+    if scores.isna().any():
+        # If any score is NaN after conversion, we cannot compute correlation reliably
+        return np.nan
+    
+    # Get grades as categorical (ensure it's not numeric already; if numeric, we still rank it)
+    grades = data[grades_col].copy()
+    
+    # Encode categorical grades by rank order (using pandas rank with method='first' to handle ties consistently)
+    # We use 'average' for ties? But spec says "rank order", so we use default rank (average for ties)
+    # However, to be safe and consistent, use method='first' or 'average'. 'average' is standard for ranking.
+    # We'll use method='average' for ranking to avoid arbitrary tie-breaking.
+    # But note: if grades are already numeric, ranking them might not be intended. However, spec says "categorical grades",
+    # so we treat the column as categorical for ranking.
+    # We'll convert to string if it's numeric? No: if it's numeric but categorical (e.g., letter grades), we still rank.
+    # So simply rank the grades column.
+    try:
+        # Use rank with method='average' to handle ties properly
+        grades_encoded = grades.rank(method='average', ascending=True)
+    except Exception:
+        return np.nan
+    
+    # Check if grades_encoded has NaNs (shouldn't if no missing values, but just in case)
+    if grades_encoded.isna().any():
+        return np.nan
+    
+    # Now we have scores (float) and grades_encoded (float ranks)
+    # Extract as numpy arrays for pearsonr
+    scores_vals = scores.values
+    grades_vals = grades_encoded.values
+    
+    # Check for constant values (pearsonr handles it, but if all same, correlation is NaN? Actually scipy returns 0.0 for constant? 
+    # But spec says return NaN only for <2 rows; for constant data, pearsonr returns 0.0 or NaN? Let's check: 
+    # In scipy, if one variable is constant, pearsonr returns (nan, 0.0) for the p-value? Actually, it returns (nan, 0.0) for correlation? 
+    # But to be safe, we rely on scipy's behavior. However, the spec only requires NaN for <2 rows.
+    # So we just compute.
+    
+    # Compute Pearson correlation
+    try:
+        corr, _ = pearsonr(scores_vals, grades_vals)
+        return float(corr)
+    except Exception:
+        return np.nan
+```

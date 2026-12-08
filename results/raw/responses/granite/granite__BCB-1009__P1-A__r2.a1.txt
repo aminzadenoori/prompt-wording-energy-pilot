@@ -1,0 +1,60 @@
+```python
+import xml.etree.ElementTree as ET
+import csv
+import os
+
+def task_func(xml_content, output_csv_path):
+    """
+    Parses XML content from a string and writes it to a CSV file.
+    
+    Args:
+        xml_content (str): Well-formed XML content as a string.
+        output_csv_path (str): Valid file path where CSV output should be written.
+        
+    Raises:
+        ET.ParseError: If the XML content is malformed or cannot be parsed.
+        IOError: If there is an issue writing to the specified CSV file path.
+        
+    Returns:
+        None: The function writes the output to a CSV file and does not return a value.
+    """
+    # Attempt to parse the XML content
+    try:
+        root = ET.fromstring(xml_content)
+    except ET.ParseError as e:
+        # Re-raise the ET.ParseError with the original message
+        raise ET.ParseError(str(e))
+    
+    # Ensure the output directory exists (if path includes directories)
+    # This helps avoid IOError due to non-existent directories
+    output_dir = os.path.dirname(output_csv_path)
+    if output_dir and not os.path.exists(output_dir):
+        try:
+            os.makedirs(output_dir, exist_ok=True)
+        except OSError as e:
+            # If creating directory fails, re-raise as IOError (since it affects file writing)
+            raise IOError(f"Cannot create directory '{output_dir}': {str(e)}")
+    
+    # Write to CSV file
+    try:
+        with open(output_csv_path, 'w', newline='', encoding='utf-8') as csvfile:
+            writer = csv.writer(csvfile)
+            # Write XML structure as CSV: each element's tag and text as rows
+            # Simple approach: traverse all elements and write tag and text
+            # This handles nested elements by writing each element's tag and text on separate rows
+            # Note: This is a basic conversion; for complex XML with attributes, a more sophisticated mapping may be needed.
+            # But per spec, we just convert XML to CSV; no schema specified.
+            # We'll write each element's tag and its text content (if any) as a row.
+            # Use a stack or recursive traversal to preserve hierarchy? 
+            # However, CSV is flat; simplest is to write each element's tag and text in document order.
+            # Use iter() to get elements in order.
+            for elem in root.iter():
+                # Write tag and text (text may include whitespace; strip? keep as is)
+                # Use elem.text; if None, use empty string
+                text = elem.text if elem.text is not None else ''
+                # Write tag and text as two columns: tag, text
+                writer.writerow([elem.tag, text.strip() if text else ''])
+    except IOError as e:
+        # Re-raise IOError with descriptive message
+        raise IOError(f"Cannot write to CSV file '{output_csv_path}': {str(e)}")
+```

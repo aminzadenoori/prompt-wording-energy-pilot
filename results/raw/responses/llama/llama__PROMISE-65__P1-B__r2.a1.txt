@@ -1,0 +1,3 @@
+NF
+
+This requirement is non-functional because it specifies a constraint on the system's performance (calling the seller or buyer to schedule an appointment) rather than a specific function it must perform.

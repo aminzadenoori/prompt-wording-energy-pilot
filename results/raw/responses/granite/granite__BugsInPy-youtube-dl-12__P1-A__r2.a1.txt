@@ -1,0 +1,83 @@
+```python
+    def _build_format_filter(self, filter_spec):
+        " Returns a function to filter the formats according to the filter_spec "
+
+        OPERATORS = {
+            '<': operator.lt,
+            '<=': operator.le,
+            '>': operator.gt,
+            '>=': operator.ge,
+            '=': operator.eq,
+            '!=': operator.ne,
+        }
+        operator_rex = re.compile(r'''(?x)\s*
+            (?P<key>width|height|tbr|abr|vbr|asr|filesize|filesize_approx|fps)
+            \s*(?P<op>%s)(?P<none_inclusive>\s*\?)?\s*
+            (?P<value>[0-9.]+(?:[kKmMgGtTpPeEzZyY]i?[Bb]?)?)
+            $
+            ''' % '|'.join(map(re.escape, OPERATORS.keys())))
+        m = operator_rex.search(filter_spec)
+        if m:
+            try:
+                comparison_value = int(m.group('value'))
+            except ValueError:
+                comparison_value = parse_filesize(m.group('value'))
+                if comparison_value is None:
+                    comparison_value = parse_filesize(m.group('value') + 'B')
+                if comparison_value is None:
+                    raise ValueError(
+                        'Invalid value %r in format specification %r' % (
+                            m.group('value'), filter_spec))
+            op = OPERATORS[m.group('op')]
+
+        if not m:
+            STR_OPERATORS = {
+                '=': operator.eq,
+                '^=': lambda attr, value: attr.startswith(value),
+                '$=': lambda attr, value: attr.endswith(value),
+                '*=': lambda attr, value: value in attr,
+            }
+            str_operator_rex = re.compile(r'''(?x)
+                \s*(?P<key>ext|acodec|vcodec|container|protocol|format_id)
+                \s*(?P<negation>!\s*)?(?P<op>%s)(?P<none_inclusive>\s*\?)?
+                \s*(?P<value>[a-zA-Z0-9._-]+)
+                \s*$
+                ''' % '|'.join(map(re.escape, STR_OPERATORS.keys())))
+            m = str_operator_rex.search(filter_spec)
+            if m:
+                comparison_value = m.group('value')
+                str_op = STR_OPERATORS[m.group('op')]
+                if m.group('negation'):
+                    op = lambda attr, value: not str_op(attr, value)
+                else:
+                    op = str_op
+
+        if not m:
+            raise ValueError('Invalid filter specification %r' % filter_spec)
+
+        def _filter(f):
+            actual_value = f.get(m.group('key'))
+            if actual_value is None:
+                # Return True if none_inclusive is present (i.e., allow None), else False
+                return m.group('none_inclusive') is not None
+            return op(actual_value, comparison_value)
+        return _filter
+```
+
+**Explanation of fixes:**
+
+1. **`op = lambda attr, value: not str_op` → `op = lambda attr, value: not str_op(attr, value)`**:  
+   The original code incorrectly assigned `op = not str_op`, which would be a boolean (since `str_op` is a function), not a callable. It should call `str_op(attr, value)` and negate the result.
+
+2. **`return m.group('none_inclusive')` → `return m.group('none_inclusive') is not None`**:  
+   `m.group('none_inclusive')` returns a string like `' ?'` or `'?'` or `None` (if not present). The filter function should return a boolean (`True` or `False`). The original code returned the string/None, which would cause incorrect filtering. The correct logic is: if `none_inclusive` is present (i.e., `' ?'` or `'?'`), then allow formats where the key is `None` (i.e., return `True`), otherwise return `False`. So we check `m.group('none_inclusive') is not None` (i.e., whether the pattern matched the optional `?`), and return `True` if present, `False` otherwise.
+
+   Note: The regex `(?P<none_inclusive>\s*\?)?` matches `?` optionally with whitespace. So `m.group('none_inclusive')` will be `None` if no `?` is present, and something like `' ?'` or `'?'` if present. Thus `m.group('none_inclusive') is not None` correctly indicates that the `?` was present.
+
+These two fixes preserve the intended behavior:
+- Numeric comparisons work as before.
+- String comparisons with `^=`, `$=`, `*=`, `=` work correctly.
+- Negation (`!`) works correctly by calling the underlying string operator and negating the result.
+- `?` (none inclusive) correctly allows `None` values when present.
+
+All other logic remains unchanged.

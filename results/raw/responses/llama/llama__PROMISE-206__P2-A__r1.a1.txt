@@ -1,0 +1,9 @@
+The provided requirement is:
+
+"The product must support Mozilla Firefox 1.0 and above."
+
+This requirement describes a constraint on the system's functionality, specifically its compatibility with a particular web browser. It does not describe a system function, but rather a quality characteristic.
+
+Therefore, the label is:
+
+NF

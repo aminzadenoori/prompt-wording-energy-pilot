@@ -1,0 +1,10 @@
+```python
+        if start is not None and end is not None:
+            content_length = end - start + 1  # Fixed: Added +1 to include the end byte
+        elif end is not None:
+            content_length = end + 1  # Fixed: Added +1 to include the end byte
+        elif start is not None:
+            content_length = size - start
+        else:
+            content_length = size
+```

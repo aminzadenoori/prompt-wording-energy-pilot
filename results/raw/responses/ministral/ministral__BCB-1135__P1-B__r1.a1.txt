@@ -1,0 +1,56 @@
+```python
+import collections
+import json
+import requests
+from datetime import datetime
+
+def task_func(user, API_URL='https://api.github.com/users/'):
+    """
+    Retrieves the names of the repositories of a specified GitHub user,
+    sorted in ascending order by their creation date.
+
+    Args:
+        user (str): The GitHub username.
+        API_URL (str): Base URL for GitHub API (default is users endpoint).
+
+    Returns:
+        list: A list of repository names sorted by creation date from oldest to newest.
+    """
+    # Construct the URL to fetch user's repositories
+    url = f"{API_URL}{user}/repos"
+
+    try:
+        # Fetch repositories data from GitHub API
+        response = requests.get(url)
+        response.raise_for_status()  # Raise an exception for HTTP errors
+
+        repositories = response.json()
+
+        # Extract repository names and creation dates
+        repo_data = []
+        for repo in repositories:
+            repo_name = repo.get('name')
+            created_at = repo.get('created_at')
+            if repo_name and created_at:
+                # Parse the creation date string into a datetime object for sorting
+                created_at_dt = datetime.strptime(created_at, '%Y-%m-%dT%H:%M:%SZ')
+                repo_data.append((created_at_dt, repo_name))
+
+        # Sort repositories by creation date (oldest first)
+        repo_data.sort(key=lambda x: x[0])
+
+        # Extract and return only the repository names in order
+        sorted_repo_names = [name for (_, name) in repo_data]
+
+        return sorted_repo_names
+
+    except requests.exceptions.RequestException as e:
+        print(f"Error fetching data from GitHub API: {e}")
+        return []
+    except json.JSONDecodeError as e:
+        print(f"Error parsing JSON response: {e}")
+        return []
+    except Exception as e:
+        print(f"An unexpected error occurred: {e}")
+        return []
+```

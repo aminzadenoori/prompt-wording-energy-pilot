@@ -1,0 +1,44 @@
+```python
+import pandas as pd
+from datetime import datetime
+import holidays
+
+def task_func(start_date=datetime(2023, 1, 1), end_date=datetime(2023, 12, 31), country='US'):
+    """
+    Generate a list of business days between start_date and end_date (inclusive),
+    excluding weekends and country-specific public holidays.
+
+    Args:
+        start_date (datetime): The start date of the period (inclusive).
+        end_date (datetime): The end date of the period (inclusive).
+        country (str): The country code for fetching public holidays (default: 'US').
+
+    Returns:
+        list[datetime]: A list of business days as datetime objects.
+
+    Raises:
+        ValueError: If start_date is not a datetime object, is after end_date,
+                   or if end_date is not a datetime object or is before start_date.
+    """
+    # Validate input types
+    if not isinstance(start_date, datetime) or not isinstance(end_date, datetime):
+        raise ValueError("start_date and end_date must be datetime objects")
+
+    # Validate date order
+    if start_date > end_date:
+        raise ValueError("start_date must be before or equal to end_date")
+
+    # Create a date range
+    date_range = pd.date_range(start=start_date, end=end_date)
+
+    # Get country-specific holidays
+    country_holidays = holidays.CountryHoliday(country, years=date_range.year.unique())
+
+    # Filter out weekends and holidays
+    business_days = [
+        date for date in date_range
+        if date.weekday() < 5 and date not in country_holidays
+    ]
+
+    return business_days
+```

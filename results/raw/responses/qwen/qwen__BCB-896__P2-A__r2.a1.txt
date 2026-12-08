@@ -1,0 +1,35 @@
+```python
+from collections import Counter
+import random
+import itertools
+
+def task_func(length, count, seed=0):
+    """
+    Generates random strings of specified length from a fixed set of letters 
+    and returns the frequency of each letter across all generated strings.
+    
+    Parameters:
+    length (int): Length of each random string
+    count (int): Number of random strings to generate
+    seed (int): Random seed for reproducibility
+    
+    Returns:
+    Counter: Frequency count of each letter in all generated strings combined
+    """
+    # Set the random seed for reproducibility
+    random.seed(seed)
+    
+    # Fixed set of letters
+    letters = ['a', 'b', 'c', 'd', 'e']
+    
+    # Generate random strings and count frequencies
+    counter = Counter()
+    
+    for _ in range(count):
+        # Generate a single random string of specified length
+        random_string = ''.join(random.choice(letters) for _ in range(length))
+        # Update the counter with characters from this string
+        counter.update(random_string)
+    
+    return counter
+```

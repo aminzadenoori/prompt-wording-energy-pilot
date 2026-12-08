@@ -1,0 +1,23 @@
+```python
+import seaborn as sns
+import numpy as np
+import pandas as pd
+from matplotlib import pyplot as plt
+
+def task_func(df):
+    # Check if DataFrame is empty
+    if df.empty:
+        raise ValueError("DataFrame is empty")
+
+    # Check if DataFrame contains non-numeric data types
+    if not all(df.dtypes.apply(lambda x: np.issubdtype(x, np.number))):
+        raise TypeError("DataFrame contains non-numeric data types")
+
+    # Calculate covariance matrix
+    covariance_df = df.cov()
+
+    # Create pair plot
+    pair_plot = sns.pairplot(df)
+
+    return covariance_df, pair_plot
+```

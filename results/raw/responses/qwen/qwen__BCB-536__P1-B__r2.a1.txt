@@ -1,0 +1,51 @@
+```python
+import sqlite3
+import pandas as pd
+import os
+
+def task_func(db_name, table_name, csv_path="data.csv"):
+    """
+    Reads a table from an SQLite database using pandas and exports it to a CSV file.
+    
+    Parameters:
+    db_name (str): Path to the SQLite database file.
+    table_name (str): Name of the table to read from the database.
+    csv_path (str): Path where the CSV file will be saved. Defaults to "data.csv".
+    
+    Returns:
+    str: The absolute path of the exported CSV file.
+    
+    Raises:
+    FileNotFoundError: If the SQLite database file does not exist.
+    sqlite3.Error: If there's an error accessing the database or reading the table.
+    ValueError: If the specified table does not exist in the database.
+    """
+    # Ensure the database file exists
+    if not os.path.isfile(db_name):
+        raise FileNotFoundError(f"The SQLite database file '{db_name}' does not exist.")
+    
+    try:
+        # Connect to the SQLite database
+        conn = sqlite3.connect(db_name)
+        
+        # Read the table into a DataFrame
+        query = f"SELECT * FROM {table_name}"
+        df = pd.read_sql_query(query, conn)
+        
+        # Close the connection
+        conn.close()
+        
+        # Export to CSV
+        df.to_csv(csv_path, index=False)
+        
+        # Return the absolute path of the exported CSV file
+        return os.path.abspath(csv_path)
+    
+    except sqlite3.OperationalError as e:
+        if "no such table" in str(e).lower():
+            raise ValueError(f"The table '{table_name}' does not exist in the database.") from e
+        else:
+            raise sqlite3.Error(f"Database error occurred: {e}") from e
+    except Exception as e:
+        raise RuntimeError(f"An unexpected error occurred: {e}") from e
+```

@@ -1,0 +1,5 @@
+The provided requirement is: "The website will use standard Internet conventions when interacting with the user."
+
+This requirement describes how the system should behave when interacting with the user, which is a quality characteristic or constraint. It does not describe a specific system function.
+
+Therefore, the label is: NF

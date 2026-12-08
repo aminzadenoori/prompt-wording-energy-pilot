@@ -1,0 +1,21 @@
+```python
+import random
+import string
+import base64
+import zlib
+
+def task_func(string_length=100):
+    # Generate random string of specified length with uppercase letters and digits
+    chars = string.ascii_uppercase + string.digits
+    random_str = ''.join(random.choice(chars) for _ in range(string_length))
+
+    # Compress the string using zlib
+    compressed_data = zlib.compress(random_str.encode('utf-8'))
+
+    # Encode the compressed data in base64
+    base64_str = base64.b64encode(compressed_data).decode('utf-8')
+
+    return {
+        "str": base64_str
+    }
+```

@@ -1,0 +1,5 @@
+The requirement is: "The product must support Mozilla Firefox 1.0 and above."
+
+This requirement is stating what the system must do, which is to support a specific browser version. Therefore, it is a functional requirement.
+
+Label: F

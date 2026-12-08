@@ -1,0 +1,20 @@
+```python
+import numpy as np
+from sklearn.preprocessing import MinMaxScaler
+
+def task_func(rows=3, columns=2, seed=42):
+    # Set random seed for reproducibility
+    np.random.seed(seed)
+    
+    # Generate random values (default uniform distribution in [0, 1])
+    data = np.random.rand(rows, columns)
+    
+    # Use MinMaxScaler to scale values to [0, 1]
+    # Note: Since data is already in [0,1], scaling will preserve values
+    # but ensures proper normalization and handles edge cases
+    scaler = MinMaxScaler()
+    scaled_data = scaler.fit_transform(data)
+    
+    # Return as numpy ndarray (already is)
+    return scaled_data
+```

@@ -1,0 +1,3 @@
+NF
+
+Explanation: The requirement describes a specific behavior of the system (automatic update of the main page every Friday), which is a functional requirement. It does not describe a quality characteristic (e.g. performance, security, usability) or a constraint (e.g. scalability, maintainability), but rather a specific function that the system should perform.

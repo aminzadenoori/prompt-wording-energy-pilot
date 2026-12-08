@@ -1,0 +1,56 @@
+Here's the complete Python implementation that meets all the specified requirements:
+
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+from matplotlib.font_manager import FontProperties
+
+def task_func(temperatures):
+    """
+    Plots daytime temperatures for New York over a given period.
+
+    Args:
+        temperatures: pandas.DataFrame with columns 'Date' (datetime) and 'Temperature (°C)'
+
+    Returns:
+        matplotlib.axes.Axes: The Axes object containing the temperature plot
+
+    Raises:
+        ValueError: If input DataFrame is not in expected format or empty
+    """
+    # Validate input
+    if not isinstance(temperatures, pd.DataFrame):
+        raise ValueError("Input must be a pandas DataFrame")
+    if temperatures.empty:
+        raise ValueError("Input DataFrame cannot be empty")
+
+    required_columns = {'Date', 'Temperature (°C)'}
+    if not required_columns.issubset(temperatures.columns):
+        raise ValueError("DataFrame must contain 'Date' and 'Temperature (°C)' columns")
+
+    # Create plot
+    fig, ax = plt.subplots(figsize=(10, 6))
+
+    # Set font to Arial
+    font = FontProperties(fname='arial.ttf') if hasattr(plt, 'rcParams') else None
+    plt.rcParams['font.family'] = 'Arial'
+
+    # Plot data
+    ax.plot(temperatures['Date'], temperatures['Temperature (°C)'],
+            marker='o', linestyle='-', color='b')
+
+    # Set labels and title
+    ax.set_xlabel('Date', fontsize=12)
+    ax.set_ylabel('Temperature (°C)', fontsize=12)
+    ax.set_title('Daily Temperatures in New York', fontsize=14, pad=20)
+
+    # Format x-axis to show dates properly
+    ax.xaxis.set_major_formatter(plt.matplotlib.dates.DateFormatter('%Y-%m-%d'))
+    ax.xaxis.set_major_locator(plt.matplotlib.dates.AutoDateLocator())
+    plt.xticks(rotation=45)
+
+    # Adjust layout to prevent label cutoff
+    plt.tight_layout()
+
+    return ax
+```

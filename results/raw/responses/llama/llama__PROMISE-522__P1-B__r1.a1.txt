@@ -1,0 +1,3 @@
+NF
+
+The requirement is non-functional because it specifies a performance or quality attribute (the system must define the status of each player for the first turn) rather than a functional capability (the system must perform a specific task).

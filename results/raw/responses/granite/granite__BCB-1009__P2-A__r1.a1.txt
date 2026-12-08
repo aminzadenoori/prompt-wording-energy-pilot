@@ -1,0 +1,60 @@
+```python
+import xml.etree.ElementTree as ET
+import csv
+import os
+
+def task_func(xml_content, output_csv_path):
+    """
+    Parses XML content from a string and writes it to a CSV file.
+    
+    Args:
+        xml_content (str): Well-formed XML content as a string.
+        output_csv_path (str): Valid file path where CSV output should be written.
+        
+    Raises:
+        ET.ParseError: If the XML content is malformed or cannot be parsed.
+        IOError: If there is an issue writing to the specified CSV file path.
+        
+    Returns:
+        None: The function writes the output to a CSV file and does not return a value.
+    """
+    # Attempt to parse the XML content
+    try:
+        root = ET.fromstring(xml_content)
+    except ET.ParseError as e:
+        # Re-raise the ET.ParseError with the original message
+        raise ET.ParseError(str(e))
+    
+    # Ensure the output directory exists (create if necessary)
+    output_dir = os.path.dirname(os.path.abspath(output_csv_path))
+    if output_dir and not os.path.exists(output_dir):
+        try:
+            os.makedirs(output_dir, exist_ok=True)
+        except OSError as e:
+            # If creating directory fails, raise IOError for the file path
+            raise IOError(f"Cannot create directory for CSV output: {output_dir}") from e
+    
+    # Write to CSV file
+    try:
+        with open(output_csv_path, 'w', newline='', encoding='utf-8') as csvfile:
+            writer = csv.writer(csvfile)
+            # Write root element tag and all text content in a simple row format
+            # This approach writes each element's tag and text in a flat structure
+            # as a single row per element (simple representation)
+            def write_elements(elem, level=0):
+                # Write current element's tag and text
+                row = [elem.tag]
+                if elem.text and elem.text.strip():
+                    row.append(elem.text.strip())
+                else:
+                    row.append('')
+                writer.writerow(row)
+                # Recursively write children
+                for child in elem:
+                    write_elements(child, level + 1)
+            
+            write_elements(root)
+    except IOError as e:
+        # Re-raise IOError with descriptive message
+        raise IOError(f"Cannot write CSV to path '{output_csv_path}': {str(e)}") from e
+```
