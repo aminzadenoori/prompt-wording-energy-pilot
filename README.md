@@ -33,19 +33,9 @@ study's hypotheses.
 
 The full procedure is in [docs/PROTOCOL.md](docs/PROTOCOL.md).
 
-## Current status (8 Dec 2026, 10:00)
-
-| Step | State |
-|---|---|
-| Item selection, instruction checks, frozen run plan | done |
-| Test run on the GPU (all 4 models, all 3 tasks) | done, no technical failures |
-| Main experiment (2,880 calls) | **running**: Qwen finished (720/720), Llama starting; expected to end this evening |
-| Answer scoring | starts automatically after the main run |
-| Tables and figures | after scoring |
-
 ## What the output looks like
 
-When the run is finished, `results/analysis/` contains:
+`results/analysis/` contains:
 
 * **Table 1**: the instructions and their readability and length measures.
 * **Table 2**: for each task, model and wording, the average energy per call, tokens, time and answer
@@ -56,15 +46,14 @@ When the run is finished, `results/analysis/` contains:
 * **Figures 1–3**: measurement variability, adjusted vs unadjusted comparisons, and the spread of the B-vs-A
   differences per task and model.
 
-Every table is saved as CSV and LaTeX, and every figure as PDF. Example layouts and one real measured call
-from the test run are shown in [docs/OUTPUTS.md](docs/OUTPUTS.md).
+Every table is saved as CSV and LaTeX, and every figure as PDF. Table layouts and an example
+measured call are shown in [docs/OUTPUTS.md](docs/OUTPUTS.md).
 
 ## Quick start
 
 ```bash
-python run_experiment.py status        # progress of the main run
-python analyze_results.py              # rebuild all tables and figures from results/ (no GPU needed)
-python -m pytest -q tests              # unit tests
+python analyze_results.py   # rebuild all tables and figures from results/ (no GPU needed)
+python -m pytest -q tests   # unit tests
 ```
 
 Setup and the full sequence of commands: [docs/REPRODUCE.md](docs/REPRODUCE.md).
