@@ -317,6 +317,8 @@ def table1() -> pd.DataFrame:
 
 def table2(df: pd.DataFrame, eff: pd.DataFrame) -> pd.DataFrame:
     rows = []
+    oc = EVAL / "outcomes.csv"
+    extra = (pd.read_csv(oc, dtype=str, keep_default_na=False) if oc.exists() else pd.DataFrame())
     for (ds, mk, pair, f), g in df.groupby(["dataset", "model_key", "pair", "formulation"], sort=True):
         v = g[g["valid_reading"]]
         run = g[g["run"]]
@@ -328,7 +330,11 @@ def table2(df: pd.DataFrame, eff: pd.DataFrame) -> pd.DataFrame:
                "nvml_gpu_j_mean": v["nvml_energy_j"].mean(), "co2e_g_mean": 1000 * v["co2e_kg"].mean(),
                "input_tokens_mean": v["input_tokens"].mean(), "output_tokens_mean": v["output_tokens"].mean(),
                "latency_s_mean": v["latency_s"].mean(),
-               "invalid_outputs": int((run["valid_output"] == False).sum()),  # noqa: E712
+               "format_noncompliant": int((run["valid_output"] == False).sum()),  # noqa: E712  strict rule
+               "label_with_extra_text": (int((extra[(extra["dataset"] == ds) & (extra["model_key"] == mk) &
+                                                   (extra["pair"] == pair) & (extra["formulation"] == f)]
+                                             .get("label_with_extra_text", pd.Series(dtype=str)) == "1").sum())
+                                         if len(extra) and ds == "promise" else np.nan),
                "truncated": int((run["truncated"] == True).sum())}  # noqa: E712
         if len(eff):
             e = eff[(eff["dataset"] == ds) & (eff["model_key"] == mk) & (eff["pair"] == pair) & (eff["formulation"] == f)]

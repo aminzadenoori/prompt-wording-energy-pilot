@@ -85,6 +85,20 @@ def build_replacement(original: str, start: int, end: int, qualname: str, model_
     return new, "ok"
 
 
+def promise_label(content: str) -> str | None:
+    """Scoring rule for PROMISE (authors' decision 2026-12-08, all models): if the response does not consist of
+    exactly F/NF but its FIRST non-empty line is the label (optionally wrapped in ** or followed by . or :), the
+    appended text (typically an explanation) is ignored and the label is scored. Format compliance is still
+    reported separately (valid_output = strict rule). Anything else is invalid."""
+    for line in content.splitlines():
+        t = line.strip()
+        if not t:
+            continue
+        t = t.strip("*").strip().rstrip(".:").strip("*").strip()
+        return t if t in ("F", "NF") else None
+    return None
+
+
 def plausible(result: dict) -> bool | None:
     if result.get("status") != "ok" or not result.get("tests"):
         return None
@@ -187,7 +201,14 @@ def evaluate_all(bcb_workers: int = 8, bugsinpy_workers: int = 8) -> None:
                          "detail": rec.get("technical_failure_reason", "")})
             continue
         chk = check_output(m["dataset"], rec.get("response") or "", rec.get("thinking") or "")
-        row["valid_output"] = int(chk["valid_output"])
+        row["valid_output"] = int(chk["valid_output"])          # strict format compliance (reported)
+        if m["dataset"] == "promise" and not chk["valid_output"]:
+            lab = promise_label(rec.get("response") or "")
+            if lab is not None:                                    # label + appended text: scored on the label
+                rows.append({**row, "eval_status": "evaluated", "correct": int(lab == gold[m["item_id"]]),
+                             "prediction": lab, "gold": gold[m["item_id"]], "label_with_extra_text": 1,
+                             "detail": "label followed by extra text (truncated for scoring)"})
+                continue
         if not chk["valid_output"]:
             if m["dataset"] == "promise":
                 row.update(prediction="INVALID", gold=gold[m["item_id"]])
@@ -242,7 +263,8 @@ def evaluate_all(bcb_workers: int = 8, bugsinpy_workers: int = 8) -> None:
 
     EVAL.mkdir(parents=True, exist_ok=True)
     cols = ["seq", "call_id", "dataset", "item_id", "model_key", "pair", "formulation", "workflow", "repetition",
-            "prompt_id", "eval_status", "valid_output", "correct", "prediction", "gold", "detail", "solution_key"]
+            "prompt_id", "eval_status", "valid_output", "label_with_extra_text", "correct", "prediction", "gold",
+            "detail", "solution_key"]
     with open(EVAL / "outcomes.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()

@@ -61,3 +61,12 @@ def test_final_records_prefers_ok(tmp_path, monkeypatch):
     f = EV.final_records()
     assert f["c1"]["attempt"] == 2 and f["c1"]["status"] == "ok"
     assert f["c2"]["attempt"] == 2 and f["c2"]["status"] == "technical_failure"
+
+
+def test_promise_label_lenient_rule():
+    assert EV.promise_label("NF\n\nThe requirement specifies a time constraint.") == "NF"
+    assert EV.promise_label("**F**\nBecause it describes behaviour.") == "F"
+    assert EV.promise_label("  F.  \nexplanation") == "F"
+    assert EV.promise_label("Functional requirement") is None      # not a bare label
+    assert EV.promise_label("The answer is NF") is None             # label not on its own first line
+    assert EV.promise_label("") is None
