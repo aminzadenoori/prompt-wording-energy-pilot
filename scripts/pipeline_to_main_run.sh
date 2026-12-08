@@ -21,16 +21,24 @@ while true; do
 done
 say "job $ELIG_JOB ended: $(sacct -j "$ELIG_JOB" -o State -n -X | tr -d ' ')"
 
+if [ -f data/items_bugsinpy_inputs.jsonl ] && [ "$(wc -l < data/items_bugsinpy_inputs.jsonl)" -eq 30 ]; then
+  say "BugsInPy items already finalized"
+else
 say "finalizing BugsInPy items (compute node; continues harness checks only if the prefix is incomplete)"
 cp containers/bugsinpy_harness.sh external/bugsinpy_workspace/bugsinpy_harness.sh
 srun -p gpuq -c 32 --mem=128G -t 1-00:00:00 bash -c \
   "source .venv/bin/activate && python prepare_experiment.py bugsinpy-eligibility --workers 8"
+fi
 n=$(python -c "import csv;print(sum(r.get('selected')=='True' for r in csv.DictReader(open('data/items_bugsinpy.csv'))))")
 say "BugsInPy selected items: $n"
 [ "$n" -eq 30 ] || { say "STOP: expected 30 BugsInPy items, got $n"; exit 1; }
 
-say "building manifest"
-python prepare_experiment.py manifest
+if [ -f data/manifest/manifest_main.csv ]; then
+  say "manifest already frozen; verifying only"
+else
+  say "building manifest"
+  python prepare_experiment.py manifest
+fi
 rows=$(python -c "import csv;print(len(list(csv.DictReader(open('data/manifest/manifest_main.csv')))))")
 [ "$rows" -eq 2880 ] || { say "STOP: manifest has $rows rows, expected 2880"; exit 1; }
 
@@ -42,7 +50,7 @@ git add -A data/ README.md config.yaml slurm/ scripts/ prepare_experiment.py run
 git -c user.name=pilot -c user.email=pilot@localhost commit -q -m "BugsInPy items finalized (30, seed-42 prefix rule); frozen manifest (2,880 calls); run chaining
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" || say "nothing to commit"
-git log --oneline | head -1
+git log -1 --oneline
 
 DRY="$PWD/external/dryrun_$(date +%Y%m%d_%H%M%S)"
 say "DRY RUN on one H200 -> $DRY (2 real calls per dataset per model, short reference, then evaluation + analysis)"
