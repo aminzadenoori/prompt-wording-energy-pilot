@@ -66,14 +66,16 @@ def seeded_order(ids: list[str]) -> list[str]:
 
 
 # ------------------------------------------------------------------ BugsInPy harness
-def apptainer(args: list[str], timeout: int) -> subprocess.CompletedProcess:
-    cmd = ["apptainer", "exec", "--cleanenv", "-B", f"{WS}:/workspace", "-B", f"{WS / 'BugsInPy'}:/home/bugsinpy",
+def apptainer(args: list[str], timeout: int, framework: Path | None = None) -> subprocess.CompletedProcess:
+    # framework: a private copy of the BugsInPy folder for this run (bugsinpy-checkout writes into it)
+    fw = framework if framework is not None else WS / "BugsInPy"
+    cmd = ["apptainer", "exec", "--cleanenv", "-B", f"{WS}:/workspace", "-B", f"{fw}:/home/bugsinpy",
            str(SIF), "bash", *args]
     return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
 
 
 def run_bug_version(project: str, bug: str, version: int, run_id: str, repeats: int,
-                    replacement: Path | None = None, relpath: str = "") -> dict:
+                    replacement: Path | None = None, relpath: str = "", framework: Path | None = None) -> dict:
     extra = []
     if replacement is not None:
         dest = WS / "replacements" / f"{run_id}.py"
@@ -82,7 +84,7 @@ def run_bug_version(project: str, bug: str, version: int, run_id: str, repeats: 
         extra = [f"/workspace/replacements/{run_id}.py", relpath]
     try:
         apptainer(["/workspace/bugsinpy_harness.sh", project, bug, str(version), run_id, str(repeats), *extra],
-                  timeout=4 * 3600)
+                  timeout=4 * 3600, framework=framework)
     except subprocess.TimeoutExpired:
         return {"status": "error", "failed_stage": "harness timeout (4 h)", "tests": []}
     res = WS / "runs" / run_id / "result.json"

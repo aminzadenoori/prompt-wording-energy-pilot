@@ -16,3 +16,12 @@ BugsInPy (bugsinpy.sif harness, buggy checkout + replacement of the repair-locat
   a checkout log with that message is a harness error (unavailable), never a failed patch. All eligibility
   records were scanned: none contains the race signature (each eligibility worker ran one bug's versions
   sequentially).
+
+Update 2026-12-08 (before the main evaluation): instead of running patches of the same bug sequentially, each
+evaluation run now gets a private copy of the BugsInPy framework folder (4.6 MB) mounted at /home/bugsinpy, so
+bugsinpy-checkout's staging folder is no longer shared and all runs can execute in parallel (the harness and
+the replacement procedure are unchanged). Check (external/probe/race_test.py, compute node): four concurrent
+runs of tornado-14 (fixed version) -> all status ok, no "mv: cannot stat", tests exit 0, 15 s each.
+Re-scoring of the 24 dry-run calls with the parallel evaluator (compute node, 16 CPUs): all BigCodeBench and
+BugsInPy outcomes identical to the sequential scoring of the morning; the only differences are two Llama PROMISE
+answers now scored by the final D7 label rule (label on the last line), which postdates the morning scoring.

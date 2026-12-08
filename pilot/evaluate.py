@@ -22,6 +22,7 @@ import csv
 import datetime as dt
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -161,7 +162,17 @@ def eval_bugsinpy(jobs: list[dict], workers: int, repeats: int) -> dict[str, dic
         p = repl_dir / f"{j['key']}.py"
         p.write_text(j["source"], encoding="utf-8")
         rid = f"eval-{j['key']}"
-        res = E.run_bug_version(j["project"], j["bug"], 0, rid, repeats, replacement=p, relpath=j["relpath"])
+        # bugsinpy-checkout stages the fixed test files in projects/<p>/bugs/<id>/ of the framework folder and
+        # mv's them into the checkout, so two runs of the same bug sharing that folder race. Each run gets a
+        # private copy of the (4.6 MB) framework folder; runs are then independent and fully parallel.
+        fw = E.WS / "frameworks" / rid
+        shutil.rmtree(fw, ignore_errors=True)
+        shutil.copytree(E.WS / "BugsInPy", fw, symlinks=True)
+        try:
+            res = E.run_bug_version(j["project"], j["bug"], 0, rid, repeats, replacement=p, relpath=j["relpath"],
+                                    framework=fw)
+        finally:
+            shutil.rmtree(fw, ignore_errors=True)
         if CHECKOUT_RACE in (res.get("checkout_log_tail") or ""):
             res = {**res, "status": "error", "failed_stage": "checkout: test file not copied from fixed commit"}
         shutil.rmtree(E.WS / "runs" / rid / "co", ignore_errors=True)
@@ -173,24 +184,22 @@ def eval_bugsinpy(jobs: list[dict], workers: int, repeats: int) -> dict[str, dic
             done_n[0] += 1
             print(f"  bugsinpy {done_n[0]}/{len(todo)} {r['key']}: {plausible(res)}", flush=True)
 
-    def run_bug(group, f):
-        # bugsinpy-checkout stages the fixed test files in the SHARED projects/<p>/bugs/<id>/ folder and mv's
-        # them into the checkout: two concurrent checkouts of the same bug race (one loses the test file).
-        # All patches of one bug therefore run sequentially; different bugs run in parallel.
-        for j in group:
-            run_one(j, f)
-
-    groups: dict[tuple, list] = {}
-    for j in todo:
-        groups.setdefault((j["project"], j["bug"]), []).append(j)
+    # slowest bugs (pandas builds from source) first, so they do not finish last
+    todo.sort(key=lambda j: j["project"] != "pandas")
     with ThreadPoolExecutor(workers) as ex, open(cache_file, "a") as f:
-        for fu in as_completed([ex.submit(run_bug, g, f) for g in groups.values()]):
+        for fu in as_completed([ex.submit(run_one, j, f) for j in todo]):
             fu.result()
     return cache
 
 
 # ---------------------------------------------------------------------------- main
-def evaluate_all(bcb_workers: int = 8, bugsinpy_workers: int = 8) -> None:
+def evaluate_all(bcb_workers: int | None = None, bugsinpy_workers: int | None = None) -> None:
+    ncpu = int(os.environ.get("SLURM_CPUS_PER_TASK") or os.cpu_count() or 8)
+    # BigCodeBench keeps 8 workers: its time limits derive from measured ground-truth times, and extra load
+    # could cause spurious timeouts. BugsInPy uses half the cores, leaving headroom for timing-sensitive tests.
+    bcb_workers = bcb_workers or int(os.environ.get("RR437_BCB_WORKERS", 8))
+    bugsinpy_workers = bugsinpy_workers or int(os.environ.get("RR437_BIP_WORKERS", max(1, ncpu // 2)))
+    print(f"evaluation workers: bigcodebench {bcb_workers}, bugsinpy {bugsinpy_workers}", flush=True)
     from run_experiment import check_output
     from pilot.bugsinpy import fetch_buggy_file, read_kv
 
