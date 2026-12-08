@@ -70,3 +70,11 @@ def test_promise_label_lenient_rule():
     assert EV.promise_label("Functional requirement") is None      # not a bare label
     assert EV.promise_label("The answer is NF") is None             # label not on its own first line
     assert EV.promise_label("") is None
+
+
+def test_promise_label_at_end():
+    assert EV.promise_label('The requirement is: "x".\n\nIt describes behaviour.\n\nLabel: F') == "F"
+    assert EV.promise_label("The provided requirement is: \"x\".\n\nIt is a constraint.\n\nTherefore, the label is: NF") == "NF"
+    assert EV.promise_label("Reasoning...\nNF") == "NF"
+    assert EV.promise_label("It is functional.\nThis is non-functional overall.") is None   # no inference from wording
+    assert EV.promise_label("Label: maybe F") is None

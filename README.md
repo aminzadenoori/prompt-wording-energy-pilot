@@ -105,8 +105,9 @@ dependency distance, Zipf frequency, MIS, token counts, runtimes): `data/metrics
 
 ## Evaluation and analysis
 
-* PROMISE: macro-F1 per formulation × repetition, averaged. A response whose first line is the label
-  (`F`/`NF`) followed by extra text (e.g. an explanation) is scored on the label, for all models; strict
+* PROMISE: macro-F1 per formulation × repetition, averaged. If a response adds an explanation, it is
+  scored on the label when the first line is the label, or the last line is the label or an explicit
+  statement of it ("Label: F", "…the label is: NF"); no label is inferred from wording; all models; strict
   compliance with "exactly F/NF" is reported separately (Table 2: `format_noncompliant`,
   `label_with_extra_text`). Energy is measured on the full response as generated.
 * BigCodeBench: one fenced code block; official pass@1 in `bcb.sif` (network off; `sanitize` +
@@ -130,7 +131,7 @@ dependency distance, Zipf frequency, MIS, token counts, runtimes): `data/metrics
 | D4 | BugsInPy environments: each bug's Python from conda-forge (3.7.4→3.7.3, 3.7.7→3.7.6), compiler added, requirement lines word-split, tests judged by exit code, per-run `HOME`/`PYTHONPATH` | Upstream image uses Python 3.12 for every bug and mis-handles `-e` requirements |
 | D5 | BugsInPy sample = first 30 eligible in a seed-42 order | Cost; equivalent to sampling from the eligible pool |
 | D6 | Prompt follows the protocol's component order ("Solve the task." included) | Protocol is authoritative |
-| D7 | PROMISE responses with the label followed by extra text are scored on the label (protocol: anything other than exactly F/NF is invalid); strict compliance reported separately | Authors' decision 2026-12-08; Llama 3.1 appends explanations (seen in the dry run) |
+| D7 | PROMISE responses with an explanation are scored on the label (first or last line, see Evaluation) (protocol: anything other than exactly F/NF is invalid); strict compliance reported separately | Authors' decision 2026-12-08; Llama 3.1 appends explanations (seen in the dry run) |
 
 ## Limitations
 

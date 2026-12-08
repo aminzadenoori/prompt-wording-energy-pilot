@@ -22,6 +22,7 @@ import csv
 import datetime as dt
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import textwrap
@@ -85,18 +86,31 @@ def build_replacement(original: str, start: int, end: int, qualname: str, model_
     return new, "ok"
 
 
+_LABEL_STATEMENT = re.compile(r"(?i)\blabel\b[^:\n]*:\s*\**\s*(F|NF)\s*\**\.?\s*$")
+
+
+def _bare_label(line: str) -> str | None:
+    t = line.strip().strip("*").strip().rstrip(".:").strip("*").strip()
+    return t if t in ("F", "NF") else None
+
+
 def promise_label(content: str) -> str | None:
-    """Scoring rule for PROMISE (authors' decision 2026-12-08, all models): if the response does not consist of
-    exactly F/NF but its FIRST non-empty line is the label (optionally wrapped in ** or followed by . or :), the
-    appended text (typically an explanation) is ignored and the label is scored. Format compliance is still
-    reported separately (valid_output = strict rule). Anything else is invalid."""
-    for line in content.splitlines():
-        t = line.strip()
-        if not t:
-            continue
-        t = t.strip("*").strip().rstrip(".:").strip("*").strip()
-        return t if t in ("F", "NF") else None
-    return None
+    """Scoring rule for PROMISE (authors' decision 2026-12-08, all models): the explanation around the label is
+    ignored and the label is scored when EITHER the first non-empty line is the bare label (F/NF, optionally in
+    ** or followed by . or :) OR the last non-empty line is the bare label or an explicit label statement
+    ("Label: F", "Therefore, the label is: NF"). No label is inferred from wording. Strict format compliance
+    (exactly F/NF) is reported separately (valid_output). Anything else is invalid."""
+    lines = [x for x in content.splitlines() if x.strip()]
+    if not lines:
+        return None
+    first = _bare_label(lines[0])
+    if first:
+        return first
+    last = _bare_label(lines[-1])
+    if last:
+        return last
+    m = _LABEL_STATEMENT.search(lines[-1].strip())
+    return m.group(1).upper() if m else None
 
 
 def plausible(result: dict) -> bool | None:
@@ -207,7 +221,7 @@ def evaluate_all(bcb_workers: int = 8, bugsinpy_workers: int = 8) -> None:
             if lab is not None:                                    # label + appended text: scored on the label
                 rows.append({**row, "eval_status": "evaluated", "correct": int(lab == gold[m["item_id"]]),
                              "prediction": lab, "gold": gold[m["item_id"]], "label_with_extra_text": 1,
-                             "detail": "label followed by extra text (truncated for scoring)"})
+                             "detail": "label with extra text (explanation ignored for scoring)"})
                 continue
         if not chk["valid_output"]:
             if m["dataset"] == "promise":
