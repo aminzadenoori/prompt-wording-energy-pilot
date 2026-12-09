@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
-"""Exploratory analyses in the style of De Martino et al., "Green Prompt Engineering" (arXiv:2509.22320).
+"""Exploratory analyses of the pilot results.
 
 NOT part of the registered protocol analysis (analyze_results.py). These are post-hoc, descriptive companions,
 added after the pilot run on 9 Dec 2026, and are labelled "exploratory" wherever they are reported.
 
 Outputs (results/analysis/exploratory/, CSV + PDF + PNG):
-  E1  mean energy per call by condition, stacked by model                      (cf. paper Fig. 2)
-  E2  Friedman test + Nemenyi post-hoc (Holm-corrected) and Cliff's delta     (cf. paper Fig. 3)
-  E3  linear model: energy ~ wording + pair + input/output tokens + model      (cf. paper Table 3)
-  E4  mean energy vs effectiveness per model and condition                     (cf. paper Fig. 4)
-  E5  Spearman / Kendall correlation of per-call energy and correctness        (cf. paper Table 4)
+  E1  mean energy per call by condition, stacked by model
+  E2  Friedman test + Nemenyi post-hoc (Holm-corrected) and Cliff's delta between the 4 conditions of a task
+  E3  linear model: energy ~ wording + pair + input/output tokens + model
+  E4  mean energy vs effectiveness per model and condition
+  E5  Spearman / Kendall correlation of per-call energy and correctness
 
-Differences from the paper, forced by the design: 4 conditions per task (pair P1/P2 x wording A/B) instead of
-8 readability groups; blocks for the Friedman test are (model, item) with energy averaged over the two
-repetitions; the model effect is a fixed effect (4 models) with item-level bootstrap CIs (B = 2000, seed 42)
-instead of a random effect; correlations are computed per call (energy vs correct 0/1).
+Design choices: each task has 4 conditions (pair P1/P2 x wording A/B); blocks for the Friedman test are
+(model, item) with energy averaged over the two repetitions; the model enters E3 as a fixed effect (4 models)
+with item-level bootstrap CIs (B = 2000, seed 42); correlations are computed per call (energy vs correct 0/1).
 
 Usage:  python exploratory_analysis.py      (no GPU needed; reads results/raw and results/evaluation)
 """

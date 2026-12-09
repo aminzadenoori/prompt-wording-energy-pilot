@@ -44,6 +44,8 @@ N_BOOT, SEED = 2000, 42
 DATASETS = ["promise", "bigcodebench", "bugsinpy"]
 DS_LABEL = {"promise": "PROMISE", "bigcodebench": "BigCodeBench", "bugsinpy": "BugsInPy"}
 MODELS = ["qwen", "llama", "ministral", "granite"]
+MODEL_LABEL = {"qwen": "Qwen3.5-9B", "llama": "Llama-3.1-8B-Instruct", "ministral": "Ministral-3-8B-Instruct-2512",
+               "granite": "Granite-4.2-8B"}
 SAVINGS = (0.05, 0.10, 0.20)
 CALLS_PER_DAY = 100
 
@@ -431,7 +433,7 @@ def figures(cvc: pd.DataFrame, cvref: pd.DataFrame, summ: pd.DataFrame, items: p
     fig, ax = plt.subplots(figsize=(6.5, 4))
     for (ds, mk), g in cvc.dropna(subset=["cv_pct"]).groupby(["dataset", "model_key"]) if len(cvc) else []:
         ax.scatter(g["duration_s_mean"], g["cv_pct"], s=8, alpha=.5, c=colors[ds], marker=markers.get(mk, "o"),
-                   label=f"{DS_LABEL[ds]} / {mk}")
+                   label=f"{DS_LABEL[ds]} / {MODEL_LABEL.get(mk, mk)}")
     if len(cvref):
         r = cvref.dropna(subset=["cv_pct"])
         ax.scatter(r["duration_s_mean"], r["cv_pct"], s=40, facecolors="none", edgecolors="k", label="reference (individual)")
@@ -449,7 +451,7 @@ def figures(cvc: pd.DataFrame, cvref: pd.DataFrame, summ: pd.DataFrame, items: p
 
     # Figure 2: adjusted vs unadjusted contrasts
     s = summ.dropna(subset=["mean_d"]) if len(summ) and "mean_d" in summ else pd.DataFrame()
-    fig, ax = plt.subplots(figsize=(6.5, max(2.5, 0.22 * max(len(s), 1) + 1)))
+    fig, ax = plt.subplots(figsize=(7.5, max(2.5, 0.22 * max(len(s), 1) + 1)))
     for k, (_, r) in enumerate(s.iterrows()):
         y = len(s) - k
         ax.errorbar(r["mean_d"], y + .12, xerr=[[r["mean_d"] - r["mean_d_ci_low"]], [r["mean_d_ci_high"] - r["mean_d"]]]
@@ -459,10 +461,10 @@ def figures(cvc: pd.DataFrame, cvref: pd.DataFrame, summ: pd.DataFrame, items: p
                         if math.isfinite(r["adjusted_ci_low"]) else None, fmt="o", mfc="white", c="C3", ms=3, lw=.8)
         else:
             ax.text(r["mean_d"], y - .32, "adjusted: n.e.", fontsize=5, color="C3")
-    ax.set_yticks(range(len(s), 0, -1), [f"{DS_LABEL[r.dataset]} {r.model_key} {r.pair}" for r in s.itertuples()] if len(s) else [])
+    ax.set_yticks(range(len(s), 0, -1), [f"{DS_LABEL[r.dataset]} · {MODEL_LABEL.get(r.model_key, r.model_key)} · {r.pair}" for r in s.itertuples()] if len(s) else [])
     ax.axvline(0, c="grey", lw=.5)
     ax.set_xlabel("log energy contrast  d = mean log E_B - mean log E_A  (95% paired item bootstrap)")
-    ax.set_title("Figure 2. Unadjusted (filled) vs workload-adjusted intercept (open); exploratory")
+    ax.set_title("Figure 2. Unadjusted contrast (filled) vs workload-adjusted intercept (open)", fontsize=8)
     fig.tight_layout()
     fig.savefig(OUT / "figure2_adjusted_vs_unadjusted.pdf")
     fig.savefig(OUT / "figure2_adjusted_vs_unadjusted.png", dpi=200)
@@ -471,7 +473,7 @@ def figures(cvc: pd.DataFrame, cvref: pd.DataFrame, summ: pd.DataFrame, items: p
 
     # Figure 3: distribution of paired contrasts by task/model
     c = items[items["complete"]] if len(items) else items
-    fig, axes = plt.subplots(1, 3, figsize=(7, 3), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(7.5, 3.6), sharey=True)
     rng = np.random.default_rng(SEED)
     for ax, ds in zip(axes, DATASETS):
         sub = c[c["dataset"] == ds] if len(c) else c
@@ -483,7 +485,7 @@ def figures(cvc: pd.DataFrame, cvref: pd.DataFrame, summ: pd.DataFrame, items: p
                     x = sub[(sub["model_key"] == m) & (sub["pair"] == pair)]["d"].to_numpy()
                     ax.scatter(i + rng.uniform(-.15, .15, len(x)), x, s=5, alpha=.6, c=f"C{j}", label=pair if i == 1 else None)
             ax.legend(fontsize=5)
-        ax.set_xticks(range(1, 5), MODELS, rotation=30)
+        ax.set_xticks(range(1, 5), [MODEL_LABEL[m] for m in MODELS], rotation=35, ha="right", fontsize=6)
         ax.axhline(0, c="grey", lw=.5)
         ax.set_title(DS_LABEL[ds])
     axes[0].set_ylabel("item contrast d(i)")
