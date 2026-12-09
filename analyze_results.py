@@ -443,6 +443,7 @@ def figures(cvc: pd.DataFrame, cvref: pd.DataFrame, summ: pd.DataFrame, items: p
         ax.legend(fontsize=5, ncol=3, loc="upper right")
     fig.tight_layout()
     fig.savefig(OUT / "figure1_cv_vs_duration.pdf")
+    fig.savefig(OUT / "figure1_cv_vs_duration.png", dpi=200)
     plt.close(fig)
     made.append("figure1_cv_vs_duration.pdf")
 
@@ -464,6 +465,7 @@ def figures(cvc: pd.DataFrame, cvref: pd.DataFrame, summ: pd.DataFrame, items: p
     ax.set_title("Figure 2. Unadjusted (filled) vs workload-adjusted intercept (open); exploratory")
     fig.tight_layout()
     fig.savefig(OUT / "figure2_adjusted_vs_unadjusted.pdf")
+    fig.savefig(OUT / "figure2_adjusted_vs_unadjusted.png", dpi=200)
     plt.close(fig)
     made.append("figure2_adjusted_vs_unadjusted.pdf")
 
@@ -488,6 +490,7 @@ def figures(cvc: pd.DataFrame, cvref: pd.DataFrame, summ: pd.DataFrame, items: p
     fig.suptitle("Figure 3. Distribution of paired log-energy contrasts by task/model")
     fig.tight_layout()
     fig.savefig(OUT / "figure3_contrast_distributions.pdf")
+    fig.savefig(OUT / "figure3_contrast_distributions.png", dpi=200)
     plt.close(fig)
     made.append("figure3_contrast_distributions.pdf")
     return made

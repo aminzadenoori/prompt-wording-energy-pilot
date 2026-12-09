@@ -43,7 +43,9 @@ python run_experiment.py status
 
 # 4. scoring (CPU), then analysis
 sbatch slurm/evaluate.sbatch
-python analyze_results.py
+python analyze_results.py               # protocol tables and figures
+python exploratory_analysis.py          # exploratory analyses (not registered)
+python scripts/make_full_report.py      # regenerates docs/RESULTS_FULL.md
 
 # tests
 python -m pytest -q tests
@@ -59,6 +61,7 @@ that must pass before the main run is submitted.
 prepare_experiment.py   item selection, instruction metrics, run plan
 run_experiment.py       start checks, reference calls, main run, scoring
 analyze_results.py      tables and figures from results/
+exploratory_analysis.py exploratory analyses (results/analysis/exploratory/)
 pilot/                  shared code          containers/   container definitions
 slurm/, scripts/        batch jobs           tests/        unit tests
 data/                   items, instructions, metrics, prompts, run plan, provenance

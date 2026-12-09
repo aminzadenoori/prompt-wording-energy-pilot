@@ -1,7 +1,10 @@
 # Results of the pilot run
 
 Run on 8 December 2026 on one NVIDIA H200: inference 07:13–17:54 CET, scoring and analysis 17:55–18:43 CET.
-All numbers below are copied from `results/analysis/`. That folder is the authoritative source.
+All numbers below are copied from `results/analysis/`. That folder is the authoritative source. The complete set of tables and figures, with exact model versions and the exploratory analyses, is in [RESULTS_FULL.md](RESULTS_FULL.md).
+
+Models: Qwen3.5-9B, Llama-3.1-8B-Instruct, Ministral-3-8B-Instruct-2512 and Granite-4.2-8B, all with 16-bit weights,
+served by Ollama. The short names Qwen, Llama, Ministral and Granite are used below.
 
 ## Completeness
 
