@@ -28,7 +28,8 @@ One row per instruction, with:
 * words, sentences and syllables per word;
 * readability (Flesch), dependency distance and word frequency;
 * tokens for each of the 4 models;
-* pair-level differences (Δwords %, ΔFRE), the meaning-preservation score (MIS) and metric runtimes.
+* pair-level differences (Δwords %, ΔFRE), the automatic meaning-preservation score (MIS; not a validation of semantic equivalence, see deviation D8) and
+  metric runtimes.
 
 ## Table 2: Results per condition
 
@@ -73,9 +74,11 @@ How to read it:
 ## Figures
 
 * **Figure 1**: measurement variability (CV) against call duration: are short calls noisier?
-* **Figure 2**: B-vs-A energy contrast before and after adjusting for answer length, with uncertainty
-  ranges, per task, model and pair.
-* **Figure 3**: distribution of the per-item B-vs-A contrasts for each task and model.
+* **Figure 2**: for each task, model and pair, whether the contrast adjusted for token differences is
+  identifiable, and the adjusted vs unadjusted energy ratio for the estimable combinations.
+* **Figure 3**: the B/A energy ratio of every item, per task, model and pair, with median and interquartile range.
+
+All other figures, with their captions and data files, are listed in [FIGURES.md](FIGURES.md).
 
 ## Other files
 

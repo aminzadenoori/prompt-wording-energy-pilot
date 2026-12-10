@@ -1,18 +1,12 @@
 {
  "source": "exploratory_analysis.py",
  "not_registered": true,
- "bootstrap": {
-  "B": 2000,
-  "seed": 42
- },
  "energy_metric": "total_energy_j",
  "n_valid_calls": 2880,
  "figures": [
   "e1_energy_by_condition.pdf",
   "e1_energy_by_condition.png",
-  "e2_pairwise_tests.pdf",
-  "e2_pairwise_tests.png",
-  "e4_energy_vs_effectiveness.pdf",
-  "e4_energy_vs_effectiveness.png"
+  "../supplementary/e6_item_energy_a_vs_b.pdf",
+  "../supplementary/e6_item_energy_a_vs_b.png"
  ]
 }

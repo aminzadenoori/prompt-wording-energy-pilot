@@ -36,7 +36,7 @@ Energy is CodeCarbon's total for GPU + CPU + RAM, in joules per call. Wording A 
 
 ## 3. Table 1: instructions
 
-The exact instruction texts, their readability (Flesch Reading Ease, higher means easier), the Mutual Implication Score (MIS, meaning preservation between A and B of a pair, same value on both rows) and their length in tokens for each model's tokenizer. Source: `results/analysis/table1_instructions.csv`.
+The exact instruction texts, their readability (Flesch Reading Ease, higher means easier), the Mutual Implication Score (MIS: an automatic score of meaning preservation between A and B of a pair, same value on both rows; it does not establish semantic equivalence, and no blinded validation was performed, deviation D8) and their length in tokens for each model's tokenizer. The "Decision" column records acceptance by the authors on the automatic checks. Source: `results/analysis/table1_instructions.csv`.
 
 | Task | Pair | Wording | Instruction | Words | Flesch RE | MIS | Tok Qwen | Tok Llama | Tok Ministral | Tok Granite | Decision |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -139,9 +139,11 @@ Fixed reference calls at the start and end of each model's session (5 individual
 | Qwen3.5-9B | end | promise block of 5 (per call) | 1/1 | 39.1 |  |  | 0.20 |  | -70.0 |
 | Qwen3.5-9B | start | promise block of 5 (per call) | 1/1 | 39.4 |  |  | 0.19 |  | -72.7 |
 
+"Block vs individual" compares the energy per call of a block with that of individual calls. The two conditions differ in more than one way: individual calls are each preceded by a reload and an unmeasured warm-up request, the calls of a block are not, and later calls in a block may reuse the prompt cache. The existing data cannot separate these contributions, so the difference is not attributed to any one of them.
+
 ## 6. Table 4: wording B vs wording A (main result)
 
-For each item, d = mean log energy of B − mean log energy of A, using both repetitions. "Energy B vs A" is exp(mean d) − 1. The CI comes from a stratified paired item bootstrap (2,000 resamples, seed 42). The adjusted intercept removes the part explained by token differences; it cannot be estimated when the input-token difference is the same non-zero constant for every item. Source: `results/analysis/table4_contrasts.csv`.
+For each item, d = mean log energy of B − mean log energy of A, using both repetitions. "Energy B vs A" is exp(mean d) − 1. The CI comes from a stratified paired item bootstrap (2,000 resamples, seed 42); intervals are descriptive and no significance marker is used. The adjusted intercept is the contrast at zero token difference in a linear model of d on the token differences, a conditional association rather than a causal direct effect; it cannot be estimated when the input-token difference is the same non-zero constant for every item. Source: `results/analysis/table4_contrasts.csv`.
 
 | Task | Model | Pair | Items | Energy B vs A | 95% CI | Median d | SD d | Δ input tok | Δ output tok | Adjusted intercept | Effectiveness A → B |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -217,45 +219,73 @@ For each item, d = mean log energy of B − mean log energy of A, using both rep
 **What it shows.**
 * Conditions whose calls last under 1 s (almost all PROMISE calls) have a median CV of 10.2 % (n = 496); calls of 1 s or longer have a median CV of 1.2 % (n = 944).
 * The reference calls follow the same pattern: 1.4–5.5 % for the BigCodeBench reference (about 2.4 s) and 15–41 % for the PROMISE reference (about 0.5 s).
-* Energy readings are therefore repeatable for calls of a second or more, but very short calls are dominated by measurement noise; differences between wordings on PROMISE must be read with this in mind.
+* Repetitions of calls lasting a second or more agree closely; calls under a second vary much more between repetitions, so wording differences on PROMISE are estimated less precisely.
 
-### Figure 2: unadjusted vs workload-adjusted contrasts
+### Figure 2: workload-adjusted contrast
 
 ![Figure 2](../results/analysis/figure2_adjusted_vs_unadjusted.png)
 
-**What it is.** One row per task, model and pair. The black dot is the mean log-energy contrast d (wording B minus A; 0 means equal energy, +0.1 about 10 % more) with its 95 % bootstrap interval. The open red dot is the workload-adjusted intercept, i.e. the contrast left after removing the effect of input- and output-token differences; "n.e." means it could not be estimated. PDF: `results/analysis/figure2_adjusted_vs_unadjusted.pdf`.
+**What it is.** Top: for each task, model and pair, whether the contrast adjusted for input- and output-token differences can be estimated; "Δin = k" means wording B has k more input tokens than A for every item, so the intercept at zero difference is not identifiable. Bottom: for the estimable combinations, the unadjusted energy ratio B/A (filled) and the adjusted one (open), with 95 % item bootstrap intervals (log scale). The unadjusted ratios of all 24 combinations are in figure C1 of [FIGURES.md](FIGURES.md). PDF: `results/analysis/figure2_adjusted_vs_unadjusted.pdf`.
 
 **What it shows.**
-* 11 of 24 contrasts have a 95 % interval that excludes 0: in 6 wording B uses more energy, in 5 it uses less. There is no common direction across tasks or models.
+* By point estimate, wording B used more energy than A in 10 of the 24 combinations and less in 14; there is no common direction across tasks or models.
 * The largest increase is Llama-3.1-8B-Instruct on PROMISE P2 (d = +0.75); the largest decrease is Ministral-3-8B-Instruct-2512 on BugsInPy P1 (d = -0.66).
-* The workload-adjusted intercept could be estimated for 3 contrasts only (marked "n.e." elsewhere), because in the other cells the two wordings differ by the same number of input tokens for every item. The estimates are Qwen3.5-9B BigCodeBench P1: +0.012 (unadjusted +0.104); Llama-3.1-8B-Instruct BigCodeBench P1: +0.000 (unadjusted -0.031); Granite-4.2-8B BigCodeBench P1: +0.072 (unadjusted +0.027).
+* The workload-adjusted intercept could be estimated for 3 contrasts only (open diamonds), because in the other cells the two wordings differ by the same number of input tokens for every item. The estimates are Qwen3.5-9B BigCodeBench P1: +0.012 (unadjusted +0.104); Llama-3.1-8B-Instruct BigCodeBench P1: +0.000 (unadjusted -0.031); Granite-4.2-8B BigCodeBench P1: +0.072 (unadjusted +0.027).
+* The adjusted contrast is a conditional association: the contrast expected at zero token difference under a linear model of d on the token differences. It is not a causal direct effect of the wording.
 
-### Figure 3: distribution of item-level contrasts
+### Figure 3: item-level energy ratios
 
 ![Figure 3](../results/analysis/figure3_contrast_distributions.png)
 
-**What it is.** For each task and model, the box plot shows the distribution of the item contrasts d(i) (log energy of B minus A for one item, averaged over the repetitions); dots are single items, blue for pair P1 and orange for P2. PDF: `results/analysis/figure3_contrast_distributions.pdf`.
+**What it is.** One panel per task and one row per model. Each dot is one item: the energy of wording B divided by that of A, exp(d(i)), with both repetitions (violet circles P1, green squares P2; log scale). The black bar spans the interquartile range and the tick marks the median. PDF: `results/analysis/figure3_contrast_distributions.pdf`.
 
 **What it shows.**
 * Most item contrasts are close to 0, but the spread differs a lot between models: the interquartile range of d is 0.02 at its narrowest (Qwen3.5-9B, BugsInPy) and 0.94 at its widest (Llama-3.1-8B-Instruct, PROMISE).
 * Single items can change a lot: the extreme is d = +3.56 (Granite-4.2-8B, BugsInPy-scrapy-17, P2), i.e. wording B used 35 times the energy of A on that item.
-* These large item-level changes come from answers of very different length (for example a full function vs a short fix), not from the instruction text itself, which differs by only a few tokens.
+* The largest item-level changes coincide with large differences in output length (figure C2 in [FIGURES.md](FIGURES.md)). The two vary together; the data do not separate an effect of the wording from an effect of answer length.
 
-## 9. Exploratory analyses (not part of the registered protocol)
+## 9. Measurement diagnostics and output compliance (descriptive)
 
-These analyses look at the same data from other angles: energy per condition, non-parametric tests between the four conditions of a task (P1-A, P1-B, P2-A, P2-B), a regression of energy on tokens and wording, and the relation between energy and answer quality. They were added after the run, are descriptive, and do not replace the protocol analysis above. Script: `exploratory_analysis.py`; outputs: `results/analysis/exploratory/`.
+**Energy-measurement diagnostics.** From every attempt in `results/raw/main_calls.jsonl` (figure B3). A call without a periodic CodeCarbon sample still has an energy measurement, taken when the measurement stops; it is counted separately from a missing measurement. Source: `results/analysis/figures/b3_measurement_diagnostics.csv`.
+
+| Task | Model | Attempts | Zero GPU readings | Zero NVML readings | Retried calls | Final calls without periodic sample | Final calls without valid energy | Median window s |
+|---|---|---|---|---|---|---|---|---|
+| PROMISE | Qwen3.5-9B | 240 | 0 | 0 | 0 | 231 | 0 | 0.76 |
+| PROMISE | Llama-3.1-8B-Instruct | 245 | 5 | 4 | 3 | 230 | 0 | 0.66 |
+| PROMISE | Ministral-3-8B-Instruct-2512 | 250 | 10 | 1 | 9 | 240 | 0 | 0.37 |
+| PROMISE | Granite-4.2-8B | 240 | 0 | 0 | 0 | 240 | 0 | 0.35 |
+| BigCodeBench | Qwen3.5-9B | 240 | 0 | 0 | 0 | 0 | 0 | 3.36 |
+| BigCodeBench | Llama-3.1-8B-Instruct | 240 | 0 | 0 | 0 | 0 | 0 | 2.32 |
+| BigCodeBench | Ministral-3-8B-Instruct-2512 | 240 | 0 | 0 | 0 | 0 | 0 | 2.50 |
+| BigCodeBench | Granite-4.2-8B | 240 | 0 | 0 | 0 | 0 | 0 | 2.57 |
+| BugsInPy | Qwen3.5-9B | 240 | 0 | 0 | 0 | 0 | 0 | 5.25 |
+| BugsInPy | Llama-3.1-8B-Instruct | 240 | 0 | 0 | 0 | 21 | 0 | 2.46 |
+| BugsInPy | Ministral-3-8B-Instruct-2512 | 240 | 0 | 0 | 0 | 6 | 0 | 2.79 |
+| BugsInPy | Granite-4.2-8B | 240 | 0 | 0 | 0 | 13 | 0 | 6.32 |
+
+**PROMISE macro-F1, strict vs relaxed output parsing** (figure D5). Strict: only an answer that is exactly F or NF counts. Relaxed (used in the analysis, deviation D7): a label stated on the first or last line next to extra text also counts. Macro-F1 per repetition, then averaged. Only the rows where the two rules differ are listed; for every other model, pair and wording they agree. Source: `results/analysis/figures/d5_promise_f1_strict_vs_relaxed.csv`.
+
+| Model | Pair | Wording | Strict | Relaxed |
+|---|---|---|---|---|
+| Llama-3.1-8B-Instruct | P1 | A | 0.118 | 0.720 |
+| Llama-3.1-8B-Instruct | P1 | B | 0.211 | 0.625 |
+| Llama-3.1-8B-Instruct | P2 | A | 0.525 | 0.693 |
+| Llama-3.1-8B-Instruct | P2 | B | 0.059 | 0.685 |
+
+## 10. Exploratory figures (not part of the registered protocol)
+
+Descriptive figures added after the run; they do not replace the protocol analysis above. Script: `exploratory_analysis.py`; outputs: `results/analysis/exploratory/`.
 
 ### E1: mean energy per call by condition
 
 ![E1](../results/analysis/exploratory/e1_energy_by_condition.png)
 
-**What it is.** For each task, one bar per condition (pair P1/P2 × wording A/B). Each bar is split into the four models; the number inside a segment is that model's mean energy per call (J), the number on top the sum over models. Red numbers on the B bars give the change from A of the same pair.
+**What it is.** For each task, one line per model and pair joins the mean energy per call under wording A to that under wording B (solid P1, dashed P2; log scale, so equal slopes mean equal percentage changes). The exact values are in the table below.
 
 **What it shows.**
-* Summed over the four models, the change from wording A to B is PROMISE P1: -11 J, P2: +104 J; BigCodeBench P1: -127 J, P2: -513 J; BugsInPy P1: -2494 J, P2: +1210 J.
-* The model matters more than the wording: on PROMISE Llama-3.1-8B-Instruct uses the most energy per call and Ministral-3-8B-Instruct-2512 the least; on BigCodeBench Granite-4.2-8B uses the most energy per call and Llama-3.1-8B-Instruct the least; on BugsInPy Granite-4.2-8B uses the most energy per call and Llama-3.1-8B-Instruct the least.
+* Differences between models are larger than differences between wordings: on PROMISE Llama-3.1-8B-Instruct uses the most energy per call and Ministral-3-8B-Instruct-2512 the least; on BigCodeBench Granite-4.2-8B uses the most energy per call and Llama-3.1-8B-Instruct the least; on BugsInPy Granite-4.2-8B uses the most energy per call and Llama-3.1-8B-Instruct the least.
 * Across the four conditions, the per-model energy varies by Qwen3.5-9B 11 %, Llama-3.1-8B-Instruct 88 %, Ministral-3-8B-Instruct-2512 129 %, Granite-4.2-8B 46 % at most (largest max/min ratio over the tasks).
-* On PROMISE, Llama-3.1-8B-Instruct accounts for most of the variation, because it often adds an explanation to its label.
+* On PROMISE, Llama-3.1-8B-Instruct shows the largest variation; it is also the model whose answers most often add an explanation to the label (figure D2).
 
 Mean energy per call (J). Source: `e1_mean_energy_by_condition.csv`.
 
@@ -274,119 +304,11 @@ Mean energy per call (J). Source: `e1_mean_energy_by_condition.csv`.
 | PROMISE | P2-A | 132 | 117 | 60 | 71 |
 | PROMISE | P2-B | 141 | 204 | 68 | 69 |
 
-### E2: pairwise comparison of conditions
+### Other figures
 
-![E2](../results/analysis/exploratory/e2_pairwise_tests.png)
+Every other figure of the package (instructions, stability of the measurement, energy and workload, effectiveness and execution, sensitivity analysis, supplementary diagnostics) is listed with its caption and data file in [FIGURES.md](FIGURES.md).
 
-Friedman test over the 4 conditions with blocks = model × item (energy averaged over the two repetitions), then Nemenyi post-hoc tests with Holm correction, and Cliff's δ as effect size. Only P1-A vs P1-B and P2-A vs P2-B compare two wordings of the same instruction; comparisons across pairs involve different instructions.
-
-**What it is.** One heat map per task. Each cell compares two conditions (row vs column): the text is the Holm-corrected Nemenyi p-value (bold if below 0.05, "<.01" if below 0.01) and the colour is Cliff's δ, from −1 (row always uses less energy) to +1 (row always uses more).
-
-**What it shows.**
-* The Friedman test finds differences between the four conditions in every task (PROMISE p = 0.0029, BigCodeBench p = 2.6e-06, BugsInPy p = 0.00011).
-* After Holm correction, 4 of 18 pairwise comparisons remain significant: PROMISE P2-B vs P2-A (δ = +0.21); BigCodeBench P2-B vs P1-A (δ = -0.11); BigCodeBench P2-B vs P1-B (δ = -0.17); BugsInPy P1-B vs P1-A (δ = -0.16).
-* Only 2 of these compare two wordings of the same instruction (PROMISE P2; BugsInPy P1); the others compare different instructions. All effect sizes are small (|δ| ≤ 0.21).
-
-| Task | Blocks | Friedman χ² | p |
-|---|---|---|---|
-| PROMISE | 120 | 14.03 | 0.00286 |
-| BigCodeBench | 120 | 28.73 | 2.55e-06 |
-| BugsInPy | 120 | 20.98 | 0.000106 |
-
-| Task | Comparison | Mean ranks | Nemenyi p | Holm p | Cliff's δ |
-|---|---|---|---|---|---|
-| PROMISE | P1-B vs P1-A | 2.42 vs 2.51 | 0.947 | 1 | 0.020 |
-| PROMISE | P2-A vs P1-A | 2.23 vs 2.51 | 0.351 | 1 | -0.155 |
-| PROMISE | P2-B vs P1-A | 2.84 vs 2.51 | 0.188 | 0.752 | 0.057 |
-| PROMISE | P2-A vs P1-B | 2.23 vs 2.42 | 0.69 | 1 | -0.175 |
-| PROMISE | P2-B vs P1-B | 2.84 vs 2.42 | 0.0526 | 0.263 | 0.044 |
-| PROMISE | P2-B vs P2-A | 2.84 vs 2.23 | 0.0015 | 0.00897 | 0.211 |
-| BigCodeBench | P1-B vs P1-A | 2.83 vs 2.74 | 0.947 | 0.947 | 0.060 |
-| BigCodeBench | P2-A vs P1-A | 2.39 vs 2.74 | 0.153 | 0.413 | -0.013 |
-| BigCodeBench | P2-B vs P1-A | 2.03 vs 2.74 | 0.000126 | 0.000628 | -0.113 |
-| BigCodeBench | P2-A vs P1-B | 2.39 vs 2.83 | 0.0402 | 0.161 | -0.068 |
-| BigCodeBench | P2-B vs P1-B | 2.03 vs 2.83 | 9.44e-06 | 5.67e-05 | -0.166 |
-| BigCodeBench | P2-B vs P2-A | 2.03 vs 2.39 | 0.138 | 0.413 | -0.100 |
-| BugsInPy | P1-B vs P1-A | 2.08 vs 2.83 | 4.02e-05 | 0.000241 | -0.157 |
-| BugsInPy | P2-A vs P1-A | 2.56 vs 2.83 | 0.379 | 0.971 | -0.013 |
-| BugsInPy | P2-B vs P1-A | 2.54 vs 2.83 | 0.324 | 0.971 | -0.017 |
-| BugsInPy | P2-A vs P1-B | 2.56 vs 2.08 | 0.0195 | 0.0977 | 0.149 |
-| BugsInPy | P2-B vs P1-B | 2.54 vs 2.08 | 0.0263 | 0.105 | 0.144 |
-| BugsInPy | P2-B vs P2-A | 2.54 vs 2.56 | 1 | 1 | -0.004 |
-
-### E3: linear model of energy
-
-Ordinary least squares, separately per task: energy (J) ~ wording B + pair P2 + input tokens + output tokens + model (fixed effect; baseline Qwen3.5-9B, P1, wording A). The CIs come from an item-level bootstrap (2,000 resamples, seed 42). Caution: input tokens include each model's chat-template overhead (Ministral adds about 553 tokens, the others 10–12), so the input-token and model coefficients are partly confounded. This is why Ministral's PROMISE coefficient is large and uncertain. The wording, pair and output-token coefficients are not affected.
-
-| Task | Predictor | Coefficient (J) | 95% CI | R² | Calls |
-|---|---|---|---|---|---|
-| PROMISE | intercept (Qwen3.5-9B, P1, wording A) | 79.270 | 43.078 to 102.736 | 0.843 | 960 |
-| PROMISE | wording B (vs A) | 3.509 | 0.184 to 6.528 | 0.843 | 960 |
-| PROMISE | pair P2 (vs P1) | -1.307 | -5.017 to 2.609 | 0.843 | 960 |
-| PROMISE | per input token | 0.612 | 0.341 to 1.065 | 0.843 | 960 |
-| PROMISE | per output token | 2.974 | 2.783 to 3.140 | 0.843 | 960 |
-| PROMISE | model: Llama-3.1-8B-Instruct (vs Qwen3.5-9B) | -63.991 | -72.157 to -55.432 | 0.843 | 960 |
-| PROMISE | model: Ministral-3-8B-Instruct-2512 (vs Qwen3.5-9B) | -400.738 | -648.784 to -252.973 | 0.843 | 960 |
-| PROMISE | model: Granite-4.2-8B (vs Qwen3.5-9B) | -74.329 | -77.536 to -71.880 | 0.843 | 960 |
-| BigCodeBench | intercept (Qwen3.5-9B, P1, wording A) | 77.467 | 22.499 to 126.774 | 0.998 | 960 |
-| BigCodeBench | wording B (vs A) | 0.246 | -5.004 to 5.515 | 0.998 | 960 |
-| BigCodeBench | pair P2 (vs P1) | 6.106 | -2.018 to 13.447 | 0.998 | 960 |
-| BigCodeBench | per input token | -0.143 | -0.256 to 0.075 | 0.998 | 960 |
-| BigCodeBench | per output token | 3.887 | 3.715 to 3.921 | 0.998 | 960 |
-| BigCodeBench | model: Llama-3.1-8B-Instruct (vs Qwen3.5-9B) | -217.720 | -242.098 to -192.380 | 0.998 | 960 |
-| BigCodeBench | model: Ministral-3-8B-Instruct-2512 (vs Qwen3.5-9B) | 18.965 | -100.452 to 81.390 | 0.998 | 960 |
-| BigCodeBench | model: Granite-4.2-8B (vs Qwen3.5-9B) | -44.920 | -56.338 to -35.040 | 0.998 | 960 |
-| BugsInPy | intercept (Qwen3.5-9B, P1, wording A) | 29.469 | -19.770 to 74.978 | 0.996 | 960 |
-| BugsInPy | wording B (vs A) | 41.115 | 18.193 to 59.713 | 0.996 | 960 |
-| BugsInPy | pair P2 (vs P1) | -41.682 | -68.634 to -14.996 | 0.996 | 960 |
-| BugsInPy | per input token | -0.014 | -0.101 to 0.072 | 0.996 | 960 |
-| BugsInPy | per output token | 3.907 | 3.813 to 3.969 | 0.996 | 960 |
-| BugsInPy | model: Llama-3.1-8B-Instruct (vs Qwen3.5-9B) | -222.597 | -285.954 to -169.011 | 0.996 | 960 |
-| BugsInPy | model: Ministral-3-8B-Instruct-2512 (vs Qwen3.5-9B) | -43.211 | -99.338 to 2.093 | 0.996 | 960 |
-| BugsInPy | model: Granite-4.2-8B (vs Qwen3.5-9B) | 133.100 | 44.238 to 228.168 | 0.996 | 960 |
-
-**What it shows.**
-* Output length explains almost all of the energy: each output token costs 3.0 J (PROMISE), 3.9 J (BigCodeBench), 3.9 J (BugsInPy), and R² is 0.843, 0.998, 0.996 (PROMISE, BigCodeBench, BugsInPy).
-* Once tokens and model are accounted for, wording B changes energy by +3.5 J [+0.2, +6.5] (PROMISE), +0.2 J [-5.0, +5.5] (BigCodeBench), +41.1 J [+18.2, +59.7] (BugsInPy); that is a few percent of a typical call at most.
-* So wording affects energy mainly through how much the model writes, not through the instruction text itself.
-
-### E4: energy vs effectiveness
-
-![E4](../results/analysis/exploratory/e4_energy_vs_effectiveness.png)
-
-**What it is.** One panel per task. Each point is one model (colour) under one condition (marker shape): mean energy per call on the x-axis and answer quality on the y-axis (macro-F1, pass@1 or plausible-patch rate). Data: `e4_energy_vs_effectiveness.csv` (the same values as Table 2).
-
-**What it shows.**
-* Higher energy does not buy better answers. PROMISE: the best condition is Granite-4.2-8B P1-B (0.97 at 65 J); the most expensive is Llama-3.1-8B-Instruct P2-B (0.69 at 204 J); BigCodeBench: the best condition is Ministral-3-8B-Instruct-2512 P2-B (0.47 at 1135 J); the most expensive is Granite-4.2-8B P2-A (0.40 at 2418 J); BugsInPy: the best condition is Ministral-3-8B-Instruct-2512 P1-A (0.13 at 2887 J); the most expensive is Granite-4.2-8B P2-B (0.03 at 5839 J).
-* Points of the same colour (one model, four conditions) mostly sit closer together on the energy axis than points of different models: the choice of model moves energy more than the wording.
-
-### E5: correlation of energy and correctness
-
-Spearman ρ and Kendall τ between the energy of each call and whether its answer was correct (1/0), per task. Invalid outputs count as incorrect.
-
-| Task | Model | Calls | Spearman ρ | p | Kendall τ | p  | Note |
-|---|---|---|---|---|---|---|---|
-| PROMISE | All models | 960 | -0.272 | 8.72e-18 | -0.222 | 3.36e-17 |  |
-| PROMISE | Qwen3.5-9B | 240 | -0.048 | 0.46 | -0.039 | 0.459 |  |
-| PROMISE | Llama-3.1-8B-Instruct | 240 | -0.294 | 3.56e-06 | -0.241 | 5.44e-06 |  |
-| PROMISE | Ministral-3-8B-Instruct-2512 | 240 | -0.022 | 0.732 | -0.018 | 0.732 |  |
-| PROMISE | Granite-4.2-8B | 240 | 0.010 | 0.88 | 0.008 | 0.879 |  |
-| BigCodeBench | All models | 960 | -0.194 | 1.29e-09 | -0.159 | 1.79e-09 |  |
-| BigCodeBench | Qwen3.5-9B | 240 | -0.300 | 2.15e-06 | -0.246 | 3.42e-06 |  |
-| BigCodeBench | Llama-3.1-8B-Instruct | 240 | 0.055 | 0.394 | 0.045 | 0.393 |  |
-| BigCodeBench | Ministral-3-8B-Instruct-2512 | 240 | -0.169 | 0.00853 | -0.139 | 0.00881 |  |
-| BigCodeBench | Granite-4.2-8B | 240 | -0.370 | 3.52e-09 | -0.302 | 1.11e-08 |  |
-| BugsInPy | All models | 960 | -0.104 | 0.00127 | -0.085 | 0.0013 |  |
-| BugsInPy | Qwen3.5-9B | 240 | -0.209 | 0.00114 | -0.171 | 0.00125 |  |
-| BugsInPy | Llama-3.1-8B-Instruct | 240 | -0.140 | 0.0305 | -0.114 | 0.0308 |  |
-| BugsInPy | Ministral-3-8B-Instruct-2512 | 240 | 0.011 | 0.865 | 0.009 | 0.864 |  |
-| BugsInPy | Granite-4.2-8B | 240 | -0.183 | 0.00445 | -0.150 | 0.00467 |  |
-
-**What it shows.**
-* 7 of 12 model × task correlations are significant (p < 0.05, uncorrected); 7 of them are negative: calls that use more energy are slightly less often correct.
-* A plausible reason is that wrong answers tend to be longer (more explanation, larger rewritten code), and longer answers cost more energy. The correlations are weak (|ρ| ≤ 0.37).
-
-## 10. Files
+## 11. Files
 
 | What | Where |
 |---|---|
@@ -395,4 +317,7 @@ Spearman ρ and Kendall τ between the energy of each call and whether its answe
 | session records and Ollama logs | `results/sessions/*/` |
 | scoring per call | `results/evaluation/outcomes.csv` |
 | protocol tables and figures | `results/analysis/` |
-| exploratory tables and figures | `results/analysis/exploratory/` |
+| figures by what the pilot checks, with their data | `results/analysis/figures/` ([FIGURES.md](FIGURES.md)) |
+| exploratory figures | `results/analysis/exploratory/` |
+| sensitivity analysis | `results/analysis/sensitivity/` ([SENSITIVITY.md](SENSITIVITY.md)) |
+| supplementary diagnostics | `results/analysis/supplementary/` |

@@ -1,0 +1,49 @@
+dataset,model_key,pair,formulation,metric,effectiveness
+bigcodebench,granite,P1,A,pass@1,0.3333333333333333
+bigcodebench,granite,P1,B,pass@1,0.3333333333333333
+bigcodebench,granite,P2,A,pass@1,0.4
+bigcodebench,granite,P2,B,pass@1,0.4
+bigcodebench,llama,P1,A,pass@1,0.26666666666666666
+bigcodebench,llama,P1,B,pass@1,0.3333333333333333
+bigcodebench,llama,P2,A,pass@1,0.36666666666666664
+bigcodebench,llama,P2,B,pass@1,0.36666666666666664
+bigcodebench,ministral,P1,A,pass@1,0.43333333333333335
+bigcodebench,ministral,P1,B,pass@1,0.4
+bigcodebench,ministral,P2,A,pass@1,0.36666666666666664
+bigcodebench,ministral,P2,B,pass@1,0.4666666666666667
+bigcodebench,qwen,P1,A,pass@1,0.4
+bigcodebench,qwen,P1,B,pass@1,0.36666666666666664
+bigcodebench,qwen,P2,A,pass@1,0.4
+bigcodebench,qwen,P2,B,pass@1,0.4666666666666667
+bugsinpy,granite,P1,A,plausible rate,0.1
+bugsinpy,granite,P1,B,plausible rate,0.03333333333333333
+bugsinpy,granite,P2,A,plausible rate,0.1
+bugsinpy,granite,P2,B,plausible rate,0.03333333333333333
+bugsinpy,llama,P1,A,plausible rate,0.06666666666666667
+bugsinpy,llama,P1,B,plausible rate,0.0
+bugsinpy,llama,P2,A,plausible rate,0.03333333333333333
+bugsinpy,llama,P2,B,plausible rate,0.03333333333333333
+bugsinpy,ministral,P1,A,plausible rate,0.13333333333333333
+bugsinpy,ministral,P1,B,plausible rate,0.06666666666666667
+bugsinpy,ministral,P2,A,plausible rate,0.13333333333333333
+bugsinpy,ministral,P2,B,plausible rate,0.13333333333333333
+bugsinpy,qwen,P1,A,plausible rate,0.06666666666666667
+bugsinpy,qwen,P1,B,plausible rate,0.06666666666666667
+bugsinpy,qwen,P2,A,plausible rate,0.06666666666666667
+bugsinpy,qwen,P2,B,plausible rate,0.06666666666666667
+promise,granite,P1,A,macro-F1,0.8285714285714285
+promise,granite,P1,B,macro-F1,0.9666295884315907
+promise,granite,P2,A,macro-F1,0.9666295884315907
+promise,granite,P2,B,macro-F1,0.9330357142857143
+promise,llama,P1,A,macro-F1,0.72
+promise,llama,P1,B,macro-F1,0.625
+promise,llama,P2,A,macro-F1,0.6932367149758454
+promise,llama,P2,B,macro-F1,0.6853448275862069
+promise,ministral,P1,A,macro-F1,0.9666295884315907
+promise,ministral,P1,B,macro-F1,0.8642533936651583
+promise,ministral,P2,A,macro-F1,0.9666295884315907
+promise,ministral,P2,B,macro-F1,0.8642533936651583
+promise,qwen,P1,A,macro-F1,0.8642533936651583
+promise,qwen,P1,B,macro-F1,0.7532314923619272
+promise,qwen,P2,A,macro-F1,0.9666295884315907
+promise,qwen,P2,B,macro-F1,0.625

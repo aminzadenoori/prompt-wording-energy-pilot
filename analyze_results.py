@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""SANER 2027 RR #437 pilot -- analysis (protocol §8). Regenerates every table and figure from data/ and
+"""Pilot analysis (protocol §8). Regenerates every table and figure from data/ and
 results/ alone: no GPU, no HPC, no network.
 
   python analyze_results.py                              # -> results/analysis/
@@ -420,79 +420,170 @@ def baseline(df: pd.DataFrame) -> pd.DataFrame:
 
 
 # ============================================================================ figures
-def figures(cvc: pd.DataFrame, cvref: pd.DataFrame, summ: pd.DataFrame, items: pd.DataFrame) -> list[str]:
+# Colours: a categorical palette checked for colour-vision deficiency (adjacent pairs) and, for the two pairs,
+# all-pairs; marker shape repeats every colour so that no figure depends on colour alone. Wording A is drawn in
+# light grey (open markers) and wording B in dark grey (filled markers) in every figure.
+TASK_COLOR = {"promise": "#257de0", "bigcodebench": "#f47230", "bugsinpy": "#00b894"}
+MODEL_COLOR = {"qwen": "#257de0", "llama": "#f47230", "ministral": "#00b894", "granite": "#f2a600"}
+MODEL_MARKER = {"qwen": "o", "llama": "s", "ministral": "^", "granite": "D"}
+PAIR_STYLE = {"P1": ("#6a4ce2", "o"), "P2": ("#008a17", "s")}
+FORM_COLOR = {"A": "#a6a6a6", "B": "#3d3d3d"}
+INK, MUTED, RULE = "#191919", "#666666", "#d9d9d9"
+SAMPLING_S = 1.0          # CodeCarbon measure_power_secs (config.yaml)
+
+
+def plot_style() -> None:
     import matplotlib
     matplotlib.use("Agg")
-    matplotlib.rcParams.update({"pdf.fonttype": 42, "font.size": 8})
+    matplotlib.rcParams.update({
+        "pdf.fonttype": 42, "ps.fonttype": 42, "font.family": "serif", "font.serif": ["STIXGeneral", "DejaVu Serif"],
+        "mathtext.fontset": "stix", "savefig.dpi": 300, "font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8, "legend.fontsize": 7,
+        "xtick.labelsize": 7, "ytick.labelsize": 7, "text.color": INK, "axes.labelcolor": INK,
+        "axes.edgecolor": MUTED, "axes.linewidth": .6, "xtick.color": MUTED, "ytick.color": MUTED,
+        "xtick.labelcolor": INK, "ytick.labelcolor": INK, "xtick.major.width": .6, "ytick.major.width": .6,
+        "axes.spines.top": False, "axes.spines.right": False, "axes.grid": False, "grid.color": RULE,
+        "grid.linewidth": .5, "legend.frameon": False, "savefig.bbox": "tight", "savefig.pad_inches": .02})
+
+
+def ratio_axis(ax, ticks: list[float], percent: bool, axis: str = "x") -> None:
+    """Log scale for a B/A ratio, labelled as a percentage change or as a multiple."""
+    import matplotlib.ticker as mt
+    set_scale, get_axis = (ax.set_xscale, ax.xaxis) if axis == "x" else (ax.set_yscale, ax.yaxis)
+    set_scale("log")
+    lab = [("0" if t == 1 else f"{100 * (t - 1):+.0f}%") if percent else
+           (f"{t:g}" if t >= 1 else f"1/{1 / t:g}") for t in ticks]
+    get_axis.set_major_locator(mt.FixedLocator(ticks))
+    get_axis.set_major_formatter(mt.FixedFormatter(lab))
+    get_axis.set_minor_locator(mt.NullLocator())
+    (ax.axvline if axis == "x" else ax.axhline)(1, c=MUTED, lw=.6, zorder=0)
+    ax.grid(True, axis=axis, zorder=0)
+
+
+def log_ticks(ax, axis: str = "y", subs=(1, 2, 5)) -> None:
+    """Plain-number labels on a log axis (300, 1000, 3000 rather than 3 x 10^2)."""
+    import matplotlib.ticker as mt
+    a = ax.yaxis if axis == "y" else ax.xaxis
+    a.set_major_locator(mt.LogLocator(subs=subs))
+    a.set_major_formatter(mt.FuncFormatter(lambda v, _: f"{v:g}"))
+    a.set_minor_locator(mt.NullLocator())
+
+
+def pair_legend(fig, extra=()) -> None:
+    from matplotlib.lines import Line2D
+    h = [Line2D([], [], c=c, marker=m, ls="", ms=5, label=f"pair {p}") for p, (c, m) in PAIR_STYLE.items()]
+    fig.legend(handles=h + list(extra), loc="lower center", ncol=len(h) + len(extra), bbox_to_anchor=(.5, -.02))
+
+
+def figures(cvc: pd.DataFrame, cvref: pd.DataFrame, summ: pd.DataFrame, items: pd.DataFrame) -> list[str]:
+    plot_style()
     import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
     made = []
-    colors = {"promise": "#1f77b4", "bigcodebench": "#d62728", "bugsinpy": "#2ca02c"}
-    markers = {"qwen": "o", "llama": "s", "ministral": "^", "granite": "D"}
 
     # Figure 1: CV vs mean inference duration
     fig, ax = plt.subplots(figsize=(6.5, 4))
     for (ds, mk), g in cvc.dropna(subset=["cv_pct"]).groupby(["dataset", "model_key"]) if len(cvc) else []:
-        ax.scatter(g["duration_s_mean"], g["cv_pct"], s=8, alpha=.5, c=colors[ds], marker=markers.get(mk, "o"),
-                   label=f"{DS_LABEL[ds]} / {MODEL_LABEL.get(mk, mk)}")
+        ax.scatter(g["duration_s_mean"], g["cv_pct"], s=8, alpha=.5, c=TASK_COLOR[ds], marker=MODEL_MARKER.get(mk, "o"),
+                   lw=0, label=f"{DS_LABEL[ds]} / {MODEL_LABEL.get(mk, mk)}")
     if len(cvref):
         r = cvref.dropna(subset=["cv_pct"])
-        ax.scatter(r["duration_s_mean"], r["cv_pct"], s=40, facecolors="none", edgecolors="k", label="reference (individual)")
+        ax.scatter(r["duration_s_mean"], r["cv_pct"], s=40, facecolors="none", edgecolors=INK, label="reference (individual)")
     ax.set_xscale("log")
+    log_ticks(ax, "x")
+    ax.grid(True, which="major")
+    ax.axvline(SAMPLING_S, c=INK, lw=.8, ls=(0, (4, 2)), zorder=1)
+    ax.text(SAMPLING_S * 1.06, ax.get_ylim()[1] * .97, "CodeCarbon sampling\ninterval (1 s)", va="top", fontsize=7)
     ax.set_xlabel("mean inference duration per condition (s, log scale)")
     ax.set_ylabel("CV of energy (%)")
     ax.set_title("Figure 1. CV vs inference duration (main: n = 2 per condition)")
-    if ax.get_legend_handles_labels()[0]:
-        ax.legend(fontsize=5, ncol=3, loc="upper right")
-    fig.tight_layout()
+    h = [Line2D([], [], c=c, marker="o", ls="", ms=5, label=DS_LABEL[d]) for d, c in TASK_COLOR.items()]
+    h += [Line2D([], [], c=MUTED, marker=m, ls="", ms=4, label=MODEL_LABEL[k]) for k, m in MODEL_MARKER.items()]
+    h += [Line2D([], [], marker="o", mfc="none", mec=INK, ls="", ms=7, label="reference (individual)")]
+    ax.legend(handles=h, ncol=4, loc="upper center", bbox_to_anchor=(.5, -.14))
     fig.savefig(OUT / "figure1_cv_vs_duration.pdf")
-    fig.savefig(OUT / "figure1_cv_vs_duration.png", dpi=200)
+    fig.savefig(OUT / "figure1_cv_vs_duration.png", dpi=300)
     plt.close(fig)
     made.append("figure1_cv_vs_duration.pdf")
 
-    # Figure 2: adjusted vs unadjusted contrasts
+    # Figure 2: where the workload-adjusted contrast is identifiable, and how it compares with the unadjusted one
     s = summ.dropna(subset=["mean_d"]) if len(summ) and "mean_d" in summ else pd.DataFrame()
-    fig, ax = plt.subplots(figsize=(7.5, max(2.5, 0.22 * max(len(s), 1) + 1)))
-    for k, (_, r) in enumerate(s.iterrows()):
-        y = len(s) - k
-        ax.errorbar(r["mean_d"], y + .12, xerr=[[r["mean_d"] - r["mean_d_ci_low"]], [r["mean_d_ci_high"] - r["mean_d"]]]
-                    if math.isfinite(r["mean_d_ci_low"]) else None, fmt="o", c="k", ms=3, lw=.8)
-        if r["adjusted_a"] is not None and isinstance(r["adjusted_a"], float) and math.isfinite(r["adjusted_a"]):
-            ax.errorbar(r["adjusted_a"], y - .12, xerr=[[r["adjusted_a"] - r["adjusted_ci_low"]], [r["adjusted_ci_high"] - r["adjusted_a"]]]
-                        if math.isfinite(r["adjusted_ci_low"]) else None, fmt="o", mfc="white", c="C3", ms=3, lw=.8)
-        else:
-            ax.text(r["mean_d"], y - .32, "adjusted: n.e.", fontsize=5, color="C3")
-    ax.set_yticks(range(len(s), 0, -1), [f"{DS_LABEL[r.dataset]} · {MODEL_LABEL.get(r.model_key, r.model_key)} · {r.pair}" for r in s.itertuples()] if len(s) else [])
-    ax.axvline(0, c="grey", lw=.5)
-    ax.set_xlabel("log energy contrast  d = mean log E_B - mean log E_A  (95% paired item bootstrap)")
-    ax.set_title("Figure 2. Unadjusted contrast (filled) vs workload-adjusted intercept (open)", fontsize=8)
-    fig.tight_layout()
+    fig = plt.figure(figsize=(7.16, 3.6))
+    ax, bx = fig.add_axes((.24, .47, .74, .3)), fig.add_axes((.24, .1, .45, .22))
+    cols = [(ds, p) for ds in DATASETS for p in ("P1", "P2")]
+    for i, m in enumerate(MODELS):
+        for j, (ds, pair) in enumerate(cols):
+            r = s[(s["dataset"] == ds) & (s["model_key"] == m) & (s["pair"] == pair)] if len(s) else s
+            if not len(r):
+                continue
+            st = str(r["adjusted_status"].iloc[0])
+            ok = st == "ok"
+            k = re.search(r"constant non-zero \(([-\d.]+)\)", st)
+            ax.add_patch(plt.Rectangle((j - .48, i - .46), .96, .92, color="#cce3fd" if ok else "#f2f2f2", lw=0))
+            ax.text(j, i, "yes" if ok else (f"Δin = {k.group(1)}" if k else "n.e."), ha="center", va="center",
+                    fontsize=6.5, color=INK if ok else MUTED, fontweight="bold" if ok else "normal")
+    ax.set_xlim(-.5, len(cols) - .5)
+    ax.set_ylim(len(MODELS) - .5, -.5)
+    ax.set_xticks(range(len(cols)), [p for _, p in cols])
+    for j, ds in enumerate(DATASETS):
+        ax.text(2 * j + .5, -.75, DS_LABEL[ds], ha="center", va="bottom", fontsize=7.5)
+    ax.set_yticks(range(len(MODELS)), [MODEL_LABEL[m] for m in MODELS])
+    ax.tick_params(length=0)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.set_title("Is the workload-adjusted contrast identifiable? Δin = k: B has k more input tokens than A for "
+                 "every item,\nso the intercept at zero difference is not identifiable.", pad=18, fontsize=7.5)
+    est = s[s["adjusted_status"] == "ok"] if len(s) else s
+    for k, r in enumerate(est.itertuples()):
+        for y, (lo, mid, hi), mk, mfc in ((k - .12, (r.mean_d_ci_low, r.mean_d, r.mean_d_ci_high), "o", INK),
+                                          (k + .12, (r.adjusted_ci_low, r.adjusted_a, r.adjusted_ci_high), "D", "white")):
+            bx.plot(np.exp([lo, hi]), [y, y], c=INK, lw=1, solid_capstyle="round")
+            bx.plot(math.exp(mid), y, mk, c=INK, mfc=mfc, ms=4.5, mew=1)
+    ratio_axis(bx, [.8, .9, 1, 1.1, 1.25], percent=True)
+    bx.set_yticks(range(len(est)), [f"{DS_LABEL[r.dataset]} · {MODEL_LABEL[r.model_key]} · {r.pair}"
+                                    for r in est.itertuples()])
+    bx.set_ylim(len(est) - .5, -.5)
+    bx.spines["left"].set_visible(False)
+    bx.tick_params(axis="y", length=0)
+    bx.set_xlabel("energy of B relative to A (log scale; 95% item bootstrap CI)")
+    bx.set_title("Estimable combinations only", fontsize=7.5)
+    bx.legend(handles=[Line2D([], [], c=INK, marker="o", ms=4.5, label="unadjusted"),
+                       Line2D([], [], c=INK, marker="D", mfc="white", ms=4.5, label="workload-adjusted")],
+              loc="center left", bbox_to_anchor=(1.03, .5))
+    fig.suptitle("Figure 2. Workload-adjusted contrast: identifiability and comparison with the unadjusted contrast",
+                 y=1.04)
     fig.savefig(OUT / "figure2_adjusted_vs_unadjusted.pdf")
-    fig.savefig(OUT / "figure2_adjusted_vs_unadjusted.png", dpi=200)
+    fig.savefig(OUT / "figure2_adjusted_vs_unadjusted.png", dpi=300)
     plt.close(fig)
     made.append("figure2_adjusted_vs_unadjusted.pdf")
 
-    # Figure 3: distribution of paired contrasts by task/model
+    # Figure 3: item-level ratios B/A by task, model and pair (dots: items; bar: interquartile range; tick: median)
     c = items[items["complete"]] if len(items) else items
-    fig, axes = plt.subplots(1, 3, figsize=(7.5, 3.6), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(7.16, 2.7), sharex=True, sharey=True)
     rng = np.random.default_rng(SEED)
     for ax, ds in zip(axes, DATASETS):
         sub = c[c["dataset"] == ds] if len(c) else c
-        data = [sub[sub["model_key"] == m]["d"].to_numpy() if len(sub) else np.array([]) for m in MODELS]
-        if any(len(x) for x in data):
-            ax.boxplot([x if len(x) else [np.nan] for x in data], showfliers=False, widths=.5)
-            for i, m in enumerate(MODELS, 1):
-                for j, pair in enumerate(sorted(sub["pair"].unique())):
-                    x = sub[(sub["model_key"] == m) & (sub["pair"] == pair)]["d"].to_numpy()
-                    ax.scatter(i + rng.uniform(-.15, .15, len(x)), x, s=5, alpha=.6, c=f"C{j}", label=pair if i == 1 else None)
-            ax.legend(fontsize=5)
-        ax.set_xticks(range(1, 5), [MODEL_LABEL[m] for m in MODELS], rotation=35, ha="right", fontsize=6)
-        ax.axhline(0, c="grey", lw=.5)
+        for i, m in enumerate(MODELS):
+            for pair, off in (("P1", -.2), ("P2", .2)):
+                x = np.exp(sub[(sub["model_key"] == m) & (sub["pair"] == pair)]["d"].to_numpy()) if len(sub) else []
+                if not len(x):
+                    continue
+                col, mk = PAIR_STYLE[pair]
+                ax.scatter(x, i + off + rng.uniform(-.09, .09, len(x)), s=6, c=col, marker=mk, alpha=.45, lw=0, zorder=2)
+                q1, med, q3 = np.quantile(x, [.25, .5, .75])
+                ax.plot([q1, q3], [i + off] * 2, c=INK, lw=2.2, solid_capstyle="round", zorder=3)
+                ax.plot([med, med], [i + off - .13, i + off + .13], c=INK, lw=1.4, zorder=4)
+        ratio_axis(ax, [1 / 16, 1 / 4, 1, 4, 16], percent=False)
         ax.set_title(DS_LABEL[ds])
-    axes[0].set_ylabel("item contrast d(i)")
-    fig.suptitle("Figure 3. Distribution of paired log-energy contrasts by task/model")
-    fig.tight_layout()
+        ax.tick_params(axis="y", length=0)
+        ax.spines["left"].set_visible(False)
+    axes[0].set_yticks(range(len(MODELS)), [MODEL_LABEL[m] for m in MODELS])
+    axes[0].set_ylim(len(MODELS) - .5, -.5)
+    axes[1].set_xlabel("energy of wording B / wording A for one item (both repetitions; log scale)")
+    pair_legend(fig, [Line2D([], [], c=INK, lw=2.2, label="interquartile range, median")])
+    fig.suptitle("Figure 3. Item-level energy ratios of wording B vs A by task, model and pair", y=1.0)
+    fig.tight_layout(rect=(0, .07, 1, 1))
     fig.savefig(OUT / "figure3_contrast_distributions.pdf")
-    fig.savefig(OUT / "figure3_contrast_distributions.png", dpi=200)
+    fig.savefig(OUT / "figure3_contrast_distributions.png", dpi=300)
     plt.close(fig)
     made.append("figure3_contrast_distributions.pdf")
     return made
@@ -583,9 +674,13 @@ def identity_strings(extra: list[str]) -> dict[str, str]:
         except Exception:  # noqa: BLE001
             pass
     for h in hosts:
-        if h and h not in ("localhost",):
-            subs[h] = "<HOST>"
-            subs[h.split(".")[0]] = "<HOST>"
+        # a reverse-DNS name (e.g. 1.0.0.127.in-addr.arpa) or a fragment such as "1" is not an identity: replacing it
+        # would rewrite ordinary digits and words throughout the copy
+        if not h or h == "localhost" or h.endswith((".in-addr.arpa", ".ip6.arpa")):
+            continue
+        for v in (h, h.split(".")[0]):
+            if len(v) >= 3 and not v.isdigit():
+                subs[v] = "<HOST>"
     for x in extra:
         subs[x] = "<REDACTED>"
     return dict(sorted(subs.items(), key=lambda kv: -len(kv[0])))

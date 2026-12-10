@@ -1,0 +1,7 @@
+dataset,pair,FRE_A,FRE_B,delta_FRE
+promise,P1,-11.46,54.1,65.56
+promise,P2,17.97,63.6,45.63
+bigcodebench,P1,-3.92,51.71,55.63
+bigcodebench,P2,-11.4,55.39,66.79
+bugsinpy,P1,-22.49,82.48,104.97
+bugsinpy,P2,3.89,82.48,78.59

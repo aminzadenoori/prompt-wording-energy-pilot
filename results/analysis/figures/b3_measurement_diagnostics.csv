@@ -1,0 +1,13 @@
+dataset,model_key,attempts,final_calls,failed_attempts,retried_calls,zero_gpu_attempts,zero_nvml_attempts,final_calls_without_periodic_sample,calls_without_valid_energy,median_window_s
+promise,qwen,240,240,0,0,0,0,231,0,0.7626829855144024
+promise,llama,245,240,5,3,5,4,230,0,0.6625798661261797
+promise,ministral,250,240,10,9,10,1,240,0,0.3723507281392813
+promise,granite,240,240,0,0,0,0,240,0,0.3521305210888386
+bigcodebench,qwen,240,240,0,0,0,0,0,0,3.359035722911358
+bigcodebench,llama,240,240,0,0,0,0,0,0,2.3206756692379713
+bigcodebench,ministral,240,240,0,0,0,0,0,0,2.4985802322626114
+bigcodebench,granite,240,240,0,0,0,0,0,0,2.572659943252802
+bugsinpy,qwen,240,240,0,0,0,0,0,0,5.245401617139578
+bugsinpy,llama,240,240,0,0,0,0,21,0,2.4596710931509733
+bugsinpy,ministral,240,240,0,0,0,0,6,0,2.794081311672926
+bugsinpy,granite,240,240,0,0,0,0,13,0,6.32268537953496
