@@ -3,7 +3,7 @@
 Replication package for a pilot study on how the wording of an instruction relates to the energy that language
 models use on software-engineering tasks, and to how well they do the task.
 
-**This pilot tests the measurement, not the hypotheses.** It checks:
+**This pilot tests the measurements.** It checks:
 - how the two wordings of each instruction were built and how they differ;
 - whether the energy readings are repeatable;
 - which contrasts are estimable;
@@ -229,5 +229,5 @@ python scripts/make_full_report.py # docs/RESULTS_FULL.md
 python -m pytest -q tests          # unit tests
 ```
 
-Rerunning the inference itself needs a GPU node. Setup, containers and the full command sequence are in
+Rerunning the inference itself needs a GPU node. Setup, containers, and the full command sequence are in
 [docs/REPRODUCE.md](docs/REPRODUCE.md).
