@@ -1,0 +1,5 @@
+scenario,study1_items,study1_calls,study2_calls,total_calls
+planned (625/160/160),945,151200,460800,612000
+eligible PROMISE in pilot (617/160/160),937,149920,460800,610720
+"BugsInPy shortfall, expected (617/160/125)",902,144320,460800,605120
+"BugsInPy shortfall, low (617/160/96)",873,139680,460800,600480

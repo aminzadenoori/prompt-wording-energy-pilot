@@ -1,6 +1,6 @@
 # Protocol implementation
 
-This package implements `SANER_Pilot_Protocol_Operational.pdf` (7 Dec 2026). Where the brief and the
+This package implements the operational pilot protocol (7 Dec 2026). Where the brief and the
 protocol differ, the protocol is followed. Deviations are listed in [DEVIATIONS.md](DEVIATIONS.md).
 
 ## Design
@@ -37,7 +37,8 @@ word-count limit and was replaced by a revision that meets it. Every pair passes
 
 Further measures (sentence and syllable counts, dependency distance, word frequency, meaning-preservation
 score MIS, token counts per model, metric runtimes) are reported descriptively in Table 1 and are not used
-as filters. Files: `data/instructions/`, `data/metrics/`.
+as filters. MIS is automatic and does not establish that A and B mean the same thing; the blinded two-evaluator
+validation of the pairs was not performed (deviation D8 in [DEVIATIONS.md](DEVIATIONS.md)). Files: `data/instructions/`, `data/metrics/`.
 
 ## 3. Prompts
 

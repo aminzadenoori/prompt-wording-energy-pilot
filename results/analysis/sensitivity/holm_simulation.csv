@@ -1,0 +1,7 @@
+target,other_hypotheses,power_bonferroni_.05/3,power_holm_simulated,power_unadjusted_.05
+H1,no effect,0.8,0.8019775,0.8989581708104337
+H1,same power,0.8,0.865875,0.8989581708104337
+H2,no effect,0.8,0.801545,0.897667721812139
+H2,same power,0.8,0.8799,0.897667721812139
+H3,no effect,0.8,0.80108,0.8972308981524019
+H3,same power,0.8,0.88595,0.8972308981524019

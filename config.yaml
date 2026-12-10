@@ -1,4 +1,4 @@
-# SANER 2027 RR #437 — pilot configuration.
+# Pilot configuration.
 # Values marked TODO are filled in by the pipeline (digests, versions) or still pending.
 # Every value used at run time is copied into results/ provenance files.
 

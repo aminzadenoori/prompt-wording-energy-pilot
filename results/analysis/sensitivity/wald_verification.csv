@@ -1,0 +1,31 @@
+hypothesis,setting,effect,rejection_rate_simulated,rejection_rate_formula,simulations
+H1,known covariance,no effect (type I error),0.01702,0.016666666666666715,200000
+H1,"estimated covariance, normal items, divisor n-1",no effect (type I error),0.01865,0.016666666666666715,20000
+H1,"estimated covariance, normal items, divisor n (bootstrap limit)",no effect (type I error),0.01865,0.016666666666666715,20000
+H1,"estimated covariance, t4 items, divisor n-1",no effect (type I error),0.01655,0.016666666666666715,20000
+H1,"estimated covariance, t4 items, divisor n (bootstrap limit)",no effect (type I error),0.0183,0.016666666666666715,20000
+H1,known covariance,at MDE 80%,0.80021,0.7999999999999999,200000
+H1,"estimated covariance, normal items, divisor n-1",at MDE 80%,0.79755,0.7999999999999999,20000
+H1,"estimated covariance, normal items, divisor n (bootstrap limit)",at MDE 80%,0.8049,0.7999999999999999,20000
+H1,"estimated covariance, t4 items, divisor n-1",at MDE 80%,0.8065,0.7999999999999999,20000
+H1,"estimated covariance, t4 items, divisor n (bootstrap limit)",at MDE 80%,0.80965,0.7999999999999999,20000
+H2,known covariance,no effect (type I error),0.01687,0.016666666666666715,200000
+H2,"estimated covariance, normal items, divisor n-1",no effect (type I error),0.01975,0.016666666666666715,20000
+H2,"estimated covariance, normal items, divisor n (bootstrap limit)",no effect (type I error),0.0193,0.016666666666666715,20000
+H2,"estimated covariance, t4 items, divisor n-1",no effect (type I error),0.018,0.016666666666666715,20000
+H2,"estimated covariance, t4 items, divisor n (bootstrap limit)",no effect (type I error),0.01825,0.016666666666666715,20000
+H2,known covariance,at MDE 80%,0.799295,0.8000000000000004,200000
+H2,"estimated covariance, normal items, divisor n-1",at MDE 80%,0.80245,0.8000000000000004,20000
+H2,"estimated covariance, normal items, divisor n (bootstrap limit)",at MDE 80%,0.8044,0.8000000000000004,20000
+H2,"estimated covariance, t4 items, divisor n-1",at MDE 80%,0.80695,0.8000000000000004,20000
+H2,"estimated covariance, t4 items, divisor n (bootstrap limit)",at MDE 80%,0.8124,0.8000000000000004,20000
+H3,known covariance,no effect (type I error),0.01655,0.016666666666666708,200000
+H3,"estimated covariance, normal items, divisor n-1",no effect (type I error),0.0194,0.016666666666666708,20000
+H3,"estimated covariance, normal items, divisor n (bootstrap limit)",no effect (type I error),0.02035,0.016666666666666708,20000
+H3,"estimated covariance, t4 items, divisor n-1",no effect (type I error),0.01725,0.016666666666666708,20000
+H3,"estimated covariance, t4 items, divisor n (bootstrap limit)",no effect (type I error),0.02045,0.016666666666666708,20000
+H3,known covariance,at MDE 80%,0.798735,0.7999999999999998,200000
+H3,"estimated covariance, normal items, divisor n-1",at MDE 80%,0.8005,0.7999999999999998,20000
+H3,"estimated covariance, normal items, divisor n (bootstrap limit)",at MDE 80%,0.8109,0.7999999999999998,20000
+H3,"estimated covariance, t4 items, divisor n-1",at MDE 80%,0.8092,0.7999999999999998,20000
+H3,"estimated covariance, t4 items, divisor n (bootstrap limit)",at MDE 80%,0.81475,0.7999999999999998,20000

@@ -1,0 +1,53 @@
+{
+ "seed": 42,
+ "bootstrap_resamples": 5000,
+ "alphas": {
+  "bonferroni_.05/3": 0.016666666666666666,
+  "holm_last_step_.05": 0.05
+ },
+ "sd_grid": [
+  0.05,
+  0.1,
+  0.25,
+  0.5,
+  1.0
+ ],
+ "rho_grid": [
+  -0.25,
+  0.0,
+  0.25,
+  0.5,
+  0.75
+ ],
+ "pilot_calls": 2880,
+ "item_contrasts_match_package": true,
+ "clustering": {
+  "pilot_icc": -0.03411004442491584,
+  "pilot_icc_cluster_bootstrap_ci": [
+   -0.2162333085710205,
+   0.16264838414909144
+  ],
+  "pilot_projects": 7,
+  "pilot_items_per_project": {
+   "ansible": 2,
+   "black": 3,
+   "keras": 5,
+   "pandas": 5,
+   "scrapy": 3,
+   "tornado": 4,
+   "youtube-dl": 8
+  }
+ },
+ "figures": [
+  "supplementary/figure_s1_item_contrasts.pdf",
+  "supplementary/figure_s1_item_contrasts.png",
+  "sensitivity/figure_s2_power_curves.pdf",
+  "sensitivity/figure_s2_power_curves.png",
+  "sensitivity/figure_s3_mde_vs_sd.pdf",
+  "sensitivity/figure_s3_mde_vs_sd.png",
+  "sensitivity/figure_s4_power_heatmap.pdf",
+  "sensitivity/figure_s4_power_heatmap.png",
+  "sensitivity/figure_s5_sample_size_vs_mde.pdf",
+  "sensitivity/figure_s5_sample_size_vs_mde.png"
+ ]
+}
